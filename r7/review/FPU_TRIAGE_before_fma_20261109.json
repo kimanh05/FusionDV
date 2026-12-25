@@ -1,0 +1,195 @@
+{
+ "schema": "fusiondv.fpu_triage.v1",
+ "date": "2026-11-08",
+ "method": [
+  "Data: every FPR_RESULT/FFLAGS oracle mismatch on fdiv/fsqrt/fcvt.d.s/fcvt.s.d in r7/bench/runs/main1 (36 campaigns), operands/rm/result/flags from the DUT commit log, Spike result/flags from spike.log (fpu_triage.py).",
+  "Independent reference: ieee_ref.py (exact rational arithmetic, RISC-V conventions; self-test + 0 mismatches vs host binary64 RNE on random div/sqrt). Spike agreed with it on 100% of the 2150 instances (groups_main1.json).",
+  "Root cause: static reading of the vendored cvfpu RTL used by the pinned DUT (no waveform), plus a numerical model fit where needed (sticky_fit.py).",
+  "Reproducers: one instruction per program with the testcase operands, run on the pinned DUT + Spike through the common runner (make_repro.py, repro/<name>/result.json): 12/12 reproduce (oracle FAIL, DUT != IEEE, Spike == IEEE).",
+  "Known-ness: project Known Issues (r7/knowledge/known_issues.json) and upstream reports seen in a web search on 2026-11-08 (search snippets, threads not read in full). RTL was not modified.",
+  "Pilot2 data (seed 1, all arms incl. Mode B) re-triaged with the same tools: groups_pilot2.json, instances_pilot2.json."
+ ],
+ "root_causes": [
+  {
+   "id": "RC-DIVSQRT-RM",
+   "user_case": "1 FSQRT/FDIV rounding mismatch",
+   "classification": "KNOWN_BUG_REDISCOVERED",
+   "known_as": [
+    "KI-DIVSQRT-RM (project, VERIFIED)",
+    "CVE-2023-34904 (Cascade authors, rounding direction)",
+    "cvfpu #112 (fsqrt.d/fdiv RDN/RUP/RMM)"
+   ],
+   "instances": 728,
+   "campaigns": 20,
+   "rtl": [
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/defs_div_sqrt_mvp.sv:17-21",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpnew_divsqrt_multi.sv:278-285",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv:403-414"
+   ],
+   "reproducer": "repro/K1_fdiv_d_rdn_ki_rm",
+   "reproduced": true
+  },
+  {
+   "id": "RC-DIVSQRT-BOX",
+   "user_case": "(not in the list; most frequent)",
+   "classification": "KNOWN_BUG_REDISCOVERED",
+   "known_as": [
+    "KI-DIVSQRT-BOX (project, VERIFIED)"
+   ],
+   "instances": 1113,
+   "campaigns": 20,
+   "rtl": [
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpnew_divsqrt_multi.sv:33 (is_boxed_i unused)"
+   ],
+   "reproducer": "repro/K2_fsqrt_s_unboxed_ki_box",
+   "reproduced": true,
+   "note": "Also affects fdiv.s (606 of the instances), which the KI entry listed as UNVERIFIED/inferred."
+  },
+  {
+   "id": "RC-DIVSQRT-STICKY",
+   "user_case": "2 FDIV.S RNE off by 1 ULP (+ NX missing on normal inexact quotients)",
+   "classification": "NEW_BUG_CONFIRMED",
+   "scope_of_new": "not in the project Known Issues; no matching upstream report found in the search (cvfpu #112 mentions an RTZ fdiv last-bit error, a different symptom); not checked against the latest upstream RTL",
+   "symptoms": {
+    "rne_result_1ulp": 14,
+    "nx_missing_rne_normal_result": 34,
+    "nx_missing_rtz_normal_result": 28
+   },
+   "evidence": [
+    "sticky_fit.json: one model - the quotient is truncated to k fractional bits (fdiv.s k=26, fdiv.d k=55/56) and rounded with guard/sticky from those bits only, the final partial remainder ignored - reproduces the DUT result and NX of all 48 fdiv.s and 25 fdiv.d instances of both symptoms.",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv:376,382 (sticky = OR of quotient bits only)",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv:467 (NX = Mant_rounded_S from the same bits)",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/nrbd_nrsc_mvp.sv (exports only the quotient Mant_z_DO; no remainder-nonzero signal)",
+    "IEEE 754-2008 4.3/7.6: rounding and inexact are defined on the exact result",
+    "Out-of-sample: the same k (fdiv.s 26, fdiv.d 55/56), fitted on main1, explains all 29 fdiv.s and 11 fdiv.d instances of pilot2 (sticky_fit_pilot2.json), including Mode B runs."
+   ],
+   "reproducers": [
+    "repro/A1_fdiv_s_rne_1ulp",
+    "repro/A2_fdiv_d_rtz_nx_missing",
+    "repro/A3_fdiv_s_rne_nx_missing"
+   ],
+   "reproduced": true,
+   "duplicate_symptoms": [
+    "NX missing on inexact normal quotients = DUPLICATE_ROOT_CAUSE of the 1-ULP RNE error"
+   ],
+   "caveat": "Root cause from RTL reading + model fit, not from a waveform; fsqrt has 1+1 instances and was not fitted."
+  },
+  {
+   "id": "RC-DIVSQRT-OVERFLOW",
+   "user_case": "3 FDIV RTZ overflow returns Infinity; 5 FDIV overflow missing NX",
+   "classification": "KNOWN_BUG_REDISCOVERED",
+   "known_as": [
+    "cvfpu #139 (NX not set when OF is raised)"
+   ],
+   "scope_note": "the RTZ/RDN/RUP -> infinity result symptom was not found in the search; it comes from the same branch",
+   "instances": 116,
+   "campaigns": 18,
+   "rtl": [
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv:286-295 (exponent overflow: result forced to Inf for every rounding mode, Mant_forround_D='0 so NX=0)"
+   ],
+   "spec": "IEEE 754-2008 7.4: overflow result depends on the rounding direction (RTZ/RDN+/RUP- give the largest finite); overflow signals inexact",
+   "reproducers": [
+    "repro/B1_fdiv_s_rtz_overflow_inf",
+    "repro/B2_fdiv_d_rne_overflow_nx"
+   ],
+   "reproduced": true,
+   "duplicate_symptoms": [
+    "case 5 (missing NX on overflow) = DUPLICATE_ROOT_CAUSE of case 3: same branch"
+   ]
+  },
+  {
+   "id": "RC-DIV-0-0-DZ",
+   "user_case": "4 0/0 raises DZ",
+   "classification": "KNOWN_BUG_REDISCOVERED",
+   "known_as": [
+    "CVE-2023-34905 (Cascade authors: 0/0 sets DZ)"
+   ],
+   "new_to_project_ki": true,
+   "instances": 71,
+   "campaigns": 17,
+   "rtl": [
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv:188-197 (Zero_a && Zero_b: Div_Zero_S=1 and NV_OP_S=1)"
+   ],
+   "spec": "IEEE 754-2008 7.2(e)/7.3: 0/0 is invalid (NV); divideByZero is for finite non-zero dividends",
+   "reproducer": "repro/C_fdiv_0_div_0_dz",
+   "reproduced": true
+  },
+  {
+   "id": "RC-DIVSQRT-INF-OF",
+   "user_case": "(not in the list) OF with an infinite operand",
+   "classification": "KNOWN_BUG_REDISCOVERED",
+   "known_as": [
+    "SI-DIVSQRT-FLAGS (project, SUSPECTED; now adjudicated: DUT wrong per IEEE)",
+    "cvfpu #111 (fsqrt.d(+inf) OF)",
+    "cvfpu #120 (fdiv.s by inf OF)"
+   ],
+   "instances": 18,
+   "rtl": [
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv:140-184 (Inf_a / Div&&Inf_b branches set Exp_OF_S=1)"
+   ],
+   "reproducer": "repro/D_fdiv_x_div_inf_of",
+   "reproduced": true,
+   "proposal": "upgrade SI-DIVSQRT-FLAGS (infinite-operand part) to VERIFIED in known_issues.json - needs user approval"
+  },
+  {
+   "id": "RC-DIVSQRT-UNDERFLOW-NX",
+   "user_case": "(not in the list) result rounds to zero: UF without NX",
+   "classification": "BUG_CANDIDATE",
+   "instances": 11,
+   "related": [
+    "cvfpu #121 (UF on exact subnormal), #155 (UF on THMULTI)"
+   ],
+   "rtl": [
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv:274-283 (denormalization branch; Mant_forsticky_D used for FP64 only, marked '//??' by the authors)"
+   ],
+   "reproducer": "repro/E_fdiv_d_underflow_nx_missing",
+   "reproduced": true,
+   "why_candidate": "reproduced and IEEE-adjudicated, but the RTL path was not traced to the exact discarded bits"
+  },
+  {
+   "id": "RC-FCVT-INF",
+   "user_case": "6 FCVT.D.S(Infinity) raises NX (+ FCVT.S.D(+-inf) with RDN/RUP gives +-MAX)",
+   "classification": "KNOWN_BUG_REDISCOVERED",
+   "known_as": [
+    "cvfpu #138 (F2F conversion of infinity sets NX)",
+    "cvfpu #69 (narrowing inf FP64->FP32 gives max magnitude)"
+   ],
+   "new_to_project_ki": true,
+   "instances": 17,
+   "rtl": [
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpnew_cast_multi.sv:454-458 (infinite input takes the overflow path: largest normal + RS bits set)",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpnew_cast_multi.sv:656 (inf is not a special case)",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpnew_cast_multi.sv:722 (OF suppressed for inf)",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpnew_cast_multi.sv:724-725 (NX still = OR of the forced sticky bits)"
+   ],
+   "reproducers": [
+    "repro/F1_fcvt_d_s_inf_nx",
+    "repro/F2_fcvt_s_d_inf_rdn_max"
+   ],
+   "reproduced": true,
+   "duplicate_symptoms": [
+    "fcvt.s.d(+inf, RDN) -> +MAX and fcvt.s.d(-inf, RUP) -> -MAX = DUPLICATE_ROOT_CAUSE (same overflow path)"
+   ],
+   "evidence_pilot2": "All 44 fcvt anomalies in pilot2 have an infinite input; the RTL-predicted fcvt.s.d(+inf, RTZ) -> +MAX (0x7f7fffff) appears 20 times and fcvt.s.d(-inf, RUP) -> -MAX 6 times (instances_pilot2.json)."
+  }
+ ],
+ "counts": {
+  "unique_root_causes": 8,
+  "known_bug_rediscovered": 6,
+  "new_bug_confirmed": 1,
+  "bug_candidate": 1,
+  "note": "Each root cause counted once regardless of how many testcases triggered it; duplicate symptoms are listed under their root cause."
+ },
+ "upstream_sources": [
+  "https://github.com/openhwgroup/cvfpu/issues/111",
+  "https://gitlab.eclipse.org/openhw-group/backup-20251026/cvfpu/-/issues/112",
+  "https://gitlab.eclipse.org/openhw-group/backup-20251026/cvfpu/-/issues/120",
+  "https://gitlab.eclipse.org/openhw-group/backup-20251026/cvfpu/-/issues/121",
+  "https://gitlab.eclipse.org/openhw-group/backup-20251026/cvfpu/-/issues/139",
+  "https://gitlab.eclipse.org/openhw-group/backup-20251026/cvfpu/-/issues/138",
+  "https://gitlab.eclipse.org/openhw-group/backup-20251026/cvfpu/-/issues/69",
+  "https://gitlab.eclipse.org/openhw-group/backup-20251130/cvfpu/-/issues/155",
+  "https://o-riscv.com/research (CVE-2023-34904, CVE-2023-34905)",
+  "https://arxiv.org/pdf/2509.10400 (TurboFuzz, CVA6 bugs C1-C4)"
+ ]
+}

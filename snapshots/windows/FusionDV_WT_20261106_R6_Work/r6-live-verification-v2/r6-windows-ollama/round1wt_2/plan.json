@@ -1,0 +1,32 @@
+{
+  "agent_plan": {
+    "constraints": [],
+    "backend": "DirectedFP",
+    "citations": [
+      "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D",
+      "src/cov/d_ext_cov.sv:97@5848b6e950cc",
+      "COV-029",
+      "FL-023",
+      "TP-014",
+      "RUN-c177c405285037e5"
+    ],
+    "expected_hit": "Convert +1.5 from S to D with RNE, verify raw bits and zero fflags in assembly, match WT and Spike.",
+    "interpretation": "Hole persists due to lack of validated hit with exact operand steering and architectural trace comparison.",
+    "oracle": "WT_SPIKE_STRICT",
+    "status": "EXECUTABLE",
+    "stimulus": "Operand: +1.5, rounding: RNE, CSR: mstatus.FS, fflags, sequence: Enable FS, clear flags, convert, compare raw bits and flags.",
+    "strategy": "Run directed FP conversion with pinned operand and validate against Spike using raw bits and flags.",
+    "target_id": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D",
+    "tradeoff": "High precision required; minimal coverage gain per run due to strict architectural validation."
+  },
+  "planner": "windows-ollama",
+  "resume_binding": {
+    "round": "round1wt_2"
+  },
+  "decision": {
+    "action_id": "DIRECTED_WT_FP",
+    "reason": "Hole persists due to lack of validated hit with exact operand steering and architectural trace comparison.",
+    "first_check": "Generate one new ELF testcase."
+  },
+  "requested_goal": "AUTO"
+}

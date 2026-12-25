@@ -1,0 +1,66 @@
+{
+  "result": {
+    "origin": "POST_E0_DIRECTED",
+    "directed_family": "ARCHIVED_E1",
+    "name": "memory_000_8b",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T092618_867398_seed20261029/memory_000_8b/memory_000_8b.elf",
+    "elf_sha256": "a8c697dbf57fe476aa20daac23cdbd71ae6ca49a794afe3ce540a97a6a775e08",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T092618_867398_seed20261029/memory_000_8b/memory_000_8b.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "historical_status": "DUAL_SELFCHECK_OK_TRACE_DIFF_NOT_RUN",
+    "source_summary": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T092618_867398_seed20261029/summary.json",
+    "index": 1001,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1001/attempt-1793781451393499530",
+    "validation": "MATCH_SCOPED",
+    "coverage_eligible": true,
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T092618_867398_seed20261029/memory_000_8b/memory_000_8b.elf",
+        "+tohost_addr=80004000",
+        "+time_out=200000"
+      ],
+      "returncode": 0,
+      "seconds": 0.54
+    },
+    "dut_completion": true,
+    "deviations": [],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1001/attempt-1793781451393499530/logs/round1b/coverage_smoke.dat",
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "-l",
+        "--log-commits",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T092618_867398_seed20261029/memory_000_8b/memory_000_8b.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.035
+    },
+    "trace_commits": [
+      15,
+      15
+    ],
+    "first_mismatch": null,
+    "validation_scope": "Ordered PC/opcode/privilege/GPR/FPR through tohost; no full memory/CSR/trap equivalence",
+    "validated_eligible": true
+  },
+  "evidence": {
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1001/attempt-1793781451393499530/dut.log": "2d6f300269b97c1cf0bf05d1f98015b2c54bb05da7601de71c3440ae350b6bda",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1001/attempt-1793781451393499530/spike.log": "ddedc1e7e3b43a51f43d0558ad56c37502119222788ef29f366bfba170daddd5",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1001/attempt-1793781451393499530/trace_rvfi_hart_00.dasm": "1aac82ef189e2383fec941a46ba1855e5808c5717e800eea0893cf286d16ef00",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1001/attempt-1793781451393499530/result.json": "b75ac6b1864e60a26dfea9cc1c1645c1e86e8668d4af20dffabb6116af988a07",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1001/attempt-1793781451393499530/trace_hart_0.dasm": "fcb1af4a916c8a4c5d53cf85135c94c29e36e479981e00e54b1e249f5987ee62",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1001/attempt-1793781451393499530/normalized.json": "467b672dd6f2ab3cbfe9d188f96929610fd9f8d176c38115c046c31bf3066639",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1001/attempt-1793781451393499530/logs/round1b/coverage_smoke.dat": "20790d5c3724e9309f5bd66efa3e9cc32485a085cb6120cc6f49eae8aa3afe82"
+  }
+}

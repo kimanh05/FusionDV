@@ -1,0 +1,90 @@
+diff --git a/DRVFuzz/src/impls/cva6/config.rs b/DRVFuzz/src/impls/cva6/config.rs
+index cf552d7..757c374 100644
+--- a/DRVFuzz/src/impls/cva6/config.rs
++++ b/DRVFuzz/src/impls/cva6/config.rs
+@@ -41,41 +41,52 @@ pub(crate) fn extensions() -> ExtensionMap {
+             RV32Extensions::Zicsr,  // Control/status registers
+             RV32Extensions::Zifencei, // Instruction fence
+         ],
++        // rv64: vec![
++        //     // Base ISA
++        //     RV64Extensions::I, // Base integer ISA
++        //     RV64Extensions::M, // Multiply/divide
++        //     RV64Extensions::F, // Single-precision floating point (CVA6ConfigRVF=1)
++        //     RV64Extensions::D, // Double-precision floating point (CVA6ConfigRVD=1) - RV64 only
++        //     RV64Extensions::C, // Compressed instructions
++        //     RV64Extensions::H, // Hypervisor extension (CVA6ConfigHExtEn=1) - RV64 only
++        //     // Atomics (A extension split)
++        //     RV64Extensions::Zaamo, // Atomic memory operations (CVA6ConfigAExtEn=1)
++        //     RV64Extensions::Zalrsc, // Load-Reserved/Store-Conditional (CVA6ConfigAExtEn=1)
++        //     // Bit-manipulation (B extension)
++        //     RV64Extensions::B,   // Top-level bit-manipulation (CVA6ConfigBExtEn=1)
++        //     RV64Extensions::Zba, // Address-generation bit operations
++        //     RV64Extensions::Zbb, // Basic bit operations
++        //     RV64Extensions::Zbc, // Carry-related bit operations
++        //     RV64Extensions::Zbs, // Single-bit operations
++        //     // Compressed-related
++        //     RV64Extensions::Zcb, // Base compressed extension (CVA6ConfigZcbExtEn=1)
++        //     RV64Extensions::Zcd, // Compressed double-precision FP (C + D) - RV64 only
++        //     // RV64Extensions::Zcmp, // Compressed pointer push/pop (CVA6ConfigZcmpExtEn=1)
++        //     // Half-precision floating point
++        //     RV64Extensions::Zfh, // Half-precision floating point (CVA6ConfigF16En=1)
++        //     // Cryptography extensions (ZKN=1)
++        //     RV64Extensions::Zkn,  // NIST crypto umbrella
++        //     RV64Extensions::Zbkb, // Bitmanip crypto basics
++        //     RV64Extensions::Zbkx, // Bitmanip crypto cross-operations
++        //     RV64Extensions::Zknd, // NIST AES decrypt
++        //     RV64Extensions::Zkne, // NIST AES encrypt
++        //     RV64Extensions::Zknh, // NIST SHA hash
++        //     // Standard extensions
++        //     RV64Extensions::Zicond, // Conditional operations (CVA6ConfigRVZiCond=1)
++        //     RV64Extensions::Zicsr,  // Control/status registers
++        //     RV64Extensions::Zifencei, // Instruction fence
++        // ],
++        
+         rv64: vec![
+-            // Base ISA
+-            RV64Extensions::I, // Base integer ISA
+-            RV64Extensions::M, // Multiply/divide
+-            RV64Extensions::F, // Single-precision floating point (CVA6ConfigRVF=1)
+-            RV64Extensions::D, // Double-precision floating point (CVA6ConfigRVD=1) - RV64 only
+-            RV64Extensions::C, // Compressed instructions
+-            RV64Extensions::H, // Hypervisor extension (CVA6ConfigHExtEn=1) - RV64 only
+-            // Atomics (A extension split)
+-            RV64Extensions::Zaamo, // Atomic memory operations (CVA6ConfigAExtEn=1)
+-            RV64Extensions::Zalrsc, // Load-Reserved/Store-Conditional (CVA6ConfigAExtEn=1)
+-            // Bit-manipulation (B extension)
+-            RV64Extensions::B,   // Top-level bit-manipulation (CVA6ConfigBExtEn=1)
+-            RV64Extensions::Zba, // Address-generation bit operations
+-            RV64Extensions::Zbb, // Basic bit operations
+-            RV64Extensions::Zbc, // Carry-related bit operations
+-            RV64Extensions::Zbs, // Single-bit operations
+-            // Compressed-related
+-            RV64Extensions::Zcb, // Base compressed extension (CVA6ConfigZcbExtEn=1)
+-            RV64Extensions::Zcd, // Compressed double-precision FP (C + D) - RV64 only
+-            // RV64Extensions::Zcmp, // Compressed pointer push/pop (CVA6ConfigZcmpExtEn=1)
+-            // Half-precision floating point
+-            RV64Extensions::Zfh, // Half-precision floating point (CVA6ConfigF16En=1)
+-            // Cryptography extensions (ZKN=1)
+-            RV64Extensions::Zkn,  // NIST crypto umbrella
+-            RV64Extensions::Zbkb, // Bitmanip crypto basics
+-            RV64Extensions::Zbkx, // Bitmanip crypto cross-operations
+-            RV64Extensions::Zknd, // NIST AES decrypt
+-            RV64Extensions::Zkne, // NIST AES encrypt
+-            RV64Extensions::Zknh, // NIST SHA hash
+-            // Standard extensions
+-            RV64Extensions::Zicond, // Conditional operations (CVA6ConfigRVZiCond=1)
+-            RV64Extensions::Zicsr,  // Control/status registers
+-            RV64Extensions::Zifencei, // Instruction fence
++            RV64Extensions::I,
++            RV64Extensions::M,
++            RV64Extensions::F,
++            RV64Extensions::D,
++            RV64Extensions::C,
++            RV64Extensions::Zicsr,
++            RV64Extensions::Zifencei,
+         ],
++
+     }
+ }
+ 

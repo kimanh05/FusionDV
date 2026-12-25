@@ -1,0 +1,107 @@
+/* COV-089 FL-082/TP-046. Case: hpm3_8_storage; exact expectations are preserved. */
+.section .text.init,"ax",@progbits
+.option norvc
+.option norelax
+.globl _start
+_start:
+  csrw mie,zero
+  la t0,unexpected_trap
+  csrw mtvec,t0
+  li s0,3
+  csrw 0x323,zero
+  csrr t1,0x323
+  bnez t1,fail
+  li t0,0x123403
+  csrw 0xb03,t0
+  csrr t1,0xb03
+  bne t1,t0,fail
+  csrr t2,0xb03
+  bne t1,t2,fail
+  csrw 0xb03,zero
+  csrr t1,0xb03
+  bnez t1,fail
+  li s0,4
+  csrw 0x324,zero
+  csrr t1,0x324
+  bnez t1,fail
+  li t0,0x123404
+  csrw 0xb04,t0
+  csrr t1,0xb04
+  bne t1,t0,fail
+  csrr t2,0xb04
+  bne t1,t2,fail
+  csrw 0xb04,zero
+  csrr t1,0xb04
+  bnez t1,fail
+  li s0,5
+  csrw 0x325,zero
+  csrr t1,0x325
+  bnez t1,fail
+  li t0,0x123405
+  csrw 0xb05,t0
+  csrr t1,0xb05
+  bne t1,t0,fail
+  csrr t2,0xb05
+  bne t1,t2,fail
+  csrw 0xb05,zero
+  csrr t1,0xb05
+  bnez t1,fail
+  li s0,6
+  csrw 0x326,zero
+  csrr t1,0x326
+  bnez t1,fail
+  li t0,0x123406
+  csrw 0xb06,t0
+  csrr t1,0xb06
+  bne t1,t0,fail
+  csrr t2,0xb06
+  bne t1,t2,fail
+  csrw 0xb06,zero
+  csrr t1,0xb06
+  bnez t1,fail
+  li s0,7
+  csrw 0x327,zero
+  csrr t1,0x327
+  bnez t1,fail
+  li t0,0x123407
+  csrw 0xb07,t0
+  csrr t1,0xb07
+  bne t1,t0,fail
+  csrr t2,0xb07
+  bne t1,t2,fail
+  csrw 0xb07,zero
+  csrr t1,0xb07
+  bnez t1,fail
+  li s0,8
+  csrw 0x328,zero
+  csrr t1,0x328
+  bnez t1,fail
+  li t0,0x123408
+  csrw 0xb08,t0
+  csrr t1,0xb08
+  bne t1,t0,fail
+  csrr t2,0xb08
+  bne t1,t2,fail
+  csrw 0xb08,zero
+  csrr t1,0xb08
+  bnez t1,fail
+  li a0,1
+  j finish
+unexpected_trap:
+  csrr s8,mcause
+  csrr s9,mtval
+fail:
+  slli a0,s0,1
+  ori a0,a0,1
+finish:
+  la t0,tohost
+  sd a0,0(t0)
+  fence rw,rw
+halt: j halt
+.section .tohost,"aw",@progbits
+.align 6
+.globl tohost
+tohost: .dword 0
+.align 6
+.globl fromhost
+fromhost: .dword 0

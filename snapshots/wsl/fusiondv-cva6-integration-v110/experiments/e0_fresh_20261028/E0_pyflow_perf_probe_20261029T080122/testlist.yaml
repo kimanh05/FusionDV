@@ -1,0 +1,8 @@
+- test: riscv_loop_test
+  description: 'Random instruction stress test
+
+    '
+  iterations: 1
+  gen_test: riscv_instr_base_test
+  gen_opts: +directed_instr_1=riscv_loop_instr,20 +instr_cnt=200 +num_of_sub_program=1
+  rtl_test: core_base_test

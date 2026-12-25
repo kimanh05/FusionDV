@@ -1,0 +1,36 @@
+[
+  {
+    "origin": "POST_E0_DIRECTED",
+    "name": "NEW_pmpcfg2_zero_readback",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/post_e0_scope_20261104/pmpcfg2_zero_readback.elf",
+    "elf_sha256": "1289679f6fc804c463e86fb8f520faafd35ca7ecfbb83fd92817f52f8fdec031",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "--param",
+      "/top/core/0/pmpregions_max:uint64_t=8",
+      "--param",
+      "/top/core/0/pmpregions_writable:uint64_t=8",
+      "--param",
+      "/top/core/0/pmp_granularity:uint64_t=8",
+      "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/post_e0_scope_20261104/pmpcfg2_zero_readback.elf"
+    ],
+    "new_post_E0": true
+  },
+  {
+    "origin": "POST_E0_DIRECTED",
+    "name": "NEW_compressed_legal_corners",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/post_e0_scope_20261104/compressed_legal_corners.elf",
+    "elf_sha256": "52f433a9cbe9b8af50ad2555b3b35a365c8e533351682e6c591becf00b44de48",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/post_e0_scope_20261104/compressed_legal_corners.elf"
+    ],
+    "new_post_E0": true
+  }
+]

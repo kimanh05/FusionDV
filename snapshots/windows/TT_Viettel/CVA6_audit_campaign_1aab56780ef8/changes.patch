@@ -1,0 +1,201 @@
+--- backup/tools/cva6_feedback_plan_v115.py
++++ tools/cva6_feedback_plan_v115.py
+@@ -10,6 +10,17 @@
+ import uuid
+ import cva6_coverage_plan_v114 as planner
+ import cva6_dut_worker_v115 as worker
++
++def observation_state(hits):
++    """Native hit evidence is not architectural verification; never auto-promote."""
++    return 'HIT_CANDIDATE' if hits > 0 else 'MISS'
++
++def measured_lesson(action, target):
++    status = observation_state(target['isolated'])
++    scope = 'Sequence' if action in ('EXPLORE_SEQUENCE_PYFLOW', 'EXPLORE_SEQUENCE_CASCADE') else 'M'
++    return (scope + ' generation: ' + target['id'] + ' = ' + status +
++            '. Native counts rechecked; architectural validity NOT_CHECKED. '
++            'Candidate evidence is unmerged. Exact targeting capability remains UNPROVEN.')
+ 
+ def verified_feedback(run, cva6, report):
+     r = json.loads((run / 'result.json').read_text())
+@@ -46,9 +57,15 @@
+         absent_baseline_bins=comparison['baseline_hits_absent_in_isolated'],
+         absent_semantics='Single testcase absence, not lost cumulative coverage.',
+         candidate_new_by_group=dict(Counter(k.split('.')[0] for k in comparison['newly_hit'])),
+-        target=comparison['target'], agent_gain='NOT_OFFICIALLY_MERGED',
++        target=dict(comparison['target'], observation_state=observation_state(comparison['target']['isolated'])),
++        evidence_validation='NATIVE_COUNTS_AND_INPUT_HASHES_RECHECKED',
++        hit_verification='NOT_VERIFIED',
++        deviation_review='REVIEW_REQUIRED' if 'DEVIATION' in log else r.get('deviation_review','NOT_REVIEWED'),
++        deviation_ids=sorted(set(re.findall(r'\bDEV_[A-Z0-9_]+', log))),
++        state_policy='MISS = no isolated hit; HIT_CANDIDATE = observed only; HIT_VERIFIED reserved for independent architectural and sampling review; never inferred from completion or ISS exit.',
++        agent_gain='NOT_OFFICIALLY_MERGED',
+         deviations=[s for s in log.splitlines() if 'DEVIATION' in s],
+-        lesson=('Sequence generation completed; candidate hits are unmerged and architectural correctness remains unproven.' if r.get('generator_action') in ('EXPLORE_SEQUENCE_PYFLOW','EXPLORE_SEQUENCE_CASCADE') else 'M instructions and MUL generation did not establish max_signed operands. Do not repeat opcode-presence inspection as a new experiment. No verified exact-operand generator interface yet.'),
++        lesson=measured_lesson(r.get('generator_action','EXPLORE_M_GENERATOR'), comparison['target']),
+         diagnostic_policy='ISOLATED_NOT_AGENT_GAIN_NEVER_MERGE',
+         provenance={str(p): planner.sha(p) for p in (run / 'result.json', run / 'dut.log', isolated, baseline, bridge_path)})
+ 
+--- backup/tools/cva6_qwen_compact_v116.py
++++ tools/cva6_qwen_compact_v116.py
+@@ -12,12 +12,15 @@
+     if not allowed:
+         raise ValueError('No actionable supported candidate; stopped without fallback')
+     fields = ('id','target','backend','capability','profile','strategy','example_bin_ids','sampling_predicate','preflight')
+-    fbkeys = ('round','selected','execution','candidate_new_count','candidate_new_by_group','target','lesson','architectural_equivalence','coverage_merge')
++    fbkeys = ('round','selected','execution','candidate_new_count','candidate_new_by_group','target','lesson','architectural_equivalence','coverage_merge','evidence_validation','hit_verification','deviation_review','deviation_ids','state_policy')
+     memory = plan.get('compact_experience') or {}
+     return dict(model_id=report.model_id, coverage=plan['coverage'],
+         candidates=[{k:c[k] for k in fields if k in c} for c in allowed],
+         missing_bins=[b for c in allowed for b in c['example_bin_ids']],
+         latest_verified_feedback={k:feedback[k] for k in fbkeys if k in feedback},
++        feedback_label_meaning='Legacy key latest_verified_feedback verifies counts/provenance only, not architectural HIT validity.',
++        pending_coverage=plan.get('pending_coverage_summary',{}),
++        requested_goal=plan.get('requested_goal','AUTO'),
+         recent_outcomes=memory.get('recent_measured_outcomes', [])[-2:],
+         matrix_rows=[r for r in plan['relevant_matrix_rows'] if r['Cov ID']=='COV-013'],
+         known_issues='REPORT_ONLY; unsigned divide overflow cross audit unresolved; no exclusions or waivers.',
+--- backup/tools/cva6_pending_coverage_v116.py
++++ tools/cva6_pending_coverage_v116.py
+@@ -38,3 +38,15 @@
+         distinct_candidate_bins=bins,distinct_candidate_count=len(bins),coverage_merge='NOT_RUN',
+         architectural_equivalence='NOT_CHECKED',waiver='NONE',denominator_adjustment='NONE',
+         interpretation='Pending hit evidence only; overlap deduplicated by exact bin ID. Deviations require separate architectural review.')
++
++
++def compact_summary(snapshot, bin_ids):
++    """Summarize all reverified unmerged runs, retaining prior hits after a miss."""
++    values = []
++    for bin_id in sorted(set(bin_ids)):
++        sources = [e for e in snapshot['entries'] if bin_id in e['candidate_new_bins']]
++        values.append(dict(id=bin_id, pending_state='HIT_CANDIDATE' if sources else 'MISS',
++            candidate_run_count=len(sources), recent_candidate_rounds=[e['round'] for e in sources][-3:],
++            hit_verification='NOT_VERIFIED'))
++    return dict(bins=values, coverage_merge='NOT_RUN', architectural_equivalence='NOT_CHECKED',
++        state_policy='Pending state spans runs; latest MISS does not erase prior candidate HIT. HIT_VERIFIED requires separate validated review; no automatic promotion.')
+--- backup/tools/cva6_orchestrator_v116.py
++++ tools/cva6_orchestrator_v116.py
+@@ -108,7 +108,15 @@
+             prior['round']=load(Path(recorded['plan'])).get('resume_binding',{}).get('round',prior['round'])
+     return prior
+ 
+-def choose(report_path, context, feedback, out, stem, mock, timeout, binding=None, num_ctx=4096, num_predict=160, mock_action=generators.DATA):
++def evidence_claims(raw, plan):
++    text = raw['reason'].lower()
++    if len(plan.get('executable_generator_actions', [])) > 1 and re.search(r'only executable (?:backend|generator)', text):
++        raise ValueError('False capability premise: both DATA and SEQUENCE are executable; follow supplied status')
++    if re.search(r'(?:proven|verified) capability for (?:exact )?operand targeting', text):
++        raise ValueError('Exact operand targeting is UNPROVEN; candidate hit does not verify generator targeting')
++
++
++def choose(report_path, context, feedback, out, stem, mock, timeout, binding=None, num_ctx=4096, num_predict=160, mock_action=generators.DATA, pending=None, requested_goal='AUTO'):
+     report, plan = p.build(report_path, experience=context)
+     plan['generator_interface']='v116'
+     plan['candidates'].append(generators.candidate(report))
+@@ -121,8 +129,16 @@
+             plan['generator_capabilities'][action]='EXECUTABLE_GENERATOR'
+         except Exception as exc:
+             plan['generator_capabilities'][action]='UNAVAILABLE: '+str(exc)
++    plan['requested_goal'] = requested_goal
++    if pending is not None:
++        pending_path = out/(stem+'_pending_input.json')
++        write(pending_path,pending)
++        plan['provenance'][str(pending_path)] = p.sha(pending_path)
++        plan['pending_coverage_summary'] = ledger.compact_summary(pending,
++            [b for c in plan['candidates'] for b in c.get('example_bin_ids',[])])
+     plan['verified_previous_round_feedback'] = feedback
+     context_data = compact.retrieval(report, plan, feedback, [])
++    context_data['goal_policy'] = 'Requested goal is a user exploration preference, not measured success. Consider both allowed actions; do not invent targeting support or claim an automatic policy choice in a goal-directed test.'
+     context_data['requested_round'] = (binding or {}).get('round','NEXT_PLAN_ONLY_NOT_BOUND')
+     context_data['first_check_requirement'] = 'A concrete sentence requesting generation of one NEW ELF/testcase for requested_round. Never return a previous round name or a diagnostic/inspection step.'
+     for attempt in range(2):
+@@ -135,6 +151,7 @@
+                 raise PlannerUnavailable(str(exc)) from exc
+         write(out/(stem+'_response_'+str(attempt)+'.json'),raw)
+         try:
++            evidence_claims(raw, plan)
+             plan['decision'] = p.validate_choice(raw, plan['candidates'])
+             plan['planner'] = 'MOCK_NOT_MEASURED' if mock else 'WINDOWS_OLLAMA_QWEN'
+             feasible(plan)
+@@ -161,6 +178,8 @@
+ def resume(path, binding, report, execute=False):
+     plan = load(path)
+     feasible(plan)
++    if 'requested_goal' in binding and (binding['requested_goal'] not in ('AUTO','DATA','SEQUENCE') or plan.get('requested_goal') != binding['requested_goal']):
++        raise ValueError('Requested goal binding mismatch')
+     if plan.get('resume_binding') != binding:
+         raise ValueError('Stale plan: round/baseline/model/latest feedback binding mismatch')
+     if plan.get('model_id') != report.model_id or plan.get('coverage') != dict(covered=report.covered,total=report.total):
+@@ -184,6 +203,7 @@
+     modes.add_argument('--plan-only',action='store_true')
+     ap.add_argument('--plan-file',type=Path)
+     ap.add_argument('--round',default='round1j')
++    ap.add_argument('--goal',choices=['AUTO','DATA','SEQUENCE'],default='AUTO')
+     ap.add_argument('--mock-backend',choices=['DATA','SEQUENCE'],default='DATA')
+     ap.add_argument('--generator-only',action='store_true',help='Generate from live validated plan without DUT')
+     ap.add_argument('--num-ctx',type=int,default=4096)
+@@ -238,7 +258,7 @@
+             write(out/'memory_before.json',dict(legacy_context=str(context),verified_round=prior))
+             binding = dict(schema='fusiondv.resume.v1.16',round=a.round,baseline_path=str(native),
+                 baseline_sha256=baseline_sha,model_id=report.model_id,llm_model=compact.MODEL,
+-                feedback_sha256=compact.digest(prior))
++                feedback_sha256=compact.digest(prior),requested_goal=a.goal)
+             result['stages'] += ['BASELINE_VERIFIED','MEMORY_LOADED']
+             if a.plan_file:
+                 supplied = a.plan_file.resolve()
+@@ -247,7 +267,7 @@
+                 write(plan,load(supplied))
+                 result['resumed_from'] = str(supplied)
+             else:
+-                plan = choose(report_path,context,prior,out,'plan',a.mock_qwen,a.llm_timeout,binding,a.num_ctx,a.num_predict,generators.DATA if a.mock_backend=='DATA' else generators.SEQUENCE)
++                plan = choose(report_path,context,prior,out,'plan',a.mock_qwen,a.llm_timeout,binding,a.num_ctx,a.num_predict,generators.DATA if a.mock_backend=='DATA' else generators.SEQUENCE,pending=pending,requested_goal=a.goal)
+             resume(plan,binding,report,a.execute)
+             feasible(load(plan))
+             action=load(plan)['decision']['action_id']
+@@ -304,7 +324,7 @@
+             if p.sha(native)!=baseline_sha: raise ValueError('frozen baseline changed')
+             result['round_status'] = 'ROUND_COMPLETED' if a.execute else 'DRY_RUN_PASS'
+             try:
+-                next_plan = choose(report_path,after_context,fb,out,'next_plan_only',a.mock_qwen,a.llm_timeout,None,a.num_ctx,a.num_predict)
++                next_plan = choose(report_path,after_context,fb,out,'next_plan_only',a.mock_qwen,a.llm_timeout,None,a.num_ctx,a.num_predict,pending=load(out/'pending_coverage_after.json'),requested_goal=a.goal)
+             except (PlannerRejected, PlannerUnavailable) as exc:
+                 result.update(next_plan_status='FAILED',next_plan_error=str(exc))
+                 write(out/'next_plan_only_error.json',dict(status='FAILED',error=str(exc),execution='NOT_RUN'))
+--- backup/tools/test_cva6_orchestrator_regression.py
++++ tools/test_cva6_orchestrator_regression.py
+@@ -61,7 +61,7 @@
+         report=SimpleNamespace(model_id='model')
+         fb=dict(execution='DUT_COMPLETED',provenance={})
+         count=[0]
+-        def choose(reportpath,context,feedback,out,stem,*args):
++        def choose(reportpath,context,feedback,out,stem,*args,pending=None,requested_goal="AUTO"):
+             count[0]+=1
+             if stem=='next_plan_only':
+                 if baseline_drift:native.write_text('drift')
+--- backup/tools/cva6_dut_adapter_v116.py
++++ tools/cva6_dut_adapter_v116.py
+@@ -80,7 +80,7 @@
+         selected = json.loads(plan.read_text())
+         orchestrator.feasible(selected)
+         report=orchestrator.p.old.load_report(Path(selected['source_report']))
+-        binding=dict(schema='fusiondv.resume.v1.16',round=args.round,baseline_path=str(baseline),baseline_sha256=sha(baseline),model_id=report.model_id,llm_model=orchestrator.compact.MODEL,feedback_sha256=orchestrator.compact.digest(orchestrator.latest_feedback(cva6,report)))
++        binding=dict(schema='fusiondv.resume.v1.16',round=args.round,baseline_path=str(baseline),baseline_sha256=sha(baseline),model_id=report.model_id,llm_model=orchestrator.compact.MODEL,feedback_sha256=orchestrator.compact.digest(orchestrator.latest_feedback(cva6,report)),requested_goal=selected.get('requested_goal','AUTO'))
+         orchestrator.resume(plan,binding,report,True)
+         if selected.get('planner') != 'WINDOWS_OLLAMA_QWEN':
+             raise ValueError('live planner required')
+--- backup/tools/test_cva6_sequence_v116.py
++++ tools/test_cva6_sequence_v116.py
+@@ -73,11 +73,11 @@
+             for name in ('spike.log','spike_validation.json'):
+                 shutil.copy2(fixture.parent/name,run/name)
+             report,plan=o.p.build(reportpath)
+-            plan.update(generator_interface='v116',executable_generator_actions=list(g.PROFILES),planner='WINDOWS_OLLAMA_QWEN',llm_model=compact.MODEL)
++            plan.update(generator_interface='v116',executable_generator_actions=list(g.PROFILES),planner='WINDOWS_OLLAMA_QWEN',llm_model=compact.MODEL,requested_goal='SEQUENCE')
+             plan['candidates'].append(g.candidate(report))
+             plan['decision']=dict(action_id=g.SEQUENCE,reason='Generate a fresh bounded sequence.',first_check='Generate one NEW ELF for round1j.')
+             native=o.p.DEFAULT_CVA6/'logs/round1g/coverage_round1g_merged.dat'
+-            plan['resume_binding']=dict(schema='fusiondv.resume.v1.16',round='round1j',baseline_path=str(native),baseline_sha256=o.p.sha(native),model_id=report.model_id,llm_model=compact.MODEL,feedback_sha256=compact.digest(o.latest_feedback(o.p.DEFAULT_CVA6,report)))
++            plan['resume_binding']=dict(schema='fusiondv.resume.v1.16',round='round1j',baseline_path=str(native),baseline_sha256=o.p.sha(native),model_id=report.model_id,llm_model=compact.MODEL,feedback_sha256=compact.digest(o.latest_feedback(o.p.DEFAULT_CVA6,report)),requested_goal='SEQUENCE')
+             planpath=run/'plan.json';o.write(planpath,plan)
+             o.write(run/'result.json',dict(status='GENERATOR_COMPLETED',round='round1j',action=g.SEQUENCE,plan_path=str(planpath),plan_sha256=o.p.sha(planpath),profile_sha256=o.p.sha(g.REGISTRY),artifacts={str(x):o.p.sha(x) for x in (run/'generated').iterdir()}))
+             with patch('sys.argv',['adapter','--runner',str(run),'--round','round1j','--dry-run']),patch.object(adapter.subprocess,'Popen',wraps=adapter.subprocess.Popen) as proc:

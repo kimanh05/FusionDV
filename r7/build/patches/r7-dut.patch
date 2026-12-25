@@ -1,0 +1,155 @@
+diff -ruN a/src/cov/cva6_cov.f b/src/cov/cva6_cov.f
+--- a/src/cov/cva6_cov.f	2026-11-06 06:05:16.088718671 +0000
++++ b/src/cov/cva6_cov.f	2026-11-06 06:05:16.148725943 +0000
+@@ -32,5 +32,6 @@
+ ${CVA6_REPO_DIR}/src/cov/debug_cov.sv
+ ${CVA6_REPO_DIR}/src/cov/fence_t_cov.sv
+ ${CVA6_REPO_DIR}/src/cov/perf_cov.sv
++${CVA6_REPO_DIR}/src/cov/cva6_cov_log.sv
+ ${CVA6_REPO_DIR}/src/cov/cva6_cov_top.sv
+ ${CVA6_REPO_DIR}/src/cov/cva6_cov_bind.sv
+diff -ruN a/src/cov/cva6_cov_log.sv b/src/cov/cva6_cov_log.sv
+--- a/src/cov/cva6_cov_log.sv	1970-01-01 00:00:00.000000000 +0000
++++ b/src/cov/cva6_cov_log.sv	2026-11-06 06:05:16.088718671 +0000
+@@ -0,0 +1,82 @@
++// =============================================================================
++// cva6_cov_log.sv  -  passive commit log for the FusionDV per-bin oracle.
++// Writes what the coverage tap sees at commit, at the same edge the samplers use.
++// Enabled by +cov_log. It drives nothing and has no covergroup.
++//   R port pc raw raw_vld is_c mn rd rs1 rs2 ops_vld opa opb imm vaddr result we_gpr we_fpr fflags rm priv
++//   T pc cause tval is_irq to_debug
++//   C pc addr kind illegal rdata wval
++//   P addr value       (architectural CSR value one cycle after a CSR write)
++// =============================================================================
++`include "cva6_cov_defines.svh"
++module cva6_cov_log (cva6_cov_if cif);
++  import cva6_cov_pkg::*;
++
++  int          fd = 0;
++  logic        pending = 1'b0;
++  logic [11:0] pending_addr = '0;
++
++  initial if ($test$plusargs("cov_log")) fd = $fopen("cov_commit_hart_0.log", "w");
++  final   if (fd != 0) $fclose(fd);
++
++  function automatic logic [64:0] csr_value(input logic [11:0] a);
++    case (a)
++      12'h001: return {1'b1, 59'b0, cif.st.fcsr.fflags};
++      12'h002: return {1'b1, 61'b0, cif.st.fcsr.frm};
++      12'h003: return {1'b1, 56'b0, cif.st.fcsr.frm, cif.st.fcsr.fflags};
++      12'h100, 12'h300: return {1'b1, 64'(cif.st.mstatus)};  // sstatus is a view of mstatus
++      12'h104, 12'h304: return {1'b1, cif.st.mie};
++      12'h144, 12'h344: return {1'b1, cif.st.mip};
++      12'h301: return {1'b1, cif.isa_code};
++      12'h320: return {1'b1, 32'b0, cif.st.mcountinhibit};
++      12'h3a0: return {1'b1, 64'(cif.st.pmpcfg[7:0])};
++      12'h3b0, 12'h3b1, 12'h3b2, 12'h3b3, 12'h3b4, 12'h3b5, 12'h3b6, 12'h3b7:
++        return {1'b1, 64'(cif.st.pmpaddr[a[3:0]])};
++      12'h105: return {1'b1, cif.st.stvec};
++      12'h106: return {1'b1, cif.st.scounteren};
++      12'h140: return {1'b1, cif.st.sscratch};
++      12'h141: return {1'b1, cif.st.sepc};
++      12'h142: return {1'b1, cif.st.scause};
++      12'h143: return {1'b1, cif.st.stval};
++      12'h180: return {1'b1, 64'(cif.st.satp)};
++      12'h302: return {1'b1, cif.st.medeleg};
++      12'h303: return {1'b1, cif.st.mideleg};
++      12'h305: return {1'b1, cif.st.mtvec};
++      12'h306: return {1'b1, cif.st.mcounteren};
++      12'h340: return {1'b1, cif.st.mscratch};
++      12'h341: return {1'b1, cif.st.mepc};
++      12'h342: return {1'b1, cif.st.mcause};
++      12'h343: return {1'b1, cif.st.mtval};
++      default: return 65'b0;
++    endcase
++  endfunction
++
++  always `CVA6_COV_EDGE begin
++    if (cif.rst_n && fd != 0) begin
++      logic [64:0] value;
++      if (pending) begin
++        value = csr_value(pending_addr);
++        if (value[64]) $fwrite(fd, "P %03h %016h\n", pending_addr, value[63:0]);
++      end
++      pending <= 1'b0;
++      for (int i = 0; i < NCP; i++)
++        if (cif.ret[i].valid) begin
++          cov_rec_t r;
++          r = cif.ret[i];
++          $fwrite(fd, "R %0d %016h %08h %0d %0d %s %0d %0d %0d %0d %016h %016h %016h %016h %016h %0d %0d %02h %0d %0d\n",
++                  i, r.pc, r.raw, r.raw_vld, r.is_c, r.mn.name(), r.rd, r.rs1, r.rs2, r.ops_vld,
++                  r.opa, r.opb, r.imm, r.vaddr, r.result, r.we_gpr, r.we_fpr, r.fflags, r.rm_eff, r.priv);
++        end
++      if (cif.trap.valid)
++        $fwrite(fd, "T %016h %016h %016h %0d %0d\n", cif.trap.rec.pc, cif.trap.cause, cif.trap.tval,
++                cif.trap.is_irq, cif.trap.to_debug);
++      if (cif.csr.valid) begin
++        $fwrite(fd, "C %016h %03h %s %0d %016h %016h\n", cif.csr.pc, cif.csr.addr, cif.csr.kind.name(),
++                cif.csr.illegal, cif.csr.rdata, cif.csr.wval);
++        if (!cif.csr.illegal && cif.csr.kind != CK_READ) begin
++          pending      <= 1'b1;
++          pending_addr <= cif.csr.addr;
++        end
++      end
++    end
++  end
++endmodule
+diff -ruN a/src/cov/cva6_cov_top.sv b/src/cov/cva6_cov_top.sv
+--- a/src/cov/cva6_cov_top.sv	2026-11-06 06:05:16.088718671 +0000
++++ b/src/cov/cva6_cov_top.sv	2026-11-06 06:05:16.148725943 +0000
+@@ -436,6 +436,7 @@
+   // The debug_cov.sv source is retained for future use.
+   fence_t_cov      u_fence_t_cov      (.cif(cif)); // COV-085..087
+   perf_cov         u_perf_cov         (.cif(cif)); // COV-088,089
++  cva6_cov_log     u_cov_log          (.cif(cif)); // FusionDV per-bin oracle log
+ 
+   // spec-vs-RTL deviation summary (see cva6_cov_pkg::dev_note)
+   final dev_summary();
+diff -ruN a/src/cov/cva6_cov_pkg.sv b/src/cov/cva6_cov_pkg.sv
+--- a/src/cov/cva6_cov_pkg.sv	2026-11-06 06:09:23.534112799 +0000
++++ b/src/cov/cva6_cov_pkg.sv	2026-11-06 06:09:23.594316317 +0000
+@@ -726,6 +726,11 @@
+ 
+   function automatic bit is_nan32(input logic [31:0] b); return (b[30:23] == 8'hFF) && (b[22:0] != 0); endfunction
+   function automatic bit is_nan64(input logic [63:0] b); return (b[62:52] == 11'h7FF) && (b[51:0] != 0); endfunction
++  // A 32-bit FP operand in a 64-bit register counts only when NaN-boxed: anything else
++  // reads as the canonical NaN (RISC-V D extension). FLW, FSW, FMV.X.W keep raw bits.
++  function automatic logic [31:0] f32_unbox(input logic [63:0] b);
++    return (&b[63:32]) ? b[31:0] : 32'h7FC0_0000;
++  endfunction
+ 
+   // --- instruction groups -----------------------------------------------------
+   function automatic bit is_load_mn(input rv_instr_e m);  return m inside {I_LB, I_LH, I_LW, I_LD, I_LBU, I_LHU, I_LWU}; endfunction
+diff -ruN a/src/cov/f_ext_cov.sv b/src/cov/f_ext_cov.sv
+--- a/src/cov/f_ext_cov.sv	2026-11-06 06:09:23.534112799 +0000
++++ b/src/cov/f_ext_cov.sv	2026-11-06 06:09:23.594316317 +0000
+@@ -159,7 +159,7 @@
+     logic [3:0] m; m = '0;
+     case (mn)
+       I_FCVT_W_S, I_FCVT_WU_S, I_FCVT_L_S, I_FCVT_LU_S: begin
+-        if (is_nan32(src[31:0])) return '0;
++        if (is_nan32(f32_unbox(src))) return '0;
+         if (src[30:0] == '0) begin m[0] = 1'b1; return m; end
+         if (ff[4])           begin m[3] = 1'b1; return m; end
+         case (mn)
+@@ -191,17 +191,17 @@
+     if (r.mn inside {[I_FADD_S:I_FSQRT_S]}) begin
+       cg_f_ext_arith_i.sample(r.mn, r.rm_eff, FC_NORM_OTHER, 1'b0, r.fflags);
+       if (r.ops_vld) for (int k = 0; k < 3; k++)
+-        if (sv[k]) cg_f_ext_arith_i.sample(r.mn, r.rm_eff, f32_cls(src[k][31:0]), 1'b1, r.fflags);
++        if (sv[k]) cg_f_ext_arith_i.sample(r.mn, r.rm_eff, f32_cls(f32_unbox(src[k])), 1'b1, r.fflags);
+     end
+     // COV-022
+     if (r.mn inside {[I_FMADD_S:I_FNMADD_S]})
+       cg_f_ext_fma_i.sample(r.mn, r.rm_eff,
+-                            r.ops_vld && r.rm_eff == 3'd0 && fma_disc_s(r.mn, r.opa[31:0], r.opb[31:0], r.imm[31:0], r.result[31:0]));
++                            r.ops_vld && r.rm_eff == 3'd0 && fma_disc_s(r.mn, f32_unbox(r.opa), f32_unbox(r.opb), f32_unbox(r.imm), r.result[31:0]));
+     // COV-023
+     if (r.mn inside {I_FEQ_S, I_FLT_S, I_FLE_S, I_FCLASS_S, I_FMIN_S, I_FMAX_S, I_FSGNJ_S, I_FSGNJN_S, I_FSGNJX_S}) begin
+       cg_f_ext_misc_i.sample(r.mn, FC_NORM_OTHER, 1'b0);
+       if (r.ops_vld) for (int k = 0; k < 3; k++)
+-        if (sv[k]) cg_f_ext_misc_i.sample(r.mn, f32_cls(src[k][31:0]), 1'b1);
++        if (sv[k]) cg_f_ext_misc_i.sample(r.mn, f32_cls(f32_unbox(src[k])), 1'b1);
+     end
+     // COV-024
+     if (r.mn inside {I_FCVT_W_S, I_FCVT_WU_S, I_FCVT_L_S, I_FCVT_LU_S,

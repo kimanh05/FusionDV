@@ -1,0 +1,96 @@
+{
+ "arm": "riscv_dv",
+ "checkpoint": "E0",
+ "seed": 1,
+ "stop": "WALL_BUDGET",
+ "seconds": 330.806,
+ "start": [
+  846,
+  682
+ ],
+ "final": [
+  846,
+  682
+ ],
+ "denominator": 1935,
+ "new_validated": [],
+ "new_observed": [],
+ "attempts": 3,
+ "rounds": 3,
+ "agent_seconds": 0,
+ "agent_cost_usd_list_price": 0,
+ "validator_rejections": 0,
+ "backend_counts": {
+  "RISCV_DV": 3
+ },
+ "failed_attempts": 1,
+ "voided_attempts": 0,
+ "bugs": {
+  "DEVIATION:DEV_074_ECALL_TVAL": {
+   "sig": "DEVIATION:DEV_074_ECALL_TVAL",
+   "category": "KNOWN_RTL_ISSUE",
+   "ki": "KI-074",
+   "first_t": 154.962,
+   "first_attempt": 1,
+   "backend": "RISCV_DV",
+   "count": 2,
+   "reproduced": "REPRODUCED",
+   "elf": "/home/kiman/fusiondv-r7-wip/r7/bench/smoke/riscv_dv_e0/round_001/attempt_1/generator/pyflow/asm_test/riscv_arithmetic_basic_test_0.o"
+  },
+  "TRAP_TVAL:cause11": {
+   "sig": "TRAP_TVAL:cause11",
+   "category": "KNOWN_RTL_ISSUE",
+   "ki": "KI-074",
+   "first_t": 154.962,
+   "first_attempt": 1,
+   "backend": "RISCV_DV",
+   "count": 2,
+   "reproduced": "REPRODUCED",
+   "elf": "/home/kiman/fusiondv-r7-wip/r7/bench/smoke/riscv_dv_e0/round_001/attempt_1/generator/pyflow/asm_test/riscv_arithmetic_basic_test_0.o"
+  },
+  "GEN_FAIL:RISCV_DV:ValueError": {
+   "sig": "GEN_FAIL:RISCV_DV:ValueError",
+   "category": "GENERATOR",
+   "ki": null,
+   "first_t": 165.287,
+   "first_attempt": 2,
+   "backend": "RISCV_DV",
+   "count": 1,
+   "reproduced": null,
+   "elf": null
+  },
+  "GPR_RESULT:fcvt.l.s": {
+   "sig": "GPR_RESULT:fcvt.l.s",
+   "category": "UNCLASSIFIED_MISMATCH",
+   "ki": null,
+   "first_t": 326.997,
+   "first_attempt": 3,
+   "backend": "RISCV_DV",
+   "count": 1,
+   "reproduced": "REPRODUCED",
+   "elf": "/home/kiman/fusiondv-r7-wip/r7/bench/smoke/riscv_dv_e0/round_003/attempt_1/generator/pyflow/asm_test/riscv_floating_point_arithmetic_test_0.o"
+  },
+  "FPR_RESULT:fsqrt.s": {
+   "sig": "FPR_RESULT:fsqrt.s",
+   "category": "RTL_CANDIDATE",
+   "ki": "KI-DIVSQRT-RM/BOX",
+   "first_t": 326.997,
+   "first_attempt": 3,
+   "backend": "RISCV_DV",
+   "count": 1,
+   "reproduced": "REPRODUCED",
+   "elf": "/home/kiman/fusiondv-r7-wip/r7/bench/smoke/riscv_dv_e0/round_003/attempt_1/generator/pyflow/asm_test/riscv_floating_point_arithmetic_test_0.o"
+  },
+  "FFLAGS:fdiv.s": {
+   "sig": "FFLAGS:fdiv.s",
+   "category": "RTL_CANDIDATE",
+   "ki": "SI-DIVSQRT-FLAGS",
+   "first_t": 326.997,
+   "first_attempt": 3,
+   "backend": "RISCV_DV",
+   "count": 1,
+   "reproduced": "REPRODUCED",
+   "elf": "/home/kiman/fusiondv-r7-wip/r7/bench/smoke/riscv_dv_e0/round_003/attempt_1/generator/pyflow/asm_test/riscv_floating_point_arithmetic_test_0.o"
+  }
+ }
+}

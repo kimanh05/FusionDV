@@ -1,0 +1,55 @@
+{
+ "arm": "drvfuzz_native_guided",
+ "mode": "NATIVE_END_TO_END",
+ "checkpoint": "R7",
+ "seed": 6,
+ "stop": "WALL_BUDGET",
+ "seconds": 1800,
+ "budget_seconds": 1800,
+ "start": [
+  1664,
+  1539
+ ],
+ "final": [
+  1664,
+  1542
+ ],
+ "final_at_budget": [
+  1664,
+  1542
+ ],
+ "new_validated": [
+  "cg_exception.cp_store_exception_scenario.store_cause6_misaligned",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_min_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_zero"
+ ],
+ "new_observed": [],
+ "attempts": 1429,
+ "attempts_in_budget": 1429,
+ "primary_programs": 384,
+ "roles": {
+  "PRIMARY": 384,
+  "ITERATION": 576,
+  "REPLAY": 193,
+  "REDUCTION": 276
+ },
+ "rounds": 1429,
+ "agent_seconds": 0,
+ "agent_cost_usd_list_price": 0,
+ "validator_rejections": 0,
+ "agent_calls": 0,
+ "backend_counts": {
+  "DRVFUZZ": 1429
+ },
+ "failed_attempts": 0,
+ "voided_attempts": 17,
+ "native_child_cpu_seconds": 1661.9,
+ "dut_seconds_in_budget": 533.454,
+ "validation_seconds": 1666.98,
+ "replayed_through_validator": 1429,
+ "adapter": {
+  "stores_with_lanes": 26721,
+  "exceptions_annotated": 11599,
+  "dropped_second_port_exception": 4568
+ }
+}

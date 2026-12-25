@@ -1,0 +1,58 @@
+{
+  "scope": "WT_R3_FINAL",
+  "checkpoint": {
+    "observed.dat": "c9d466e51513e5623bfcadd423e1f3998966022c112b99f9c7dbd4418da48e2f",
+    "validated.dat": "bed5bd076579704b9cbe132540042a03910c6a668ecb00ee1fb272931b8ff6b8",
+    "frozen_policy.tsv": "92ed2f40c3865ed18d35af10201a431e203fe22771148c9b23c6c235128df00d"
+  },
+  "metrics": {
+    "windows-ollama": {
+      "seconds": 313.534,
+      "baseline": [
+        1664,
+        1621
+      ],
+      "final": [
+        1664,
+        1623
+      ],
+      "observed_gain": 0,
+      "validated_gain": 2,
+      "dut_cycles": 742,
+      "attempts": 2,
+      "replay_attempts": 2,
+      "validated_target_seconds": {
+        "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S": 148.272,
+        "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D": 313.502
+      },
+      "validated_bins_per_hour": 22.96
+    },
+    "deterministic": {
+      "seconds": 8.147,
+      "baseline": [
+        1664,
+        1621
+      ],
+      "final": [
+        1664,
+        1623
+      ],
+      "observed_gain": 0,
+      "validated_gain": 2,
+      "dut_cycles": 742,
+      "attempts": 2,
+      "replay_attempts": 2,
+      "validated_target_seconds": {
+        "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S": 5.231,
+        "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D": 8.128
+      },
+      "validated_bins_per_hour": 883.76
+    }
+  },
+  "environment": "environment.log",
+  "order": [
+    "deterministic",
+    "windows-ollama"
+  ],
+  "limitations": "Single sequential pair. Qwen includes provider startup and inference."
+}

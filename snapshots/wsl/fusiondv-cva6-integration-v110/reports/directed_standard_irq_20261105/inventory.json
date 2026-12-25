@@ -1,0 +1,273 @@
+[
+  {
+    "name": "msip_direct",
+    "target": [
+      "cg_exception.cp_tval_contract_scenario.interrupt_0",
+      "cg_interrupt.cp_irq_gating_delegation_scenario.eligible_nondelegated_take_M",
+      "cg_interrupt.cp_msip_eligibility_scenario.pending1_MSIE1_globalMIE1_take_code3",
+      "cg_interrupt.cp_selected_irq.MSIP",
+      "cg_interrupt.cross_irq_source_scenario.MSIP_x_eligible_nondelegated_take_M",
+      "cg_trap_vector.cp_cause.MSIP_3",
+      "cg_trap_vector.cp_trap_kind.interrupt",
+      "cg_trap_vector.cross_vector_mode_csr_kind.Direct_x_mtvec_x_interrupt"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/msip_direct/test.elf",
+    "elf_sha256": "c38fc36aca6935b59d1302f73f83d18bb09e3869e043e5d601417c5bb13e59b4",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/msip_direct/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": []
+  },
+  {
+    "name": "msip_vectored",
+    "target": [
+      "cg_exception.cp_tval_contract_scenario.interrupt_0",
+      "cg_interrupt.cp_irq_gating_delegation_scenario.eligible_nondelegated_take_M",
+      "cg_interrupt.cp_msip_eligibility_scenario.pending1_MSIE1_globalMIE1_take_code3",
+      "cg_interrupt.cp_selected_irq.MSIP",
+      "cg_interrupt.cross_irq_source_scenario.MSIP_x_eligible_nondelegated_take_M",
+      "cg_trap_vector.cp_cause.MSIP_3",
+      "cg_trap_vector.cp_target_check.PC_equals_BASE_plus_4xcause",
+      "cg_trap_vector.cp_trap_kind.interrupt",
+      "cg_trap_vector.cross_mode_target_check.Vectored_x_PC_equals_BASE_plus_4xcause",
+      "cg_trap_vector.cross_vector_mode_csr_kind.Vectored_x_mtvec_x_interrupt",
+      "cg_trap_vector.cross_vectored_csr_cause.mtvec_x_MSIP_3"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/msip_vectored/test.elf",
+    "elf_sha256": "5d11c472eef740a992af9ddf1afad679f9684488468742e0d1a8351ce6eef6a1",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/msip_vectored/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": []
+  },
+  {
+    "name": "mtip_direct",
+    "target": [
+      "cg_exception.cp_tval_contract_scenario.interrupt_0",
+      "cg_interrupt.cp_irq_gating_delegation_scenario.eligible_nondelegated_take_M",
+      "cg_interrupt.cp_mtip_eligibility_scenario.pending1_MTIE1_globalMIE1_take_code7",
+      "cg_interrupt.cp_selected_irq.MTIP",
+      "cg_interrupt.cross_irq_source_scenario.MTIP_x_eligible_nondelegated_take_M",
+      "cg_trap_vector.cp_cause.MTIP_7",
+      "cg_trap_vector.cp_trap_kind.interrupt",
+      "cg_trap_vector.cross_vector_mode_csr_kind.Direct_x_mtvec_x_interrupt"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/mtip_direct/test.elf",
+    "elf_sha256": "16b48d31901c4cdb83b527590c3b3efe245922d190d6c8aa10e29d00a20e1b6c",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/mtip_direct/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": []
+  },
+  {
+    "name": "mtip_vectored",
+    "target": [
+      "cg_exception.cp_tval_contract_scenario.interrupt_0",
+      "cg_interrupt.cp_irq_gating_delegation_scenario.eligible_nondelegated_take_M",
+      "cg_interrupt.cp_mtip_eligibility_scenario.pending1_MTIE1_globalMIE1_take_code7",
+      "cg_interrupt.cp_selected_irq.MTIP",
+      "cg_interrupt.cross_irq_source_scenario.MTIP_x_eligible_nondelegated_take_M",
+      "cg_trap_vector.cp_cause.MTIP_7",
+      "cg_trap_vector.cp_target_check.PC_equals_BASE_plus_4xcause",
+      "cg_trap_vector.cp_trap_kind.interrupt",
+      "cg_trap_vector.cross_mode_target_check.Vectored_x_PC_equals_BASE_plus_4xcause",
+      "cg_trap_vector.cross_vector_mode_csr_kind.Vectored_x_mtvec_x_interrupt",
+      "cg_trap_vector.cross_vectored_csr_cause.mtvec_x_MTIP_7"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/mtip_vectored/test.elf",
+    "elf_sha256": "17d05555202423a81f89a1d2ee03ca0e705851bca3543db3f3d9f40628e86dbc",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/mtip_vectored/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": []
+  },
+  {
+    "name": "ssip_direct",
+    "target": [
+      "cg_exception.cp_tval_contract_scenario.interrupt_0",
+      "cg_interrupt.cp_irq_gating_delegation_scenario.eligible_delegated_take_S",
+      "cg_interrupt.cp_selected_irq.SSIP",
+      "cg_interrupt.cross_irq_source_scenario.SSIP_x_eligible_delegated_take_S",
+      "cg_trap_vector.cp_cause.SSIP_1",
+      "cg_trap_vector.cp_trap_kind.interrupt",
+      "cg_trap_vector.cross_vector_mode_csr_kind.Direct_x_stvec_x_interrupt"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/ssip_direct/test.elf",
+    "elf_sha256": "6809fed6b864dacb3d20d4e7c863d254a9212a54e5e2e8926e27255768a9610a",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/ssip_direct/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": []
+  },
+  {
+    "name": "ssip_vectored",
+    "target": [
+      "cg_exception.cp_tval_contract_scenario.interrupt_0",
+      "cg_interrupt.cp_irq_gating_delegation_scenario.eligible_delegated_take_S",
+      "cg_interrupt.cp_selected_irq.SSIP",
+      "cg_interrupt.cross_irq_source_scenario.SSIP_x_eligible_delegated_take_S",
+      "cg_trap_vector.cp_cause.SSIP_1",
+      "cg_trap_vector.cp_target_check.PC_equals_BASE_plus_4xcause",
+      "cg_trap_vector.cp_trap_kind.interrupt",
+      "cg_trap_vector.cross_mode_target_check.Vectored_x_PC_equals_BASE_plus_4xcause",
+      "cg_trap_vector.cross_vector_mode_csr_kind.Vectored_x_stvec_x_interrupt",
+      "cg_trap_vector.cross_vectored_csr_cause.stvec_x_SSIP_1"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/ssip_vectored/test.elf",
+    "elf_sha256": "10f3ccfe65ca2255a4467f4c4547b7eb43218fe8dbcca49de95ca9226b81045b",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/ssip_vectored/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": []
+  },
+  {
+    "name": "stip_direct",
+    "target": [
+      "cg_exception.cp_tval_contract_scenario.interrupt_0",
+      "cg_interrupt.cp_irq_gating_delegation_scenario.eligible_delegated_take_S",
+      "cg_interrupt.cp_selected_irq.STIP",
+      "cg_interrupt.cross_irq_source_scenario.STIP_x_eligible_delegated_take_S",
+      "cg_trap_vector.cp_cause.STIP_5",
+      "cg_trap_vector.cp_trap_kind.interrupt",
+      "cg_trap_vector.cross_vector_mode_csr_kind.Direct_x_stvec_x_interrupt"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/stip_direct/test.elf",
+    "elf_sha256": "c61f4ccf769bfc7a7a32dbc130a316ea128749ab71086b7c1f01f65227aaac1e",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/stip_direct/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": []
+  },
+  {
+    "name": "stip_vectored",
+    "target": [
+      "cg_exception.cp_tval_contract_scenario.interrupt_0",
+      "cg_interrupt.cp_irq_gating_delegation_scenario.eligible_delegated_take_S",
+      "cg_interrupt.cp_selected_irq.STIP",
+      "cg_interrupt.cross_irq_source_scenario.STIP_x_eligible_delegated_take_S",
+      "cg_trap_vector.cp_cause.STIP_5",
+      "cg_trap_vector.cp_target_check.PC_equals_BASE_plus_4xcause",
+      "cg_trap_vector.cp_trap_kind.interrupt",
+      "cg_trap_vector.cross_mode_target_check.Vectored_x_PC_equals_BASE_plus_4xcause",
+      "cg_trap_vector.cross_vector_mode_csr_kind.Vectored_x_stvec_x_interrupt",
+      "cg_trap_vector.cross_vectored_csr_cause.stvec_x_STIP_5"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/stip_vectored/test.elf",
+    "elf_sha256": "9912b0691e467bb185ee6837ae90a4ba1bf3b4a57cb7aa0110ac0a848bed598f",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/stip_vectored/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": []
+  },
+  {
+    "name": "seip_direct",
+    "target": [
+      "cg_exception.cp_tval_contract_scenario.interrupt_0",
+      "cg_interrupt.cp_external_irq_scenario.delegated_SEIP_take_S_code9",
+      "cg_interrupt.cp_irq_gating_delegation_scenario.eligible_delegated_take_S",
+      "cg_interrupt.cp_selected_irq.SEIP",
+      "cg_interrupt.cross_irq_source_scenario.SEIP_x_eligible_delegated_take_S",
+      "cg_trap_vector.cp_cause.SEIP_9",
+      "cg_trap_vector.cp_trap_kind.interrupt",
+      "cg_trap_vector.cross_vector_mode_csr_kind.Direct_x_stvec_x_interrupt"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/seip_direct/test.elf",
+    "elf_sha256": "cc7c803ca3cd2b216bb071052ad0671ef088353cab4413da9e59cdb63a7cb9e7",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/seip_direct/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": []
+  },
+  {
+    "name": "seip_vectored",
+    "target": [
+      "cg_exception.cp_tval_contract_scenario.interrupt_0",
+      "cg_interrupt.cp_external_irq_scenario.delegated_SEIP_take_S_code9",
+      "cg_interrupt.cp_irq_gating_delegation_scenario.eligible_delegated_take_S",
+      "cg_interrupt.cp_selected_irq.SEIP",
+      "cg_interrupt.cross_irq_source_scenario.SEIP_x_eligible_delegated_take_S",
+      "cg_trap_vector.cp_cause.SEIP_9",
+      "cg_trap_vector.cp_target_check.PC_equals_BASE_plus_4xcause",
+      "cg_trap_vector.cp_trap_kind.interrupt",
+      "cg_trap_vector.cross_mode_target_check.Vectored_x_PC_equals_BASE_plus_4xcause",
+      "cg_trap_vector.cross_vector_mode_csr_kind.Vectored_x_stvec_x_interrupt",
+      "cg_trap_vector.cross_vectored_csr_cause.stvec_x_SEIP_9"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/seip_vectored/test.elf",
+    "elf_sha256": "e999d241085551c7215ca71a106f6890ef7b44faa4c55264f54c33fe2517341b",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_20261105/tests/seip_vectored/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": []
+  }
+]

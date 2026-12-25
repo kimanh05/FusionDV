@@ -1,0 +1,70 @@
+{
+  "results": [
+    {
+      "case": "pmp_napot_lock",
+      "pass_scoped": false,
+      "quarantined": true,
+      "comparison": {
+        "status": "MISMATCH_OR_RUN_FAILURE",
+        "rtl_commits": 76,
+        "spike_commits": 29,
+        "first_mismatch": {
+          "index": 21,
+          "rtl": {
+            "pc": "0x80000054",
+            "opcode": "0x3b7022f3",
+            "privilege": 3,
+            "writes": {
+              "x5": 536871010
+            }
+          },
+          "spike": {
+            "pc": "0x80000054",
+            "opcode": "0x3b7022f3",
+            "privilege": 3,
+            "writes": {
+              "x5": 536871011
+            }
+          }
+        },
+        "return_codes": [
+          1,
+          0
+        ],
+        "complete_through_tohost": false,
+        "commands": [
+          [
+            "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+            "-l",
+            "--log-commits",
+            "--isa=rv64gc",
+            "--param",
+            "/top/core/0/pmpregions_max:uint64_t=8",
+            "--param",
+            "/top/core/0/pmpregions_writable:uint64_t=8",
+            "--param",
+            "/top/core/0/pmp_granularity:uint64_t=8",
+            "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/my_pmp_napot_lock_20261103_093656_273450/pmp_napot_lock/pmp_napot_lock.elf"
+          ],
+          [
+            "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+            "--max-cycles=200000",
+            "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/my_pmp_napot_lock_20261103_093656_273450/pmp_napot_lock/pmp_napot_lock.elf",
+            "+tohost_addr=80004000"
+          ]
+        ],
+        "elf": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/my_pmp_napot_lock_20261103_093656_273450/pmp_napot_lock/pmp_napot_lock.elf",
+        "elf_sha256": "b83776d440dbdd6fe119df944cd89105477f9e180c99eb3d965564267a973265",
+        "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+      },
+      "elf_sha256": "b83776d440dbdd6fe119df944cd89105477f9e180c99eb3d965564267a973265"
+    }
+  ],
+  "protected_E1": {
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/per_group.tsv": "714c80bf4aaae54264033c71ee93466423ae64c2baa0b24acf852983e46ff431",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/remaining_bins.tsv": "2f34aa3dc57c12ae83e7aae2f1aafd95e3ce8df944978b8b68a9465bde30e610",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/merged_bins.tsv": "cdf8ad8cbe82d0709d5f3db9e79af8242978429251d00074f96e1a7243428d07",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/summary.json": "f612e8f33f27df1099816abdf0d95afd6a80f42ec61594ff31d69aaaad9e7853"
+  },
+  "accepted_promotion": "NOT_PERFORMED"
+}

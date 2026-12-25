@@ -1,0 +1,772 @@
+{
+ "target": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_max_in_range",
+ "verdict": "PROMOTABLE",
+ "checks": {
+  "self_check_passed": true,
+  "classes_pass": true,
+  "operand": true,
+  "rounding": true,
+  "result": true,
+  "fflags": true,
+  "predicate_exact": true,
+  "negative_controls_silent": true
+ },
+ "positive": {
+  "tohost": [
+   1,
+   1
+  ],
+  "dut_rc": 0,
+  "spike_rc": 0,
+  "dut_success": true,
+  "commits": [
+   415,
+   415
+  ],
+  "classes": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "compared": 415,
+    "mismatches": 0
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "compared": 261,
+    "mismatches": 0
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "compared": 30,
+    "mismatches": 0
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "compared": 1,
+    "mismatches": 0
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "compared": 0,
+    "mismatches": 0
+   },
+   "FFLAGS": {
+    "status": "PASS",
+    "compared": 30,
+    "mismatches": 0
+   },
+   "CSR_STATE": {
+    "status": "PASS",
+    "compared": 61,
+    "mismatches": 0
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "compared": 0,
+    "mismatches": 0
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "compared": 0,
+    "mismatches": 0
+   }
+  },
+  "instructions": 30,
+  "expected_instructions": 30,
+  "all_operand_ok": true,
+  "all_rounding_ok": true,
+  "all_result_ok": true,
+  "all_flags_ok": true,
+  "predicate_true": 30,
+  "target_count": 30,
+  "opcode_count": 60,
+  "sample": [
+   {
+    "rs1_full": "0xffffffff",
+    "rm_eff": "RNE",
+    "result": "0xffffffff4f800000",
+    "fflags": 1,
+    "operand_ok": true,
+    "rounding_ok": true,
+    "result_ok": true,
+    "flags_ok": true,
+    "predicate_python": true
+   },
+   {
+    "rs1_full": "0xffffffff",
+    "rm_eff": "RNE",
+    "result": "0xffffffff4f800000",
+    "fflags": 1,
+    "operand_ok": true,
+    "rounding_ok": true,
+    "result_ok": true,
+    "flags_ok": true,
+    "predicate_python": true
+   },
+   {
+    "rs1_full": "0xffffffff",
+    "rm_eff": "RTZ",
+    "result": "0xffffffff4f7fffff",
+    "fflags": 1,
+    "operand_ok": true,
+    "rounding_ok": true,
+    "result_ok": true,
+    "flags_ok": true,
+    "predicate_python": true
+   },
+   {
+    "rs1_full": "0xffffffff",
+    "rm_eff": "RTZ",
+    "result": "0xffffffff4f7fffff",
+    "fflags": 1,
+    "operand_ok": true,
+    "rounding_ok": true,
+    "result_ok": true,
+    "flags_ok": true,
+    "predicate_python": true
+   },
+   {
+    "rs1_full": "0xffffffff",
+    "rm_eff": "RDN",
+    "result": "0xffffffff4f7fffff",
+    "fflags": 1,
+    "operand_ok": true,
+    "rounding_ok": true,
+    "result_ok": true,
+    "flags_ok": true,
+    "predicate_python": true
+   }
+  ]
+ },
+ "negatives": {
+  "negative_fffffffe": {
+   "tohost": [
+    1,
+    1
+   ],
+   "dut_rc": 0,
+   "spike_rc": 0,
+   "dut_success": true,
+   "commits": [
+    415,
+    415
+   ],
+   "classes": {
+    "COMMIT_FLOW": {
+     "status": "PASS",
+     "compared": 415,
+     "mismatches": 0
+    },
+    "GPR_RESULT": {
+     "status": "PASS",
+     "compared": 261,
+     "mismatches": 0
+    },
+    "FPR_RESULT": {
+     "status": "PASS",
+     "compared": 30,
+     "mismatches": 0
+    },
+    "STORE_MEM": {
+     "status": "PASS",
+     "compared": 1,
+     "mismatches": 0
+    },
+    "LOAD_MEM": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    },
+    "FFLAGS": {
+     "status": "PASS",
+     "compared": 30,
+     "mismatches": 0
+    },
+    "CSR_STATE": {
+     "status": "PASS",
+     "compared": 61,
+     "mismatches": 0
+    },
+    "TRAP": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    },
+    "INTERRUPT": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    }
+   },
+   "instructions": 30,
+   "expected_instructions": 30,
+   "all_operand_ok": true,
+   "all_rounding_ok": true,
+   "all_result_ok": true,
+   "all_flags_ok": true,
+   "predicate_true": 0,
+   "target_count": 0,
+   "opcode_count": 30,
+   "sample": [
+    {
+     "rs1_full": "0xfffffffe",
+     "rm_eff": "RNE",
+     "result": "0xffffffff4f800000",
+     "fflags": 1,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0xfffffffe",
+     "rm_eff": "RNE",
+     "result": "0xffffffff4f800000",
+     "fflags": 1,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0xfffffffe",
+     "rm_eff": "RTZ",
+     "result": "0xffffffff4f7fffff",
+     "fflags": 1,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0xfffffffe",
+     "rm_eff": "RTZ",
+     "result": "0xffffffff4f7fffff",
+     "fflags": 1,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0xfffffffe",
+     "rm_eff": "RDN",
+     "result": "0xffffffff4f7fffff",
+     "fflags": 1,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    }
+   ]
+  },
+  "negative_7fffffff": {
+   "tohost": [
+    1,
+    1
+   ],
+   "dut_rc": 0,
+   "spike_rc": 0,
+   "dut_success": true,
+   "commits": [
+    425,
+    425
+   ],
+   "classes": {
+    "COMMIT_FLOW": {
+     "status": "PASS",
+     "compared": 425,
+     "mismatches": 0
+    },
+    "GPR_RESULT": {
+     "status": "PASS",
+     "compared": 271,
+     "mismatches": 0
+    },
+    "FPR_RESULT": {
+     "status": "PASS",
+     "compared": 30,
+     "mismatches": 0
+    },
+    "STORE_MEM": {
+     "status": "PASS",
+     "compared": 1,
+     "mismatches": 0
+    },
+    "LOAD_MEM": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    },
+    "FFLAGS": {
+     "status": "PASS",
+     "compared": 30,
+     "mismatches": 0
+    },
+    "CSR_STATE": {
+     "status": "PASS",
+     "compared": 61,
+     "mismatches": 0
+    },
+    "TRAP": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    },
+    "INTERRUPT": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    }
+   },
+   "instructions": 30,
+   "expected_instructions": 30,
+   "all_operand_ok": true,
+   "all_rounding_ok": true,
+   "all_result_ok": true,
+   "all_flags_ok": true,
+   "predicate_true": 0,
+   "target_count": 0,
+   "opcode_count": 30,
+   "sample": [
+    {
+     "rs1_full": "0x7fffffff",
+     "rm_eff": "RNE",
+     "result": "0xffffffff4f000000",
+     "fflags": 1,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x7fffffff",
+     "rm_eff": "RNE",
+     "result": "0xffffffff4f000000",
+     "fflags": 1,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x7fffffff",
+     "rm_eff": "RTZ",
+     "result": "0xffffffff4effffff",
+     "fflags": 1,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x7fffffff",
+     "rm_eff": "RTZ",
+     "result": "0xffffffff4effffff",
+     "fflags": 1,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x7fffffff",
+     "rm_eff": "RDN",
+     "result": "0xffffffff4effffff",
+     "fflags": 1,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    }
+   ]
+  },
+  "negative_80000000": {
+   "tohost": [
+    1,
+    1
+   ],
+   "dut_rc": 0,
+   "spike_rc": 0,
+   "dut_success": true,
+   "commits": [
+    383,
+    383
+   ],
+   "classes": {
+    "COMMIT_FLOW": {
+     "status": "PASS",
+     "compared": 383,
+     "mismatches": 0
+    },
+    "GPR_RESULT": {
+     "status": "PASS",
+     "compared": 229,
+     "mismatches": 0
+    },
+    "FPR_RESULT": {
+     "status": "PASS",
+     "compared": 30,
+     "mismatches": 0
+    },
+    "STORE_MEM": {
+     "status": "PASS",
+     "compared": 1,
+     "mismatches": 0
+    },
+    "LOAD_MEM": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    },
+    "FFLAGS": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    },
+    "CSR_STATE": {
+     "status": "PASS",
+     "compared": 61,
+     "mismatches": 0
+    },
+    "TRAP": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    },
+    "INTERRUPT": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    }
+   },
+   "instructions": 30,
+   "expected_instructions": 30,
+   "all_operand_ok": true,
+   "all_rounding_ok": true,
+   "all_result_ok": true,
+   "all_flags_ok": true,
+   "predicate_true": 0,
+   "target_count": 0,
+   "opcode_count": 30,
+   "sample": [
+    {
+     "rs1_full": "0x80000000",
+     "rm_eff": "RNE",
+     "result": "0xffffffff4f000000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x80000000",
+     "rm_eff": "RNE",
+     "result": "0xffffffff4f000000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x80000000",
+     "rm_eff": "RTZ",
+     "result": "0xffffffff4f000000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x80000000",
+     "rm_eff": "RTZ",
+     "result": "0xffffffff4f000000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x80000000",
+     "rm_eff": "RDN",
+     "result": "0xffffffff4f000000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    }
+   ]
+  },
+  "negative_00000001": {
+   "tohost": [
+    1,
+    1
+   ],
+   "dut_rc": 0,
+   "spike_rc": 0,
+   "dut_success": true,
+   "commits": [
+    403,
+    403
+   ],
+   "classes": {
+    "COMMIT_FLOW": {
+     "status": "PASS",
+     "compared": 403,
+     "mismatches": 0
+    },
+    "GPR_RESULT": {
+     "status": "PASS",
+     "compared": 249,
+     "mismatches": 0
+    },
+    "FPR_RESULT": {
+     "status": "PASS",
+     "compared": 30,
+     "mismatches": 0
+    },
+    "STORE_MEM": {
+     "status": "PASS",
+     "compared": 1,
+     "mismatches": 0
+    },
+    "LOAD_MEM": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    },
+    "FFLAGS": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    },
+    "CSR_STATE": {
+     "status": "PASS",
+     "compared": 61,
+     "mismatches": 0
+    },
+    "TRAP": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    },
+    "INTERRUPT": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    }
+   },
+   "instructions": 30,
+   "expected_instructions": 30,
+   "all_operand_ok": true,
+   "all_rounding_ok": true,
+   "all_result_ok": true,
+   "all_flags_ok": true,
+   "predicate_true": 0,
+   "target_count": 0,
+   "opcode_count": 30,
+   "sample": [
+    {
+     "rs1_full": "0x1",
+     "rm_eff": "RNE",
+     "result": "0xffffffff3f800000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x1",
+     "rm_eff": "RNE",
+     "result": "0xffffffff3f800000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x1",
+     "rm_eff": "RTZ",
+     "result": "0xffffffff3f800000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x1",
+     "rm_eff": "RTZ",
+     "result": "0xffffffff3f800000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x1",
+     "rm_eff": "RDN",
+     "result": "0xffffffff3f800000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    }
+   ]
+  },
+  "negative_00000000": {
+   "tohost": [
+    1,
+    1
+   ],
+   "dut_rc": 0,
+   "spike_rc": 0,
+   "dut_success": true,
+   "commits": [
+    383,
+    383
+   ],
+   "classes": {
+    "COMMIT_FLOW": {
+     "status": "PASS",
+     "compared": 383,
+     "mismatches": 0
+    },
+    "GPR_RESULT": {
+     "status": "PASS",
+     "compared": 229,
+     "mismatches": 0
+    },
+    "FPR_RESULT": {
+     "status": "PASS",
+     "compared": 30,
+     "mismatches": 0
+    },
+    "STORE_MEM": {
+     "status": "PASS",
+     "compared": 1,
+     "mismatches": 0
+    },
+    "LOAD_MEM": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    },
+    "FFLAGS": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    },
+    "CSR_STATE": {
+     "status": "PASS",
+     "compared": 61,
+     "mismatches": 0
+    },
+    "TRAP": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    },
+    "INTERRUPT": {
+     "status": "VACUOUS",
+     "compared": 0,
+     "mismatches": 0
+    }
+   },
+   "instructions": 30,
+   "expected_instructions": 30,
+   "all_operand_ok": true,
+   "all_rounding_ok": true,
+   "all_result_ok": true,
+   "all_flags_ok": true,
+   "predicate_true": 0,
+   "target_count": 0,
+   "opcode_count": 90,
+   "sample": [
+    {
+     "rs1_full": "0x0",
+     "rm_eff": "RNE",
+     "result": "0xffffffff00000000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x0",
+     "rm_eff": "RNE",
+     "result": "0xffffffff00000000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x0",
+     "rm_eff": "RTZ",
+     "result": "0xffffffff00000000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x0",
+     "rm_eff": "RTZ",
+     "result": "0xffffffff00000000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    },
+    {
+     "rs1_full": "0x0",
+     "rm_eff": "RDN",
+     "result": "0xffffffff00000000",
+     "fflags": 0,
+     "operand_ok": true,
+     "rounding_ok": true,
+     "result_ok": true,
+     "flags_ok": true,
+     "predicate_python": false
+    }
+   ]
+  }
+ }
+}

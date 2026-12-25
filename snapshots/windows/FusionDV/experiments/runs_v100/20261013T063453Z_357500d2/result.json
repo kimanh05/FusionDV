@@ -1,0 +1,37 @@
+{
+  "schema": "fusiondv.v100.router.iss.1",
+  "version": "1.0.0-iss-experimental",
+  "run_id": "20261013T063453Z_357500d2",
+  "goal_id": "DIV_OVERFLOW",
+  "policy": "llm",
+  "expected_strategy": "DATA",
+  "status": "NOT_RUN",
+  "attempts": [
+    {
+      "attempt": 1,
+      "plan": {
+        "strategy": "DATA",
+        "backend": "DRVFuzz",
+        "sdmodel": true,
+        "sdmodel_probability": 1.0,
+        "profile": "hazard",
+        "reason": "DIV_OVERFLOW requires operand-sensitive arithmetic corner cases, best served by SDModel-driven operand variation in DRVFuzz",
+        "goal_id": "DIV_OVERFLOW",
+        "capability_match": true
+      },
+      "planning_seconds": 30.384,
+      "backend_seconds": 0.0,
+      "backend_executed": false,
+      "status": "NOT_RUN"
+    }
+  ],
+  "attempts_used": 1,
+  "total_seconds": 30.385,
+  "measurement_scope": "PLANNER_ONLY",
+  "dut_functional_coverage_measured": false,
+  "simfuzz_integrated": false,
+  "bmc_integrated": false,
+  "routing_is_llm": true,
+  "not_goal_constrained_drvfuzz": true,
+  "backend_executed": false
+}

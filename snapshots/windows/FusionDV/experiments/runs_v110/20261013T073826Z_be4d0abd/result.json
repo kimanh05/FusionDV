@@ -1,0 +1,79 @@
+{
+  "schema": "fusiondv.v110.three_backend.1",
+  "version": "1.1.0-research-prototype",
+  "run_id": "20261013T073826Z_be4d0abd",
+  "goal_id": "DIV_OVERFLOW",
+  "expected_strategy": "DATA",
+  "policy": "registry",
+  "status": "HIT",
+  "attempts": [
+    {
+      "attempt": 1,
+      "plan": {
+        "goal_id": "DIV_OVERFLOW",
+        "strategy": "DATA",
+        "backend": "DRVFuzz",
+        "sdmodel_probability": 1.0,
+        "profile": "hazard",
+        "reason": "registry baseline",
+        "capability_match": true
+      },
+      "planning_seconds": 0.0,
+      "backend_executed": true,
+      "backend_seconds": 4.335,
+      "status": "HIT",
+      "feedback": {
+        "backend": "DRVFuzz",
+        "execution_mode": "SPIKE_ISS",
+        "goal_id": "DIV_OVERFLOW",
+        "status": "HIT",
+        "all_goals": {
+          "DIV_OVERFLOW": "HIT",
+          "DIV_BY_ZERO_NONZERO": "HIT",
+          "REM_OVERFLOW": "HIT",
+          "REM_BY_ZERO_NEGATIVE": "MISS"
+        },
+        "goal_counts": {
+          "DIV_OVERFLOW": {
+            "matching_retired_instructions": 2,
+            "oracle_pass_count": 2
+          },
+          "DIV_BY_ZERO_NONZERO": {
+            "matching_retired_instructions": 2,
+            "oracle_pass_count": 2
+          },
+          "REM_OVERFLOW": {
+            "matching_retired_instructions": 1,
+            "oracle_pass_count": 1
+          },
+          "REM_BY_ZERO_NEGATIVE": {
+            "matching_retired_instructions": 0,
+            "oracle_pass_count": 0
+          }
+        },
+        "metrics": {
+          "instruction_log_entries": 5473,
+          "isa_results_checked": 12,
+          "isa_result_mismatches": 0,
+          "unknown_operand_events": 0
+        },
+        "tohost_exit_signal": true,
+        "sdmodel": true,
+        "sdmodel_probability": 1.0,
+        "run_dir": "/home/kiman/fusiondv-drvfuzz/adapter-runs/20261013_073828_57adaf",
+        "result_json": "/home/kiman/fusiondv-drvfuzz/adapter-runs/20261013_073828_57adaf/fusiondv_result.json",
+        "trace": "/home/kiman/fusiondv-drvfuzz/adapter-runs/20261013_073828_57adaf/program_compat.spike.trace",
+        "elf": "/home/kiman/fusiondv-drvfuzz/adapter-runs/20261013_073828_57adaf/program_compat.elf",
+        "generation_cli_exit_code": 1,
+        "compatibility_fallback_reason": "known -march assembler incompatibility"
+      }
+    }
+  ],
+  "elapsed_seconds": 4.336,
+  "backend_executed": true,
+  "dut_functional_coverage_measured": false,
+  "native_bmcfuzz_integrated": true,
+  "native_bmcfuzz_coverage_proven": false,
+  "simfuzz_original_integrated": false,
+  "note": "DATA/SEQUENCE are Spike ISS checks. STATE requires native BMCFuzz and validated RTL coverage report."
+}

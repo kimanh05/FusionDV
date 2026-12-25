@@ -1,0 +1,318 @@
+{
+ "checks": [
+  {
+   "item": "drvfuzz-1: SDModel is upstream DRVFuzz, not a FusionDV model",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_CODE. /home/kiman/riscv-tools/DRVFuzz/DRVFuzz/src/data_sensitive.rs:89 struct DataSensitiveInjector; sd_model.rs:31 ExecutionState/StateTransition; main.rs:196 '--sdmodel' help 'Enable the SDModel sensitive-data generator'; README.md:145 '## SDModel and Guided Feedback'. Repo is a clean git checkout at eb52806 (origin github.com/YzhDDDing/DRVFuzz)."
+  },
+  {
+   "item": "drvfuzz-2: upstream DRVFuzz has no seed control; all RNG is rand::rng()",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_CODE. grep finds only rand::rng() (instruction.rs:136, riscv_impls_vec.rs:561, data_sensitive.rs:703,728, riscv-instruction-types/src/data_sensitive.rs:1188,1215, lib.rs:1651-1704). No from_seed/seed_from_u64 anywhere, and no seed argument in any subcommand. The only 'seed' identifiers are transition-guidance seed-pool options. F/docs/BENCHMARK_PROTOCOL_VI.md:26 says the same thing."
+  },
+  {
+   "item": "drvfuzz-3: DRVFuzz programs are straight-line (branches/jumps/ECALL/EBREAK/MRET/WFI/AUIPC/compressed jumps filtered)",
+   "verdict": "CONFIRMED",
+   "correction": "The filter also removes C.ADDI4SPN, SRET, SFENCE.VMA, DRET, MNRET, LR/SC, vsetvl* and others. It is applied unconditionally after generation for both RV32 and RV64 (riscv_impls_vec.rs:681,754).",
+   "evidence": "VERIFIED_CODE. instruction.rs:487-600 remove_special_instructions; riscv_impls_vec.rs:681 and :754 call it with no condition."
+  },
+  {
+   "item": "drvfuzz-4: DATA always runs '<bin> generate --config <pinned> --riscv-impl cva6 --isa rv64 --run-dir <dir>/generated' (+--sdmodel in WT mode); no agent parameter; seed ignored",
+   "verdict": "CONFIRMED",
+   "correction": "Small additions: in non-WT mode (--mode benchmark, wt_mapping False) the profile is configs/cva6_runner_profiles_v114.json and --sdmodel is not passed. --sdmodel-probability is never passed, so the probability falls back to DRVFuzz's default (testcase.json records 0.5, while the pinned TOML has data_sensitive_mode=false/probability=0, which --sdmodel overrides at main.rs:1437-1441).",
+   "evidence": "VERIFIED_CODE: F/tools/cva6_generators_v116.py:55-61 command(); :85-91 sets seed only for SEQUENCE. VERIFIED_RUN_ARTIFACT: R7/evidence/r3/auto-final/round1wt_8/generator/result.json command=[.../DRVFuzz-wt-fp, generate, --config, .../rv64_fusiondv_wt_fp.toml, --riscv-impl, cva6, --isa, rv64, --run-dir, ..., --sdmodel], seed=null."
+  },
+  {
+   "item": "drvfuzz-5: legacy planner: only action_id affects generation; data_mode set by FusionDV; reason/ranked holes stored only",
+   "verdict": "CONFIRMED",
+   "correction": "True for DATA. Not true for SEQUENCE/STATE: there the reason text is inside plan.json, and sha256(plan.json) feeds the Cascade seed (generators:89) and the JALR/BEQ/PMP BMC search domain (cva6_state_proxy_v120.py:229-234).",
+   "evidence": "VERIFIED_CODE. cva6_agent.py:133-138 schema {action_id enum, reason, first_check enum}; cva6_campaign_wt.py:257-265 validate; :268-275 plan dict, with data_mode='WT_FP_CONVERSIONS' set by code; cva6_generators_v116.py:85 reads only data_mode."
+  },
+  {
+   "item": "drvfuzz-6: in --wt-evidence mode only DirectedFP/BMC bindings exist, so DRVFuzz cannot execute; Claude's operands/rm are put into the ELF by a FusionDV template",
+   "verdict": "CONFIRMED",
+   "correction": "Applies to the CURRENT source (sha b1fa5c77). The R7 runs used different cva6_campaign_wt.py versions (4bd9af36 scope_r7, 8a7c3a00 fair_r7/verify_arm, aefcd9cc fair_stimulus). The run artifacts back the same behaviour.",
+   "evidence": "VERIFIED_CODE: cva6_campaign_wt.py:303-328 (bindings only directed_fp.BACKEND or 'BMC'), :346-353; cva6_wt_planner.py:283-292; cva6_wt_directed_fp.py:116-136 stimulus_assembly ('li a7, {operand}', '{instruction} a0, fa5, {rm}'), :210-228. VERIFIED_RUN_ARTIFACT: all 108 slots in 36 selector_context.json are DirectedFP."
+  },
+  {
+   "item": "drvfuzz-7: R7 DRVFuzz CVA6 copy has a FusionDV fp_conversions_only patch and a separate DRVFuzz-wt-fp binary, on top of the port's reduced RV64 extension list",
+   "verdict": "CORRECTED",
+   "correction": "The patch and binary are confirmed. But the 'port' is not a separate upstream project. /home/kiman/riscv-tools/DRVFuzz-cva6-rv64imafdc is a git clone of the same upstream commit eb52806 with an UNCOMMITTED local edit of src/impls/cva6/config.rs (original RV64 list commented out, reduced list added) plus an untracked configs/rv64_fusiondv.toml. Who made that edit cannot be determined from the sources. The R7 copy is not a git repo. It equals that worktree plus the riscv_impls_vec.rs patch and the new rv64_fusiondv_wt_fp.toml. The whitelist leaves out fcvt.d.s/fcvt.s.d.",
+   "evidence": "VERIFIED_CODE: diff riscv_impls_vec.rs (adds fp_conversions_only field and retain() whitelist of 16 int<->FP fcvt ops at the R7 copy's lines 760-769); git status in /home/kiman/riscv-tools/DRVFuzz-cva6-rv64imafdc: 'M DRVFuzz/src/impls/cva6/config.rs', '?? configs/rv64_fusiondv.toml'; git log eb52806, origin YzhDDDing/DRVFuzz; sha256(R7 .../target/release/DRVFuzz-wt-fp)=595ccc5a... matches cva6_runner_profiles_wt_fp_r3.json binary_sha256; strings: 4 hits for fp_conversions_only in DRVFuzz-wt-fp, 0 in DRVFuzz. Path remap to R7 via fusiondv_release_paths.py:5,12."
+  },
+  {
+   "item": "drvfuzz-8: DRVFuzz's own generator made the replayed DATA program; the single validated bin FCVT_WU_D_x_min_in_range was not in the ranked holes shown to the agent",
+   "verdict": "CONFIRMED",
+   "correction": "Also: the planner for that round was windows-ollama (Qwen), not Claude.",
+   "evidence": "VERIFIED_RUN_ARTIFACT: R7/evidence/r3/auto-final/round1wt_8/generator/generated/testcase.json contains '# SDModel boundary_value: integer boundary operand' lines; selector_context.json EXPLORE_M_GENERATOR ranked_holes = 7 others (LU_D max, L_D max/min, W_D min, LU_S max, L_S max/min); feedback.json validated_delta=[FCVT_WU_D_x_min_in_range], selected_by=windows-ollama; plan.json planner=windows-ollama."
+  },
+  {
+   "item": "drvfuzz-9: DATA/DRVFuzz never executed in R6 or R7 campaigns; every executed round is DIRECTED_WT_FP",
+   "verdict": "CONFIRMED",
+   "correction": "r7/runs/fair_r7_failed_keyerror has 12 FAILED rounds with no action at all.",
+   "evidence": "VERIFIED_RUN_ARTIFACT: tally of feedback.json shows evidence/r6 = DIRECTED_WT_FP x4 (deterministic 2, windows-ollama 2); r7/runs = DIRECTED_WT_FP or none (ENHANCEMENT_PLAN/FAILED). EXPLORE_M_GENERATOR appears only in r2, r3, r4, r5."
+  },
+  {
+   "item": "drvfuzz-10: concrete external stimulus only via 'exec --asm' or 'diff-testcase --testcase'; FusionDV uses neither",
+   "verdict": "CONFIRMED",
+   "correction": "Upstream also takes indirect, non-concrete controls: the testcase_config TOML (instruction counts, CSR enables, register ranges), --sdmodel-probability, --transition-guided/--mode-guided. FusionDV pins the TOML by sha256 and passes none of these.",
+   "evidence": "VERIFIED_CODE: main.rs subcommands exec (Execute{asm}), diff, diff-testcase (--testcase), diff-spike, generate. grep finds no 'exec'/'diff-testcase' invocation in F/tools or F/src. The only other DRVFuzz caller, src/backends/data/fusiondv_drvfuzz_adapter.py:142-146, is a legacy BOOM 'generate' adapter used by fusiondv.py/fusiondv_agent_v07.py, not the CVA6 campaign."
+  },
+  {
+   "item": "cascade-1: Cascade called only via gen_fuzzerstate_elf_expectedvals with fixed memsize=65536, design 'cva6', nmax_bbs=8, no privileges, check_pc_spike_again=False; only seed varies via FUSIONDV_CASCADE_SEED",
+   "verdict": "CONFIRMED",
+   "correction": "After generation FusionDV also rewrites Cascade's final block (build_final_block/patch_elf: register dump to the tohost region at 0x80004000).",
+   "evidence": "VERIFIED_CODE: F/tools/cascade_cva6_handoff_v1.py:34-38 (SEED default 12572, MEMSIZE, MAX_BBS), :274-281 call; cva6_cascade_release.py:13-25 sets env FUSIONDV_CASCADE_SEED."
+  },
+  {
+   "item": "cascade-2: seed = 1 + sha256(round dir + sha256(plan.json) + round_name)[:8] mod (2^31-1), so the LLM reason perturbs it pseudo-randomly",
+   "verdict": "CORRECTED",
+   "correction": "The directory is the generator subdir (out/'generator'), resolved to an ABSOLUTE path, not the round dir. R3 used random /tmp/fusiondv-r3-XXXX roots, so the seed also depends on the temp-dir name. plan.json holds more than the reason (candidates, planner, goal, round binding). The planner AUDIT_PREFLIGHT_NOT_AGENT gets a fixed 12572. The conclusion stands: no semantic steering, and the reason text changes the seed only through a hash.",
+   "evidence": "VERIFIED_CODE: cva6_generators_v116.py:89 '1+int(sha256((str(directory.resolve())+p.sha(plan)+round_name))[:8],16)%2147483647'; campaign calls generators.generate(row['action'], gen=out/'generator', ...) at cva6_campaign_wt.py:627; cva6_coverage_plan_v114.py:83 decision=dict(raw, execution_ready=False) includes reason. R3 argv paths under /tmp/fusiondv-r3-3qAcnc."
+  },
+  {
+   "item": "cascade-3: in --wt-evidence, bindings only DirectedFP/BMC; EXECUTABLE needs a binding, so Cascade never runs in the R6/R7 Claude campaigns",
+   "verdict": "CONFIRMED",
+   "correction": "No live Claude campaign exists in evidence/r6. BAO_CAO_R6_VI.md:21 says 'Claude được kiểm qua mock' (Claude was tested via a mock). The only Claude runs are in r7/runs (claude_live_1 uses scope WT_R3_FINAL).",
+   "evidence": "VERIFIED_CODE: cva6_campaign_wt.py:309-328, :346-353; cva6_wt_planner.py:283-293. VERIFIED_RUN_ARTIFACT: r7 selector_context bindings are all DirectedFP or null."
+  },
+  {
+   "item": "cascade-4: upstream Cascade has no API for opcode weights, operand values, rounding modes, coverage targets or external instruction lists; class weights randomized per seed; uniform within class",
+   "verdict": "CONFIRMED",
+   "correction": "gen_fuzzerstate_elf_expectedvals does expose structural knobs (memsize, nmax_bbs, authorize_privileges, max_num_instructions, no_dependency_bias). FusionDV fixes the first three and passes neither of the last two. Upstream itself notes 'FUTURE: Use coverage metrics' (pickisainstrclass.py:60).",
+   "evidence": "VERIFIED_CODE: cascade-meta/fuzzer/cascade/fuzzerstate.py:154-184 gen_pick_weights random.random(); randomize/pickinstrtype.py:21-24 dict.fromkeys(...,1); createcfinstr.py:78-95 random imm and random rounding mode; fuzzfromdescriptor.py:31 signature."
+  },
+  {
+   "item": "cascade-5: for cva6, Cascade zero-weights fcvt.d.s/fcvt.s.d/fcvt.wu.d (and fsqrt.s/d, fdiv.s/d) because __TOLERATE_CVA6_* are False, yet FusionDV routes FCVT_D_S/FCVT_S_D to Cascade",
+   "verdict": "CORRECTED",
+   "correction": "fsqrt.d is zeroed unconditionally for cva6, not through a tolerate flag. The rest is right: fdiv.d needs __TOLERATE_CVA6_DIVISION; fsqrt.s/fdiv.s/fcvt.d.s/fcvt.s.d/fcvt.wu.d need __TOLERATE_CVA6_SINGLE_PRECISION; fdiv.s also needs FDIVS_FLAGS. All are False. cva6_hole_analysis.backend_opcodes() reads only util.py pool and encoder text, so it ignores these zero weights. README.md:37 says Cascade 'có thêm hai opcode chuyển S↔D' (has two extra S<->D conversion opcodes).",
+   "evidence": "VERIFIED_CODE: pickinstrtype.py:133-148; toleratebugs.py:44-60; F/tools/cva6_hole_analysis.py:89-105 backend_opcodes, :399-403 cp_d_conv_opcode FCVT_D_S/S_D -> SEQUENCE."
+  },
+  {
+   "item": "cascade-6: in all 42 recorded Cascade rounds, Spike logs show zero fcvt.d.s/fcvt.s.d/fcvt.wu.d",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_RUN_ARTIFACT: scanned spike.log and generator/spike.log of the 42 feedback.json with action=EXPLORE_SEQUENCE_CASCADE under R7/evidence; all logs present; 0 matches each. The same logs contain fcvt.d.l, fcvt.w.d, fcvt.s.wu and others (sanity check on r2/auto-r2)."
+  },
+  {
+   "item": "cascade-7: Cascade never planned by Claude; all 42 rounds selected by windows-ollama (qwen3:4b-instruct) or deterministic",
+   "verdict": "CORRECTED",
+   "correction": "The selector part is confirmed. live-wt-verified (2 rounds) has no selected_by in feedback.json, but plan.json planner=WINDOWS_OLLAMA_QWEN. The remark that r7/runs contain 'only DIRECTED_WT_FP/ENHANCEMENT_PLAN' leaves out the 12 FAILED rounds with no action in fair_r7_failed_keyerror.",
+   "evidence": "VERIFIED_RUN_ARTIFACT: tally r2 (det 6, qwen 18), r3 (qwen 9), r4 (det 1), r5 (det 2, qwen 2), agent-release-wt (qwen 2), live-wt-verified (2, planner WINDOWS_OLLAMA_QWEN). campaign_config model 'qwen3:4b-instruct'."
+  },
+  {
+   "item": "cascade-8: all validated coverage from Cascade = the 7 R2 FCVT bins = r3_seed/r2_validated_delta.json; R3+ Cascade rounds gained 0 observed and 0 validated",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_RUN_ARTIFACT: the union of validated_delta over the 42 Cascade rounds equals r2_validated_delta.json (7 bins). No Cascade round outside r2 has a non-empty observed or validated delta. r2/auto-r2/summary.json baseline [1664,1612] -> final [1664,1619]."
+  },
+  {
+   "item": "cascade-9: riscv-dv PyFlow prototypes not on the current SEQUENCE campaign path",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_CODE: cva6_generators_v116.py:8 REGISTRY=configs/cva6_sequence_cascade_v117.json; cva6_campaign_wt.py imports no pyflow/sequence_v091 module; only sequence_pipeline_v093.py and src/core/fusiondv_run_v093.py:89-91 reference them. VERIFIED_RUN_ARTIFACT: in r7/provenance/credit_provenance.json the 39 C70 ELFs named riscv_* (riscv-dv style) are in no bin's credit_elfs."
+  },
+  {
+   "item": "cascade-10: upstream Cascade copies are unmodified (R7 == riscv-tools, clean c3de482); handoff SHA a8ab31e7 matches",
+   "verdict": "CONFIRMED",
+   "correction": "diff -rq shows only two .gitignore files missing in the R7 copy.",
+   "evidence": "VERIFIED_CODE: diff -rq of the fuzzer trees; git status clean, HEAD c3de482, origin cascade-artifacts-designs/cascade-meta; sha256 tools/cascade_cva6_handoff_v1.py = a8ab31e7... = configs/cva6_sequence_cascade_v117.json:119; registry sha 9b86419e = AUDITED_REGISTRY_SHA256."
+  },
+  {
+   "item": "bmc-1: upstream BMCFuzz never executed in the CVA6 flow; adapter rejects CVA6; not imported by cva6_campaign_wt.py; v110 STATE runs NOT_RUN",
+   "verdict": "CONFIRMED",
+   "correction": "The v110 run records are in the OLDER pre-R6 copy (/home/kiman/fusiondv-cva6-integration-v110/experiments/runs_v110).",
+   "evidence": "VERIFIED_CODE: src/backends/state/bmcfuzz_adapter_v110.py:18 CPUS=('rocket','boom','nutshell'), :31-33 ValueError 'CVA6 NOT supported'; importers only tools/bmcfuzz_cli_v110.py, src/core/fusiondv_agent_v110.py, tests/test_v110.py. VERIFIED_RUN_ARTIFACT: the 4 runs_v110 result.json files have expected_strategy STATE, backend BMCFuzz_ORIGINAL, status NOT_RUN, backend_executed false."
+  },
+  {
+   "item": "bmc-2: BMCFuzz cannot run locally: SimTop_toggle.sv, reset_toggle.vcd, Formal/demo/rocket/SimTop.sv, firrtl-cover.cpp absent; rocket-chip-bmc fuzzer build failed",
+   "verdict": "CORRECTED",
+   "correction": "firrtl-cover.cpp does exist at /home/kiman/riscv-tools/rocket-chip-bmc/build/generated-src/firrtl-cover.cpp, the path BMCFuzz scripts/coverage.py:38 and analyze.py:136 read. It has not been copied into the Formal dir (generate_rtl.py:122-123). The other files are absent, as stated (rtl_src/rocket holds only MemRWHelper_*.v; Formal/demo/rocket has no SimTop.sv). The build failure is confirmed: time.log line 4 'Command exited with non-zero status 1' (verilator), line 57 'non-zero status 2' (make), no build/fuzzer binary. So the conclusion that it cannot run as-is still holds.",
+   "evidence": "VERIFIED_RUN_ARTIFACT: ls/find results above; /home/kiman/riscv-tools/rocket-chip-bmc/build/time.log."
+  },
+  {
+   "item": "bmc-3: FusionDV STATE = 7 hand-written single-target proxy covers on isolated modules; yosys(slang) + yosys-smtbmc/z3, depth 2; no SymbiYosys/rIC3/full core",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_CODE: cva6_state_proxy_v120.py:137-145 PROPERTIES (2 JALR, BEQ, 2 PmpAllow, PmpTorLoadReserved, FpCastMinWord); build_script read_slang/prep/write_smt2; :326-327 yosys -m slang and yosys-smtbmc -s z3 -c -t 2; :20 SCOPE '...not a CVA6 BMCFuzz port'."
+  },
+  {
+   "item": "bmc-4: witness -> testcase by parsing VCD free inputs into a per-property asm template, compiled with gcc; replay needs WT DUT, Spike gate, RVFI operand match, exact native hit",
+   "verdict": "CONFIRMED",
+   "correction": "Properties with operands() (JALR :33, BEQ :94) use their own extractor. The generic witness_inputs base/offset parser is the fallback.",
+   "evidence": "VERIFIED_CODE: cva6_state_proxy_v120.py:59-72, :266-288 check_witness, :330-337; cva6_campaign_wt.py:579-591 property.replay on RVFI -> native_hit False on error; evaluate_round adds TARGET_NOT_HIT."
+  },
+  {
+   "item": "bmc-5: Claude only selects a pre-registered target; for BMC bindings constraints=[] and stimulus_plan=null; depth/solver/harness/template fixed",
+   "verdict": "CONFIRMED",
+   "correction": "Mechanism detail: the validator does not overwrite fields; it REJECTS non-null stimulus_plan or non-empty constraints (planner.py:284-290). 'constraints' is not even in the live JSON schema (additionalProperties=False), so with_pinned_controls (cva6_agent.py:141-146) always fills it with [].",
+   "evidence": "VERIFIED_CODE: cva6_wt_planner.py:221-234 schema, :283-292; cva6_agent.py:141-146."
+  },
+  {
+   "item": "bmc-6: in legacy plan_round the LLM does not choose the STATE target; code picks the least-attempted registered target passing preflight",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_CODE: cva6_campaign_wt.py:173-190 (sorted(targets, key=attempts.get), first passing preflight); :276-278 plan uses that c['target']."
+  },
+  {
+   "item": "bmc-7: at R7 checkpoint 396 open; only LR_Ronly_allow has a property; it is auto_eligible=False/BLOCKED_KNOWN_BUG so 0 bindable; other 6 kept",
+   "verdict": "CONFIRMED",
+   "correction": "plan_evidence_round plans only over open ∩ wt_evidence holes = 311. The other 85 (pending, outside the index) are reported as open_without_plan_evidence=85.",
+   "evidence": "VERIFIED_RUN_ARTIFACT: wt_r7_checkpoint.json kept 1538 + promoted 1 = 1539; 1935-1539=396; JALR x2, BEQ_x_taken, R_allow_load, W_allow_store, FCVT_D_W_x_min_in_range all in kept; wt_evidence.json LR_Ronly_allow candidates=[], status BLOCKED_KNOWN_BUG; cva6_pmp_formal.py:171 auto_eligible=False; verify_arm selector_context open_without_plan_evidence=85."
+  },
+  {
+   "item": "bmc-8: no R7 Claude round offered or selected STATE; all 39 R7 plans DirectedFP or blocked",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_RUN_ARTIFACT: 39 plan.json in r7/runs: EXECUTABLE/DIRECTED_WT_FP 32, BLOCKED_NEEDS_EXTENSION 7; 117 target slots in all selector_context.json: DirectedFP 116, null 1, BMC 0."
+  },
+  {
+   "item": "bmc-9: STATE's total validated WT contribution is 1 bin (FCVT_D_W_x_min_in_range, R3), and the witness is fixed by the harness",
+   "verdict": "CONFIRMED",
+   "correction": "Also: that R3 STATE round was selected by windows-ollama, and in legacy mode the target was picked by code.",
+   "evidence": "VERIFIED_RUN_ARTIFACT: STATE feedback tally: only r3/auto-final/round1wt_1 and r3/fp-cast-final/round1wt_1 have non-empty validated_delta, both that bin; others empty or DUT_NOT_COMPLETED. fp-cast-final generator/result.json bounds base_low=0xFFFFFFFF80000000..+7; cover.log 'Reached cover statement in step 0'. VERIFIED_CODE: cva6_fp_cast_formal.py:24-35 search_domain and cover(base==MIN_WORD...)."
+  },
+  {
+   "item": "bmc-10: latent AttributeError: cva6_hole_analysis.candidates reads prop.auto_eligible directly; only PmpTorLoadReserved defines it",
+   "verdict": "CONFIRMED",
+   "correction": "It stays latent because inventory() is built on the frozen R3-final baseline, where all 6 other property targets are already validated, so they never reach candidates(). It would trigger only if the baseline changed.",
+   "evidence": "INFERRED from VERIFIED_CODE: cva6_hole_analysis.py:404-405 'if prop and prop.auto_eligible'; grep shows auto_eligible defined only at cva6_pmp_formal.py:171; JalrProperty/BeqTakenProperty/PmpAllow/FpCastMinWord define no such attribute; every other caller uses getattr(...,True)."
+  },
+  {
+   "item": "directedfp-1: plan_evidence_round builds bindings only for DirectedFP (TARGETS + agent_stimulus) and BMC",
+   "verdict": "CORRECTED",
+   "correction": "Correct for the current file. The executed hashes are 4bd9af36 (scope_r7), 8a7c3a00 (fair_r7, verify_arm), aefcd9cc (fair_stimulus), 8c70ea2f (claude_live_1) and c0c673f5 (failed_keyerror). The current file is b1fa5c77. The auditor listed only two of these.",
+   "evidence": "VERIFIED_CODE: cva6_campaign_wt.py:303-328. VERIFIED_RUN_ARTIFACT: campaign_config.json source_sha256 per run."
+  },
+  {
+   "item": "directedfp-2: all 108 slots in 36 selector_context.json (scope_r7, fair_r7, fair_stimulus, both arms) had DirectedFP agent_stimulus bindings",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_RUN_ARTIFACT: 36 files, 108 slots, Counter{('DirectedFP', agent_stimulus=True): 108}. Outside these: claude_live_1 had 2 fixed DirectedFP (+1.5) and 1 unbound slot."
+  },
+  {
+   "item": "directedfp-3: validate() accepts EXECUTABLE only with a binding and an exactly matching backend, so DRVFuzz/Cascade are not runnable though listed in backend_contracts",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_CODE: cva6_wt_planner.py:283-286. VERIFIED_RUN_ARTIFACT: decision_0_request.json of the Claude rounds lists backend_contracts EXPLORE_M_GENERATOR/EXPLORE_SEQUENCE_CASCADE and target routes with both."
+  },
+  {
+   "item": "directedfp-4: DirectedFP imports only re/shutil/pathlib/cva6_fp_ref and invokes only gcc and readelf/nm",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_CODE: cva6_wt_directed_fp.py:2-6, :223-228 (riscv64-unknown-elf-gcc via runner.run_bounded), :228 generators.elf_check (readelf, nm at cva6_generators_v116.py:63-79)."
+  },
+  {
+   "item": "directedfp-5: Claude's executable control limited to target (<=3), status, 1-8 cases {operand,boxed,rm,frm}; the rest fixed by DirectedFP",
+   "verdict": "CONFIRMED",
+   "correction": "'boxed' matters only for an S source. Free-text fields and citations do not affect the ELF.",
+   "evidence": "VERIFIED_CODE: cva6_wt_planner.py:122 chosen[:3], :221-234, :247-293; cva6_wt_directed_fp.py:67-93 validate_stimulus (instruction must equal spec), :116-136, :146-170 HEADER/FOOTER fixed, ref.* computes the expected values; cva6_agent.py:141-146."
+  },
+  {
+   "item": "directedfp-6: deterministic arm submits one fixed case via default_stimulus, never declines, 0/18 TARGET_NOT_HIT",
+   "verdict": "CONFIRMED",
+   "correction": "verify_arm adds 2 more deterministic TARGET_NOT_HIT rounds.",
+   "evidence": "VERIFIED_CODE: cva6_wt_planner.py:296-314; cva6_wt_directed_fp.py:96-100 (S 0x3f800000, D 0x3ff0..., int 0x1, RNE). VERIFIED_RUN_ARTIFACT: the 3 det summary.json files have 18 rounds, all WITHHELD ['TARGET_NOT_HIT'], validated_delta_total 0."
+  },
+  {
+   "item": "directedfp-7: both arms have identical configs except provider/model and an identical round-1 packet",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_RUN_ARTIFACT: diff of campaign_config.json shows only provider and model; round1wt_1 packet_sha256 equal per pair (770c1f04, 04c0d789, 95e760f9)."
+  },
+  {
+   "item": "directedfp-8: +4 bins already observed (observed_delta_total 0); validated-only gain; FCVT_S_WU_x_zero credited as a side effect",
+   "verdict": "CONFIRMED",
+   "correction": "The side effect is built into the sampler: for WU int->FP, x_zero and x_min_in_range both fire on src==0 (PREDICATE lines 30-31).",
+   "evidence": "VERIFIED_RUN_ARTIFACT: scope_r7/claude/summary.json observed_delta_total 0, round 3 validated_delta=[S_WU_x_min_in_range, S_WU_x_zero]; BAO_CAO_R7_SCOPE_VI.md:214."
+  },
+  {
+   "item": "directedfp-9: scope_r7 packets carried hand-written known_issues hints (SN-FCVT-REACH 'likely unreachable'; 'reachable_candidate e.g. -2147483647.5 RNE')",
+   "verdict": "CONFIRMED",
+   "correction": "The hints come from configs/wt_dut_knowledge.json and are labelled 'UNVERIFIED'. Whether a human wrote them cannot be determined from the sources (INFERRED). Claude blocked the two 'likely unreachable' targets (rounds 4, 6). In round 5 it followed the candidate hint with operands near -2^31 (0xC1DFFFFFFFE00000 etc.), and that round ended DUT_NOT_COMPLETED.",
+   "evidence": "VERIFIED_RUN_ARTIFACT: r7/runs/scope_r7/claude/round1wt_{4,5,6}/decision_0_request.json user.targets[*].known_issues; decision_0.json."
+  },
+  {
+   "item": "directedfp-10: DirectedFP created for R6 as two fixed +1.5 bindings because DRVFuzz/Cascade lacked per-bin operand control; extended in R7 under 'Requirement 5'",
+   "verdict": "CONFIRMED",
+   "correction": "A further reason is in the code: DRVFuzz's fp_conversions_only whitelist leaves out fcvt.d.s/fcvt.s.d, and Cascade zero-weights them on cva6, so neither tool could ever emit those two opcodes. The exact creation date is INFERRED from mtime.",
+   "evidence": "INFERRED/VERIFIED: BAO_CAO_R6_VI.md:21; BAO_CAO_R7_VI.md:165-170; /home/kiman/fusiondv-r6-20261106/.../cva6_wt_directed_fp.py 2550 B (Nov 6 03:11) vs R7 9788 B (Nov 6 08:01); absent from the older pre-R6 copy."
+  },
+  {
+   "item": "orch-1: executable bindings only for DirectedFP and BMC; DRVFuzz/Cascade never EXECUTABLE",
+   "verdict": "CONFIRMED",
+   "correction": "Same caveat: current code differs from the executed versions; artifacts agree.",
+   "evidence": "VERIFIED_CODE: cva6_campaign_wt.py:300-328; cva6_wt_planner.py:283-290."
+  },
+  {
+   "item": "orch-2: no BMC binding ever offered in R6/R7 because no wt_evidence.json hole has STATE in candidates",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_RUN_ARTIFACT: R7/wt_evidence.json candidate counts {Cascade 17, DATA 15, STATE 0}; cva6_campaign_wt.py:321 requires STATE in candidates; R6 and R7 selector_context bindings show no BMC."
+  },
+  {
+   "item": "orch-3: every executed R7 round used DIRECTED_WT_FP; Claude +4/+5 came from Claude-authored stimulus_plan passed through a FusionDV template",
+   "verdict": "CORRECTED",
+   "correction": "Every executed round being DIRECTED_WT_FP is confirmed. Correction: claude_live_1's +1 (FCVT_D_S) came from the fixed +1.5 template with stimulus_plan=null, not from Claude operands. fair_stimulus's +5 is on WT_R6_FINAL scope (baseline 1623), not R7.",
+   "evidence": "VERIFIED_RUN_ARTIFACT: summaries; claude_live_1 selector_context binding without agent_stimulus; fair_stimulus summary scope WT_R6_FINAL."
+  },
+  {
+   "item": "orch-4: legacy agent decision = {action_id, reason, first_check literal}; targets, seeds, backend params set by code",
+   "verdict": "CORRECTED",
+   "correction": "The schema part is confirmed. Seeds and BMC search domains are computed by code, but from sha256(plan.json), which includes the LLM's reason. So the LLM text changes them pseudo-randomly, with no semantic control.",
+   "evidence": "VERIFIED_CODE: cva6_agent.py:11,133-138; cva6_campaign_wt.py:173-195,257-265; cva6_generators_v116.py:87-90; cva6_state_proxy_v120.py:229-234."
+  },
+  {
+   "item": "orch-5: DRVFuzz adapter runs only single-shot 'generate --sdmodel' with fp_conversions_only, not upstream diff/transition/mode-guided loops",
+   "verdict": "CONFIRMED",
+   "correction": "--sdmodel is passed only in WT mode. Benchmark mode uses the v114 profile without --sdmodel.",
+   "evidence": "VERIFIED_CODE: cva6_generators_v116.py:57-60; DRVFuzz main.rs subcommands; apply_sdmodel_overrides main.rs:1424-1445; R7 riscv_impls_vec.rs:760-769."
+  },
+  {
+   "item": "orch-6: Cascade adapter fixed memsize/nmax_bbs/no privileges once per round; upstream fuzzdesign randomizes memsize [2^14,2^20), bbs [20,100), privileges p=0.05, parallel loop",
+   "verdict": "CONFIRMED",
+   "correction": "Upstream fuzzdesign also runs RTL simulation per descriptor (fuzz_single_from_descriptor). FusionDV uses only the generate+Spike-resolution function and its own WT/Spike replay.",
+   "evidence": "VERIFIED_CODE: cascade_cva6_handoff_v1.py:37-38,274-281; fuzzfromdescriptor.py:22-27; params/fuzzparams.py:131 PROBA_AUTHORIZE_PRIVILEGES=0.05; top/fuzzdesign.py:27-60 mp.Pool loop."
+  },
+  {
+   "item": "orch-7: STATE is a FusionDV module-level yosys-smtbmc proxy (7 properties, depth 2), not a BMCFuzz port",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_CODE: cva6_state_proxy_v120.py:20,137-145,327; bmcfuzz_adapter_v110.py:1-33."
+  },
+  {
+   "item": "orch-8: of 1539 proven, 11 from FusionDV-orchestrated backends (Cascade 7, DRVFuzz 1, BMC proxy 1, DirectedFP 2); rest C70/directed + 1 manual promotion; riscv-dv ELFs credited 0",
+   "verdict": "CORRECTED",
+   "correction": "The counts are right. The framing needs correcting: only 8 bins come from upstream tools (Cascade 7, DRVFuzz 1). The BMC proxy (1) is FusionDV's own yosys harness and DirectedFP (2) is FusionDV's own template. None of the 11 was chosen by Claude: R2/R3 were Qwen/deterministic, and R6 FCVT_D_S/S_D came from deterministic and windows-ollama arms.",
+   "evidence": "VERIFIED_RUN_ARTIFACT: credit_provenance.json origin_layer R2 7, R3 2 (FCVT_D_W_x_min_in_range r3 round1, FCVT_WU_D_x_min_in_range r3 round8), R6 2 (FCVT_D_S, FCVT_S_D from r6-deterministic and r6-windows-ollama); kept 1538 + promoted 1 (FCVT_S_WU_x_max_in_range); riscv_* C70 ELFs in no credit_elfs."
+  },
+  {
+   "item": "orch-9: R5 Qwen made the same SEQ/DATA/SEQ/DATA choices as deterministic; both gained 0",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "VERIFIED_RUN_ARTIFACT: evidence/r5/{windows-ollama,deterministic}/summary.json rounds identical action sequence, all deltas 0, final [1664,1621]."
+  },
+  {
+   "item": "orch-10: agent never sees remaining wall/cycle/round budget; only static relative_cost 1/1/3; experience memory unused by cva6_campaign_wt",
+   "verdict": "CONFIRMED",
+   "correction": "The packet does include the current round number and short recent outcomes (legacy: last 3; evidence mode: local_history last 2), but no remaining budget.",
+   "evidence": "VERIFIED_CODE: cva6_hole_analysis.py:71-84 CONTRACTS relative_cost; cva6_wt_planner.py:168-172; cva6_campaign_wt.py:247-255; no 'experience' string in cva6_campaign_wt.py."
+  }
+ ],
+ "missing": [
+  "The code that ran is not the current code. Current cva6_campaign_wt.py sha is b1fa5c77, but the runs recorded 4bd9af36 (scope_r7), 8a7c3a00 (fair_r7/verify_arm), aefcd9cc (fair_stimulus), 8c70ea2f (claude_live_1) and c0c673f5 (failed_keyerror). fair_stimulus also used a different cva6_wt_directed_fp.py (1b374a91 vs current c1f6ceaf) and planner (3beacf97 vs current 2a1b8b0e). Code-level claims about R7 behaviour therefore rest on current source plus run artifacts, not on the executed source (r7/runs/*/campaign_config.json source_sha256).",
+  "No Claude output has ever reached DRVFuzz, Cascade or BMC in any recorded run. Every DRVFuzz, Cascade and STATE round in R2-R5 was planned by windows-ollama qwen3:4b-instruct or the deterministic ranker. Claude was used only in --wt-evidence mode (r7/runs), where only DirectedFP was bindable. R6 had no live Claude arm: BAO_CAO_R6_VI.md:21 says 'Claude được kiểm qua mock' (Claude was tested via a mock).",
+  "Hidden LLM-to-backend channel in the STATE proxy: for JALR/BEQ/PMP properties the BMC search domain comes from int(sha256(plan.json)[:8],16)%8 (cva6_state_proxy_v120.py:229-234). As with the Cascade seed, the LLM's reason text shifts it pseudo-randomly. FpCastMinWord uses a fixed domain instead.",
+  "The Cascade seed also hashes the ABSOLUTE generator path. R3 ran under random /tmp/fusiondv-r3-XXXX roots, so the seed cannot be rebuilt from plan.json and round name alone (cva6_generators_v116.py:89; R3 result.json argv).",
+  "Upstream DRVFuzz knobs that a planner could legitimately set exist, but FusionDV never exposes them: --sdmodel-probability, --transition-guided/--mode-guided, and the testcase_config TOML (extension_insts_count=20, CSR enables, register ranges). The TOML is sha256-pinned (config_sha256 fa09b682...), so it cannot change between rounds. The pinned TOML has data_sensitive_mode=false/probability=0, which --sdmodel overrides to the default 0.5 (recorded in testcase.json).",
+  "Structural reason DirectedFP exists for FCVT_D_S/FCVT_S_D: FusionDV's own DRVFuzz fp_conversions_only whitelist leaves out fcvt.d.s/fcvt.s.d, and upstream Cascade zero-weights them on cva6. Neither upstream technique could ever emit these opcodes, yet cva6_hole_analysis still routes them to Cascade and the README advertises it.",
+  "In --wt-evidence mode Claude's packet lists DRVFuzz and Cascade as backend_contracts and per-target profile_routes, along with archived backend_only history, while no binding exists for them. Claude is shown routes it is forbidden to select, so these backends act as context only.",
+  "'constraints' is not in the live Claude JSON schema (additionalProperties=False; cva6_wt_planner.py:224), so Claude can never send constraints. That field of the plan is dead in live runs, and with_pinned_controls always sets it to [].",
+  "claude_live_1 (r7/runs) is a WT_R3_FINAL-scope run whose single validated bin (FCVT_D_S) came from the fixed +1.5 template with stimulus_plan=null. Claude authored no stimulus for it.",
+  "Some backend code is outside the CVA6 campaign path: src/backends/data/fusiondv_drvfuzz_adapter.py (legacy BOOM 'generate --sdmodel --sdmodel-probability' adapter, used by fusiondv.py/fusiondv_agent_v07.py) and the BMCFuzz v110 adapter. Neither is on the CVA6 campaign path, which counters any claim from older docs that FusionDV drives the original tools for CVA6.",
+  "Contradictions between audits: (a) the cascade audit says the LLM reason perturbs the seed, while the orchestration audit says seeds are set by code. Both are partly right: code computes the seed from a hash that includes LLM text. (b) The cascade audit says the seed uses the 'round dir'; it actually uses the absolute generator subdir. (c) The BMC audit cites 396 open holes, while plan_evidence_round considers only 311 (index ∩ open); 85 are open_without_plan_evidence. (d) The directedfp audit lists two executed hashes; there are five distinct executed versions. (e) The orchestration audit calls DirectedFP and the BMC proxy 'FusionDV-orchestrated backends', but both are FusionDV-written generators, not the upstream DRVFuzz/Cascade/BMCFuzz techniques; only 8 of the 1539 bins come from upstream tools.",
+  "Unverified items: R6's own wt_evidence (/tmp/fusiondv-r6-fresh-GEbdDv/wt_evidence.json) was not compared with R7/wt_evidence.json. That 0 STATE candidates held in R6 is inferred from the R6 selector_context bindings (DirectedFP/null only), not from the R6 index."
+ ]
+}

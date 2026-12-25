@@ -1,0 +1,3015 @@
+{
+ "schema": "fusiondv.known_issues.v1",
+ "generated": "2026-11-08",
+ "generator": "python3 -B (static read only; no DUT/Spike/LLM run)",
+ "universe": {
+  "native": 2219,
+  "excluded": 199,
+  "applicable": 2020
+ },
+ "r7_status_semantics": {
+  "R7_KEPT": "in wt_r7_checkpoint.json kept",
+  "R7_PROMOTED": "promoted",
+  "R7_PENDING": "pending (R6 credit, not proven by R7 gate)",
+  "R7_ELIGIBLE_AWAITING": "ledger.json new_eligible (awaiting user decision)",
+  "NOT_VALIDATED": "no credit"
+ },
+ "entries": [
+  {
+   "id": "SN-001",
+   "kind": "SAMPLER_NOTE",
+   "title": "DUT built in sampler \"scenario\" mode (CVA6_COV_SPEC_STRICT undefined): deviation bins hit on the deviation itself, and any non-TVAL deviation voids the whole run in the R7 gate",
+   "affected_bins_or_groups": {
+    "regex": "cg_atomic_permission\\.cp_lrsc_permission_scenario\\.LR_R_denied|cg_exception\\.cp_load_exception_scenario\\.LR_.*|cg_pmp\\.cp_pmp_permission_scenario\\.LR_Ronly.*|cg_privilege\\.(cp_mprv_clear|cross_xret_mprv_clear).*|cg_exception\\.cp_tval_contract_scenario\\.(software_EBREAK_PC|ECALL_0|interrupt_0)|cg_sv39\\.cp_sv39_translation_scenario\\.noncanonical_VA_fault",
+    "also": "cg_trap_vector *BASE_plus_4xcause bins when DEV_044 fires (trap_cov.sv:126-133)"
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:295-308 (SPEC_STRICT default 0, scenario mode)",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:315-328 (dev_e list: DEV_042/044/060/065/071/074x3/082/083/084)",
+    "r7/build/verilator_args.json:82 (\"+define+\" with no CVA6_COV_SPEC_STRICT; no SPIKE_TANDEM)",
+    "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:383 (TVAL_DEVIATIONS = DEV_074_ECALL/EBREAK/IRQ_TVAL only)",
+    "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:401-402 (any other deviation id -> DEVIATION_REVIEW run blocker)",
+    "r7/provenance/gen_oracle_classes.py:412-414 (known_deviation group, 15 bins)",
+    "BAO_CAO_R7_VI.md:97"
+   ],
+   "consequence_for_planning": "Never put a stimulus that triggers DEV_042/044/060/065/071 (MRET/SRET with MPRV=1 to S/U, vectored IRQ via non-256B-aligned stvec, LR on R-only PMP or LR faults, non-canonical VA under translation) into a run meant to earn credit for other bins: the whole run is voided.",
+   "bin_summary": {
+    "matched": 16,
+    "policy": {
+     "include": 15,
+     "exclude": 1
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 16
+    },
+    "stage_f_observed_nonzero": 3,
+    "bins": [
+     {
+      "id": "cg_atomic_permission.cp_lrsc_permission_scenario.LR_R_denied",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_exception.cp_load_exception_scenario.LR_cause13_page_fault_where_translation_applies",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_exception.cp_load_exception_scenario.LR_cause4_misaligned",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_exception.cp_load_exception_scenario.LR_cause5_access_fault",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_exception.cp_tval_contract_scenario.ECALL_0",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 44
+     },
+     {
+      "id": "cg_exception.cp_tval_contract_scenario.interrupt_0",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 20
+     },
+     {
+      "id": "cg_exception.cp_tval_contract_scenario.software_EBREAK_PC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 2
+     },
+     {
+      "id": "cg_pmp.cp_pmp_permission_scenario.LR_Ronly_allow",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_privilege.cp_mprv_clear.required_and_observed",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_privilege.cp_mprv_clear.required_but_not_cleared",
+      "policy": "exclude",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_privilege.cross_xret_mprv_clear.MRET_to_M_x_required_and_observed",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_privilege.cross_xret_mprv_clear.MRET_to_S_x_required_and_observed",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_privilege.cross_xret_mprv_clear.MRET_to_U_x_required_and_observed",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_privilege.cross_xret_mprv_clear.SRET_to_S_x_required_and_observed",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_privilege.cross_xret_mprv_clear.SRET_to_U_x_required_and_observed",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_sv39.cp_sv39_translation_scenario.noncanonical_VA_fault",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "KI-042",
+   "kind": "KNOWN_RTL_ISSUE",
+   "title": "COV-042: MRET/SRET do not clear mstatus.MPRV when returning below M (RVH=0)",
+   "affected_bins_or_groups": {
+    "regex": "cg_privilege\\.(cp_mprv_clear|cross_xret_mprv_clear)\\."
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:2020-2041 (MRET: mprv clear only at :2040 inside \"if (CVA6Cfg.RVH)\" at :2035)",
+    "r7/build/src-r7/core/csr_regfile.sv:2063 (SRET mprv clear also inside RVH branch)",
+    "r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:26 (CVA6ConfigHExtEn = 0)",
+    "r7/build/src-r7/src/cov/privilege_cov.sv:92-98 (oblig; dev_note DEV_042; sample passes 1 for \"cleared\" unless SPEC_STRICT)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/known_issues_v1.json:7-14",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:2",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:2 (RTL_SUPPORTS_REPORTED_BUG)",
+    "/mnt/c/Users/kiman/Downloads/cva6-pulp-v1.0.0-coverage-impl.md:97",
+    "evidence/r4/hole_inventory.json (DEV_042_MPRV_NOT_CLEARED tags on 6 holes)"
+   ],
+   "consequence_for_planning": "Do not target cg_privilege MPRV-clear bins: the only way to hit them is the deviation itself (run voided by SN-001); MRET_to_M_x_required_and_observed is additionally unreachable (SN-010). Needs a reviewed waiver, not tests.",
+   "provenance": [
+    "known_issues_v1.json COV-042",
+    "mentor known_issues.tsv KNOWN_COV-042",
+    "coverage-impl.md section 5"
+   ],
+   "notes": "Static RTL reading; no fresh DUT run in R7 reproduces it (UNVERIFIED by simulation).",
+   "bin_summary": {
+    "matched": 7,
+    "policy": {
+     "include": 6,
+     "exclude": 1
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 7
+    },
+    "stage_f_observed_nonzero": 0,
+    "bins": [
+     {
+      "id": "cg_privilege.cp_mprv_clear.required_and_observed",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_privilege.cp_mprv_clear.required_but_not_cleared",
+      "policy": "exclude",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_privilege.cross_xret_mprv_clear.MRET_to_M_x_required_and_observed",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_privilege.cross_xret_mprv_clear.MRET_to_S_x_required_and_observed",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_privilege.cross_xret_mprv_clear.MRET_to_U_x_required_and_observed",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_privilege.cross_xret_mprv_clear.SRET_to_S_x_required_and_observed",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_privilege.cross_xret_mprv_clear.SRET_to_U_x_required_and_observed",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "KI-071",
+   "kind": "KNOWN_RTL_ISSUE",
+   "title": "COV-017/COV-071: LR faults report store causes 6/7/15 instead of 4/5/13 (LR decoded as fu=STORE)",
+   "affected_bins_or_groups": {
+    "regex": "cg_exception\\.cp_load_exception_scenario\\.LR_|cg_atomic_permission\\.cp_lrsc_permission_scenario\\.LR_R_denied"
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/core/decoder.sv:1263-1265 (OpcodeAmo incl. LR -> instruction_o.fu = STORE)",
+    "r7/build/src-r7/core/mmu_sv39/mmu.sv:358,394-406,446-483 (lsu_is_store_q selects ACCESS_WRITE and STORE_PAGE_FAULT/ST_ACCESS_FAULT)",
+    "r7/build/src-r7/core/load_store_unit.sv:595-596 (misaligned with fu==STORE -> ST_ADDR_MISALIGNED)",
+    "r7/build/src-r7/src/cov/exception_cov.sv:181-199 (LR 6/7/15 mapped to LR_4/5/13 bins + DEV_071)",
+    "evidence/WT_BUG_LEDGER_VI.md:69 (lr_misaligned DUT cause 6 / Spike 4; lr_pmp_denied 7 / 5; same ELF replay)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/known_issues_v1.json:16-25",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:3",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:3",
+    "/mnt/c/Users/kiman/Downloads/cva6-pulp-v1.0.0-coverage-impl.md:101"
+   ],
+   "consequence_for_planning": "Do not target LR_cause4/5/13 or LR_R_denied: every hit comes with DEV_071 (run voided) and TRAP cause differs from Spike; waiver required.",
+   "provenance": [
+    "known_issues_v1.json COV-017/071",
+    "mentor tsv KNOWN_COV-017_071",
+    "WT bug ledger re-audit replay"
+   ],
+   "bin_summary": {
+    "matched": 4,
+    "policy": {
+     "include": 4
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 4
+    },
+    "stage_f_observed_nonzero": 0,
+    "bins": [
+     {
+      "id": "cg_atomic_permission.cp_lrsc_permission_scenario.LR_R_denied",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_exception.cp_load_exception_scenario.LR_cause13_page_fault_where_translation_applies",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_exception.cp_load_exception_scenario.LR_cause4_misaligned",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_exception.cp_load_exception_scenario.LR_cause5_access_fault",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "KI-060",
+   "kind": "KNOWN_RTL_ISSUE",
+   "title": "COV-060: LR on a PMP R=1/W=0 region is checked as a write and faults (cause 7)",
+   "affected_bins_or_groups": {
+    "ids": [
+     "cg_pmp.cp_pmp_permission_scenario.LR_Ronly_allow"
+    ]
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/core/decoder.sv:1263-1265",
+    "r7/build/src-r7/core/load_store_unit.sv:218 (lsu_is_store_i = st_translation_req)",
+    "r7/build/src-r7/core/mmu_sv39/mmu.sv:358 (pmp_access_type = lsu_is_store_q ? ACCESS_WRITE : ACCESS_READ)",
+    "r7/build/src-r7/src/cov/pmp_cov.sv:176-184 (scenario hit on fault + DEV_060)",
+    "evidence/WT_BUG_LEDGER_VI.md:69 (lr_pmp_readonly: DUT to FAIL handler, Spike LR returns 0xabcdef)",
+    "BAO_CAO_BAN_GIAO_VI.md:45 (CVA6 trap cause 7 at LR.D, Spike reads; DEV_060/DEV_071; 0 credit)",
+    "evidence/r5/hole_inventory.tsv:375 (BLOCKED_KNOWN_BUG)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/known_issues_v1.json:27-35",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:4",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:4"
+   ],
+   "consequence_for_planning": "Skip LR_Ronly_allow: on this RTL the bin is only hit through the fault path, which carries DEV_060/071 and a Spike TRAP mismatch.",
+   "bin_summary": {
+    "matched": 1,
+    "policy": {
+     "include": 1
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 1
+    },
+    "stage_f_observed_nonzero": 0,
+    "bins": [
+     {
+      "id": "cg_pmp.cp_pmp_permission_scenario.LR_Ronly_allow",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "KI-074",
+   "kind": "KNOWN_RTL_ISSUE",
+   "title": "COV-074: xtval holds the instruction encoding on ECALL/EBREAK (and, by static reading, on interrupts) instead of 0 / PC",
+   "affected_bins_or_groups": {
+    "regex": "cg_exception\\.cp_tval_contract_scenario\\.(ECALL_0|software_EBREAK_PC|interrupt_0)|cg_trap_context\\.cp_tval_payload_class\\.PC"
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/core/decoder.sv:1506-1508 (ex.tval = instruction bits for every decoder exception when TvalEn)",
+    "r7/build/src-r7/core/decoder.sv:1524-1541 (ECALL/EBREAK paths do not override tval)",
+    "r7/build/src-r7/core/csr_regfile.sv:1791-1798,1835-1842 (zeroing only when ariane_pkg::ZERO_TVAL)",
+    "r7/build/src-r7/core/include/ariane_pkg.sv:119-125 (ZERO_TVAL=1 only under SPIKE_TANDEM)",
+    "r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:68 (TvalEn = 1)",
+    "r7/build/src-r7/src/cov/exception_cov.sv:133-161 (DEV_074_IRQ/EBREAK/ECALL; bins hit in scenario mode)",
+    "evidence/WT_BUG_LEDGER_VI.md:33,39,73 (mtval RTL 0x73 vs Spike 0; E-stage credit only for cause/source/target bins)",
+    "evidence/WT_BUG_LEDGER_VI.md:75 (DEV_074_EBREAK_TVAL still open)",
+    "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:413-414 (bins with \"tval\" in name need TRAP_TVAL)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/known_issues_v1.json:37-45",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:5",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:5 (REPRODUCED_ECALL_MONITOR_DEVIATION)"
+   ],
+   "consequence_for_planning": "ECALL/EBREAK/IRQ tests remain usable for cause/epc/privilege bins (TVAL deviations do not void runs), but do not target the ECALL_0/software_EBREAK_PC/interrupt_0 tval bins; cp_tval_payload_class.PC also looks unreachable (see notes).",
+   "notes": "IRQ part is static reading only (UNVERIFIED by run). cp_tval_payload_class.PC: trap_cov.sv:105-114 classifies tv==pc as PC only if not VA/encoding; with EBREAK tval=encoding this appears unreachable on this RTL - UNVERIFIED inference.",
+   "bin_summary": {
+    "matched": 4,
+    "policy": {
+     "include": 4
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 4
+    },
+    "stage_f_observed_nonzero": 3,
+    "bins": [
+     {
+      "id": "cg_exception.cp_tval_contract_scenario.ECALL_0",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 44
+     },
+     {
+      "id": "cg_exception.cp_tval_contract_scenario.interrupt_0",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 20
+     },
+     {
+      "id": "cg_exception.cp_tval_contract_scenario.software_EBREAK_PC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 2
+     },
+     {
+      "id": "cg_trap_context.cp_tval_payload_class.PC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "KI-044",
+   "kind": "KNOWN_RTL_ISSUE",
+   "title": "COV-044: vectored trap target is {base[63:8],cause,00}; stvec base is not forced to 256B alignment (mtvec is)",
+   "affected_bins_or_groups": {
+    "regex": "cg_trap_vector\\.(cp_target_check\\.PC_equals_BASE_plus_4xcause|cross_mode_target_check\\..*4xcause|cross_vectored_csr_cause\\.stvec_)"
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:2303-2312 (trap_vector_base_o[7:2] = cause)",
+    "r7/build/src-r7/core/csr_regfile.sv:1163 (stvec write keeps base bits)",
+    "r7/build/src-r7/core/csr_regfile.sv:1411-1415 (mtvec vectored forced to 256B alignment)",
+    "r7/build/src-r7/src/cov/trap_cov.sv:126-133 (DEV_044 when handler pc == RTL target != base+4*cause)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/known_issues_v1.json:77-85",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:9",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:9 (CONTRACT_REVIEW_NOT_GENERIC_ISA_BUG)",
+    "/mnt/c/Users/kiman/Downloads/cva6-pulp-v1.0.0-coverage-impl.md:98",
+    "evidence/r4/hole_inventory.json (DEV_044_VECTOR_OFFSET_OR tags on 11 holes)"
+   ],
+   "consequence_for_planning": "Always program stvec (vectored) with a 256B-aligned base; a misaligned base fires DEV_044 and voids the run.",
+   "bin_summary": {
+    "matched": 9,
+    "policy": {
+     "include": 9
+    },
+    "r7_status": {
+     "R7_KEPT": 5,
+     "NOT_VALIDATED": 4
+    },
+    "stage_f_observed_nonzero": 5,
+    "bins": [
+     {
+      "id": "cg_trap_vector.cp_target_check.PC_equals_BASE_plus_4xcause",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 5
+     },
+     {
+      "id": "cg_trap_vector.cross_mode_target_check.Direct_x_PC_equals_BASE_plus_4xcause",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_trap_vector.cross_mode_target_check.Vectored_x_PC_equals_BASE_plus_4xcause",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 5
+     },
+     {
+      "id": "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MEIP_11",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MSIP_3",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MTIP_7",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_trap_vector.cross_vectored_csr_cause.stvec_x_SEIP_9",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_trap_vector.cross_vectored_csr_cause.stvec_x_SSIP_1",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_trap_vector.cross_vectored_csr_cause.stvec_x_STIP_5",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "KI-065",
+   "kind": "KNOWN_RTL_ISSUE",
+   "title": "COV-065: non-canonical Sv39 VA raises ACCESS fault (1/5/7) instead of PAGE fault (12/13/15) on fetch AND load/store",
+   "affected_bins_or_groups": {
+    "ids": [
+     "cg_sv39.cp_sv39_translation_scenario.noncanonical_VA_fault"
+    ]
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/core/mmu_sv39/mmu.sv:221-226 (fetch: INSTR_ACCESS_FAULT)",
+    "r7/build/src-r7/core/load_store_unit.sv:163,606-625 (overflow -> LD/ST_ACCESS_FAULT)",
+    "r7/build/src-r7/src/cov/sv39_cov.sv:326-337 (bin + DEV_065)",
+    "/mnt/c/Users/kiman/Downloads/cva6-pulp-v1.0.0-coverage-impl.md:100,106-108 (author correction: data path also checks)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/known_issues_v1.json:87-95",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:10",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:10"
+   ],
+   "consequence_for_planning": "Do not target noncanonical_VA_fault and keep non-canonical addresses out of translated multi-bin tests: the hit fires DEV_065 (run voided) and TRAP/TRAP_TVAL differ from Spike.",
+   "notes": "Mentor text \"observed only on fetch\" (known_issues_v1.json:91) is contradicted by RTL load_store_unit.sv:163/606 and by the sampler author (coverage-impl.md:106-108); the real deviation is the cause class.",
+   "bin_summary": {
+    "matched": 1,
+    "policy": {
+     "include": 1
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 1
+    },
+    "stage_f_observed_nonzero": 0,
+    "bins": [
+     {
+      "id": "cg_sv39.cp_sv39_translation_scenario.noncanonical_VA_fault",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "KI-PMP-TOR",
+   "kind": "KNOWN_RTL_ISSUE",
+   "title": "PMP: locked TOR entry i+1 does not lock pmpaddr[i] when entry i is not TOR (guard tests entry i mode)",
+   "affected_bins_or_groups": {
+    "groups": [
+     "cg_pmp (pmpaddr writes below a locked TOR)",
+     "any CSR_STATE bin in such a run"
+    ]
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1640-1644 (!(pmpcfg_q[index+1].locked && pmpcfg_q[index].addr_mode == TOR))",
+    "evidence/WT_BUG_LEDGER_VI.md:36 (stage D locked_tor_data_range: RTL pmpaddr0 0x20002000->0x20002010, Spike keeps)",
+    "evidence/WT_BUG_LEDGER_VI.md:72",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:11",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:11",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/pmp_tor_lower_bound_confirm_20261101/comparison.json",
+    "BAO_CAO_BAN_GIAO_VI.md:48 (PMP TOR lower-bound lock diagnostic only)"
+   ],
+   "consequence_for_planning": "Avoid writing pmpaddr[i] below a locked TOR entry while entry i is OFF/NA4/NAPOT in credit runs (CSR_STATE mismatch vs Spike); with entry i=TOR the guard works.",
+   "notes": "Not in the mentor list (candidate found by the project)."
+  },
+  {
+   "id": "KI-MPP2",
+   "kind": "KNOWN_RTL_ISSUE",
+   "title": "mstatus.MPP accepts reserved value 2 (no WARL legalization, RVU=1); Spike legalizes",
+   "affected_bins_or_groups": {
+    "ids": [
+     "cg_csr.cross_status_field_value.MPP_x_value_2"
+    ]
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1338-1353 (mstatus_d = csr_wdata; MPP untouched)",
+    "r7/build/src-r7/core/csr_regfile.sv:1652-1654 (MPP forced only when !RVU)",
+    "evidence/WT_BUG_LEDGER_VI.md:38,74 (RTL mstatus 0x...7000 vs Spike 0x...6000)",
+    "BAO_CAO_R7_VI.md:228",
+    "evidence/r5/hole_inventory.tsv:67 (SAMPLER_NATIVE_MISMATCH: ignore rule in SV)"
+   ],
+   "consequence_for_planning": "Do not write MPP=2 in credit runs (CSR_STATE mismatch); the bin is also an SV ignore_bins entry kept in the denominator (SE-IGN99), so it awaits a scope decision.",
+   "bin_summary": {
+    "matched": 1,
+    "policy": {
+     "include": 1
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 1
+    },
+    "stage_f_observed_nonzero": 0,
+    "bins": [
+     {
+      "id": "cg_csr.cross_status_field_value.MPP_x_value_2",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "KI-ZEXTH",
+   "kind": "KNOWN_RTL_ISSUE",
+   "title": "RV64 ZEXT.H (OP-32 funct7=0x04,funct3=4) and C.ZEXT.H decode as illegal",
+   "affected_bins_or_groups": {
+    "ids": [
+     "cg_extra_isa.cp_zbb_opcode.ZEXT_H",
+     "cg_extra_isa.cp_exact_opcode.C_ZEXT_H"
+    ]
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/core/decoder.sv:754 (ZEXTH only under OpcodeOp, :434)",
+    "r7/build/src-r7/core/decoder.sv:787-826 (OpcodeOp32 bitmanip table has no {0000100,100})",
+    "r7/build/src-r7/core/compressed_decoder.sv:610-622 (c.zext.h expands to OpcodeOp32 funct7=4 funct3=4)",
+    "evidence/WT_BUG_LEDGER_VI.md:71 (zext_h/compressed_zext_h: RTL illegal, Spike writes 0xbeef)",
+    "evidence/r5/hole_inventory.tsv:108-109 (BLOCKED_KNOWN_BUG)",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:13",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:13"
+   ],
+   "consequence_for_planning": "Do not target ZEXT_H/C_ZEXT_H; they are unreachable on this RTL (always illegal-instruction trap).",
+   "bin_summary": {
+    "matched": 2,
+    "policy": {
+     "include": 2
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 2
+    },
+    "stage_f_observed_nonzero": 0,
+    "bins": [
+     {
+      "id": "cg_extra_isa.cp_zbb_opcode.ZEXT_H",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_extra_isa.cp_exact_opcode.C_ZEXT_H",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "KI-FCVT-NV",
+   "kind": "KNOWN_RTL_ISSUE",
+   "title": "FCVT.W/L from FP with exact INT_MIN (-2^31 / -2^63) raises NV although the value is representable",
+   "affected_bins_or_groups": {
+    "regex": "cg_[fd]_ext_conv\\.cross_conv_opcode_boundary\\.FCVT_(W|L)_[SD]_x_min_in_range"
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpnew_cast_multi.sv:441-445 (input_exp >= int_width-1+op_mod -> of_before_round)",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpnew_cast_multi.sv:697-702 (of_before_round -> special result, NV)",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/fp_exact_boundaries_20261101/comparison.json (csrr fflags: RTL x6=16, Spike 0; older work-ver-cov binary)",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:12",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:12",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:143-149 (bnd_mask: NV -> just_below/above, else res==INT_MIN -> min_in_range)"
+   ],
+   "consequence_for_planning": "Exact INT_MIN inputs will never hit min_in_range on this DUT (NV set); see SN-FCVT-REACH before spending budget on these 4 bins.",
+   "notes": "Root cause from static reading plus one archived mismatch; not re-run on the R7 DUT.",
+   "bin_summary": {
+    "matched": 4,
+    "policy": {
+     "include": 4
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 4
+    },
+    "stage_f_observed_nonzero": 0,
+    "bins": [
+     {
+      "id": "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_L_D_x_min_in_range",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_W_D_x_min_in_range",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_min_in_range",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_min_in_range",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "KI-DIVSQRT-RM",
+   "kind": "KNOWN_RTL_ISSUE",
+   "title": "FDIV/FSQRT (PULP div_sqrt_mvp) misround RDN/RUP/RMM: encodings 2/3 swapped (PLUSINF/MINUSINF) and RMM treated as truncate",
+   "affected_bins_or_groups": {
+    "regex": "cg_[fd]_ext_arith\\.cp_[fd]_arith_opcode\\.(FDIV|FSQRT)_[SD]|cg_fp_ctrl\\.cp_rm\\.(RDN|RUP|RMM)",
+    "note": "bins already KEPT; issue affects FPR_RESULT/FFLAGS of any run using these ops+modes"
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/audit_result/fpu_findings.json (28 rows kind=result arbiter=DUT_WRONG, only RDN/RUP/RMM; summary lines 1-50)",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/defs_div_sqrt_mvp.sv:17-21 (C_RM_PLUSINF=2, C_RM_MINUSINF=3)",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpnew_pkg.sv:138-142 (RDN=2, RUP=3, RMM=4)",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpnew_divsqrt_multi.sv:278-285 (RM_SI <= rnd_mode_q unmapped)",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv:403-414 (RMM falls to default: no round-up)",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpnew_top.sv:21 (PulpDivsqrt=1 default)",
+    "BAO_CAO_R7_VI.md:219-223"
+   ],
+   "consequence_for_planning": "In generated FP tests use only RNE/RTZ for FDIV/FSQRT (static or via frm) unless the target needs RDN/RUP/RMM, in which case expect FPR_RESULT mismatch and no credit.",
+   "notes": "Root-cause mapping (encoding mismatch) is my static reading of vendored cvfpu, consistent with all 28 arbitrated rows; not confirmed by waveform.",
+   "bin_summary": {
+    "matched": 7,
+    "policy": {
+     "include": 7
+    },
+    "r7_status": {
+     "R7_KEPT": 7
+    },
+    "stage_f_observed_nonzero": 7,
+    "bins": [
+     {
+      "id": "cg_d_ext_arith.cp_d_arith_opcode.FDIV_D",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 618
+     },
+     {
+      "id": "cg_d_ext_arith.cp_d_arith_opcode.FSQRT_D",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 362
+     },
+     {
+      "id": "cg_f_ext_arith.cp_f_arith_opcode.FDIV_S",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 606
+     },
+     {
+      "id": "cg_f_ext_arith.cp_f_arith_opcode.FSQRT_S",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 382
+     },
+     {
+      "id": "cg_fp_ctrl.cp_rm.RDN",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 381
+     },
+     {
+      "id": "cg_fp_ctrl.cp_rm.RMM",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 385
+     },
+     {
+      "id": "cg_fp_ctrl.cp_rm.RUP",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 390
+     }
+    ]
+   }
+  },
+  {
+   "id": "KI-DIVSQRT-BOX",
+   "kind": "KNOWN_RTL_ISSUE",
+   "title": "FSQRT.S with non-NaN-boxed operand returns +0 instead of canonical NaN (div/sqrt ignores is_boxed_i)",
+   "affected_bins_or_groups": {
+    "groups": [
+     "cg_f_ext_arith FSQRT_S value-class bins (FP_OPERAND_BOX)",
+     "FDIV.S same path (unobserved)"
+    ]
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/audit_result/fpu_findings.json:53,237,372,507 (4 rows kind=unboxed_operand: DUT 0xffffffff00000000 vs Spike 0xffffffff7fc00000)",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpnew_divsqrt_multi.sv:33 (is_boxed_i declared; no other use in file)",
+    "BAO_CAO_R7_VI.md:224-225"
+   ],
+   "consequence_for_planning": "Do not feed un-NaN-boxed single operands to FSQRT.S/FDIV.S in credit runs (FPR_RESULT mismatch); FDIV.S behaviour is UNVERIFIED (inferred only)."
+  },
+  {
+   "id": "SI-DIVSQRT-FLAGS",
+   "kind": "SUSPECTED_RTL_ISSUE",
+   "title": "FDIV/FSQRT raise OF with infinite operand (60 rows) and UF on exact subnormal result (20 rows); Spike raises neither",
+   "affected_bins_or_groups": {
+    "groups": [
+     "cg_fp_ctrl.cp_fflags.OF",
+     "cg_fp_ctrl.cp_fflags.UF",
+     "FFLAGS class of FDIV/FSQRT bins"
+    ]
+   },
+   "status": "DOCUMENTED_ONLY",
+   "evidence": [
+    "r7/audit_result/fpu_findings.json (80 rows kind=flags, arbiter=null: dut_flags 4 vs 0 x60, 2 vs 0 x20)",
+    "BAO_CAO_R7_VI.md:226"
+   ],
+   "consequence_for_planning": "Avoid infinity operands and exact-subnormal quotients in FDIV/FSQRT when the run must pass FFLAGS; adjudication (who is right) not automated.",
+   "notes": "Spike-correct per IEEE 754 is the report author opinion (BAO_CAO_R7_VI.md:226); UNVERIFIED by an independent oracle."
+  },
+  {
+   "id": "SI-UNMAPPED",
+   "kind": "SUSPECTED_RTL_ISSUE",
+   "title": "Load/store to unmapped 0x50000000: harness returns AXI R/B error, RTL retires without trap, Spike raises access fault",
+   "affected_bins_or_groups": {
+    "groups": [
+     "cg_memory_map unmapped/error bins",
+     "cg_exception access-fault bins via bus error"
+    ]
+   },
+   "status": "DOCUMENTED_ONLY",
+   "evidence": [
+    "evidence/WT_BUG_LEDGER_VI.md:70 (unmapped_read/unmapped_write, same-ELF replay at re-audit)"
+   ],
+   "consequence_for_planning": "Keep unmapped/error addresses out of credit runs (COMMIT_FLOW diverges and voids the run); classification RTL vs harness is UNVERIFIED."
+  },
+  {
+   "id": "KI-083",
+   "kind": "KNOWN_RTL_ISSUE",
+   "title": "COV-083: dcsr.prv=2 write is kept (no WARL legalization)",
+   "affected_bins_or_groups": {
+    "groups": [
+     "cg_debug (not in native universe)"
+    ]
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1021-1029 (dcsr_d = csr_wdata; prv not legalized)",
+    "r7/build/src-r7/src/cov/debug_cov.sv:170-177 (DEV_083)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/known_issues_v1.json:57-65",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:7",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:7"
+   ],
+   "consequence_for_planning": "No planning action: cg_debug is out of scope (SE-DEBUG); do not spend runs on Debug mode."
+  },
+  {
+   "id": "KI-082",
+   "kind": "SUSPECTED_RTL_ISSUE",
+   "title": "COV-082: EBREAK entering Debug also performs the normal trap CSR update (mepc/mcause/mtval/mstatus)",
+   "affected_bins_or_groups": {
+    "groups": [
+     "cg_debug (not in native universe)"
+    ]
+   },
+   "status": "DOCUMENTED_ONLY",
+   "evidence": [
+    "r7/build/src-r7/src/cov/debug_cov.sv:140-150 (sampler author comment + DEV_082)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/known_issues_v1.json:47-55",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:6",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:6 (RTL_SUPPORTS_REPORTED_ENTRY_PRIORITY_GAP_NO_NEW_REPRODUCER)"
+   ],
+   "consequence_for_planning": "No planning action (debug out of scope, DUT runs with +debug_disable=1).",
+   "notes": "RTL path not re-read in this pass: UNVERIFIED here."
+  },
+  {
+   "id": "KI-084",
+   "kind": "SUSPECTED_RTL_ISSUE",
+   "title": "COV-084: Debug region not protected against normal-mode access",
+   "affected_bins_or_groups": {
+    "groups": [
+     "cg_debug (not in native universe)"
+    ]
+   },
+   "status": "DOCUMENTED_ONLY",
+   "evidence": [
+    "r7/build/src-r7/src/cov/debug_cov.sv:94-127 (DEV_084)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/known_issues_v1.json:67-75",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:8",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:8 (PLATFORM_CONTRACT_REQUIRED)"
+   ],
+   "consequence_for_planning": "No planning action: debug_cov is not instantiated, so DEV_084 cannot fire and no native bin depends on it.",
+   "notes": "debug_cov is not instantiated (cva6_cov_top.sv:434-436), so DEV_082/083/084 cannot be emitted by the R7 DUT."
+  },
+  {
+   "id": "SN-FCVT-REACH",
+   "kind": "SAMPLER_NOTE",
+   "title": "FP->int boundary bins: several min/max_in_range crosses are mathematically or RTL-unreachable; FCVT_W_D min is reachable only through rounding",
+   "affected_bins_or_groups": {
+    "unreachable_by_math_UNVERIFIED": [
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_max_in_range",
+     "FCVT_WU_S_x_max_in_range",
+     "FCVT_L_S_x_max_in_range",
+     "FCVT_LU_S_x_max_in_range",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_L_D_x_max_in_range",
+     "FCVT_LU_D_x_max_in_range"
+    ],
+    "unreachable_by_KI-FCVT-NV_UNVERIFIED": [
+     "FCVT_W_S_x_min_in_range",
+     "FCVT_L_S_x_min_in_range",
+     "FCVT_L_D_x_min_in_range"
+    ],
+    "reachable_candidate_UNVERIFIED": [
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_W_D_x_min_in_range (e.g. -2147483647.5 with RNE/RDN/RMM -> 0x80000000, NV=0, NX=1)"
+    ]
+   },
+   "status": "UNVERIFIED",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-151 (bnd_mask: min/max require exact INT_MIN/MAX result with NV clear)",
+    "r7/build/src-r7/vendor/openhwgroup/cvfpu/src/fpnew_cast_multi.sv:441-445,597-609 (of_before_round for exp>=W-1; of_after_round only positive)",
+    "r7/runs/fair_r7/claude/round1wt_6/decision_0.json (Claude marked FCVT_LU_D_x_max_in_range BLOCKED_NEEDS_EXTENSION)"
+   ],
+   "consequence_for_planning": "Do not schedule the 9 listed unreachable crosses; FCVT_W_D_x_min_in_range is the only one worth one directed attempt (non-integer operand just above -2^31).",
+   "notes": "Reasoning: float/double spacing near 2^31/2^63/2^64 makes INT_MAX/UINT_MAX unrepresentable, and exact INT_MIN sets NV on this RTL. Static inference only - no simulation."
+  },
+  {
+   "id": "SN-NANBOX",
+   "kind": "SAMPLER_NOTE",
+   "title": "R7 sampler fix: f_ext_cov reads FP32 operands through f32_unbox (unboxed -> canonical NaN); R6 counts for 28 f_ext bins were wrong",
+   "affected_bins_or_groups": {
+    "groups": [
+     "cg_f_ext_arith.cp_f32_value_class.*",
+     "cg_f_ext_conv.*",
+     "cg_f_ext_misc.*",
+     "cg_f_ext_fma (fma_disc_s)"
+    ],
+    "fp_operand_box_bins": 37
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:731 (f32_unbox)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:162,194,199,204",
+    "r7/build/patches/0002-sampler-nan-boxing.patch",
+    "r7/sampler_delta/result.json (822 ELFs, 52 changed, keys identical)",
+    "r7/provenance/nanbox_scope.json",
+    "BAO_CAO_R7_VI.md:37-65",
+    "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:438-440 (FP_OPERAND_BOX satisfied by pinned sampler)"
+   ],
+   "consequence_for_planning": "Plan FP32 stimuli with properly NaN-boxed operands (fmv.w.x / flw); unboxed operands now classify as qNaN, and only the R7 DUT (62842db5...) counts correctly."
+  },
+  {
+   "id": "SN-STALE-SRC",
+   "kind": "SAMPLER_NOTE",
+   "title": "riscv-tools/cva6-pulp-v1.0.0/src/cov is stale for atomic_cov.sv, pmp_cov.sv, cva6_cov_top.sv; R4/R5 hole inventories were computed on the stale SHAs",
+   "affected_bins_or_groups": {
+    "groups": [
+     "cg_atomic",
+     "cg_pmp",
+     "cg_debug"
+    ]
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "diff riscv-tools/cva6-pulp-v1.0.0/src/cov/atomic_cov.sv vs r7/build/src-r7/src/cov/atomic_cov.sv: compiled :62-67 adds ignore_bins atomic_on_bootrom",
+    "diff pmp_cov.sv: compiled :42,49,273-284 bound entries to NR_PMP (8)",
+    "diff cva6_cov_top.sv: compiled :434-436 drops debug_cov, :439 adds cva6_cov_log",
+    "evidence/r5/hole_inventory.tsv (sampler_sha256 08bb1e48... for atomic, ae8c909e... for pmp = stale copy; compiled a760536e..., a1e96eba...)",
+    "BAO_CAO_R7_VI.md:50,230"
+   ],
+   "consequence_for_planning": "Re-derive any cg_atomic/cg_pmp hole reasoning from r7/build/src-r7/src/cov, not from R4/R5 inventories; stale-source conclusions about atomic BootROM crosses or PMP entry ids are not trustworthy."
+  },
+  {
+   "id": "SN-UNREACH-R5",
+   "kind": "SAMPLER_NOTE",
+   "title": "R5 UNREACHABLE_PROVEN (70) plus bnd_mask/compressed constraints: 32 FP boundary crosses and 28 compressed crosses cannot reach the sampler",
+   "affected_bins_or_groups": {
+    "regex": "cg_compressed\\.cross_c_alu_(reg|imm)\\.|cg_[fd]_ext_conv\\.cross_conv_opcode_boundary\\.(FCVT_[SD]_[SD]|FMV_)",
+    "r5_status_counts": {
+     "UNREACHABLE_PROVEN": 70
+    }
+   },
+   "status": "DOCUMENTED_ONLY",
+   "evidence": [
+    "evidence/r5/hole_inventory.tsv (status column; e.g. :73-74,:82-83,:87-92,:126-131)",
+    "BAO_CAO_BAN_GIAO_VI.md:25 (32/49 FP boundary blocked by bnd_mask)",
+    "evidence/WT_BUG_LEDGER_VI.md:56 (60 bins: 32 FP + 28 compressed), :57 (3 zero shifts proven reachable via HINT, credited)",
+    "README_R5_VI.md:7"
+   ],
+   "consequence_for_planning": "Do not schedule R5 UNREACHABLE_PROVEN ids; note 3 compressed zero-shift bins were later proven reachable (LED:57), so re-check any compressed id against src-r7 before discarding.",
+   "notes": "Many of these overlap the 99 SV ignore_bins (SE-IGN99).",
+   "bin_summary": {
+    "matched": 70,
+    "policy": {
+     "include": 70
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 70
+    },
+    "stage_f_observed_nonzero": 0
+   }
+  },
+  {
+   "id": "SN-DELEG",
+   "kind": "SAMPLER_NOTE",
+   "title": "Delegation masks make ECALL M->S, S->S(*) and M-level IRQ -> S unreachable",
+   "affected_bins_or_groups": {
+    "ids": [
+     "cg_exception.cross_ecall_source_target.M_x_S",
+     "cg_exception.cross_ecall_source_target.S_x_S"
+    ],
+    "regex": "cg_interrupt\\.cross_irq_source_scenario\\.M(E|S|T)IP_x_(eligible_delegated_take_S|delegated_pending_visible_via_sip_sie)|cg_trap_vector\\.cross_vectored_csr_cause\\.stvec_x_M"
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1360-1377 (medeleg mask excludes ENV_CALL_SMODE/MMODE)",
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1388 (mideleg mask = SSIP|STIP|SEIP)",
+    "evidence/WT_BUG_LEDGER_VI.md:58",
+    "README_R5_VI.md:13 (S->S has ignore rule in SV)"
+   ],
+   "consequence_for_planning": "Do not target M-interrupt delegation or ECALL->S from S/M; they cannot occur on this RTL.",
+   "bin_summary": {
+    "matched": 11,
+    "policy": {
+     "include": 11
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 11
+    },
+    "stage_f_observed_nonzero": 0,
+    "bins": [
+     {
+      "id": "cg_exception.cross_ecall_source_target.M_x_S",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_exception.cross_ecall_source_target.S_x_S",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_interrupt.cross_irq_source_scenario.MEIP_x_delegated_pending_visible_via_sip_sie",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_interrupt.cross_irq_source_scenario.MEIP_x_eligible_delegated_take_S",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_interrupt.cross_irq_source_scenario.MSIP_x_delegated_pending_visible_via_sip_sie",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_interrupt.cross_irq_source_scenario.MSIP_x_eligible_delegated_take_S",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_interrupt.cross_irq_source_scenario.MTIP_x_delegated_pending_visible_via_sip_sie",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_interrupt.cross_irq_source_scenario.MTIP_x_eligible_delegated_take_S",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MEIP_11",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MSIP_3",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MTIP_7",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "SN-PROOFS-R5",
+   "kind": "SAMPLER_NOTE",
+   "title": "Sampler proofs: Direct x PC_equals_BASE_plus_4xcause and MRET_to_M x required_and_observed are unreachable",
+   "affected_bins_or_groups": {
+    "ids": [
+     "cg_trap_vector.cross_mode_target_check.Direct_x_PC_equals_BASE_plus_4xcause",
+     "cg_privilege.cross_xret_mprv_clear.MRET_to_M_x_required_and_observed"
+    ]
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "README_R5_VI.md:14",
+    "r7/build/src-r7/src/cov/trap_cov.sv:126 (BASE_4XCAUSE only when vectored && irq)",
+    "r7/build/src-r7/src/cov/privilege_cov.sv:93 (oblig requires post != M)"
+   ],
+   "consequence_for_planning": "Never schedule these two ids.",
+   "bin_summary": {
+    "matched": 2,
+    "policy": {
+     "include": 2
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 2
+    },
+    "stage_f_observed_nonzero": 0,
+    "bins": [
+     {
+      "id": "cg_trap_vector.cross_mode_target_check.Direct_x_PC_equals_BASE_plus_4xcause",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_privilege.cross_xret_mprv_clear.MRET_to_M_x_required_and_observed",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "SN-CSR-WL",
+   "kind": "SAMPLER_NOTE",
+   "title": "cross_csr_legality unimplemented x commit depends on a collector-maintained CSR whitelist (SV ignore rule present)",
+   "affected_bins_or_groups": {
+    "regex": "cg_csr\\.cross_csr_legality\\.unimplemented_x_[MSU]_x_commit"
+   },
+   "status": "DOCUMENTED_ONLY",
+   "evidence": [
+    "evidence/WT_BUG_LEDGER_VI.md:60",
+    "evidence/r5/hole_inventory.tsv:64-66 (SAMPLER_NATIVE_MISMATCH)"
+   ],
+   "consequence_for_planning": "Treat as unreachable unless the whitelist is proven equal to RTL decode; do not spend runs.",
+   "bin_summary": {
+    "matched": 3,
+    "policy": {
+     "include": 3
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 3
+    },
+    "stage_f_observed_nonzero": 0,
+    "bins": [
+     {
+      "id": "cg_csr.cross_csr_legality.unimplemented_x_M_x_commit",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_csr.cross_csr_legality.unimplemented_x_S_x_commit",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_csr.cross_csr_legality.unimplemented_x_U_x_commit",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "SN-FENCEI",
+   "kind": "SAMPLER_NOTE",
+   "title": "FENCE.I visibility monitor: functional PASS but native visibility bin can MISS",
+   "affected_bins_or_groups": {
+    "regex": "cg_fence\\.cp_fencei_visibility\\."
+   },
+   "status": "DOCUMENTED_ONLY",
+   "evidence": [
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:20",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:20 (COVERAGE_MONITOR_GAP)",
+    "r7/audit_result/pending_bins.tsv:18 (old_instruction_observed_before_fence ONLY_IN_VOID_RUNS)"
+   ],
+   "consequence_for_planning": "A self-modifying-code test may pass functionally yet not hit the bin; check sampler fence_cov.sv before investing more than one attempt.",
+   "bin_summary": {
+    "matched": 2,
+    "policy": {
+     "include": 2
+    },
+    "r7_status": {
+     "R7_KEPT": 1,
+     "R7_PENDING": 1
+    },
+    "stage_f_observed_nonzero": 2,
+    "bins": [
+     {
+      "id": "cg_fence.cp_fencei_visibility.new_instruction_observed_after_fence",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 12
+     },
+     {
+      "id": "cg_fence.cp_fencei_visibility.old_instruction_observed_before_fence",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "SN-CEBREAK",
+   "kind": "SAMPLER_NOTE",
+   "title": "C.EBREAK lacks a raw trap sample (compressed EBREAK bin not fed)",
+   "affected_bins_or_groups": {
+    "groups": [
+     "cg_compressed c_ebreak bins"
+    ]
+   },
+   "status": "DOCUMENTED_ONLY",
+   "evidence": [
+    "evidence/WT_BUG_LEDGER_VI.md:75",
+    "BAO_CAO_BAN_GIAO_VI.md:20 (c_ebreak depends on trap/debug and raw instruction)"
+   ],
+   "consequence_for_planning": "Low priority; verify sampler path in compressed_cov.sv before targeting.",
+   "bin_summary": {
+    "matched": 1,
+    "policy": {
+     "include": 1
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 1
+    },
+    "stage_f_observed_nonzero": 0,
+    "bins": [
+     {
+      "id": "cg_compressed.cp_c_ctrl_opcode.c_ebreak",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "SN-TVAL-NAME",
+   "kind": "SAMPLER_NOTE",
+   "title": "Oracle adds TRAP_TVAL to every bin whose id contains \"tval\"",
+   "affected_bins_or_groups": {
+    "regex": "(?i)tval"
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:408-415"
+   ],
+   "consequence_for_planning": "Any tval-named bin needs a run whose trap tval matches Spike exactly; ECALL/EBREAK/IRQ traps never satisfy this on this RTL (KI-074).",
+   "bin_summary": {
+    "matched": 14,
+    "policy": {
+     "include": 14
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 4,
+     "R7_KEPT": 9,
+     "R7_ELIGIBLE_AWAITING": 1
+    },
+    "stage_f_observed_nonzero": 13,
+    "bins": [
+     {
+      "id": "cg_exception.cp_tval_contract_scenario.ECALL_0",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 44
+     },
+     {
+      "id": "cg_exception.cp_tval_contract_scenario.access_fault_faulting_VA",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 24
+     },
+     {
+      "id": "cg_exception.cp_tval_contract_scenario.illegal_instruction_faulting_encoding",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 151
+     },
+     {
+      "id": "cg_exception.cp_tval_contract_scenario.interrupt_0",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 20
+     },
+     {
+      "id": "cg_exception.cp_tval_contract_scenario.misaligned_faulting_VA",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 40
+     },
+     {
+      "id": "cg_exception.cp_tval_contract_scenario.page_fault_faulting_VA",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 40
+     },
+     {
+      "id": "cg_exception.cp_tval_contract_scenario.software_EBREAK_PC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 2
+     },
+     {
+      "id": "cg_trap_context.cp_context_field.xtval",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 255
+     },
+     {
+      "id": "cg_trap_context.cp_tval_payload_class.PC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_trap_context.cp_tval_payload_class.faulting_VA",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 104
+     },
+     {
+      "id": "cg_trap_context.cp_tval_payload_class.instruction_encoding",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 143
+     },
+     {
+      "id": "cg_trap_context.cp_tval_payload_class.zero",
+      "policy": "include",
+      "r7": "R7_ELIGIBLE_AWAITING",
+      "stage_f_count": 8
+     },
+     {
+      "id": "cg_trap_context.cross_target_priv_context_field.M_x_xtval",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 251
+     },
+     {
+      "id": "cg_trap_context.cross_target_priv_context_field.S_x_xtval",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "SN-VTCPU",
+   "kind": "SAMPLER_NOTE",
+   "title": "Planning documents (Coverage Matrix/Testplan) describe VtCPU cv64a6_sc_imafdc_sv39_wb, not this WT DUT; COV crosswalk is partial",
+   "affected_bins_or_groups": {
+    "groups": [
+     "all COV-xxx / FL / TP references"
+    ]
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "BAO_CAO_R6_VI.md:9,11",
+    "evidence/r6/inputs/Pasted text(20261106-012445).txt:1 (matrix columns; VtCPU_* module names)"
+   ],
+   "consequence_for_planning": "Use COV/FL/TP ids only as hints; the native WT sampler id and src-r7 predicate are authoritative."
+  },
+  {
+   "id": "OL-CUSTOM",
+   "kind": "ORACLE_LIMIT",
+   "title": "Custom ISA (fence.t opcode 0x0B, cache CSRs 0x7C0/0x7C1, ftran 0x800) outside Spike ISA",
+   "affected_bins_or_groups": {
+    "regex": "cg_fence_t\\..*|cg_csr\\.(cp_cache|cross_cache).*|cg_fp_ctrl\\.(cp_ftran_pattern|cp_fp_csr\\.ftran).*"
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/provenance/gen_oracle_classes.py:400-402",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:18-19",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:18-19",
+    "r7/audit_result/pending_bins.tsv:2-17,19",
+    "BAO_CAO_R7_VI.md:239,246",
+    "evidence/WT_BUG_LEDGER_VI.md:55 (86 custom bins out of the directed pass)",
+    "BAO_CAO_BAN_GIAO_VI.md:20"
+   ],
+   "consequence_for_planning": "No Spike credit path exists; only a reviewed custom oracle (self-check + reference constants) could validate these - do not plan Spike-compare runs for them.",
+   "bin_summary": {
+    "matched": 96,
+    "policy": {
+     "include": 96
+    },
+    "r7_status": {
+     "R7_PENDING": 15,
+     "NOT_VALIDATED": 81
+    },
+    "stage_f_observed_nonzero": 28
+   }
+  },
+  {
+   "id": "OL-SPIKE-ISA",
+   "kind": "ORACLE_LIMIT",
+   "title": "Campaign/audit Spike ISA string omits Zicond and Zcb (and fence.t/custom CSRs)",
+   "affected_bins_or_groups": {
+    "groups": [
+     "cg_extra_isa Zcb/Zicond opcode bins",
+     "cg_compressed Zcb"
+    ]
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:390-391 (--isa=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei --pmpregions=8)",
+    "r7/tools/audit_run.py:13,45-46 (fallback ISA; recorded args reused)",
+    "r7/corpus/manifest.json (KEEP evidence for C_ZEXT_B/CZERO_EQZ came from c70:330/c70:308 replayed with --isa=rv64gc_zba_zbb_zbs_zbc_zicond_zcb)"
+   ],
+   "consequence_for_planning": "Do not emit Zcb (c.zext.b, c.lbu, c.mul, ...) or czero.* in campaign ELFs: Spike will trap illegal, COMMIT_FLOW diverges and the run is voided.",
+   "notes": "Consequence is an inference from the ISA string; not exercised in this pass."
+  },
+  {
+   "id": "OL-MICROARCH",
+   "kind": "ORACLE_LIMIT",
+   "title": "MICROARCH/SAMPLER_ONLY classes never validate via Spike (PTW/TLB, superscalar, branch predictor, issue/retire counts)",
+   "affected_bins_or_groups": {
+    "regex": "cg_superscalar\\..*|cg_sv39\\.(cp_sv39_translation_scenario\\.L.*|cp_translation_access_type|cp_ad_access_scenario|cp_walker_update|cp_mapping_visibility).*"
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:384 (NO_REFERENCE)",
+    "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:435-436",
+    "r7/provenance/gen_oracle_classes.py:409-411 (speculative_sampling)",
+    "r7/audit_result/pending_bins.tsv:61-86",
+    "r7/audit_result/credit_ledger.json (pending_reasons MICROARCH 41)",
+    "BAO_CAO_R7_VI.md:85,238,242"
+   ],
+   "consequence_for_planning": "Do not plan runs to newly validate MICROARCH bins; they stay PENDING/unvalidated regardless of stimulus until a microarchitectural oracle exists.",
+   "bin_summary": {
+    "matched": 28,
+    "policy": {
+     "include": 27,
+     "exclude": 1
+    },
+    "r7_status": {
+     "R7_PENDING": 26,
+     "NOT_VALIDATED": 2
+    },
+    "stage_f_observed_nonzero": 27,
+    "bins": [
+     {
+      "id": "cg_superscalar.cp_branch_outcome.not_taken",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 5962
+     },
+     {
+      "id": "cg_superscalar.cp_branch_outcome.taken",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 2976
+     },
+     {
+      "id": "cg_superscalar.cp_issue_count.issue_0",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1263928
+     },
+     {
+      "id": "cg_superscalar.cp_issue_count.issue_1",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 758318
+     },
+     {
+      "id": "cg_superscalar.cp_issue_count.issue_2",
+      "policy": "exclude",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_superscalar.cp_mispredict.mispredict_0",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 17266
+     },
+     {
+      "id": "cg_superscalar.cp_mispredict.mispredict_1",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 2972
+     },
+     {
+      "id": "cg_superscalar.cp_retire_count.retire_0",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1312055
+     },
+     {
+      "id": "cg_superscalar.cp_retire_count.retire_1",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 670505
+     },
+     {
+      "id": "cg_superscalar.cp_retire_count.retire_2",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 39686
+     },
+     {
+      "id": "cg_sv39.cp_ad_access_scenario.A0_fetch_fault",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 2
+     },
+     {
+      "id": "cg_sv39.cp_ad_access_scenario.A0_load_fault",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 2
+     },
+     {
+      "id": "cg_sv39.cp_ad_access_scenario.A0_store_fault",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 2
+     },
+     {
+      "id": "cg_sv39.cp_ad_access_scenario.D0_store_fault",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 2
+     },
+     {
+      "id": "cg_sv39.cp_ad_access_scenario.SW_set_A_retry_success",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 6
+     },
+     {
+      "id": "cg_sv39.cp_ad_access_scenario.SW_set_D_retry_success",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 2
+     },
+     {
+      "id": "cg_sv39.cp_mapping_visibility.new_mapping_seen_after_fence",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 38
+     },
+     {
+      "id": "cg_sv39.cp_mapping_visibility.old_mapping_seen_before_fence",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 8
+     },
+     {
+      "id": "cg_sv39.cp_sv39_translation_scenario.L0_4KiB_leaf_success",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 38
+     },
+     {
+      "id": "cg_sv39.cp_sv39_translation_scenario.L1_superpage_aligned_success",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 2
+     },
+     {
+      "id": "cg_sv39.cp_sv39_translation_scenario.L1_superpage_misaligned_fault",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 2
+     },
+     {
+      "id": "cg_sv39.cp_sv39_translation_scenario.L2_superpage_aligned_success",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 2
+     },
+     {
+      "id": "cg_sv39.cp_sv39_translation_scenario.L2_superpage_misaligned_fault",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 2
+     },
+     {
+      "id": "cg_sv39.cp_translation_access_type.fetch",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 4
+     },
+     {
+      "id": "cg_sv39.cp_translation_access_type.load",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 30
+     },
+     {
+      "id": "cg_sv39.cp_translation_access_type.store",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 8
+     },
+     {
+      "id": "cg_sv39.cp_walker_update.PTE_A_unchanged_by_HW",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 6
+     },
+     {
+      "id": "cg_sv39.cp_walker_update.PTE_D_unchanged_by_HW",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "OL-BOOT",
+   "kind": "ORACLE_LIMIT",
+   "title": "Compare window starts at PC 0x80000000; boot ROM commits (0x10000-0x10014) are never compared",
+   "affected_bins_or_groups": {
+    "regex": "cg_reset_boot\\.|BOOTROM"
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:6,48",
+    "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:445-446 (OUTSIDE_COMPARE_WINDOW when count <= baseline)",
+    "r7/provenance/gen_oracle_classes.py:403-405",
+    "r7/audit_result/pending_bins.tsv:57-60",
+    "BAO_CAO_R7_VI.md:104,243-244"
+   ],
+   "consequence_for_planning": "Reset/boot bins and boot-ROM-only hits cannot gain credit by new tests; skip them.",
+   "bin_summary": {
+    "matched": 22,
+    "policy": {
+     "include": 22
+    },
+    "r7_status": {
+     "R7_PENDING": 9,
+     "R7_KEPT": 2,
+     "NOT_VALIDATED": 11
+    },
+    "stage_f_observed_nonzero": 11,
+    "bins": [
+     {
+      "id": "cg_memory_map.cp_boundary_address.BOOTROM_end_minus_1",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_memory_map.cp_boundary_address.BOOTROM_middle",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_memory_map.cp_boundary_address.BOOTROM_start",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 585
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_AMO",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_LRSC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_R",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_W",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_X",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_AMO",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_LRSC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_R",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_W",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_X",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_start_x_AMO",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_start_x_LRSC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_start_x_R",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_start_x_W",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_start_x_X",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 584
+     },
+     {
+      "id": "cg_reset_boot.cp_first_pc.boot_addr",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 584
+     },
+     {
+      "id": "cg_reset_boot.cp_reset_mtvec.boot_addr_plus_0x40",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 584
+     },
+     {
+      "id": "cg_reset_boot.cp_reset_priv.M",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 584
+     },
+     {
+      "id": "cg_reset_boot.cp_reset_satp.Bare",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 584
+     }
+    ]
+   }
+  },
+  {
+   "id": "OL-PLATFORM",
+   "kind": "ORACLE_LIMIT",
+   "title": "DUT harness memory map differs from Spike platform (CLINT alias at 0x02010000, UART, cache-controlled regions)",
+   "affected_bins_or_groups": {
+    "regex": "cg_memory_map\\."
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/provenance/gen_oracle_classes.py:406-408",
+    "evidence/WT_BUG_LEDGER_VI.md:31 (0x02010000 RTL reads 1,0,1,0; Spike 0,0,0,0)",
+    "evidence/WT_BUG_LEDGER_VI.md:41-42,63",
+    "r7/audit_result/pending_bins.tsv:23-37",
+    "BAO_CAO_R7_VI.md:241"
+   ],
+   "consequence_for_planning": "Memory-map bins need the independent RVFI/PC oracle used in WT stage B/F, not Spike lockstep; plan only with that oracle.",
+   "bin_summary": {
+    "matched": 189,
+    "policy": {
+     "include": 189
+    },
+    "r7_status": {
+     "R7_ELIGIBLE_AWAITING": 2,
+     "R7_KEPT": 38,
+     "R7_PENDING": 15,
+     "NOT_VALIDATED": 134
+    },
+    "stage_f_observed_nonzero": 55
+   }
+  },
+  {
+   "id": "OL-COUNTERS",
+   "kind": "ORACLE_LIMIT",
+   "title": "Cycle/HPM counter values, mhpmcounter3..8 storage and mcountinhibit differ from Spike by construction",
+   "affected_bins_or_groups": {
+    "regex": "cg_perf\\."
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/provenance/gen_oracle_classes.py:415-416",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:16-17",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:16-17",
+    "r7/audit_result/pending_bins.tsv:38-53",
+    "r7/build/src-r7/core/perf_counters.sv (HPM implementation)"
+   ],
+   "consequence_for_planning": "Perf bins that read counters into rd cannot pass write lockstep; only access-legality bins (r7_overrides in configs/wt_oracle_classes.json) are plannable.",
+   "bin_summary": {
+    "matched": 259,
+    "policy": {
+     "include": 132,
+     "exclude": 127
+    },
+    "r7_status": {
+     "R7_KEPT": 110,
+     "NOT_VALIDATED": 132,
+     "R7_ELIGIBLE_AWAITING": 1,
+     "R7_PENDING": 16
+    },
+    "stage_f_observed_nonzero": 132
+   }
+  },
+  {
+   "id": "OL-PMP-G",
+   "kind": "ORACLE_LIMIT",
+   "title": "PMP granularity G=1: DUT drops NA4 writes and clears bit0 on OFF/TOR readback; Spike run without --pmpgranularity",
+   "affected_bins_or_groups": {
+    "regex": "cg_pmp\\.(cp_na4_attempt_outcome|cp_bit0_readback)\\."
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:2576-2578 (NA4 and R=0/W=1 writes dropped)",
+    "r7/provenance/gen_oracle_classes.py:421-422",
+    "fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:390-391",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv:14-15",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv:14-15",
+    "r7/audit_result/pending_bins.tsv:54-56"
+   ],
+   "consequence_for_planning": "Do not rely on Spike for NA4/bit0 behaviour; needs Spike --pmpgranularity matching G or a dedicated oracle.",
+   "bin_summary": {
+    "matched": 6,
+    "policy": {
+     "include": 6
+    },
+    "r7_status": {
+     "R7_KEPT": 3,
+     "R7_PENDING": 3
+    },
+    "stage_f_observed_nonzero": 6,
+    "bins": [
+     {
+      "id": "cg_pmp.cp_bit0_readback.NAPOT_bit0_1",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 86
+     },
+     {
+      "id": "cg_pmp.cp_bit0_readback.OFF_bit0_0",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 18
+     },
+     {
+      "id": "cg_pmp.cp_bit0_readback.TOR_bit0_0",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 18
+     },
+     {
+      "id": "cg_pmp.cp_na4_attempt_outcome.A_field_unchanged",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 3
+     },
+     {
+      "id": "cg_pmp.cp_na4_attempt_outcome.no_trap",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 3
+     },
+     {
+      "id": "cg_pmp.cp_na4_attempt_outcome.write_attempted",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "OL-MISA",
+   "kind": "ORACLE_LIMIT",
+   "title": "misa is read-only on DUT (writes ignored); Spike rv64gc profile reports and changes different value",
+   "affected_bins_or_groups": {
+    "regex": "cg_csr\\..*misa|cg_core_config\\.cp_xlen\\."
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1357 (CSR_MISA write: no-op)",
+    "r7/build/src-r7/core/csr_regfile.sv:560",
+    "evidence/WT_BUG_LEDGER_VI.md:40 (RTL 0x800000000014112f constant; Spike 0x...112d -> 0x...1129)",
+    "r7/provenance/gen_oracle_classes.py:419-420 (constant_config)"
+   ],
+   "consequence_for_planning": "misa bins need the independent WARL oracle; never expect Spike to match a misa write.",
+   "bin_summary": {
+    "matched": 2,
+    "policy": {
+     "include": 2
+    },
+    "r7_status": {
+     "R7_KEPT": 2
+    },
+    "stage_f_observed_nonzero": 2,
+    "bins": [
+     {
+      "id": "cg_core_config.cp_xlen.XLEN_64",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 749877
+     },
+     {
+      "id": "cg_csr.cp_id_csr.misa",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "OL-IDCSR",
+   "kind": "ORACLE_LIMIT",
+   "title": "ID CSRs (marchid/mvendorid/...) are implementation-defined; need reference constants",
+   "affected_bins_or_groups": {
+    "regex": "cg_csr\\.cp_id_csr\\."
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/provenance/gen_oracle_classes.py:417-418",
+    "r7/audit_result/pending_bins.tsv:8-9"
+   ],
+   "consequence_for_planning": "Plan only with a reference-constant oracle.",
+   "bin_summary": {
+    "matched": 6,
+    "policy": {
+     "include": 6
+    },
+    "r7_status": {
+     "R7_PENDING": 2,
+     "R7_KEPT": 4
+    },
+    "stage_f_observed_nonzero": 6,
+    "bins": [
+     {
+      "id": "cg_csr.cp_id_csr.marchid",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_csr.cp_id_csr.mconfigptr",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 2
+     },
+     {
+      "id": "cg_csr.cp_id_csr.mhartid",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 624
+     },
+     {
+      "id": "cg_csr.cp_id_csr.mimpid",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 2
+     },
+     {
+      "id": "cg_csr.cp_id_csr.misa",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 5
+     },
+     {
+      "id": "cg_csr.cp_id_csr.mvendorid",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "OL-IRQ",
+   "kind": "ORACLE_LIMIT",
+   "title": "Interrupt bins need a compared mip read (MIP_READ cannot be VACUOUS); IRQ delivery, PLIC claim/complete and no-retrigger never validated",
+   "affected_bins_or_groups": {
+    "regex": "cg_interrupt\\."
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:418-425,440-442",
+    "BAO_CAO_R7_VI.md:83",
+    "evidence/WT_BUG_LEDGER_VI.md:47",
+    "configs/wt_oracle_classes.json r7_overrides (cg_interrupt no_take +GPR_RESULT,MIP_READ)",
+    "r7/audit_result/pending_bins.tsv:20-22"
+   ],
+   "consequence_for_planning": "Every interrupt test must read mip (csrr) while the source is pending and compare it; otherwise credit is withheld.",
+   "bin_summary": {
+    "matched": 73,
+    "policy": {
+     "include": 73
+    },
+    "r7_status": {
+     "R7_KEPT": 52,
+     "NOT_VALIDATED": 16,
+     "R7_PENDING": 3,
+     "R7_ELIGIBLE_AWAITING": 2
+    },
+    "stage_f_observed_nonzero": 61
+   }
+  },
+  {
+   "id": "OL-VOID",
+   "kind": "ORACLE_LIMIT",
+   "title": "36 PENDING bins have hits only in runs voided by the R7 gate (ONLY_IN_VOID_RUNS)",
+   "affected_bins_or_groups": {
+    "ids": [
+     "cg_csr.cp_cache_access_kind.read",
+     "cg_csr.cp_cache_access_kind.write",
+     "cg_csr.cp_cache_csr.dcache_0x7C1",
+     "cg_csr.cp_cache_csr.icache_0x7C0",
+     "cg_csr.cp_cache_value.value_0",
+     "cg_csr.cp_cache_value.value_1",
+     "cg_csr.cp_id_csr.marchid",
+     "cg_csr.cp_id_csr.mvendorid",
+     "cg_csr.cross_cache_csr_access_kind.dcache_0x7C1_x_read",
+     "cg_csr.cross_cache_csr_access_kind.dcache_0x7C1_x_write",
+     "cg_csr.cross_cache_csr_access_kind.icache_0x7C0_x_read",
+     "cg_csr.cross_cache_csr_access_kind.icache_0x7C0_x_write",
+     "cg_csr.cross_cache_csr_value.dcache_0x7C1_x_value_0",
+     "cg_csr.cross_cache_csr_value.dcache_0x7C1_x_value_1",
+     "cg_csr.cross_cache_csr_value.icache_0x7C0_x_value_0",
+     "cg_csr.cross_cache_csr_value.icache_0x7C0_x_value_1",
+     "cg_fence.cp_fencei_visibility.old_instruction_observed_before_fence",
+     "cg_memory_map.cp_boundary_address.BOOTROM_end_minus_1",
+     "cg_memory_map.cp_boundary_address.BOOTROM_middle",
+     "cg_memory_map.cp_boundary_class.start_base",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_W",
+     "cg_perf.cp_hpm_scenario.hpm[0]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[0]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[1]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[1]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[2]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[2]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[3]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[4]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[5]_x_machine_read",
+     "cg_pmp.cp_na4_attempt_outcome.A_field_unchanged",
+     "cg_pmp.cp_na4_attempt_outcome.no_trap",
+     "cg_pmp.cp_na4_attempt_outcome.write_attempted"
+    ]
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/audit_result/pending_bins.tsv",
+    "r7/audit_result/credit_ledger.json (pending_reasons ONLY_IN_VOID_RUNS 36)"
+   ],
+   "consequence_for_planning": "These are the most plannable PENDING bins: a fresh clean run (no deviations, commit-flow match, required classes PASS) can re-validate them unless they also carry MICROARCH.",
+   "bin_summary": {
+    "matched": 36,
+    "policy": {
+     "include": 36
+    },
+    "r7_status": {
+     "R7_PENDING": 36
+    },
+    "stage_f_observed_nonzero": 36,
+    "bins": [
+     {
+      "id": "cg_csr.cp_cache_access_kind.read",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 12
+     },
+     {
+      "id": "cg_csr.cp_cache_access_kind.write",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 14
+     },
+     {
+      "id": "cg_csr.cp_cache_csr.dcache_0x7C1",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 16
+     },
+     {
+      "id": "cg_csr.cp_cache_csr.icache_0x7C0",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 16
+     },
+     {
+      "id": "cg_csr.cp_cache_value.value_0",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 12
+     },
+     {
+      "id": "cg_csr.cp_cache_value.value_1",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 20
+     },
+     {
+      "id": "cg_csr.cp_id_csr.marchid",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_csr.cp_id_csr.mvendorid",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_csr.cross_cache_csr_access_kind.dcache_0x7C1_x_read",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 6
+     },
+     {
+      "id": "cg_csr.cross_cache_csr_access_kind.dcache_0x7C1_x_write",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 7
+     },
+     {
+      "id": "cg_csr.cross_cache_csr_access_kind.icache_0x7C0_x_read",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 6
+     },
+     {
+      "id": "cg_csr.cross_cache_csr_access_kind.icache_0x7C0_x_write",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 7
+     },
+     {
+      "id": "cg_csr.cross_cache_csr_value.dcache_0x7C1_x_value_0",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 6
+     },
+     {
+      "id": "cg_csr.cross_cache_csr_value.dcache_0x7C1_x_value_1",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 10
+     },
+     {
+      "id": "cg_csr.cross_cache_csr_value.icache_0x7C0_x_value_0",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 6
+     },
+     {
+      "id": "cg_csr.cross_cache_csr_value.icache_0x7C0_x_value_1",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 10
+     },
+     {
+      "id": "cg_fence.cp_fencei_visibility.old_instruction_observed_before_fence",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_memory_map.cp_boundary_address.BOOTROM_end_minus_1",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_memory_map.cp_boundary_address.BOOTROM_middle",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_memory_map.cp_boundary_class.start_base",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 8
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_R",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_R",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 1
+     },
+     {
+      "id": "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_R",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 4
+     },
+     {
+      "id": "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_W",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 4
+     },
+     {
+      "id": "cg_perf.cp_hpm_scenario.hpm[0]_x_machine_read",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 8
+     },
+     {
+      "id": "cg_perf.cp_hpm_scenario.hpm[0]_x_machine_write",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 6
+     },
+     {
+      "id": "cg_perf.cp_hpm_scenario.hpm[1]_x_machine_read",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 8
+     },
+     {
+      "id": "cg_perf.cp_hpm_scenario.hpm[1]_x_machine_write",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 6
+     },
+     {
+      "id": "cg_perf.cp_hpm_scenario.hpm[2]_x_machine_read",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 8
+     },
+     {
+      "id": "cg_perf.cp_hpm_scenario.hpm[2]_x_machine_write",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 6
+     },
+     {
+      "id": "cg_perf.cp_hpm_scenario.hpm[3]_x_machine_read",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 7
+     },
+     {
+      "id": "cg_perf.cp_hpm_scenario.hpm[4]_x_machine_read",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 7
+     },
+     {
+      "id": "cg_perf.cp_hpm_scenario.hpm[5]_x_machine_read",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 7
+     },
+     {
+      "id": "cg_pmp.cp_na4_attempt_outcome.A_field_unchanged",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 3
+     },
+     {
+      "id": "cg_pmp.cp_na4_attempt_outcome.no_trap",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 3
+     },
+     {
+      "id": "cg_pmp.cp_na4_attempt_outcome.write_attempted",
+      "policy": "include",
+      "r7": "R7_PENDING",
+      "stage_f_count": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "OL-C70",
+   "kind": "ORACLE_LIMIT",
+   "title": "C70 benchmark: 193 bins have no oracle class and cannot be validated",
+   "affected_bins_or_groups": {
+    "groups": [
+     "C70 universe (held-out)"
+    ]
+   },
+   "status": "DOCUMENTED_ONLY",
+   "evidence": [
+    "BAO_CAO_R7_VI.md:248",
+    "TESTPLAN.md:10 (C70 measurement blocked: 2.275 vs 2.219 baseline mismatch)"
+   ],
+   "consequence_for_planning": "Never use C70/E0 held-out data in WT planning context."
+  },
+  {
+   "id": "TL-HOOKS",
+   "kind": "TESTBENCH_LIMIT",
+   "title": "tb_fault_setup_* hooks declared in cva6_cov_pkg but nothing writes them",
+   "affected_bins_or_groups": {
+    "regex": "cg_pmp\\.(cp_fault_combination|cp_selected_fault)\\..*|cg_exception\\.cp_priority_scenario\\.(data_misaligned_plus_page|data_page_plus_access|crafted_fetch|illegal_vs_lower).*"
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/provenance/gen_oracle_classes.py:423-424",
+    "/mnt/c/Users/kiman/Downloads/cva6-pulp-v1.0.0-coverage-impl.md:120-128 (hook usage)",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:277-289 (tb_fault_setup_* declared, default 0)"
+   ],
+   "consequence_for_planning": "Unreachable until a harness hook writer exists; request harness work instead of tests.",
+   "bin_summary": {
+    "matched": 11,
+    "policy": {
+     "include": 11
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 11
+    },
+    "stage_f_observed_nonzero": 0,
+    "bins": [
+     {
+      "id": "cg_exception.cp_priority_scenario.crafted_fetch_competing_fault_selects_highest_fetch_cause",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_exception.cp_priority_scenario.data_misaligned_plus_page_selects_misaligned",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_exception.cp_priority_scenario.data_page_plus_access_selects_page",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_exception.cp_priority_scenario.illegal_vs_lower_priority_condition_selects_illegal",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_pmp.cp_fault_combination.PMP_deny_plus_memory_map_deny_selects_access_fault",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_pmp.cp_fault_combination.misaligned_plus_access_fault_selects_misaligned",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_pmp.cp_fault_combination.misaligned_plus_page_fault_selects_misaligned",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_pmp.cp_fault_combination.page_fault_plus_access_fault_selects_page_fault",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_pmp.cp_selected_fault.access_fault",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_pmp.cp_selected_fault.misaligned",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_pmp.cp_selected_fault.page_fault",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "TL-HARNESS",
+   "kind": "TESTBENCH_LIMIT",
+   "title": "Harness gaps: atomic on ROM/MMIO, UART mismatched map, cache-controlled region, clock/reset/peripheral; R5 counted 97 NEEDS_HARNESS",
+   "affected_bins_or_groups": {
+    "regex": "cg_atomic\\.cross_atomic_kind_region\\.|cg_atomic\\.cp_region_capability\\.|cg_memory_map\\."
+   },
+   "status": "DOCUMENTED_ONLY",
+   "evidence": [
+    "evidence/WT_BUG_LEDGER_VI.md:59,63",
+    "README_R5_VI.md:7,25",
+    "evidence/r5/hole_inventory.tsv (status NEEDS_HARNESS: 97)"
+   ],
+   "consequence_for_planning": "Prefer harness requests over stimulus for these; atomic BootROM crosses are additionally SV ignore_bins (SE-IGN99).",
+   "bin_summary": {
+    "matched": 16,
+    "policy": {
+     "include": 16
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 12,
+     "R7_KEPT": 4
+    },
+    "stage_f_observed_nonzero": 4,
+    "bins": [
+     {
+      "id": "cg_atomic.cp_region_capability.BootROM_no_AMO_no_LRSC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_atomic.cp_region_capability.MMIO_AMO_no_LRSC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_atomic.cp_region_capability.cache_controlled_LRSC_AMO",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_atomic.cp_region_capability.main_RAM_LRSC_AMO",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 2514
+     },
+     {
+      "id": "cg_atomic.cross_atomic_kind_region.AMO_x_BootROM_no_AMO_no_LRSC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_atomic.cross_atomic_kind_region.AMO_x_MMIO_AMO_no_LRSC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_atomic.cross_atomic_kind_region.AMO_x_cache_controlled_LRSC_AMO",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_atomic.cross_atomic_kind_region.AMO_x_main_RAM_LRSC_AMO",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 2484
+     },
+     {
+      "id": "cg_atomic.cross_atomic_kind_region.LR_x_BootROM_no_AMO_no_LRSC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_atomic.cross_atomic_kind_region.LR_x_MMIO_AMO_no_LRSC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_atomic.cross_atomic_kind_region.LR_x_cache_controlled_LRSC_AMO",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_atomic.cross_atomic_kind_region.LR_x_main_RAM_LRSC_AMO",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 9
+     },
+     {
+      "id": "cg_atomic.cross_atomic_kind_region.SC_x_BootROM_no_AMO_no_LRSC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_atomic.cross_atomic_kind_region.SC_x_MMIO_AMO_no_LRSC",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_atomic.cross_atomic_kind_region.SC_x_cache_controlled_LRSC_AMO",
+      "policy": "include",
+      "r7": "NOT_VALIDATED",
+      "stage_f_count": 0
+     },
+     {
+      "id": "cg_atomic.cross_atomic_kind_region.SC_x_main_RAM_LRSC_AMO",
+      "policy": "include",
+      "r7": "R7_KEPT",
+      "stage_f_count": 21
+     }
+    ]
+   }
+  },
+  {
+   "id": "TL-DEBUG",
+   "kind": "TESTBENCH_LIMIT",
+   "title": "Campaign DUT runs with +debug_disable=1",
+   "affected_bins_or_groups": {
+    "groups": [
+     "Debug mode, dcsr, dpc"
+    ]
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:387-389"
+   ],
+   "consequence_for_planning": "Do not plan debug-mode stimulus."
+  },
+  {
+   "id": "TL-HISTORY",
+   "kind": "TESTBENCH_LIMIT",
+   "title": "6 evidence/r5-development runs cannot be rebuilt (R5 ZIP/work dir gone); R5 gate withheld any run with a trap",
+   "affected_bins_or_groups": {
+    "groups": [
+     "history index"
+    ]
+   },
+   "status": "DOCUMENTED_ONLY",
+   "evidence": [
+    "BAO_CAO_R7_VI.md:158-161",
+    "BAO_CAO_BAN_GIAO_VI.md:52 (trap runs WITHHELD)",
+    "README_R5_VI.md:24"
+   ],
+   "consequence_for_planning": "Do not treat pre-R7 \"no credit on trap\" history as evidence a trap bin is hard; the R7 gate compares TRAP classes."
+  },
+  {
+   "id": "SE-POLICY199",
+   "kind": "SCOPE_EXCLUSION",
+   "title": "Frozen policy excludes 199 of 2219 native bins (2020 applicable)",
+   "affected_bins_or_groups": {
+    "by_coverpoint": {
+     "cg_atomic_permission.cp_lrsc_permission_scenario": 1,
+     "cg_atomic_permission.cp_amo_permission_scenario": 1,
+     "cg_compressed.cross_c_alu_imm": 32,
+     "cg_csr.cross_status_field_value": 16,
+     "cg_exception.cp_instruction_exception_cause": 1,
+     "cg_m_ext.cross_div_opcode_signed_overflow": 8,
+     "cg_perf.cp_hpm_scenario": 127,
+     "cg_privilege.cp_mprv_clear": 1,
+     "cg_rv64i_alu.cross_opcode_operand": 10,
+     "cg_superscalar.cp_issue_count": 1,
+     "cg_trap_vector.cp_target_check": 1
+    }
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "evidence/wt_stage_f/frozen_policy.tsv (199 exclude rows)",
+    "BAO_CAO_BAN_GIAO_VI.md:10 (193 N/A + 6 ignore)",
+    "r7/build/src-r7/src/cov/cva6_cov_defines.svh:9-15 (NA bins -> ignore_bins unless CVA6_COV_KEEP_NA)"
+   ],
+   "consequence_for_planning": "Never plan excluded bins; they include the deviation-indicator bins cp_mprv_clear.required_but_not_cleared and cp_target_check.target_mismatch.",
+   "bin_summary": {
+    "matched": 199,
+    "policy": {
+     "exclude": 199
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 199
+    },
+    "stage_f_observed_nonzero": 0,
+    "bins_excluded": [
+     "cg_atomic_permission.cp_amo_permission_scenario.AMO_region_denied",
+     "cg_atomic_permission.cp_lrsc_permission_scenario.LRSC_region_denied",
+     "cg_compressed.cross_c_alu_imm.c_add_x_max_legal",
+     "cg_compressed.cross_c_alu_imm.c_add_x_min_legal",
+     "cg_compressed.cross_c_alu_imm.c_add_x_non_corner_legal",
+     "cg_compressed.cross_c_alu_imm.c_add_x_zero",
+     "cg_compressed.cross_c_alu_imm.c_addw_x_max_legal",
+     "cg_compressed.cross_c_alu_imm.c_addw_x_min_legal",
+     "cg_compressed.cross_c_alu_imm.c_addw_x_non_corner_legal",
+     "cg_compressed.cross_c_alu_imm.c_addw_x_zero",
+     "cg_compressed.cross_c_alu_imm.c_and_x_max_legal",
+     "cg_compressed.cross_c_alu_imm.c_and_x_min_legal",
+     "cg_compressed.cross_c_alu_imm.c_and_x_non_corner_legal",
+     "cg_compressed.cross_c_alu_imm.c_and_x_zero",
+     "cg_compressed.cross_c_alu_imm.c_mv_x_max_legal",
+     "cg_compressed.cross_c_alu_imm.c_mv_x_min_legal",
+     "cg_compressed.cross_c_alu_imm.c_mv_x_non_corner_legal",
+     "cg_compressed.cross_c_alu_imm.c_mv_x_zero",
+     "cg_compressed.cross_c_alu_imm.c_or_x_max_legal",
+     "cg_compressed.cross_c_alu_imm.c_or_x_min_legal",
+     "cg_compressed.cross_c_alu_imm.c_or_x_non_corner_legal",
+     "cg_compressed.cross_c_alu_imm.c_or_x_zero",
+     "cg_compressed.cross_c_alu_imm.c_sub_x_max_legal",
+     "cg_compressed.cross_c_alu_imm.c_sub_x_min_legal",
+     "cg_compressed.cross_c_alu_imm.c_sub_x_non_corner_legal",
+     "cg_compressed.cross_c_alu_imm.c_sub_x_zero",
+     "cg_compressed.cross_c_alu_imm.c_subw_x_max_legal",
+     "cg_compressed.cross_c_alu_imm.c_subw_x_min_legal",
+     "cg_compressed.cross_c_alu_imm.c_subw_x_non_corner_legal",
+     "cg_compressed.cross_c_alu_imm.c_subw_x_zero",
+     "cg_compressed.cross_c_alu_imm.c_xor_x_max_legal",
+     "cg_compressed.cross_c_alu_imm.c_xor_x_min_legal",
+     "cg_compressed.cross_c_alu_imm.c_xor_x_non_corner_legal",
+     "cg_compressed.cross_c_alu_imm.c_xor_x_zero",
+     "cg_csr.cross_status_field_value.MIE_x_value_2",
+     "cg_csr.cross_status_field_value.MIE_x_value_3",
+     "cg_csr.cross_status_field_value.MPIE_x_value_2",
+     "cg_csr.cross_status_field_value.MPIE_x_value_3",
+     "cg_csr.cross_status_field_value.MPRV_x_value_2",
+     "cg_csr.cross_status_field_value.MPRV_x_value_3",
+     "cg_csr.cross_status_field_value.MXR_x_value_2",
+     "cg_csr.cross_status_field_value.MXR_x_value_3",
+     "cg_csr.cross_status_field_value.SIE_x_value_2",
+     "cg_csr.cross_status_field_value.SIE_x_value_3",
+     "cg_csr.cross_status_field_value.SPIE_x_value_2",
+     "cg_csr.cross_status_field_value.SPIE_x_value_3",
+     "cg_csr.cross_status_field_value.SPP_x_value_2",
+     "cg_csr.cross_status_field_value.SPP_x_value_3",
+     "cg_csr.cross_status_field_value.SUM_x_value_2",
+     "cg_csr.cross_status_field_value.SUM_x_value_3",
+     "cg_exception.cp_instruction_exception_cause.cause0_instruction_address_misaligned",
+     "cg_m_ext.cross_div_opcode_signed_overflow.DIVUW_x_no_overflow",
+     "cg_m_ext.cross_div_opcode_signed_overflow.DIVUW_x_signed_overflow",
+     "cg_m_ext.cross_div_opcode_signed_overflow.DIVU_x_no_overflow",
+     "cg_m_ext.cross_div_opcode_signed_overflow.DIVU_x_signed_overflow",
+     "cg_m_ext.cross_div_opcode_signed_overflow.REMUW_x_no_overflow",
+     "cg_m_ext.cross_div_opcode_signed_overflow.REMUW_x_signed_overflow",
+     "cg_m_ext.cross_div_opcode_signed_overflow.REMU_x_no_overflow",
+     "cg_m_ext.cross_div_opcode_signed_overflow.REMU_x_signed_overflow",
+     "cg_perf.cp_hpm_scenario.hpm[0]_x_read_returns0",
+     "cg_perf.cp_hpm_scenario.hpm[0]_x_write_ignored_readback0",
+     "cg_perf.cp_hpm_scenario.hpm[10]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[10]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[10]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[10]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[10]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[11]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[11]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[11]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[11]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[11]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[12]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[12]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[12]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[12]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[12]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[13]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[13]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[13]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[13]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[13]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[14]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[14]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[14]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[14]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[14]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[15]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[15]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[15]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[15]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[15]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[16]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[16]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[16]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[16]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[16]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[17]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[17]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[17]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[17]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[17]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[18]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[18]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[18]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[18]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[18]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[19]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[19]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[19]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[19]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[19]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[1]_x_read_returns0",
+     "cg_perf.cp_hpm_scenario.hpm[1]_x_write_ignored_readback0",
+     "cg_perf.cp_hpm_scenario.hpm[20]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[20]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[20]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[20]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[20]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[21]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[21]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[21]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[21]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[21]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[22]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[22]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[22]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[22]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[22]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[23]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[23]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[23]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[23]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[23]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[24]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[24]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[24]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[24]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[24]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[25]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[25]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[25]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[25]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[25]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[26]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[26]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[26]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[26]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[26]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[27]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[27]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[27]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[27]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[27]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[28]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[28]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[28]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[28]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[28]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[2]_x_read_returns0",
+     "cg_perf.cp_hpm_scenario.hpm[2]_x_write_ignored_readback0",
+     "cg_perf.cp_hpm_scenario.hpm[3]_x_read_returns0",
+     "cg_perf.cp_hpm_scenario.hpm[3]_x_write_ignored_readback0",
+     "cg_perf.cp_hpm_scenario.hpm[4]_x_read_returns0",
+     "cg_perf.cp_hpm_scenario.hpm[4]_x_write_ignored_readback0",
+     "cg_perf.cp_hpm_scenario.hpm[5]_x_read_returns0",
+     "cg_perf.cp_hpm_scenario.hpm[5]_x_write_ignored_readback0",
+     "cg_perf.cp_hpm_scenario.hpm[6]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[6]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[6]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[6]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[6]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[7]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[7]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[7]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[7]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[7]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[8]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[8]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[8]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[8]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[8]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[9]_x_event_select_if_defined",
+     "cg_perf.cp_hpm_scenario.hpm[9]_x_lower_priv_allow_when_gates1",
+     "cg_perf.cp_hpm_scenario.hpm[9]_x_lower_priv_trap_when_required_gate0",
+     "cg_perf.cp_hpm_scenario.hpm[9]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[9]_x_machine_write",
+     "cg_privilege.cp_mprv_clear.required_but_not_cleared",
+     "cg_rv64i_alu.cross_opcode_operand.AUIPC_x_all_ones",
+     "cg_rv64i_alu.cross_opcode_operand.AUIPC_x_max_signed",
+     "cg_rv64i_alu.cross_opcode_operand.AUIPC_x_min_signed",
+     "cg_rv64i_alu.cross_opcode_operand.AUIPC_x_other_legal",
+     "cg_rv64i_alu.cross_opcode_operand.AUIPC_x_zero",
+     "cg_rv64i_alu.cross_opcode_operand.LUI_x_all_ones",
+     "cg_rv64i_alu.cross_opcode_operand.LUI_x_max_signed",
+     "cg_rv64i_alu.cross_opcode_operand.LUI_x_min_signed",
+     "cg_rv64i_alu.cross_opcode_operand.LUI_x_other_legal",
+     "cg_rv64i_alu.cross_opcode_operand.LUI_x_zero",
+     "cg_superscalar.cp_issue_count.issue_2",
+     "cg_trap_vector.cp_target_check.target_mismatch"
+    ]
+   }
+  },
+  {
+   "id": "SE-IGN99",
+   "kind": "SCOPE_EXCLUSION",
+   "title": "99 bins declared ignore_bins in SV are still in the 2020 denominator (4 already credited); decision pending with the user",
+   "affected_bins_or_groups": {
+    "ids_source": "r7/provenance/oracle_classes_notes.json:source_ignored_policy_included"
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/provenance/oracle_classes_notes.json (source_ignored_policy_included: count 99, observed 4, with SV file:line per bin)",
+    "BAO_CAO_R7_VI.md:232,272"
+   ],
+   "consequence_for_planning": "Treat these 99 as lowest priority (most are unreachable by the SV author intent); do not count on them for gain until the scope decision is made.",
+   "bin_summary": {
+    "matched": 99,
+    "policy": {
+     "include": 99
+    },
+    "r7_status": {
+     "NOT_VALIDATED": 95,
+     "R7_KEPT": 4
+    },
+    "stage_f_observed_nonzero": 4
+   }
+  },
+  {
+   "id": "SE-DEBUG",
+   "kind": "SCOPE_EXCLUSION",
+   "title": "cg_debug (COV-081..084) excluded by mentor decision; debug_cov not instantiated",
+   "affected_bins_or_groups": {
+    "groups": [
+     "cg_debug"
+    ]
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:434-436"
+   ],
+   "consequence_for_planning": "Nothing to plan for COV-081..084."
+  },
+  {
+   "id": "SE-HPD",
+   "kind": "SCOPE_EXCLUSION",
+   "title": "HPDcache build is a separate smoke; not merged into the WT universe or score",
+   "affected_bins_or_groups": {
+    "groups": [
+     "HPDcache config"
+    ]
+   },
+   "status": "DOCUMENTED_ONLY",
+   "evidence": [
+    "evidence/WT_BUG_LEDGER_VI.md:79-83"
+   ],
+   "consequence_for_planning": "Plan only against the WT DUT; never merge HPDcache coverage."
+  },
+  {
+   "id": "SE-PENDING85",
+   "kind": "SCOPE_EXCLUSION",
+   "title": "85 R6-credited bins are PENDING in R7 (still counted in 1624, excluded from proven 1539)",
+   "affected_bins_or_groups": {
+    "regex": "see r7/audit_result/pending_bins.tsv"
+   },
+   "status": "VERIFIED",
+   "evidence": [
+    "r7/audit_result/credit_ledger.json (pending 85, pending_reasons, pending_by_group)",
+    "r7/audit_result/pending_bins.tsv",
+    "fusiondv-cva6-integration-v110/configs/wt_r7_checkpoint.json (pending list)",
+    "BAO_CAO_R7_VI.md:234-246"
+   ],
+   "consequence_for_planning": "With --post-r7 these are open targets; prioritise the ONLY_IN_VOID_RUNS subset (OL-VOID) and skip MICROARCH/OUTSIDE_COMPARE_WINDOW ones.",
+   "bin_summary": {
+    "matched": 85,
+    "policy": {
+     "include": 85
+    },
+    "r7_status": {
+     "R7_PENDING": 85
+    },
+    "stage_f_observed_nonzero": 85
+   }
+  }
+ ],
+ "sources_found": [
+  {
+   "path": "fusiondv-cva6-integration-v110/experiments/cva6_closure/known_issues_v1.json",
+   "note": "9 mentor-reported issues (2026-10-23), mapped_bin_ids empty, bin_mapping_status NOT_VERIFIED"
+  },
+  {
+   "path": "evidence/WT_BUG_LEDGER_VI.md",
+   "note": "WT bug ledger 05/11/2026 (open/reproduced bugs, harness limits)"
+  },
+  {
+   "path": "EXCLUSIONS.md",
+   "note": "release packaging scope only; contains no bin exclusions"
+  },
+  {
+   "path": "TESTPLAN.md",
+   "note": "C70 benchmark protocol; C70 blocked note at :10"
+  },
+  {
+   "path": "BAO_CAO_R6_VI.md"
+  },
+  {
+   "path": "BAO_CAO_R7_VI.md"
+  },
+  {
+   "path": "README_R5_VI.md"
+  },
+  {
+   "path": "BAO_CAO_BAN_GIAO_VI.md",
+   "note": "actually the R3 report"
+  },
+  {
+   "path": "evidence/r4/audit_capabilities.json, evidence/r4/hole_inventory.json"
+  },
+  {
+   "path": "evidence/r5/hole_inventory.tsv, audit_summary.json, KET_QUA_WT_R5_VI.md",
+   "note": "computed on stale atomic/pmp sampler SHAs"
+  },
+  {
+   "path": "evidence/r6/* (comparison.json, inputs/ Coverage Matrix + Testplan pastes)"
+  },
+  {
+   "path": "r7/audit_result/fpu_findings.json"
+  },
+  {
+   "path": "r7/audit_result/pending_bins.tsv"
+  },
+  {
+   "path": "r7/audit_result/ledger.json, credit_ledger.json"
+  },
+  {
+   "path": "fusiondv-cva6-integration-v110/configs/wt_r7_checkpoint.json"
+  },
+  {
+   "path": "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:295-351",
+   "note": "deviation enum and dev_note"
+  },
+  {
+   "path": "r7/provenance/oracle_classes_notes.json, gen_oracle_classes.py",
+   "note": "ambiguous-class regexes, 99 ignore_bins list"
+  },
+  {
+   "path": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/known_issues.tsv",
+   "note": "OUTSIDE work tree: mentor known issues + 11 project candidates (2026-11-02); copy also in OneDrive/Tai lieu/ChatGPT/TT Viettel/mentor_coverage_20261102/"
+  },
+  {
+   "path": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/mentor_issue_source_review.tsv",
+   "note": "OUTSIDE: per-issue RTL source review classifications"
+  },
+  {
+   "path": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_issues/ISSUES_VI.md",
+   "note": "OUTSIDE: same 19 issues as known_issues.tsv, prose"
+  },
+  {
+   "path": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_coverage_20261102/issue_evidence_verification.json",
+   "note": "OUTSIDE: found, not parsed in this pass"
+  },
+  {
+   "path": "/mnt/c/Users/kiman/Downloads/cva6-pulp-v1.0.0-coverage-impl.md",
+   "note": "OUTSIDE (Downloads, 2026-10-22): sampler implementation doc with deviation table (section 5, :87-108) - closest to an original known-issue source"
+  },
+  {
+   "path": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_KA_Design_Hierarchy_v2.2.4_FINAL*.tsv",
+   "note": "OUTSIDE: coverage matrix copies; Waiver/Comments columns hold LIMITATION notes, no known-issue list"
+  }
+ ],
+ "sources_missing": [
+  {
+   "item": "Original mentor Known Issues document dated 2026-10-23 cited by known_issues_v1.json:3",
+   "searched": "name search known|issue|ledger|errata|bug|vtcpu in reports/, docs/, Downloads, Documents, OneDrive (depth<=9) plus content grep for COV-042/MRET.*MPRV in md/txt/tsv/csv/tex",
+   "result": "not found; only derived copies (known_issues_v1.json, known_issues.tsv, ISSUES_VI.md) and the sampler impl doc"
+  },
+  {
+   "item": "Bin mapping for the 9 mentor issues",
+   "note": "known_issues_v1.json has mapped_bin_ids [] for all; this file supplies regex mappings derived from src-r7 dev_note sites"
+  },
+  {
+   "item": "/home/kiman/fusiondv-cva6-integration-v110/docs: no known-issue file (contains BENCHMARK_PROTOCOL_VI.md, FUSIONDV_CODEBASE_GUIDE_VI.md, branch_a_inputs_20261101)"
+  },
+  {
+   "item": "/mnt/c/Users/kiman/Documents: no matching file names"
+  },
+  {
+   "item": "evidence/r5-development (6 runs) and R5 ZIP/work dir",
+   "note": "BAO_CAO_R7_VI.md:161"
+  },
+  {
+   "item": "evidence/replay_summary.json and evidence/evidence_wsl.tar.gz referenced by WT_BUG_LEDGER_VI.md:77",
+   "note": "not present in work tree"
+  },
+  {
+   "item": "Independent adjudication of FDIV/FSQRT OF/UF flag rows",
+   "note": "arbiter null in fpu_findings.json"
+  },
+  {
+   "item": "Fresh R7-DUT reproduction for COV-042/044/065/083, IRQ tval, FCVT INT_MIN NV, FDIV.S unboxed",
+   "note": "static RTL evidence only"
+  }
+ ]
+}

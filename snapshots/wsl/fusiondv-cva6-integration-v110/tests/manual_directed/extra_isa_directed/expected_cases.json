@@ -1,0 +1,104 @@
+[
+  {
+    "id": 1,
+    "instruction": "zext.h t2,t0",
+    "label": "Zbb ZEXT.H",
+    "expected": "0xabcd"
+  },
+  {
+    "id": 2,
+    "instruction": "czero.eqz t2,t0,t1",
+    "label": "Zicond condition zero/nonzero",
+    "expected": "0x0"
+  },
+  {
+    "id": 3,
+    "instruction": "czero.eqz t2,t0,t1",
+    "label": "Zicond condition zero/nonzero",
+    "expected": "0x1234"
+  },
+  {
+    "id": 4,
+    "instruction": "czero.nez t2,t0,t1",
+    "label": "Zicond condition zero/nonzero",
+    "expected": "0x1234"
+  },
+  {
+    "id": 5,
+    "instruction": "czero.nez t2,t0,t1",
+    "label": "Zicond condition zero/nonzero",
+    "expected": "0x0"
+  },
+  {
+    "id": 6,
+    "instruction": "c.lbu a0,0(s1)",
+    "label": "Zcb load",
+    "expected": "0x80"
+  },
+  {
+    "id": 7,
+    "instruction": "c.lhu a0,2(s1)",
+    "label": "Zcb load",
+    "expected": "0x8001"
+  },
+  {
+    "id": 8,
+    "instruction": "c.lh a0,2(s1)",
+    "label": "Zcb load",
+    "expected": "0xffffffffffff8001"
+  },
+  {
+    "id": 9,
+    "instruction": "c.sb a0,0(s1)",
+    "label": "Zcb store byte",
+    "expected": "0xa5"
+  },
+  {
+    "id": 10,
+    "instruction": "c.sh a0,2(s1)",
+    "label": "Zcb store halfword",
+    "expected": "0xbeef"
+  },
+  {
+    "id": 11,
+    "instruction": "c.zext.b a0",
+    "label": "Zcb register operation",
+    "expected": "0xab"
+  },
+  {
+    "id": 12,
+    "instruction": "c.sext.b a0",
+    "label": "Zcb register operation",
+    "expected": "0xffffffffffffffab"
+  },
+  {
+    "id": 13,
+    "instruction": "c.zext.h a0",
+    "label": "Zcb register operation",
+    "expected": "0xabcd"
+  },
+  {
+    "id": 14,
+    "instruction": "c.sext.h a0",
+    "label": "Zcb register operation",
+    "expected": "0xffffffffffffabcd"
+  },
+  {
+    "id": 15,
+    "instruction": "c.zext.w a0",
+    "label": "Zcb register operation",
+    "expected": "0x89abcdef"
+  },
+  {
+    "id": 16,
+    "instruction": "c.not a0",
+    "label": "Zcb register operation",
+    "expected": "0xffffffffffffedcb"
+  },
+  {
+    "id": 17,
+    "instruction": "c.mul a0,a1",
+    "label": "Zcb multiply",
+    "expected": "0xffffffffffffffeb"
+  }
+]

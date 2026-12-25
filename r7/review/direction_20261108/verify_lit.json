@@ -1,0 +1,344 @@
+{
+ "checks": [
+  {
+   "item": "Coverage directed test generation for functional verification using Bayesian networks",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The IBM Research page gives Fine and Ziv, DAC 2003, published 2 June 2003, DOI 10.1145/775832.775907, and an abstract reporting 'encouraging results' with no numbers."
+  },
+  {
+   "item": "Coverage-Directed Test Generation Automated by Machine Learning -- A Review",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The Bristol research portal gives Ioannides and Eder, TODAES vol. 17, article 7, pp. 7:1-7:22, January 2012, DOI 10.1145/2071356.2071363. The portal title leaves out '-- A Review'."
+  },
+  {
+   "item": "Review of Machine Learning for Micro-Electronic Design Verification",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "arXiv 2503.11687 gives Bennett and Eder, submitted 5 Mar 2025, '40 pages, 13 figures'. The barriers and the call for open datasets, benchmarks and shared verification targets are in the abstract."
+  },
+  {
+   "item": "Using DNNs and smart sampling for coverage closure acceleration",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The IBM page gives Gal, Haber and Ziv, MLCAD 2020, DOI 10.1145/3380446.3430627. It reports a substantial gain over random-based techniques on the NorthStar simulator and more than 2x over other optimization-based methods."
+  },
+  {
+   "item": "Machine Learning-Guided Stimulus Generation for Functional Verification",
+   "verdict": "CONFIRMED",
+   "correction": "Optional: DOI for the ISQED 2022 follow-up is 10.1109/ISQED54688.2022.9806210, pp. 71-76.",
+   "evidence": "I extracted the DVCon PDF text. Authors and Texas A&M affiliation match. It reports 'about 70% reduction in verification time (total CPU-compute time) even when model training and data processing time are counted' and that for some cases the fine-grained approach takes '50% less verification time'. The DUT is a quad-core cache with four private L1s, a shared L2, MESI and pseudo-LRU, and a UVM testbench. A search places it at DVCon 2020 in San Jose; Crossref lists the ISQED 2022 follow-up."
+  },
+  {
+   "item": "Learning Semantic Representations to Verify Hardware Designs (Design2Vec)",
+   "verdict": "CONFIRMED",
+   "correction": "Can add the designs: IBEX v1, IBEX v2 (with security features) and Google's TPU. A search snippet reports over 90% coverage-prediction accuracy on the TPU; this was not read in the full text.",
+   "evidence": "The Google Research page gives NeurIPS 2021 and the seven authors (listed as 'Richard Ho'). The abstract claims match. NeurIPS proceedings snippets name the three designs."
+  },
+  {
+   "item": "Optimizing Design Verification using Machine Learning: Doing better than Random",
+   "verdict": "CONFIRMED",
+   "correction": "DVCon year is still unconfirmed. Misic (DVCon EU 2025) cites it as 'DVCon Europe, 2021', but that is a secondary citation. The arXiv abstract says 'supervised learning and reinforcement learning'.",
+   "evidence": "arXiv 1909.13168 (28 Sep 2019) authors match. The DVCon PDF text contains 'average VB occupancy increasing from 0.95 to 1.471 after just three iterations, a gain of almost 55%'."
+  },
+  {
+   "item": "A Reinforcement Learning Approach to Directed Test Generation for Shared Memory Verification",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The DATE 2020 archive page gives Pfeifer, Zimpel, Andrade and dos Santos (UFSC). On a 3-level MESI 32-core design it reports the highest observed coverage of 95.81% and reaching the GP baseline's maximal coverage 2.4 times faster. The RL agent drives RTG engines with progressively tighter constraints, so RL_TUNES_GENERATOR fits."
+  },
+  {
+   "item": "Closing Functional Coverage With Deep Reinforcement Learning: A Compression Encoder Example",
+   "verdict": "CORRECTED",
+   "correction": "After 500 episodes the DQN hit 133 of 136 bins (97.79%). A second 750-episode run closed all 136 bins (100%). The PDF credits full CAM population (152) to 'the DQN approach' overall; it does not tie that clearly to the 500-episode run. Venue year is still unconfirmed: a Tessolve listing also shows the talk at Verification Futures 2023, and the work is in Ohana's 2023 Bielefeld PhD thesis.",
+   "evidence": "I extracted the PDF text. Uniform random reached a maximum of 28 of 136 bins with CAM occupancy 44 of 152. 'It took our DQN agent two series of episodes/epochs, 500 and then 750, to reach all the CAM write functional coverage bins.'"
+  },
+  {
+   "item": "Efficient Stimuli Generation using Reinforcement Learning in Design Verification",
+   "verdict": "CONFIRMED",
+   "correction": "Add DOI 10.1109/SMACD61181.2024.10745410. On JTAG TAP the RL agents needed 493 to 1,373 stimuli.",
+   "evidence": "The arXiv 2405.19815 comment gives SMACD'24, Volos, July 2-5 2024. In the HTML, Table III maximum coverage matches all six designs. Random needed 1,699 stimuli on JTAG TAP. A2C with the optimistic scheme reached 100% FSM coverage about 3x faster. PPO with penalty was best on most designs. Each action is a direct input-port value, so RL_GENERATES_STIMULUS is correct."
+  },
+  {
+   "item": "Accelerating Coverage Closure with Reinforcement Learning: A Case Study on FSM Verification",
+   "verdict": "CORRECTED",
+   "correction": "Add the precise figures. The DUT is a custom 16-state power-control FSM. CRV reached full FSM-state coverage after 54 iterations. The RL-improved regressions reached it after 18 iterations (3-test-per-selector scheme) and 15 iterations (5-test scheme). The RL agent works in post-processing and picks constraint-selector values, so RL_TUNES_GENERATOR (or strategy selection) is acceptable.",
+   "evidence": "I extracted the DVCon EU 2025 paper 130 text. Author is Tijana Misic, Verification Consulting doo, Belgrade. It contains '79.6% of overall number', 'after 54 iterations when CRV', 'full coverage after 18 iterations' and 'after only 15 iterations'."
+  },
+  {
+   "item": "NOVA: Coordinated Test Selection and Bayes-Optimized Constrained Randomization for Accelerated Coverage Closure",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "arXiv 2512.00688 (30 Nov 2025) authors match and no comments field is shown. The abstract says 'up to a 2.82x coverage convergence speedup' and that no human-crafted heuristics are needed."
+  },
+  {
+   "item": "DifuzzRTL: Differential Fuzz Testing to Find CPU Bugs",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "I extracted the author-hosted PDF text. Authors and SNU affiliation match. Targets are Mor1kx Cappuccino, Rocket and BOOM. It reports 16 new bugs, all confirmed, 6 with CVEs, '40 times faster than RFuzz' and '6.4 times faster than RFuzz to identify a vulnerable state'. I did not re-check the S&P pages."
+  },
+  {
+   "item": "TheHuzz: Instruction Fuzzing of Processors Using Golden-Reference Models for Finding Software-Exploitable Vulnerabilities",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The USENIX Sec 22 page authors match. It reports four processors, 1.98x versus random regression, 3.33x versus DifuzzRTL, and 11 bugs of which 8 are new."
+  },
+  {
+   "item": "ProcessorFuzz: Guiding Processor Fuzzing using Control and Status Registers",
+   "verdict": "CORRECTED",
+   "correction": "The HOST 2023 version has a different title: 'ProcessorFuzz: Processor Fuzzing with Control and Status Registers Guidance' (BU PDF bu-icsg.github.io/publications/2023/profuzz_host_2023.pdf). Cite the arXiv title only for the 2022 preprint.",
+   "evidence": "arXiv 2209.01789 (5 Sep 2022) has no comments field. The abstract gives Rocket, BOOM and BlackParrot, 1.23x faster than DifuzzRTL, and 8 bugs plus 1 reference-model bug, all nine confirmed."
+  },
+  {
+   "item": "MorFuzz: Fuzzing Processor via Runtime Instruction Morphing enhanced Synchronizable Co-simulation",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The USENIX Sec 23 page gives CVA6, Rocket and BOOM, '17 new bugs (with 13 CVEs assigned)', and 4.4x and 1.6x state coverage versus DifuzzRTL and riscv-dv."
+  },
+  {
+   "item": "Cascade: CPU Fuzzing via Intricate Program Generation",
+   "verdict": "CONFIRMED",
+   "correction": "This is listed twice in the review; merge the two entries. The abstract-versus-body discrepancy noted in the entry is real: the abstract says 28 CVEs in 5 CPUs, the intro says 29 CVEs in 5 of 6 designs.",
+   "evidence": "The USENIX abstract says '28.2x to 97x more coverage' and '37 new bugs (28 new CVEs) across 5 RISC-V CPUs'. The PDF text says 'achieves the same coverage 28.2 and 97 times faster' and '37 new bugs (29 new CVEs) in 5 of these 6 designs'. 97x (186x with a pre-generated corpus) versus DifuzzRTL at 48 h is also in the text."
+  },
+  {
+   "item": "SurgeFuzz: Surge-Aware Directed Fuzzing for CPU Designs",
+   "verdict": "CONFIRMED",
+   "correction": "The full author list is still unconfirmed from a primary page. The repository contact (Sugiyama, U. Tokyo, Shioya lab) supports Sugiyama and Shioya; Matsuo is not confirmed.",
+   "evidence": "The GitHub About section says ICCAD 2023. The search listing gives DOI 10.1109/ICCAD57390.2023.10323819. The abstract snippet says several unknown bugs were found on a large processor design. Supported cores are rsd, boom and naxriscv."
+  },
+  {
+   "item": "HyPFuzz: Formal-Assisted Processor Fuzzing",
+   "verdict": "CONFIRMED",
+   "correction": "This is listed twice; merge the entries.",
+   "evidence": "I extracted the USENIX PDF text. It contains '11.68x faster coverage than the most recent processor fuzzer and 239.93x faster coverage than random regression', average +1.72% versus TheHuzz and +4.73% versus random, 41.24x on CVA6 and 11.42x on BOOM, +6.84% branch on CVA6, '15.95% more condition coverage and 33.76% more FSM coverage' on CVA6 (72 h, 3 runs), and CVE-2022-33021 and CVE-2022-33023. arXiv 2304.02485 comment gives USENIX Sec 2023."
+  },
+  {
+   "item": "BMCFuzz: Hybrid Verification of Processors by Synergistic Integration of Bound Model Checking and Fuzzing",
+   "verdict": "CONFIRMED",
+   "correction": "This is listed twice; merge the entries. The 3-bug (abstract) versus 4-bug (slides) discrepancy is real.",
+   "evidence": "The GitHub BibTeX gives ICCAD 2025 and DOI 10.1109/ICCAD66269.2025.11240887. The abstract says 'discover 3 previously unknown vulnerabilities' on NutShell, Rocket and BOOM. Slides text has PathFuzz +5.01/+1.71/+1.63% on NutShell, HyPFuzz +12.08/+15.28/+8.32% on BOOM, 'Discovered 4 previously unknown bugs', 256 Xeon CPUs and 2048 GiB RAM."
+  },
+  {
+   "item": "Logic Solver Guided Directed Fuzzing for Hardware Designs (TargetFuzz)",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "arXiv 2509.26509 (30 Sep 2025) gives Saravanan and Sai Manoj P D. The abstract reports 30x more target sites, 100% state coverage, 1.5x faster site coverage and 90x target state coverage versus CGF."
+  },
+  {
+   "item": "MABFuzz: Multi-Armed Bandit Algorithms for Fuzzing Processors",
+   "verdict": "CORRECTED",
+   "correction": "This applies to the first entry. 'Slower than TheHuzz only on V5' holds only for the best algorithm per vulnerability. On V2, epsilon-greedy is also slower (0.73x). V5 is slower for all three algorithms (0.35x / 0.13x / 0.63x). The second MABFuzz entry is correct as written; merge the two.",
+   "evidence": "The arXiv 2311.14594 comment says 'To be published at Design, Automation and Test in Europe Conference, 2024'. The HTML table gives V7 at 308.89x (eps-greedy), coverage at least 2.98x on CVA6 and Rocket, 5.38x on CVA6, and at least 0.23% more points. BOOM shows no gain because TheHuzz already exceeds 95%."
+  },
+  {
+   "item": "PSOFuzz: Fuzzing Processors with Particle Swarm Optimization",
+   "verdict": "CONFIRMED",
+   "correction": "Category note: PSO schedules mutation operators and seed generation. It sits closer to strategy selection by a metaheuristic, as in MOpt, than to classic ML-based CDG.",
+   "evidence": "The arXiv 2307.14480 comment says 'To be published in the proceedings of the ICCAD, 2023'. The HTML gives V4 on CVA6 at 15.25x, V3 at 0.83x and V5 at 0.50x. Coverage: CVA6 2.22x (+1.00%), BOOM 1.25x (+0.01%), Rocket 1.72x (+0.09%)."
+  },
+  {
+   "item": "RLFuzz: Accelerating Hardware Fuzzing with Deep Reinforcement Learning",
+   "verdict": "CONFIRMED",
+   "correction": "Metadata is confirmed. The evaluation numbers (1.77%, 2.35x, 6.93x, 7.85x, 92.98x) could not be checked: Crossref has no abstract, IEEE Xplore returned nothing, and the repository has no results. Treat them as unverified.",
+   "evidence": "Crossref gives Goetz, Sendner, Ruck, Rostami, Dmitrienko and Sadeghi, HOST 2025, pp. 358-369. The crosscon/RLFuzz README cites the same paper, builds on TheHuzz, and targets Rocket, CVA6 and BOOM."
+  },
+  {
+   "item": "ReFuzz: Reusing Tests for Processor Fuzzing with Contextual Bandits",
+   "verdict": "CONFIRMED",
+   "correction": "This is listed twice; merge the entries. Caveats: 'up to 9.33% more total coverage' is measured on Rocket, a training processor. On RSD, ReFuzz is slightly below TheHuzz (68.45% vs 68.54%). The 6.29x/5.98x averages hide two vulnerabilities where ReFuzz was slower (0.56x and 0.63x).",
+   "evidence": "The arXiv 2512.04436 comment gives NDSS 2026. The abstract gives 3 vulnerabilities, 2 functional bugs, an average 511.23x speedup and up to 9.33%. The HTML gives BOOMv4 versus TheHuzz at +5.94% and 1818.27x, versus Cascade at +0.63% and 10.90x, and RSD versus Cascade at 215.06x (67.88% vs 66.91%)."
+  },
+  {
+   "item": "HFL: Hardware Fuzzing Loop with Reinforcement Learning",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The Bristol portal gives Wu, Rostami, Li and Sadeghi, DATE 2025, Lyon, DOI 10.23919/DATE64628.2025.10993080. It reports three RISC-V cores, fewer than 1% of test cases, all known vulnerabilities plus four unknown high-severity issues. An RL-guided multi-head LSTM generates the instructions, so RL_GENERATES_STIMULUS fits."
+  },
+  {
+   "item": "GenHuzz: An Efficient Generative Hardware Fuzzer",
+   "verdict": "CONFIRMED",
+   "correction": "This is listed twice; merge the entries.",
+   "evidence": "The USENIX Sec 25 page authors match. The paper text names the baselines Cascade, DifuzzRTL, TheHuzz and ChatFuzz, says 'except for the FSM metric on RocketChip ... GenHuzz and Cascade perform identically', and gives '1% of the test cases' (up to 100K), 10 new bugs, and 5 with CVSS v3 above 7.3."
+  },
+  {
+   "item": "Beyond Random Inputs: A Novel ML-Based Hardware Fuzzing (ChatFuzz)",
+   "verdict": "CORRECTED",
+   "correction": "This is listed twice, with conflicting venue and category; merge the entries. Venue is DATE 2024, pp. 1-6. Category: a GPT-2-family LLM refined with PPO, using a disassembler reward and then coverage reward. That is the same pattern as GenHuzz, which the review labels RL_GENERATES_STIMULUS, so ChatFuzz should get the same label, or be dual-tagged LLM+RL. The second entry's numbers are correct. The first entry's 'more than 10 unique mismatches' is the abstract wording; the body says more than 100.",
+   "evidence": "The arXiv 2404.06856 abstract gives 75% in 52 min versus about 30 h, 80% with 10 instances over 130 h, 199K tests and 6K mismatches. The HTML gives 74.96% at 1.8K tests versus TheHuzz 67.4%, 79.14% versus 76.7% at 199K, BOOM 97.02% in 49 min, 5,866 mismatches and 'more than 100' unique. GenHuzz ref [25] cites it as DATE 2024, pp. 1-6."
+  },
+  {
+   "item": "HiFuzz: Hierarchical Reinforcement Learning for Semantic-Aware and Adaptive CPU Fuzzing",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The arXiv 2607.06619 comment says 'Accepted by the 2026 IEEE International Test Conference (ITC 2026)'. The HTML gives Rocket CR coverage 1,102,343 / 740,329 / 133,971 / 103,941, CVA6 total 55,241 vs 51,541 (+7.2%), Rocket line/toggle 75.98/67.58, and Encarsia 30/60 vs 26 and 25. Single 24 h runs. The agents select generator configurations 'without ever choosing individual instructions', so RL_TUNES_GENERATOR is correct."
+  },
+  {
+   "item": "Spec2Cov: An Agentic Framework for Code Coverage Closure of Digital Hardware Designs",
+   "verdict": "CONFIRMED",
+   "correction": "This is listed twice, with two different categories (LLM_ORCHESTRATES_TOOLS and LLM_GENERATES_TESTS). Pick one. The LLM writes stimulus inside a simulator feedback loop with error handling and coverage parsing.",
+   "evidence": "arXiv 2604.15606 gives v1 17 Apr 2026 and v2 21 May 2026, the six authors, 26 designs including CVDP, '100% coverage on simpler designs and up to 49% on more complex'."
+  },
+  {
+   "item": "SoK: You Find What You Seek: Rethinking Oracles, Guidance, and Input Generation in Hardware Fuzzing",
+   "verdict": "CONFIRMED",
+   "correction": "Could add that it analyzes 52 fuzzers.",
+   "evidence": "arXiv 2609.27300 (23 Sep 2026), '13 pages', authors match. The abstract gives the two roles and the call for reusable interfaces, target-specific assets, reproducible evaluation and cost/effort reporting."
+  },
+  {
+   "item": "A Survey on LLM-Integrated Hardware Design Verification",
+   "verdict": "CONFIRMED",
+   "correction": "This is listed twice; merge the entries.",
+   "evidence": "arXiv 2610.10580 (6 Oct 2026), four authors match, no comments field. It contains 'tool acceptance alone does not establish verification correctness'. The listed topics do not include fuzzing."
+  },
+  {
+   "item": "DRVFuzz: Data-Sensitive RISC-V CPU Fuzzing",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The USENIX Sec 26 page gives authors and affiliations and 22 bugs with 19 CVEs on six CPUs. The paper text (p. 2505 header) gives the table row 'CVA6 248 124 348 40.3% 180.6%', ranges of 37.8%-43.1% versus DiveFuzz and 104.7%-203.5% versus Cascade, Table 3 with DiveFuzz 4 and Cascade 3, and 'repeated 10 times'."
+  },
+  {
+   "item": "When Fuzzing Meets Understanding: LLM-Driven Semantic Test Generation for RTL Verification (ChipFuzzer)",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "arXiv 2607.10340 (11 Jul 2026), authors match. The abstract gives +5.8 pp condition coverage and +21.1 pp bug detection. The HTML gives Rocket 89.2% vs BMCFuzz 80.06%, Cascade 79.32% and TheHuzz 72.21%, BOOM +1.2, CVA6 +7.0, and Encarsia (90 bugs) at 61.1/40/40/36.7%. The LLMs are GPT-5.3, Gemini 3 and DeepSeek-V3."
+  },
+  {
+   "item": "LLM4DV: Using Large Language Models for Hardware Test Stimuli Generation",
+   "verdict": "CORRECTED",
+   "correction": "The paper's claim that LLM4DV 'can either match or exceed' naive CRT does not hold for every configuration, according to its own Table III. On the Ibex decoder, Llama 2 70B scores 402 bins (19.08%), CodeLlama 70B 417 and Llama 3 70B 1135, all below CRT's 1154 (54.77%). Report it as true for the best LLM, not for all LLMs.",
+   "evidence": "arXiv HTML 2310.04535 gives 8 DUTs, 6 LLMs and a 700-message cap. Ibex CPU 196 (100%) / 100% / 30 (15.31%), MIPS 175 (89.74%) / 100% / 28 (14.36%), Ibex decoder 2006 (95.21%) / 2106 (99.95%) / 1154 (54.77%), all with Claude 3.5 Sonnet as best."
+  },
+  {
+   "item": "VerilogReader: LLM-Aided Hardware Test Generation",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "arXiv 2406.04373 journal reference is '2024 IEEE LLM Aided Design Workshop (LAD)'. Authors match and the abstract has no numbers."
+  },
+  {
+   "item": "Independent Data-Integrity Verification for LLM-Driven Functional Coverage Closure in Hardware Design",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "arXiv 2610.21570 (15 Oct 2026), single author Vedantam. The abstract gives 91.7/88.9/67.4% rising to 100% within 8 iterations, the CDC bug found by the reactive scoreboard, the monitor not yet attached to LLM tests, and the stated limits: three designs, no baseline, no ablation."
+  },
+  {
+   "item": "UVLLM: An Automated Universal RTL Verification Framework using LLMs",
+   "verdict": "CONFIRMED",
+   "correction": "There is more support for DAC 2025: the authors' GitHub repo (amyuch/UVLLM) says the artefacts are for 'DAC 2025 submission 2081', and search listings say it was accepted to DAC 2025. That still falls short of a proceedings record.",
+   "evidence": "arXiv 2411.16238 (25 Nov 2024) lists 14 authors and has no comments field. The abstract gives 86.99% syntax and 71.92% functional fix rates."
+  },
+  {
+   "item": "AutoBench: Automatic Testbench Generation and Evaluation Using LLMs for HDL Design",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "arXiv 2407.03891 (v1 4 Jul 2024, v2 20 Aug 2024), authors match, no venue. The abstract gives 57% pass@1 improvement and 3.36x on 75 sequential circuits."
+  },
+  {
+   "item": "Saarthi: The First AI Formal Verification Engineer",
+   "verdict": "CONFIRMED",
+   "correction": "The 'around 40%' figure is in the Conclusion, not the abstract.",
+   "evidence": "The arXiv 2502.16662 comment says 'Published at DVCon U.S. 2025'. The HTML lists 15 designs (5/5/5), including RV32I in the advanced tier, and GPT-4o, GPT-4-Turbo and Llama3-70B with GPT-4o best."
+  },
+  {
+   "item": "FVEval: Understanding Language Model Capabilities in Formal Verification of Digital Hardware",
+   "verdict": "CORRECTED",
+   "correction": "The category is wrong. This is a benchmark of LLMs on formal verification (NL-to-SVA, RTL reasoning, assertion suggestion), not test generation. Use something like LLM_FORMAL_ASSERTIONS or BENCHMARK.",
+   "evidence": "arXiv 2410.23299 (15 Oct 2024), authors match, no venue. The abstract describes three FV sub-tasks centered on SVA generation."
+  },
+  {
+   "item": "AssertLLM: Generating and Evaluating Hardware Verification Assertions from Design Specifications via Multi-LLMs",
+   "verdict": "CORRECTED",
+   "correction": "Venue: ASP-DAC 2025, Tokyo, Jan 20-23 2025, under the earlier title 'AssertLLM: Generating Hardware Verification Assertions from Design Specifications via Multi-LLMs'. Evidence is the HKUST group listing and ASP-DAC archive paper 4D-1. The HKUST listing orders authors with Zhiyuan Yan first; check the order. Category should be assertion generation (LLM_FORMAL_ASSERTIONS), not test generation.",
+   "evidence": "arXiv 2402.00386 (v1 Feb 2024 to v4 25 Feb 2026), no comments field. The abstract gives 23 I/O signals and 89% accurate assertions. Search results show the HKUST 'asp-da2025-assertllm' page and aspdac2025/archive/pdf/4D-1.pdf."
+  },
+  {
+   "item": "MAGE: A Multi-Agent Engine for Automated RTL Code Generation",
+   "verdict": "CORRECTED",
+   "correction": "The category is wrong for a verification review. MAGE is multi-agent RTL code generation evaluated on VerilogEval, not verification or test generation. Label it LLM_GENERATES_RTL, or mark it out of scope. DAC 2025 is still unconfirmed.",
+   "evidence": "arXiv 2412.07822 (10 Dec 2024), '7 pages, 4 figures', no venue. The abstract gives 95.7% on VerilogEval-Human 2 and +23.3% over Claude-3.5-Sonnet."
+  },
+  {
+   "item": "Fuzz4All: Universal Fuzzing with Large Language Models",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The arXiv 2308.04748 comment says 'Accepted at ICSE 2024'. The abstract gives 9 SUTs, 6 languages, 98 bugs and 64 confirmed unknown."
+  },
+  {
+   "item": "Large Language Models are Edge-Case Fuzzers: Testing Deep Learning Libraries via FuzzGPT",
+   "verdict": "CORRECTED",
+   "correction": "Venue: ICSE 2024 (Lisbon), pp. 70:1-70:13, DOI 10.1145/3597503.3623343. The published title is 'Large Language Models are Edge-Case Generators: Crafting Unusual Programs for Fuzzing Deep Learning Libraries'. arXiv 2304.02014 is the preprint under the old title.",
+   "evidence": "The arXiv abstract gives 76 bugs, 49 unknown and 11 high-priority or security. The ICSE 2024 research-track page (conf.researchr.org) and DBLP rec conf/icse/DengXYZY024 list the renamed paper."
+  },
+  {
+   "item": "Large Language Model guided Protocol Fuzzing (ChatAFL)",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The NDSS page authors match (PDF '2024-556-paper.pdf'). The abstract gives 47.6%/42.7% transitions, 29.6%/25.8% states, 5.8%/6.7% code, and 9 vulnerabilities versus 3 and 4."
+  },
+  {
+   "item": "Fuzz target generation using LLMs (OSS-Fuzz-gen)",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The OSS-Fuzz research page gives 31 projects, 14 with gains, a 0-31% range and the per-project values listed. tinyxml2 went from 38% to 69%. The OpenSSL target replicated the one that rediscovered CVE-2022-3602. It links an Aug 2023 blog post."
+  },
+  {
+   "item": "ATLANTIS: AI-driven Threat Localization, Analysis, and Triage Intelligence System",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "arXiv 2509.14589 has 46 authors with Taesoo Kim first. It is a Team Atlanta tech report v1.0 (17 Sep 2025) for 1st place in the AIxCC Final at DEF CON 33. The abstract has no other metrics."
+  },
+  {
+   "item": "autofz: Automated Fuzzer Composition at Runtime",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The USENIX Sec 23 page gives Fu, Lee and Kim (Georgia Tech), 11/12, 19/20, 152% and 415%. I did not check the extended arXiv 2302.12879 version."
+  },
+  {
+   "item": "EnFuzz: Ensemble Fuzzing with Seed Synchronization among Diverse Fuzzers",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The USENIX Sec 19 page authors match. It reports 24 real-world applications in Google's fuzzer-test-suite, 60 new vulnerabilities and 44 CVEs. I did not re-check the pages."
+  },
+  {
+   "item": "Cupid: Automatic Fuzzer Selection for Collaborative Fuzzing",
+   "verdict": "CONFIRMED",
+   "correction": "The 90% and 64% figures for time to 95%/99% coverage were not seen in the sources I read; treat them as unverified.",
+   "evidence": "Search results (ACSAC program, VUSec PDF, RUB listing) give ACSAC 2020, pp. 360-372, DOI 10.1145/3427228.3427266, and the eight authors. It beats two expert combinations on FTS branch coverage, gives +10% on Lava-M, and cuts CPU hours by orders of magnitude."
+  },
+  {
+   "item": "CollabFuzz: A Framework for Collaborative Fuzzing",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "The VU research portal gives EuroSec 2021 (ACM), pp. 1-7, DOI 10.1145/3447852.3458720. The abstract has no numbers."
+  },
+  {
+   "item": "EcoFuzz: Adaptive Energy-Saving Greybox Fuzzing as a Variant of the Adversarial Multi-Armed Bandit",
+   "verdict": "CONFIRMED",
+   "correction": "Small clarification: the SNMP vulnerability was found when EcoFuzz was extended to test IoT devices.",
+   "evidence": "The USENIX Sec 20 abstract gives 214% path coverage, 32% fewer test cases, 6 tools, 14 subjects, 490 CPU days, 12 vulnerabilities, and 'found a new vulnerability in the SNMP component'."
+  },
+  {
+   "item": "CAROL: Context-Aware Online Learning for Fuzzer Scheduling",
+   "verdict": "CONFIRMED",
+   "correction": "",
+   "evidence": "arXiv 2609.06772 (6 Sep 2026), authors match, no comments field. The abstract gives nine Magma targets, +11.8% over the strongest baseline, a win over the oracle best single fuzzer, the context-ablation result, and 120 unknown crashing defects in five C++ programs."
+  },
+  {
+   "item": "Ensemble Fuzzing with Dynamic Resource Scheduling and Multidimensional Seed Evaluation (Legion)",
+   "verdict": "CONFIRMED",
+   "correction": "Category note: the scheduler is UCB-based, so RL_OR_BANDIT_SELECTS_STRATEGY would also fit.",
+   "evidence": "arXiv 2507.22442 has v1 30 Jul 2025 and v2 3 Aug 2026, comment 'accepted'. The abstract gives a UCB resource scheduler and 20 bugs, 5 unknown and 3 CVEs."
+  }
+ ],
+ "missing": [
+  "RFUZZ: Coverage-Directed Fuzz Testing of RTL on FPGAs (Laeufer, Koenig, Kim, Bachrach, Sen; ICCAD 2018; DOI 10.1145/3240765.3240842). This is the baseline DifuzzRTL compares against. https://people.eecs.berkeley.edu/~ksen/papers/rfuzz.pdf",
+  "Fuzzing Hardware Like Software (Trippel, Shin, Chernyakhovsky, Kelly, Rizzo, Hicks; USENIX Security 2022, pp. 3237-3254). https://www.usenix.org/conference/usenixsecurity22/presentation/trippel",
+  "DirectFuzz: Automated Test Generation for RTL Designs using Directed Graybox Fuzzing (Canakci et al.; DAC 2021, pp. 529-534). This is the directed-fuzzing baseline relevant to TargetFuzz and SurgeFuzz. https://dblp.org/rec/conf/dac/CanakciDETEJ21.html",
+  "Encarsia: Evaluating CPU Fuzzers via Automatic Bug Injection (Boelcskei, Solt, Ceesay-Seitz, Razavi; USENIX Security 2025). HiFuzz and ChipFuzzer both use it as their benchmark. https://www.usenix.org/conference/usenixsecurity25/presentation/bolcskei",
+  "MOPT: Optimized Mutation Scheduling for Fuzzers (Lyu, Ji et al.; USENIX Security 2019). It does PSO-based mutation-operator scheduling, the software precursor to PSOFuzz. https://www.usenix.org/conference/usenixsecurity19/presentation/lyu",
+  "Large Language Models Are Zero-Shot Fuzzers: Fuzzing Deep-Learning Libraries via Large Language Models (TitanFuzz; Deng, Xia, Peng, Yang, Zhang; ISSTA 2023). It is the predecessor of FuzzGPT. https://arxiv.org/abs/2212.14834",
+  "Deep Reinforcement Fuzzing (Boettinger, Godefroid, Singh; IEEE S&P Workshops 2018; arXiv 1801.04589). This is foundational RL-for-fuzzing work. https://arxiv.org/abs/1801.04589",
+  "Comprehensive Verilog Design Problems (CVDP): A Next-Generation Benchmark Dataset for Evaluating LLMs and Agents on RTL Design and Verification (Pinckney et al., NVIDIA; arXiv 2506.14074, 2025). Spec2Cov evaluates on it. https://arxiv.org/abs/2506.14074"
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "index": 1,
+ "t": 0.603,
+ "in_budget": true,
+ "role": "PRIMARY",
+ "reported_by_drvfuzz": true,
+ "dut_returncode": 0,
+ "dut_seconds": 0.396,
+ "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165611668103785_15057",
+ "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165611_068537240_rv64_0_w00/iter_000/CVA6",
+ "adapter": {
+  "status": "OK",
+  "stores_with_lanes": 10,
+  "exceptions_annotated": 15,
+  "dropped_second_port_exception": 4
+ },
+ "new_validated": [
+  "cg_csr.cp_outcome.Illegal_Instruction",
+  "cg_csr.cross_csr_legality.implemented_RW_x_M_x_Illegal_Instruction",
+  "cg_exception.cp_instruction_exception_cause.cause2_illegal_instruction",
+  "cg_exception.cp_store_exception_scenario.store_cause6_misaligned",
+  "cg_f_ext_mem.cp_f_mem_opcode.FSW",
+  "cg_rv64i_mem.cp_addr_offset_class.half_off[3]"
+ ],
+ "new_observed": [
+  "cg_csr.cp_access_kind.clear",
+  "cg_csr.cp_csr_op.CSRRC",
+  "cg_csr.cp_outcome.Illegal_Instruction",
+  "cg_csr.cross_csr_legality.implemented_RW_x_M_x_Illegal_Instruction",
+  "cg_d_ext_arith.cp_fflag.OF",
+  "cg_exception.cp_instruction_exception_cause.cause2_illegal_instruction",
+  "cg_exception.cp_tval_contract_scenario.illegal_instruction_faulting_encoding",
+  "cg_f_ext_mem.cp_f_mem_opcode.FSW",
+  "cg_fp_ctrl.cp_alias_direction.fcsr_to_fflags",
+  "cg_fp_ctrl.cp_fflags.DZ",
+  "cg_fp_ctrl.cp_fflags.OF",
+  "cg_fp_ctrl.cp_fp_csr.fflags",
+  "cg_trap_context.cp_tval_payload_class.instruction_encoding"
+ ],
+ "tohost": 2147487744,
+ "native_observed_open": 95,
+ "status": "MEASURED",
+ "gate": "PASS_SCOPED",
+ "blockers": [],
+ "deviation_ids": [],
+ "withheld_reasons": {
+  "CSR_STATE": 42,
+  "FFLAGS": 42,
+  "FPR_RESULT": 39,
+  "MICROARCH": 15,
+  "OUTSIDE_COMPARE_WINDOW": 26,
+  "MIP_READ": 17
+ },
+ "signatures": [
+  "FPR_RESULT:fdiv.d",
+  "CSR_STATE:0x300"
+ ],
+ "validate_seconds": 1.324,
+ "oracle": {
+  "COMMIT_FLOW": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "GPR_RESULT": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "FPR_RESULT": {
+   "status": "FAIL",
+   "first_mismatch": {
+    "index": 592,
+    "pc": "0x8000058c",
+    "rtl": {
+     "f16": 9218868437227405312
+    },
+    "ref": {
+     "f16": 9218868437227405311
+    }
+   }
+  },
+  "STORE_MEM": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "LOAD_MEM": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "FFLAGS": {
+   "status": "PARTIAL",
+   "first_mismatch": null
+  },
+  "CSR_STATE": {
+   "status": "FAIL",
+   "first_mismatch": {
+    "index": 6,
+    "csr": "0x300",
+    "dut": "0xa00003000",
+    "ref": "0xa00002000"
+   }
+  },
+  "TRAP": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "TRAP_TVAL": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "INTERRUPT": {
+   "status": "VACUOUS",
+   "first_mismatch": null
+  },
+  "MIP_READ": {
+   "status": "UNAVAILABLE",
+   "first_mismatch": null
+  }
+ },
+ "validation_dir": "validation/run_00001",
+ "backend": "DRVFUZZ"
+}

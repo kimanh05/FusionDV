@@ -1,0 +1,493 @@
+{
+  "schema": "fusiondv.agent_context.v1",
+  "latest_cumulative": {
+    "round": "round1g",
+    "path": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/logs/round1g/coverage_round1g_merged.dat",
+    "model_id": "cva6_cov_8006298144a3ce6c",
+    "covered": 506,
+    "total": 2275
+  },
+  "coverage_timeline": [
+    {
+      "round": "round1c",
+      "covered": 296,
+      "total": 2275,
+      "model_id": "cva6_cov_8006298144a3ce6c"
+    },
+    {
+      "round": "round1d",
+      "covered": 387,
+      "total": 2275,
+      "model_id": "cva6_cov_8006298144a3ce6c"
+    },
+    {
+      "round": "round1f",
+      "covered": 489,
+      "total": 2275,
+      "model_id": "cva6_cov_8006298144a3ce6c"
+    },
+    {
+      "round": "round1g",
+      "covered": 506,
+      "total": 2275,
+      "model_id": "cva6_cov_8006298144a3ce6c"
+    }
+  ],
+  "measured_backend_outcomes": [
+    {
+      "round": "round1f",
+      "selected": "DATA_M_DIVISION_CORNERS",
+      "execution": "DUT_COMPLETED",
+      "coverage_gain": 102,
+      "target_hits": 2,
+      "target_count": 4,
+      "remaining_exact_bins": [
+        "cg_m_ext.cp_operand_corner.max_signed",
+        "cg_m_ext.cross_div_opcode_divisor_zero.DIVW_x_divisor_zero"
+      ],
+      "architectural_equivalence": "NOT_CHECKED",
+      "plan_link": {
+        "status": "UNIQUE_ROUND_ACTION_MATCH",
+        "basis": "path round + decision.action_id == agent_selected",
+        "candidate_paths": [
+          "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/qwen_plan_round1f.json"
+        ],
+        "selected_plan_path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/qwen_plan_round1f.json",
+        "execution": "DUT_COMPLETED",
+        "identity_proven": false
+      },
+      "evidence_validation": "TRANSITION_AND_TARGET_MATCH"
+    },
+    {
+      "round": "round1g",
+      "selected": "SEQ_COMPRESSED_CONTROL",
+      "execution": "DUT_COMPLETED",
+      "coverage_gain": 17,
+      "target_hits": 2,
+      "target_count": 7,
+      "remaining_exact_bins": [
+        "cg_compressed.cp_branch_outcome.not_taken",
+        "cg_compressed.cp_c_ctrl_opcode.c_beqz",
+        "cg_compressed.cp_c_ctrl_opcode.c_ebreak",
+        "cg_compressed.cp_c_ctrl_opcode.c_jalr",
+        "cg_compressed.cp_c_ctrl_opcode.c_jr"
+      ],
+      "architectural_equivalence": "NOT_CHECKED",
+      "plan_link": {
+        "status": "UNIQUE_ROUND_ACTION_MATCH",
+        "basis": "path round + decision.action_id == agent_selected",
+        "candidate_paths": [
+          "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/qwen_plan_round1g_with_history.json"
+        ],
+        "selected_plan_path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/qwen_plan_round1g_with_history.json",
+        "execution": "DUT_COMPLETED",
+        "identity_proven": false
+      },
+      "evidence_validation": "TRANSITION_AND_TARGET_MATCH"
+    }
+  ],
+  "planner_decision_history": [
+    {
+      "round": "round1f",
+      "action_id": "DATA_M_DIVISION_CORNERS",
+      "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/qwen_plan_round1f.json",
+      "provenance": {
+        "root": "fusiondv",
+        "relative_path": "experiments/cva6_closure/qwen_plan_round1f.json",
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/qwen_plan_round1f.json",
+        "round": "round1f",
+        "size_bytes": 4094,
+        "sha256": "53c59e1a51ea986c75bd20e0c4048f652fa82565ebb339e7192c6f587046271f",
+        "hash_status": "SHA256_OK"
+      },
+      "feedback_paths": [
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/round1f/coverage_feedback.json"
+      ],
+      "reason": "Smallest missing bin count (4) with clear target coverage gap in M-extension, and preflight confirms verifiable DRVFuzz output alignment with CVA6 loadability.",
+      "execution_state": "NOT_RUN",
+      "plan_only": true
+    },
+    {
+      "round": "round1g",
+      "action_id": "DATA_M_DIVISION_CORNERS",
+      "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/qwen_plan_round1g.json",
+      "provenance": {
+        "root": "fusiondv",
+        "relative_path": "experiments/cva6_closure/qwen_plan_round1g.json",
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/qwen_plan_round1g.json",
+        "round": "round1g",
+        "size_bytes": 4801,
+        "sha256": "ad77021d8936d35f51f9b75f914c785cecf04af53099ab48b521de31def75349",
+        "hash_status": "SHA256_OK"
+      },
+      "feedback_paths": [],
+      "reason": "Low missing bin count (2) and direct alignment with verified prior round feedback showing actual coverage improvement (delta +102) and exact target bin hits, despite architectural equivalence not being checked.",
+      "execution_state": "NOT_RUN",
+      "plan_only": true
+    },
+    {
+      "round": "round1g",
+      "action_id": "SEQ_COMPRESSED_CONTROL",
+      "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/qwen_plan_round1g_with_history.json",
+      "provenance": {
+        "root": "fusiondv",
+        "relative_path": "experiments/cva6_closure/qwen_plan_round1g_with_history.json",
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/qwen_plan_round1g_with_history.json",
+        "round": "round1g",
+        "size_bytes": 10317,
+        "sha256": "e26f130eac32c2727db116824dabf81b2382c6bac527d09527f5efe8a9bc43fd",
+        "hash_status": "SHA256_OK"
+      },
+      "feedback_paths": [
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/round1g/coverage_feedback.json"
+      ],
+      "reason": "Compressed control flow has 7 missing bins with distinct, verifiable preflight steps (branch/jump generation in PyFlow), and no prior execution or coverage evidence for this target. It is a high-precision, low-overlap target with clear test generation feasibility, unlike the M-extension which has already shown limited progress with known gaps.",
+      "execution_state": "NOT_RUN",
+      "plan_only": true
+    }
+  ],
+  "backend_capabilities": {
+    "cva6_dut_completion_from_drvfuzz": {
+      "status": "OBSERVED",
+      "evidence_elf": [
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/round1f/generated_cva6_isa_limited/program.elf"
+      ],
+      "evidence_sim_logs": [
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/logs/round1f/drvfuzz_dut.log"
+      ],
+      "meaning": "ELF exists and CVA6 simulation reported successful tohost; not ISA equivalence"
+    },
+    "exact_4_m_corner_generation_guaranteed": "NOT_ESTABLISHED",
+    "spike_dut_architectural_equivalence": "NOT_ESTABLISHED",
+    "bmc_backend_executed": "NOT_ESTABLISHED"
+  },
+  "known_issue_sources": [
+    {
+      "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/known_issues_v1.json",
+      "provenance": {
+        "root": "fusiondv",
+        "relative_path": "experiments/cva6_closure/known_issues_v1.json",
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/known_issues_v1.json",
+        "round": null,
+        "size_bytes": 2638,
+        "sha256": "1f6c74c9e9b2ee503126f84ae354bd23fca93c4cf006197b7264057eec8f0be8",
+        "hash_status": "SHA256_OK"
+      },
+      "record": {
+        "schema_version": "1.0",
+        "source": "Mentor-reported known issues, 2026-10-23",
+        "policy": "REPORT_ONLY_NO_AUTOMATIC_COVERAGE_EXCLUSION",
+        "issues": [
+          {
+            "cov_ids": [
+              "COV-042"
+            ],
+            "description": "MRET does not clear MPRV when RVH=0",
+            "status": "KNOWN_ISSUE_MENTOR_REPORTED",
+            "waiver_approved": false,
+            "mapped_bin_ids": [],
+            "bin_mapping_status": "NOT_VERIFIED"
+          },
+          {
+            "cov_ids": [
+              "COV-017",
+              "COV-071"
+            ],
+            "description": "LR reports causes 6/7/15 instead of 4/5/13",
+            "status": "KNOWN_ISSUE_MENTOR_REPORTED",
+            "waiver_approved": false,
+            "mapped_bin_ids": [],
+            "bin_mapping_status": "NOT_VERIFIED"
+          },
+          {
+            "cov_ids": [
+              "COV-060"
+            ],
+            "description": "LR PMP check behaves as write",
+            "status": "KNOWN_ISSUE_MENTOR_REPORTED",
+            "waiver_approved": false,
+            "mapped_bin_ids": [],
+            "bin_mapping_status": "NOT_VERIFIED"
+          },
+          {
+            "cov_ids": [
+              "COV-074"
+            ],
+            "description": "xtval contains instruction encoding instead of zero",
+            "status": "KNOWN_ISSUE_MENTOR_REPORTED",
+            "waiver_approved": false,
+            "mapped_bin_ids": [],
+            "bin_mapping_status": "NOT_VERIFIED"
+          },
+          {
+            "cov_ids": [
+              "COV-082"
+            ],
+            "description": "EBREAK entering Debug modifies mepc/mcause",
+            "status": "KNOWN_ISSUE_MENTOR_REPORTED",
+            "waiver_approved": false,
+            "mapped_bin_ids": [],
+            "bin_mapping_status": "NOT_VERIFIED"
+          },
+          {
+            "cov_ids": [
+              "COV-083"
+            ],
+            "description": "dcsr.prv=2 remains unchanged",
+            "status": "KNOWN_ISSUE_MENTOR_REPORTED",
+            "waiver_approved": false,
+            "mapped_bin_ids": [],
+            "bin_mapping_status": "NOT_VERIFIED"
+          },
+          {
+            "cov_ids": [
+              "COV-084"
+            ],
+            "description": "Debug region not protected in normal mode",
+            "status": "KNOWN_ISSUE_MENTOR_REPORTED",
+            "waiver_approved": false,
+            "mapped_bin_ids": [],
+            "bin_mapping_status": "NOT_VERIFIED"
+          },
+          {
+            "cov_ids": [
+              "COV-044"
+            ],
+            "description": "stvec vectored alignment issue (256B)",
+            "status": "KNOWN_ISSUE_MENTOR_REPORTED",
+            "waiver_approved": false,
+            "mapped_bin_ids": [],
+            "bin_mapping_status": "NOT_VERIFIED"
+          },
+          {
+            "cov_ids": [
+              "COV-065"
+            ],
+            "description": "Non-canonical VA fault observed only on fetch",
+            "status": "KNOWN_ISSUE_MENTOR_REPORTED",
+            "waiver_approved": false,
+            "mapped_bin_ids": [],
+            "bin_mapping_status": "NOT_VERIFIED"
+          }
+        ]
+      },
+      "waivers_applied": false
+    }
+  ],
+  "coverage_matrices": [
+    {
+      "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv",
+      "provenance": {
+        "root": "fusiondv",
+        "relative_path": "experiments/cva6_closure/coverage_matrix_89.tsv",
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv",
+        "round": null,
+        "size_bytes": 125669,
+        "sha256": "e130be1aad72cae2aed786448a0191ee6ba4cf603a77b62146c7c30dfc940740",
+        "hash_status": "SHA256_OK"
+      },
+      "row_count": 89,
+      "cov_ids": [
+        "COV-001",
+        "COV-002",
+        "COV-003",
+        "COV-004",
+        "COV-005",
+        "COV-006",
+        "COV-007",
+        "COV-008",
+        "COV-009",
+        "COV-010",
+        "COV-011",
+        "COV-012",
+        "COV-013",
+        "COV-014",
+        "COV-015",
+        "COV-016",
+        "COV-017",
+        "COV-018",
+        "COV-019",
+        "COV-020",
+        "COV-021",
+        "COV-022",
+        "COV-023",
+        "COV-024",
+        "COV-025",
+        "COV-026",
+        "COV-027",
+        "COV-028",
+        "COV-029",
+        "COV-030",
+        "COV-031",
+        "COV-032",
+        "COV-033",
+        "COV-034",
+        "COV-035",
+        "COV-036",
+        "COV-037",
+        "COV-038",
+        "COV-039",
+        "COV-040",
+        "COV-041",
+        "COV-042",
+        "COV-043",
+        "COV-044",
+        "COV-045",
+        "COV-046",
+        "COV-047",
+        "COV-048",
+        "COV-049",
+        "COV-050",
+        "COV-051",
+        "COV-052",
+        "COV-053",
+        "COV-054",
+        "COV-055",
+        "COV-056",
+        "COV-057",
+        "COV-058",
+        "COV-059",
+        "COV-060",
+        "COV-061",
+        "COV-062",
+        "COV-063",
+        "COV-064",
+        "COV-065",
+        "COV-066",
+        "COV-067",
+        "COV-068",
+        "COV-069",
+        "COV-070",
+        "COV-071",
+        "COV-072",
+        "COV-073",
+        "COV-074",
+        "COV-075",
+        "COV-076",
+        "COV-077",
+        "COV-078",
+        "COV-079",
+        "COV-080",
+        "COV-081",
+        "COV-082",
+        "COV-083",
+        "COV-084",
+        "COV-085",
+        "COV-086",
+        "COV-087",
+        "COV-088",
+        "COV-089"
+      ],
+      "validation": "89_UNIQUE_COV_IDS",
+      "coverage_bin_mapping": "NOT_VERIFIED",
+      "waivers_applied": false
+    }
+  ],
+  "coverage_policy": {
+    "waivers_applied": false,
+    "denominator_adjusted": false,
+    "known_issues": "REPORT_ONLY",
+    "matrix_bin_mapping": "NOT_VERIFIED"
+  },
+  "largest_remaining_groups": [
+    {
+      "group": "cg_perf",
+      "hit": 0,
+      "total": 259,
+      "remaining": 259
+    },
+    {
+      "group": "cg_trap_context",
+      "hit": 10,
+      "total": 220,
+      "remaining": 210
+    },
+    {
+      "group": "cg_memory_map",
+      "hit": 9,
+      "total": 189,
+      "remaining": 180
+    },
+    {
+      "group": "cg_sv39",
+      "hit": 1,
+      "total": 109,
+      "remaining": 108
+    },
+    {
+      "group": "cg_compressed",
+      "hit": 87,
+      "total": 182,
+      "remaining": 95
+    },
+    {
+      "group": "cg_csr",
+      "hit": 48,
+      "total": 130,
+      "remaining": 82
+    },
+    {
+      "group": "cg_extra_isa",
+      "hit": 0,
+      "total": 72,
+      "remaining": 72
+    },
+    {
+      "group": "cg_pmp",
+      "hit": 1,
+      "total": 73,
+      "remaining": 72
+    },
+    {
+      "group": "cg_fence_t",
+      "hit": 1,
+      "total": 69,
+      "remaining": 68
+    },
+    {
+      "group": "cg_atomic",
+      "hit": 0,
+      "total": 65,
+      "remaining": 65
+    },
+    {
+      "group": "cg_d_ext_conv",
+      "hit": 6,
+      "total": 71,
+      "remaining": 65
+    },
+    {
+      "group": "cg_rv64i_alu",
+      "hit": 110,
+      "total": 168,
+      "remaining": 58
+    },
+    {
+      "group": "cg_interrupt",
+      "hit": 17,
+      "total": 73,
+      "remaining": 56
+    },
+    {
+      "group": "cg_f_ext_conv",
+      "hit": 17,
+      "total": 61,
+      "remaining": 44
+    },
+    {
+      "group": "cg_exception",
+      "hit": 11,
+      "total": 47,
+      "remaining": 36
+    }
+  ],
+  "known_limits": [
+    "Successful ELF/tohost for CVA6 already observed; do not propose redoing basic ELF preflight as a new discovery.",
+    "No proof of exact opcode/operand targeting for remaining RV64M bins.",
+    "A future plan is NOT execution evidence. No architectural equivalence has been proved.",
+    "History gathered while developing is not an unbiased test set for Agent-vs-no-Agent comparison.",
+    "Do not claim model weights learn; Qwen only receives external experience context."
+  ],
+  "evidence_warning_count": 0,
+  "interpretation": "Measured snapshots and observed test results only. Backend selection is not proven causal."
+}

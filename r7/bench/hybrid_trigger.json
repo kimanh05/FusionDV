@@ -1,0 +1,70 @@
+{
+ "source": "r7/bench/runs/main1/{E0,R7}/ucb/seed{2,3,4} (development data, UCB arm only)",
+ "definition": "inclusive count of testcases from one validated gain to the next",
+ "per_checkpoint": {
+  "E0": {
+   "per_seed": {
+    "2": {
+     "attempts": 187,
+     "gains": 49,
+     "trailing_no_gain": 6,
+     "max_gap": 32
+    },
+    "3": {
+     "attempts": 192,
+     "gains": 47,
+     "trailing_no_gain": 15,
+     "max_gap": 24
+    },
+    "4": {
+     "attempts": 216,
+     "gains": 48,
+     "trailing_no_gain": 50,
+     "max_gap": 23
+    }
+   },
+   "n": 144,
+   "median": 2.0,
+   "p90": 9,
+   "p95": 13
+  },
+  "R7": {
+   "per_seed": {
+    "2": {
+     "attempts": 222,
+     "gains": 3,
+     "trailing_no_gain": 178,
+     "max_gap": 25
+    },
+    "3": {
+     "attempts": 211,
+     "gains": 4,
+     "trailing_no_gain": 11,
+     "max_gap": 131
+    },
+    "4": {
+     "attempts": 219,
+     "gains": 3,
+     "trailing_no_gain": 206,
+     "max_gap": 8
+    }
+   },
+   "n": 10,
+   "median": 11.5,
+   "p90": 131,
+   "p95": 131
+  }
+ },
+ "claude_planning_seconds_main1": {
+  "n": 95,
+  "median": 14.127,
+  "p90": 17.221
+ },
+ "rule": {
+  "plateau": 10,
+  "cooldown": 10,
+  "cooldown_max": 160,
+  "text": "Call Claude when the last `plateau` testcases gave no new validated bin and at least `cooldown` testcases ran since the previous call. If no validated bin was gained since the previous call, the cooldown doubles (up to cooldown_max); any validated gain resets the plateau count and the cooldown. Otherwise discounted UCB chooses; Claude's configuration runs for the attempts it requests and then becomes a UCB arm. A Claude STOP ends the campaign as in the Claude-only arm.",
+  "why": "plateau 10 ~ p90 of the E0 gain gap (9): 10 testcases without a gain are unusual while coverage grows. At R7 a gain arrives about once per 70 testcases, so without backoff Claude would run about every 10 testcases (~14 s each, about the Claude-only overhead); doubling bounds a saturated 1800 s campaign to about 7 calls."
+ }
+}

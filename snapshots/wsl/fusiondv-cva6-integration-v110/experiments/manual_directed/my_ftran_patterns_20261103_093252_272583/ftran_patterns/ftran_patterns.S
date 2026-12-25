@@ -1,0 +1,90 @@
+/* COV-030 FL-024/TP-015. Case: ftran_patterns; explicit expected values unchanged. */
+.section .text.init,"ax",@progbits
+.option norvc
+.option norelax
+.globl _start
+_start:
+  la t0,unexpected_trap
+  csrw mtvec,t0
+  li t0,0x6000
+  csrs mstatus,t0
+  li s0,1
+  li t0,0x0
+  csrw 0x800,t0
+  csrr t1,0x800
+  li t0,0
+  bne t1,t0,fail
+  li s0,2
+  li t0,0x7f
+  csrw 0x800,t0
+  csrr t1,0x800
+  li t0,127
+  bne t1,t0,fail
+  li s0,3
+  li t0,0x1
+  csrw 0x800,t0
+  csrr t1,0x800
+  li t0,1
+  bne t1,t0,fail
+  li s0,4
+  li t0,0x2
+  csrw 0x800,t0
+  csrr t1,0x800
+  li t0,2
+  bne t1,t0,fail
+  li s0,5
+  li t0,0x4
+  csrw 0x800,t0
+  csrr t1,0x800
+  li t0,4
+  bne t1,t0,fail
+  li s0,6
+  li t0,0x8
+  csrw 0x800,t0
+  csrr t1,0x800
+  li t0,8
+  bne t1,t0,fail
+  li s0,7
+  li t0,0x10
+  csrw 0x800,t0
+  csrr t1,0x800
+  li t0,16
+  bne t1,t0,fail
+  li s0,8
+  li t0,0x20
+  csrw 0x800,t0
+  csrr t1,0x800
+  li t0,32
+  bne t1,t0,fail
+  li s0,9
+  li t0,0x40
+  csrw 0x800,t0
+  csrr t1,0x800
+  li t0,64
+  bne t1,t0,fail
+  li s0,10
+  li t0,0xffffffffffffffff
+  csrw 0x800,t0
+  csrr t1,0x800
+  li t0,127
+  bne t1,t0,fail
+  li a0,1
+  j finish
+unexpected_trap:
+  csrr s8,mcause
+  csrr s9,mtval
+fail:
+  slli a0,s0,1
+  ori a0,a0,1
+finish:
+  la t0,tohost
+  sd a0,0(t0)
+  fence rw,rw
+halt: j halt
+.section .tohost,"aw",@progbits
+.align 6
+.globl tohost
+tohost: .dword 0
+.align 6
+.globl fromhost
+fromhost: .dword 0

@@ -1,0 +1,453 @@
+[
+ {
+  "lens": "mutation",
+  "findings": [
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:146-154 (test gap, mutants reg_nocmp, gpr_nocmp, fpr_nocmp, fpr_skip, reg_only_one_side)",
+    "problem": "No test proves that a GPR or FPR value mismatch fails. Mutant reg_nocmp, which replaces the register compare with `if False`, survives all 4 test modules. The only register assertions use matching values.",
+    "scenario": "Replaying the mutant oracle over the 822 stored audit runs: 250 runs go GPR_RESULT FAIL->PASS and 34 go FPR_RESULT FAIL->PASS. Three bins gain a false KEEP: cg_csr.cp_id_csr.misa, cg_perf.cp_counter_scenario.mcountinhibit_IR0_counts and cg_perf.cp_counter_scenario.minstret_read.",
+    "fix": "Add test_gpr_value, test_fpr_value and test_one_sided_register_write: DUT x1=2 vs Spike x1=1 gives FAIL and the bin is withheld; DUT f14 differs gives FAIL; a write on only one side gives FAIL. All are in test_gate_gaps.py in the scratchpad and kill these 5 mutants."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:607 (test gap, mutant tr_credit_all_classes)",
+    "problem": "No test checks that the live round passes the gate result to credit_bins. Hard-coding `passed=True` at line 607 survives. test_wrong_operand_earns_nothing_for_the_target has no new hit, so its validated_delta is [] whatever the gate says. test_withheld_run_validates_nothing only calls credit_bins directly.",
+    "scenario": "A live round with a right-operand hit and any run blocker is recorded as WITHHELD but still validates the target: the summary reaches 1664/1624.",
+    "fix": "Add test_withheld_gate_validates_nothing_in_a_live_round: run the scripted right-operand arm with oracle.run_blockers patched to return ['X'], then assert gate WITHHELD, validated_delta [] and final [1664,1623]."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:413-419 (test gap, mutants cb_no_scope, cb_count_inf, cb_base_empty, cb_no_obs_update)",
+    "problem": "credit_bins is not tested for its scope filter, for passing the real count and baseline to oracle.unmet, or for updating obs. CreditTests patches an empty baseline and never asserts the obs set.",
+    "scenario": "cb_no_scope validates out-of-scope bins. cb_count_inf or cb_base_empty validates a bin hit only in the boot window, so OUTSIDE_COMPARE_WINDOW is tested in oracle.unmet but not through the real credit path. cb_no_obs_update lets val contain bins missing from obs.",
+    "fix": "Add test_out_of_scope_hit_earns_nothing (asserts return value and the mutated obs/val sets) and test_boot_baseline_reaches_credit_bins (baseline {a:3}: count 3 is withheld, count 4 is validated)."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:45, 60, 72, 76, 127, 140, 143, 296 (test gap, mutants flow_no_pc, flow_no_opcode, flow_no_priv, flow_tohost_and, rb_flow_fail_only, at_no_pc, at_no_refcheck, pt_no_break, pt_trap_preboot, pt_x0_kept, pt_no_opcode_trunc)",
+    "problem": "COMMIT_FLOW is the run-level gate, yet none of pc, opcode or privilege is pinned on its own. test_commit_divergence_and_wrong_tohost_block rewrites the boot row, so parse_trace sees no rows; that case fails through the tohost check, not the pc compare. Its tohost case is wrong on both sides, so changing `or` to `and` survives.",
+    "scenario": "flow_tohost_and: DUT tohost=3, Spike tohost=1 stays COMMIT_FLOW PASS, so every non-store bin in a failing test would validate. at_no_pc deletes an RVFI row without checking epc. pt_no_break keeps parsing after tohost: on the corpus 195 runs change COMMIT_FLOW and 78 KEEP bins are lost.",
+    "fix": "Add one isolated test per field (test_pc, test_opcode, test_privilege), test_one_sided_tohost, test_vacuous_flow_is_not_a_pass, test_alignment_needs_the_trapping_pc, test_alignment_keeps_a_retried_instruction, test_commits_after_tohost_are_outside_the_window, test_preboot_trap_is_outside_the_window, test_x0_write_is_not_a_result and test_compressed_opcode_upper_bits."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:31, 34, 177 (test gap, mutants st_one_sided, sw_no_fp, sw_cs_sw, sw_csd)",
+    "problem": "A store present on only one side, and the FP and compressed width entries in store_width, are untested. Only sb/sd-style cases run.",
+    "scenario": "st_one_sided lets a DUT-only or Spike-only store pass: on the corpus 134 runs go STORE_MEM FAIL->PASS. sw_no_fp turns 12 runs to false FAIL and loses 8 KEEP bins in cg_f_ext_mem.",
+    "fix": "Add test_one_sided_store (both directions) plus test_store_width_fsw, test_store_width_c_sw and test_store_width_c_swsp, each with an upper-junk PASS case and a real-byte FAIL case."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:197-199, 229, 241-253 (test gap, mutants ccl_mask_frm, ccl_mask_mip_zero, ccl_mask_mcounteren, ccl_mask_zero_default, ccl_alias_sie, ccl_alias_sip, ccl_no_alias, ccl_fcsr_noexpect, ccl_fcsr_shift, ccl_fcsr_noflags, ccl_p_skip_uncounted, ccl_stale_csr, ccl_mask_mip, ccl_mask_sstatus, ccl_c_ckread, ccl_c_illegal, pcl_illegal)",
+    "problem": "CSR_STATE is tested only on mstatus compare, the SD mask and one unlogged C row. Aliases, per-CSR masks, the fcsr join, uncompared P rows, stale references, and read and illegal C rows are all unpinned.",
+    "scenario": "ccl_p_skip_uncounted turns 32 runs CSR_STATE PARTIAL->PASS and adds 3 false KEEP bins, including locked_entry_write_ignored and cp_tval_payload_class.zero. ccl_stale_csr adds 2 false KEEP bins. ccl_mask_zero_default turns 8 runs FAIL->PASS. In the credit_lost direction, ccl_fcsr_noexpect loses 60 KEEP bins, ccl_fcsr_shift 15, ccl_c_ckread 9, ccl_c_illegal and pcl_illegal 8 each, and ccl_fcsr_noflags 6.",
+    "fix": "Add test_frm, test_fflags, test_fcsr_joins_two_fields, test_mcounteren, test_mip_software_and_hardware_bits, test_aliases, test_unmasked_csr_is_compared_whole, test_p_row_without_reference_is_uncompared, test_reference_is_not_kept_across_instructions, test_csr_read_needs_no_state_compare and test_illegal_csr_access_changes_nothing."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:208-209, 298, 300, 302, 328 and cva6_campaign_wt.py:351-357 (test gap, mutants ccl_missing_vacuous, ccl_empty_stream_fallthrough, um_accept_missing, um_accept_nostatus, er_no_files_pass, er_files_spike_only, er_target_directed_only, rb_no_diag, rb_no_parse_issues, rb_tval_any)",
+    "problem": "The fail-closed paths have no test: a missing commit log, a missing class in the classes dict, missing trace files, a STATE round missing its target, monitor parse issues, and diagnostics in the log.",
+    "scenario": "ccl_missing_vacuous: an empty cov_commit_hart_0.log makes FFLAGS, CSR_STATE, TRAP and the rest VACUOUS, so they count as satisfied and non-store bins validate. um_accept_missing validates a bin whose class was never computed. rb_no_diag credits a run with 'Assertion failed' in dut.log. test_out_path_cannot_poison_the_monitor asserts only the review string, not the blocker.",
+    "fix": "Add test_empty_commit_log_is_unavailable, test_absent_class_is_unmet, test_class_without_status_is_unmet, test_no_traces_is_withheld, test_missing_commit_log_is_no_trace, test_state_round_needs_the_target, test_parse_issue, test_diagnostic and test_only_listed_tval_ids_are_scoped."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:49, 215, 256, 258, 260, 262 (test gap, mutants ccl_trap_no_epc, ccl_trap_count_gt, ccl_stop_nonrow, ccl_no_overrun_stop, ccl_ref_traps_lt, ccl_tval_noneiszero, pt_no_tval)",
+    "problem": "Trap tests cover the cause and a DUT-only extra trap. They do not cover epc, a Spike-only trap, or a non-zero Spike tval line. No test contains a non-zero tval.",
+    "scenario": "ccl_trap_count_gt turns 27 corpus runs TRAP FAIL->PASS. It looked killed once, but only through the flaky test described in a separate finding. pt_no_tval makes every matching non-zero tval a false FAIL: 70 runs, 9 KEEP bins lost in cg_exception.cp_tval_contract_scenario.",
+    "fix": "Add test_epc, test_spike_only_trap, test_nonzero_tval_is_read_from_spike, test_omitted_tval_means_zero, test_trap_after_last_row_is_still_read, test_records_past_the_first_extra_commit_are_ignored and test_trap_at_end_of_rows."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:92, 219-228 (test gap, mutants ccl_no_alignment, ccl_align_nobad, ccl_fflag_events_all, ccl_fflags_csr_guard, ccl_flags_noupdate, pcl_vaddr_field)",
+    "problem": "Commit-log alignment, the FFLAGS event count, the CSR guard and sticky tracking are unpinned. All test fixtures set result=0, so taking vaddr from the result column is not noticed on any load with a zero result; the load test uses a non-zero vaddr only on the mismatch side.",
+    "scenario": "ccl_align_nobad hides the alignment break: 141 runs go FFLAGS FAIL->VACUOUS. pcl_vaddr_field makes 208 runs false FAIL and loses 113 KEEP bins. ccl_fflags_csr_guard makes 74 runs false FAIL and loses 42 KEEP bins. ccl_flags_noupdate loses 4.",
+    "fix": "Add test_commit_log_alignment_break_is_reported, test_no_fp_op_is_vacuous, test_csr_write_is_not_an_fp_flag_event, test_sticky_accumulation and test_load_address_is_not_the_result_column."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:371, 376, 384, 388, 396, 401 (test gap, mutants re_pins_check, re_dut_ok_classify, re_keys_check, re_spike_ok_true, re_spike_rc, re_state_err_hit, re_inputs_changed)",
+    "problem": "replay() has no test for any of its integrity or completion checks.",
+    "scenario": "re_spike_ok_true gives credit after a Spike timeout or non-zero exit as long as the partial log reached tohost. re_dut_ok_classify accepts a DUT run with no SUCCESS marker. re_state_err_hit keeps credit when the STATE replay property raises. re_pins_check lets a different simulator or Spike produce credit.",
+    "fix": "Add a Replay test class around the real DUT with runner.run_bounded wrapped: test_spike_failure_blocks, test_spike_timeout_blocks, test_dut_success_marker_is_required, test_native_keys_are_pinned, test_simulator_pin, test_inputs_changing_during_replay_abort and test_state_replay_failure_withholds."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:516-536 (test gap, mutants rs_no_binsfile, rs_no_escape, rs_dut_true, rs_spike_true, rs_drop_action, rs_hit_true, rs_no_class_cmp, rs_no_delta_cmp, rs_no_cum_cmp)",
+    "problem": "The resume tests cover one forged gate and one tampered trace. No test forges the delta, cumulative, classes, or completion flags, or adds an evidence path outside the round. No test resumes a WITHHELD round either, so the action and native_target_hit plumbing is untested.",
+    "scenario": "rs_no_delta_cmp or rs_no_cum_cmp accepts a feedback.json with edited validated_delta or cumulative. rs_drop_action or rs_hit_true recomputes TARGET_NOT_HIT wrongly, and a run with the fixed check would fail to resume. Note rs_no_recompute and rs_no_gate_cmp are killed only because test_forged_feedback asserts the error text.",
+    "fix": "Add a Resume test class: test_withheld_round_resumes, test_delta, test_cumulative, test_classes, test_dut_flag, test_spike_flag, test_native_bins_removed and test_evidence_outside_the_round."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:525",
+    "problem": "Gate recomputation on resume runs only when `\"tohost\" in row`, and row comes from feedback.json, which evidence_sha256 does not cover. Removing one key restores trust in the stored gate.",
+    "scenario": "Confirmed on the real DUT with the right-operand arm. Truncate spike.log and update its hash in feedback.json: resume rejects with 'Resume gate differs from stored traces'. Also delete the tohost key: resume accepts, final [1664,1624], and FCVT_S_WU_x_max_in_range stays validated with a broken trace. This needs a tampered feedback.json, but the comment at line 526 says feedback.json must not be trusted.",
+    "fix": "Raise if the round has native_bins.json, row['dut_completed'], or a gate of PASS_SCOPED but no tohost. Add a test that forges this exact row."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:214-221, 262-270",
+    "problem": "compare_commit_log stops at an alignment break and reports it only in FFLAGS, and it never checks that the stream reached the end of the Spike rows. LOAD_MEM, CSR_STATE, TRAP and TRAP_TVAL then report PASS or VACUOUS on a prefix of the run.",
+    "scenario": "Crafted fixture, run on the unmutated oracle. A stray R record gives FFLAGS FAIL, CSR_STATE and LOAD_MEM VACUOUS, no blockers, and unmet()==[] for CSR and load bins despite a real CSR and a real load mismatch after the break. A commit log truncated before a wrong CSR write and wrong fflags gives both classes VACUOUS with no failure. Ledger impact today is 0: all 143 corpus breaks are in runs already voided, the 636 usable runs have full streams, and a strict variant leaves KEEP at 1380.",
+    "fix": "After the loop, compute short = index < len(rows) or an alignment entry exists, and pass it as uncompared to LOAD_MEM, FFLAGS, CSR_STATE, TRAP and TRAP_TVAL, or add a run blocker. Add truncated-log and stray-record tests."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:224-225",
+    "problem": "The FFLAGS compare uses accumulated fflags only, so once a bit is sticky a wrong per-operation flag is invisible, yet the event still counts as compared and FFLAGS reports PASS.",
+    "scenario": "Fixture: op1 raises NX on both sides; on op2 Spike raises NX and the DUT raises none; on op3 Spike raises nothing and the DUT raises NX. FFLAGS is PASS with compared=3. On the corpus 5530 of 8927 FP ops have flags masked this way. The DUT-only subset is detectable, because this Spike logs c1_fflags on every raise (1620 rows logged an unchanged value). A check for DUT flags with no c1 logged flips FFLAGS in 2 runs and leaves KEEP at 1380, so ledger impact today is 0.",
+    "fix": "Fail when row['fflags'] is non-zero and 1 is not in ref_row['csrs']. Count ops with sticky bits set and a logged c1 as uncompared (PARTIAL), or require directed FFLAGS evidence with flags cleared first."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:156-170",
+    "problem": "The AMO readback rule accepts any later load of the same address. It does not check for an intervening store, or that the load reached a compared register.",
+    "scenario": "Fixture: amoadd.w, then sw to the same address, then lw gives STORE_MEM PASS although the AMO result was overwritten. amoadd.w then lw x0 also gives PASS. On the corpus a strict rule changes 0 runs and KEEP stays 1380, so this is latent.",
+    "fix": "Scan forward from the AMO: stop with no compare at a store to that address; count it only if the load writes a register. Add both fixtures as tests."
+   },
+   {
+    "severity": "credit_lost",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:12, 269, 283, 327 (test gap, mutants sat_no_vacuous, ccl_irq_always_unavail, um_fp_box_miss, rb_tval_ebreak)",
+    "problem": "Rules that keep legitimate credit are unpinned, so a regression would silently revoke bins.",
+    "scenario": "sat_no_vacuous loses 98 KEEP bins and ccl_irq_always_unavail 68: these are no-take interrupt bins and no-trap memory bins, where VACUOUS is valid because both sides had no event. um_fp_box_miss loses 29. rb_tval_ebreak voids 20 more runs and loses cause3_breakpoint.",
+    "fix": "Add test_vacuous_satisfies, test_no_interrupt_is_vacuous_and_satisfies, test_fp_operand_box_is_met_by_the_sampler and test_scoped_tval_ids."
+   },
+   {
+    "severity": "credit_lost",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:350",
+    "problem": "Only the current round path is scrubbed before monitor parsing. A run moved or copied from a directory whose name matches the diagnostic regex then changes verdict.",
+    "scenario": "Confirmed: a dut.log containing '*** SUCCESS *** <old>/error-run/round1wt_1/program.elf' gives PASS_SCOPED in place and WITHHELD with DIAGNOSTIC_IN_LOG after copying the directory, so resume reports 'Resume gate differs'.",
+    "fix": "Scrub the ELF path recorded in replay_inputs.json as well, or match the diagnostics regex only on text outside file paths. Add a moved-directory test."
+   },
+   {
+    "severity": "bug",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:382, 602-603",
+    "problem": "replay() returns a 2-tuple when the DUT does not complete, while run_trial unpacks 3 values. Status DUT_FAILED is unreachable.",
+    "scenario": "Confirmed by patching the DUT to exit 139: row status FAILED, error 'not enough values to unpack (expected 3, got 2)', dut_completed, dut_returncode, cycles and gate all absent, replay_attempts 0. No credit is granted, but the DUT failure diagnostics are lost.",
+    "fix": "Return `result, hits, {}` at line 382, and add a test asserting status DUT_FAILED with dut_returncode recorded."
+   },
+   {
+    "severity": "bug",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:178, with cva6_campaign_wt.py:531",
+    "problem": "first_mismatch for STORE_MEM holds tuples, which JSON stores as lists, so the fresh verdict never equals the stored row: `(a, b) != [a, b]`.",
+    "scenario": "Confirmed: a run with one store-data mismatch gives PASS_SCOPED and STORE_MEM FAIL, but its classes differ after a JSON round trip. Any such round aborts resume with 'Resume gate differs from stored traces'. 144 of the 822 audit summaries differ from a fresh evaluation in exactly this way and no other way.",
+    "fix": "Store lists at line 178 (list(x['store']) when present), or compare JSON-normalized values at line 531. Add a resume test with a store mismatch."
+   },
+   {
+    "severity": "bug",
+    "location": "fusiondv-cva6-integration-v110/tools/test_cva6_agent_stimulus.py:77",
+    "problem": "test_pinned_target_uses_its_fixed_program asserts that 'a7' is absent from the whole objdump output, which includes the temp path in its header. The test is flaky.",
+    "scenario": "It failed in 3 of 171 parallel mutant runs, two of which passed the same test on rerun. It always fails with a TMPDIR containing 'a7'. It falsely killed ccl_trap_count_gt and ccl_stop_nonrow until I reran them.",
+    "fix": "Search only the disassembly body after 'Disassembly of section', with a regex on the operand column, for example r'[\\s,(]a7\\b'."
+   },
+   {
+    "severity": "doc",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:33, 141, 180-190, 324 and cva6_campaign_wt.py:347",
+    "problem": "Dead or redundant code misleads readers, and 5 of the 9 mutants left alive are explained by it. Trace-level LOAD_MEM at lines 180-190 and its comment at 185 are always overwritten at line 278. The AMO branch of store_width at line 33 is unreachable from compare_trace_classes. NO_REFERENCE at line 324 is redundant because classes never holds those keys. The length check at line 141 cannot fire once both sides end at tohost. The target parameter of evaluate_round is unused.",
+    "scenario": "tl_block_status, flow_no_len and um_no_noref stay alive with the 72 gap tests. Remaining equivalents: reg_count_zero (a mismatch dominates), rc_case (no bin name has upper-case TVAL), um_base_notfound (count>0), pt_load_last_first (one read per row), rs_delta_passed (line 531 already forces equality). ccl_tval_elif_if is only more conservative.",
+    "fix": "Delete the dead LOAD_MEM block and the AMO branch, or document them, and remove the unused parameter. No test is needed for these 9 mutants."
+   }
+  ],
+  "checked": [
+   "Mutants: 171 distinct single-point mutants of cva6_oracle.py and cva6_campaign_wt.py, each run through test_cva6_oracle, test_cva6_agent_stimulus, test_cva6_campaign_wt and test_cva6_r7_integration on the real DUT and Spike. Result after rerunning the 2 flaky kills: 77 killed, 94 survived.",
+   "Baseline before mutation: all 63 tests in the 4 modules passed in the copy, with no skips.",
+   "Requested examples killed: skip FFLAGS, skip store data, drop width mask, PARTIAL satisfied, ignore OUTSIDE_COMPARE_WINDOW, drop TRAP count, tval as trap, drop tohost, drop deviation blocker, invert baseline, drop CSR masks, skip resume recomputation.",
+   "Requested examples that survived: accept missing classes, skip commit-log alignment, skip CSR alias. Drop NO_REFERENCE also survived but is an equivalent mutant.",
+   "Gap tests: I wrote 72 tests in /tmp/claude-1000/-home-kiman-fusiondv-cva6-integration-v110/59b85b8f-bb45-4429-a3a0-710a9ed59f6c/scratchpad/review/mutation/harness/test_gate_gaps.py. All pass on the unmutated copy, and they kill 85 of the 94 survivors. The other 9 are equivalent or only more conservative, listed in the doc finding.",
+   "Corpus replay: surviving oracle mutants were replayed over all 822 stored audit traces. The unmutated oracle reproduces the stored ledger exactly (1380 KEEP including new_eligible, 186 voided runs). Stored classes differ only by the tuple/list issue.",
+   "Dropped suspicions: instructions after tohost cannot earn credit (real DUT stops at the tohost store; FP and ALU cases tested). VACUOUS INTERRUPT/TRAP on 98 KEEP bins is valid by design (no-take bins; no trap on either side). The sstatus alias is correct because the sampler logs full mstatus for 0x100.",
+   "Harness, mutant list and per-mutant results are under /tmp/claude-1000/-home-kiman-fusiondv-cva6-integration-v110/59b85b8f-bb45-4429-a3a0-710a9ed59f6c/scratchpad/review/mutation (harness/, runs/, gap/, corpus/, probes/).",
+   "Protected tree: I wrote nothing directly under /home/kiman/fusiondv-r7-wip; the copies symlink evidence, riscv-tools, r7 and wt_evidence.json. A find -newer check did show changes there during my window, and I left them all in place.",
+   "Those changes: 3 round1j result.json files whose output field points at review/diff (another lens), r7/tools/fpu_findings.py and r7/audit_result/fpu_findings.json (not written by my commands), and 148 .pyc files under riscv-tools from 07:04-07:05. My runs set PYTHONDONTWRITEBYTECODE=1, but I could not attribute the .pyc files, so someone should check them before the R6 baseline comparison."
+  ]
+ },
+ {
+  "lens": "false_keep",
+  "findings": [
+   {
+    "severity": "credit_wrong",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_oracle.py:225",
+    "problem": "The FFLAGS check `(flags | row[\"fflags\"]) != after` compares against the sticky accrued value. Once a flag bit is set, a per-op disagreement on that bit is invisible, so FFLAGS reports PASS even though the bin's own op was not effectively compared.",
+    "scenario": "Confirmed in r7/audit logs on two usable runs with FFLAGS=PASS. c70:008: FDIV_S at 0x8000058e, 0x80000734 and 0x80000934 report DUT flags 0x18, and FSQRT_S at 0x80000c0e reports 0x1. Spike logged no c1_fflags for any of them, and sticky was 0b11011. ev:r2:data-r2:round1wt_1: FDIV_S at 0x80000336 and FMADD_S at 0x80000356 report 0x1, Spike logged nothing, sticky was 0b10011. Forcing FFLAGS=FAIL on both runs and re-evaluating flips 0 KEEP bins, so this is a real hole but not a current false KEEP. All 12 cp_fflag bins also have events where Spike newly raised that flag.",
+    "fix": "Fail when row.fflags != 0 and Spike logged no c1 on that row, or when row.fflags == 0 and Spike logged c1. For rows with a Spike log and a sticky bit, the raised set cannot be recovered from the log, so use an independent per-op flag reference. Add a regression with a pre-set sticky bit."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_oracle.py:269; /home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_oracle.py:198; /home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/configs/wt_oracle_classes.json:2487",
+    "problem": "INTERRUPT can never be PASS: it is UNAVAILABLE if the run took an irq, otherwise VACUOUS, and VACUOUS counts as satisfied. Every KEEP bin that requires INTERRUPT is therefore credited on a class that compared nothing. For MSIP and MTIP no-take bins the event is a hardware mip bit, but the CSR_STATE mask for mip is 0x222 and the no-take rule omits GPR_RESULT, so no required class compares the pending bit. Rule hole only: every such bin also has a supporter that reads the pending bit, so no current false KEEP.",
+    "scenario": "68 KEEP bins require INTERRUPT, and all 2053 bin-supporter pairs have INTERRUPT=VACUOUS. wt_f:000 and wt_f:002 count as supporters of cp_msip_eligibility_scenario.pending1_MSIE0_no_take, cross_irq_source_scenario.MSIP_x_source_enable0_no_take and cp_irq_source.MSIP. Both have no mip read at all; their CSR_STATE PASS comes only from CSRs 0x3, 0x300 and 0x305. If c70:303, c70:245 and their twins left the corpus, these bins would stay KEEP with no compare of the pending bit. Today they are saved only by those runs, where mip reads with rd!=0 show the bit under GPR_RESULT=PASS, which the rule does not require.",
+    "fix": "Add GPR_RESULT to the no-take rule and require per-bin evidence: a compared mip or sip read showing the source bit during the hold, or a compared software mip write for SSIP, STIP or SEIP. Otherwise keep the bin PENDING. Do not let VACUOUS satisfy INTERRUPT for bins whose event is interrupt state."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_oracle.py:215; /home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_oracle.py:330",
+    "problem": "A bin needing TRAP can be credited for a trap outside the compare window. compare_commit_log stops at the first R row past the Spike window and drops later T rows, while native hits are counted over the whole simulation. The only window check in unmet is the boot-baseline count, which applies only to bins in the 71-entry baseline.",
+    "scenario": "Reproduced by feeding oracle.evaluate a synthetic log: tohost store, one tail R row, then T cause 11, then another R. Result: COMMIT_FLOW=PASS, TRAP=VACUOUS, and unmet('cg_exception.cp_ecall_source.M', ..., 1, baseline) returns []. A T directly after the tohost store with no tail R is safe (TRAP=FAIL). Not reached in the corpus: of 636 usable runs, 0 have a T, C or pre-window T outside the window, and the tail is at most one JAL (194 runs). All 6 JAL-related KEEP bins were not individually checked for tail-only hits, but they are ordinary, high-frequency events.",
+    "fix": "Have the commit log report rows after the window. If any T, C or non-idle R exists past the end, mark TRAP and CSR_STATE UNAVAILABLE, or make the sampler stop counting once tohost is written."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_oracle.py:167",
+    "problem": "AMO and SC store effects are counted as compared when any later load touches the same address. `loaded_later` keeps only the last load index and ignores intervening stores, so an overwritten AMO result counts as compared. No store address or data is compared on this path.",
+    "scenario": "Reproduced with a synthetic trace: amoswap.d writes 5 to A, sd writes 9 to A, ld reads A. compare_trace_classes returns STORE_MEM PASS with compared=3 and uncompared=0, although the AMO write was never observed. Not reached today: in the supporters of all 18 cp_amo_opcode_width bins and the SC bins, every AMO or SC store was read back from the same address before any overwrite.",
+    "fix": "Count an AMO store as compared only if the next access overlapping that address is a load of the same address and at least the AMO width, into a compared register. Stop the scan at an overlapping store and treat that case as uncompared."
+   },
+   {
+    "severity": "bug",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_oracle.py:317; /home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/configs/wt_oracle_classes.json:10",
+    "problem": "Class status is per run, not per bin event, so CSR_STATE can be vacuous for a CSR bin whose CSR was never written. Constant-sampled bins inherit PASS from unrelated CSRs, or VACUOUS when no CSR was written at all. The rule for cp_xlen itself says only a misa read can confirm it, yet its supporter count is mostly vacuous. No KEEP flips.",
+    "scenario": "cg_core_config.cp_xlen.XLEN_64 has 549 supporters: only 35 compare misa, and 181 have CSR_STATE=VACUOUS. cg_core_config.cp_translation_mode_support.Bare has 549 supporters: 60 compare satp, and 181 are VACUOUS. The credit is still backed by full-value misa and satp P compares in those subsets. cp_id_csr.misa itself stays PENDING on GPR_RESULT, so the supporter counts overstate evidence. Across 347 mapped CSR-specific KEEP bins (satp, pmp, scratch, tvec, status, frm and fflags), each has at least one supporter comparing its own CSR.",
+    "fix": "Add a per-rule CSR list and count a supporter only if that CSR was compared in the run. Alternatively, report supporters and evidence-bearing supporters separately."
+   },
+   {
+    "severity": "doc",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/configs/wt_oracle_classes.json:609; /home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_oracle.py:327",
+    "problem": "Rationales at wt_oracle_classes.json lines 609, 644, 710, 789 and 814 still describe the pre-patch sampler, for example 'ignores src[63:32]' and 'no box check', which 0002-sampler-nan-boxing.patch removed. The comment at cva6_oracle.py:327 says a hit already means a boxed operand, which is false for the qnan bins, because f32_unbox maps unboxed registers to 0x7FC00000.",
+    "scenario": "cg_f_ext_arith.cp_f32_value_class.qnan has 30 unboxed-operand events and cg_f_ext_misc.cp_f32_special_class.qnan has 48. This is architecturally correct and both bins also have boxed events (19 and 23), so there is no wrong credit, but the audit text misstates the evidence.",
+    "fix": "Update the rationales to the patched predicates and reword the comment to say an unboxed operand counts only as canonical NaN."
+   }
+  ],
+  "checked": [
+   "Headline: no false KEEP confirmed. Of the 1375 KEEP bins in results plus 5 in new_eligible, none was shown to be wrongly credited. All credit_wrong findings above are real holes in the rules or oracle, confirmed by logs or synthetic input, and none flips a current KEEP.",
+   "Sample size: event reconstruction from cov_commit logs and Spike traces was done for 317 risky KEEP bins (trap_context 203, exception 33, atomic 32, memory_map 14, privilege 12, trap_vector 12, perf 8, sv39 3) plus 205 ALU and M bins, 12 cp_fflag bins, the fused bins, 13 PMP permission and lock bins, and a further 16 FP value-class bins. Every bin had a real in-window event, except 2 bins (U_trap_to_S_when_delegated, U_exception_delegated_to_S) that my reconstruction missed because the first U instruction traps with no R row in U. The c70:359 trace showed that event is real, with MPP=U compared via P and handler privilege S.",
+   "Trap outside window (asked): possible by code, see the finding, but never occurs in the corpus. TRAP is never FAIL in any of the 636 usable runs. T rows pair exactly with Spike, and all traps are inside the window.",
+   "CSR_STATE vacuity (asked): for writes, CSR_STATE is strict, because any logged-CSR write lacking a Spike value and any unlogged-CSR write makes it PARTIAL. Run-level vacuity exists only for constant-sampled bins, see the finding. Satp walking and ASID patterns were checked on c70:370: DUT P value equals the Spike value. Misa WARL write in c70:004 is fully compared.",
+   "Cross-checks against Spike with no mismatch in any run whose relevant class passed: R-row result (633497 GPR, 11833 FPR), FP operands (about 16000), integer rs1 operands (570740), store vaddr (67645), atomic rs1 (2506). The tap therefore equals the architectural values wherever a class passes.",
+   "Sampler decode matched Spike disassembly across 60923 unique encodings. The differences were alias naming only; Spike printed czero.eqz as 'cmov' under rv64gc_zicond, which was verified as a naming collision.",
+   "FCVT rows: 2724 F-to-I and 1468 I-to-F checked against cva6_fp_ref exact arithmetic. Only 5 mismatches, all in runs with FFLAGS and GPR_RESULT already FAIL. Boxed-operand evidence exists for all 16 single-precision value-class bins.",
+   "Fused discriminator bins (S and D) confirmed with exact rational arithmetic: at least one row in each of the 6 supporters has fused result != mul-then-add.",
+   "Dropped suspicions: (1) trapped store hidden by align_trapped: only 43 rows are dropped in usable runs and 0 carry a store. (2) rd=x0-only credit in ALU and M: every checkable opcode and cross bin has an rd!=0 event; ID CSR and pmpcfg2 reads have rd!=0. (3) MPIE and SPIE values: backed by compared mstatus writes or reads. (4) M_no_match_allow vacuous with PMP off: 7 supporters have active PMP. (5) Post-window tail bins: tail is at most one JAL.",
+   "26 KEEP bins have no supporter clean in every class, but each failing class is unrelated to the bin: TRAP_TVAL from DEV_074 on ECALL, GPR_RESULT from tval reads, CSR_STATE on the mstatus MPP=2 WARL difference in FCVT supporters.",
+   "No file under /home/kiman/fusiondv-r7-wip was written by this review. Scripts and data are in /tmp/claude-1000/-home-kiman-fusiondv-cva6-integration-v110/59b85b8f-bb45-4429-a3a0-710a9ed59f6c/scratchpad/review/false_keep/. Some experiments/cva6_closure/round1j/*/result.json files changed during the review, written by another process; this review ran no DUT."
+  ]
+ },
+ {
+  "lens": "class_table",
+  "findings": [
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:225",
+    "problem": "FFLAGS compares only sticky state: (flags | dut_op_flags) == spike_after. A DUT op flag already accrued, or a Spike op flag the DUT missed, is invisible. Spike logs c1_fflags exactly when an op raises flags, even if the value does not change, so per-op presence is available but unused.",
+    "scenario": "Confirmed on the audit logs. ev:r2:data-r2:round1wt_1, FDIV_S at 0x80000336: DUT flags 0x1, accrued 0x13, no c1 line from Spike. Same run, FMADD_S at 0x80000356: DUT 0x1, no c1. c70:008, FDIV_S at 0x8000058e: DUT 0x18, accrued 0x1b, no c1. Both runs report FFLAGS PASS. Reverse case: c70:027 FLT_S at 0x800025a6, DUT 0, Spike logged c1=19 (that run already fails FFLAGS). With the stricter check 2 of 165 PASS runs become FAIL. No verdict changes today: every cp_fflag.NV/DZ/OF/UF/NX and just_below bin still has a supporter where the bit went 0 to 1. The hole also covers NV-driven boundary bins.",
+    "fix": "Add `bool(row[\"fflags\"]) != (1 in ref_row[\"csrs\"])` to the mismatch test at line 225. Note that an accrued bit still hides which flag was raised; the exact per-bit reference for conversions is cva6_fp_ref."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/configs/wt_oracle_classes.json:819 and :1084 (rules 74, 98; r7/provenance/gen_oracle_classes.py:143, :170), also :807 and :1073 (rules 73, 97)",
+    "problem": "The boundary class comes from the DUT operand, but the class that proves the operand is not required. I-to-F bins need no GPR_RESULT. F-to-I bins need no FPR_RESULT, although rule 72 for the same predicate lists FPR_RESULT. Runs with those classes in FAIL are not voided: 93-102 usable runs have GPR_RESULT FAIL and 34 have FPR_RESULT FAIL.",
+    "scenario": "FCVT_S_WU_x_max_in_range, which is the bin the user wants evidence for. DUT rs1=0xFFFFFFFF, Spike rs1=0xFFFFFF81 after an earlier GPR divergence. Both round in RNE to 0x4F800000 with NX, so FPR_RESULT and FFLAGS pass and the bin validates with the wrong operand. FCVT_W_S_x_zero: a tiny non-zero operand gives rd=0, and only NX separates it, which finding 1 hides once NX is accrued. Measured today: 0 of 22 I-to-F KEEP bins and 0 of 20 F-to-I KEEP bins have such a supporter, so no verdict changes.",
+    "fix": "Add GPR_RESULT to rules 74 and 98 (at least the L/LU and x_max forms) and FPR_RESULT to rules 73 and 97. Apply it before promoting FCVT_S_WU_x_max_in_range."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:312 with wt_oracle_classes.json:2072 (rule 188)",
+    "problem": "The 'tval' substring rule misses a bin whose predicate reads tval. cp_sv39_translation_scenario.noncanonical_VA_fault is hit by noncanon(cif.trap.tval) at sv39_cov.sv:328, and rule 188 lists only COMMIT_FLOW, CSR_STATE, TRAP.",
+    "scenario": "A DUT page fault with a corrupted, non-canonical tval hits the bin. TRAP compares only cause and epc, so it would validate without any tval compare. The bin is not credited today, because DEV_065 runs are voided. I grepped the samplers and this is the only such bin.",
+    "fix": "Add TRAP_TVAL to rule 188. Prefer explicit table entries over the name match."
+   },
+   {
+    "severity": "credit_wrong",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:256-261 (latent, becomes active with the finding 5 fix)",
+    "problem": "TRAP_TVAL compares exceptions only. cp_tval_contract_scenario.interrupt_0 hits on a non-zero xtval when not SPEC_STRICT (exception_cov.sv, DEV_074_IRQ_TVAL), and DEV_074 is tolerated by run_blockers. Today the bin is held back only by INTERRUPT=UNAVAILABLE.",
+    "scenario": "Prototype run: with interrupt compare alone, interrupt_0 went to KEEP on 15 runs, although the DUT writes mtval=0x10000393 (irq:001 T row) and Spike has 0. Those runs have TRAP_TVAL VACUOUS. Adding T-row tval to TRAP_TVAL removes it: TRAP_TVAL FAIL goes from 48 to 63 runs, and no KEEP bin is lost.",
+    "fix": "Add interrupt T-row tval (expected 0) to TRAP_TVAL in the same change that enables INTERRUPT."
+   },
+   {
+    "severity": "credit_lost",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:18 and :269-270",
+    "problem": "INTERRUPT is hard-coded UNAVAILABLE when the DUT takes an interrupt, on the assumption that there is no reference. Spike logs them as `exception interrupt #N, epc 0x...`, which TRAP_LINE (`trap_\\w+`) does not match.",
+    "scenario": "irq:001: Spike `interrupt #3, epc 0x80000058`, DUT T row cause 0x8000000000000003 at the same pc and commit index. Prototype compare of code, epc and index: 15/15 usable irq runs match, 0 mismatches. This alone releases cg_interrupt 19, cg_trap_vector 17 and cg_trap_context 2. COMMIT_FLOW PASS on those runs already implied Spike took the same interrupt.",
+    "fix": "Parse the interrupt line into ref['irqs'] and compare (code, epc, index) with the T rows. Must ship together with finding 4."
+   },
+   {
+    "severity": "credit_lost",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:253-254, :244-246, :200-201",
+    "problem": "CSR_STATE turns PARTIAL at run level for any write to a CSR outside LOGGED_CSRS, or any P row Spike did not log. Bins that are themselves such a write can never pass.",
+    "scenario": "72 usable runs are PARTIAL. Causes: 44 mcycle/minstret writes, 12 mhpmcounter3-8 plus mhpmevent3-8, 4 mcountinhibit, 3 pmpcfg2 (0x3a2), 2 mhpmevent only, 2 WARL no-op hpm writes, 5 locked pmpaddr writes (Spike silent, P row present). So cp_counter_scenario.mcycle_write is hit in 44 usable runs and blocked in all 44 by its own write. Reference data exists: C-row wval equals Spike c2816/c2818 and c803-c808 in all of those runs, 0 mismatches. Prototype leaves 3 runs PARTIAL (pmpcfg2).",
+    "fix": "Compare C.wval with Spike's logged value for 0xB00, 0xB02 and 0x323-0x328. Do not count writes to Spike const-zero CSRs (0xB03-0xB1F, 0x329-0x33F) as skipped, since the bins that depend on them list GPR readback or MICROARCH. For pmp, if Spike logged nothing, require the DUT P value to be unchanged. No rebuild needed. Caveat: the mcountinhibit waiver has no Spike reference, because Spike does not log it. It is not needed for the 122 conversions, but it is what lets the selfcheck:004/005 family count."
+   },
+   {
+    "severity": "credit_lost",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:146-154",
+    "problem": "One read of a value with no Spike reference fails GPR_RESULT for the whole run.",
+    "scenario": "c70:360 and c70:358: both mismatches come from the mcycle-read program (first at 0x80000068, csrr mcycle, DUT 1668 vs Spike 930), while the minstret reads at 0x800000b4 and 0x800000f8 are fine. minstret_read is still withheld. S_instret and U_instret are blocked the same way. c70:338/343/348: misa differs only in bit 1 (B extension set in the DUT, absent from the Spike ISA string), which blocks cp_id_csr.misa.",
+    "fix": "Exclude reads of 0xB00, 0xC00, 0xB03-0xB08 and 0xC03-0xC08 from the rd compare and mask misa bit 1. Later values derived from them still mismatch, so nothing else is weakened. Prototype: GPR_RESULT PASS goes from 534 to 543 and 4 more bins go to KEEP. Overall S1 (findings 4, 5, 6, 7) gives KEEP 1501, PENDING 122, 0 bins lost."
+   },
+   {
+    "severity": "credit_lost",
+    "location": "wt_oracle_classes.json:2513, :2545, :2590, :2623 (rules 228, 231, 235, 238; gen_oracle_classes.py:350, :358, :361)",
+    "problem": "MICROARCH is too strong for perf bins whose predicate has no counter value. perf_cov.sv tests only c.valid, !c.illegal, address, privilege and the mcounteren/scounteren gates. The rule reason 'value differs from Spike' applies to the rd value, which these bins do not sample.",
+    "scenario": "19 bins stay PENDING after S1: mcycle_read, S_cycle_mcounteren1_allow, U_cycle_both_gates1_allow, cp_hpm_access.lower_priv_allow_when_gates1 plus its 6 cross bins, cp_hpm_index.hpm[0..5], hpm[3..5]_x_machine_write. Retire, privilege and gating are all proven by COMMIT_FLOW and CSR_STATE. CY0/CY1_counts must keep MICROARCH because they read rdata.",
+    "fix": "Remove MICROARCH from these 19 bins only. Keep it for mcountinhibit_CY* and event_select_if_defined."
+   },
+   {
+    "severity": "credit_lost",
+    "location": "wt_oracle_classes.json:1678, :1800-1848 (rules 153, 164-168; gen_oracle_classes.py:254)",
+    "problem": "The rationale 'DUT and Spike platforms differ' is false for CLINT, PLIC start and BOOTROM start. The predicate is address, access kind and outcome, all of which are compared, and the response value matches.",
+    "scenario": "remaining:006 `ld 0x2008000` gives 0 on both. remaining:007 `ld 0x200fff8` gives 0 on both. wt_f:000 `lw 0x2000000` gives 1 on both, and the MSIP interrupt also matches. traps:008 `lw 0xc000004` gives 1 on both. traps:004 `ld 0x10000` gives 0x01f4141300100413 on both. All are usable runs with passing classes. 16 bins are affected: cp_boundary_address.{BOOTROM_start, CLINT_*, PLIC_start}, cp_region.{CLINT, PLIC}, cross_boundary_access.{BOOTROM_start_x_R, CLINT_*_x_R/W, PLIC_start_x_R/W}.",
+    "fix": "For those 16 bins replace MICROARCH with the address classes, and add GPR_RESULT on _x_R. Do not do this for the 0x02010000 window: wt_b:009 `lw 0x2010000` is 1 on the DUT and 0 on Spike."
+   },
+   {
+    "severity": "credit_lost",
+    "location": "r7/boot_baseline/hits.json and configs/wt_boot_baseline.json (used at cva6_oracle.py:330)",
+    "problem": "The baseline program executes from 0x80000000, but the compare window opens AT 0x80000000 (cva6_oracle.py:57, :118). Commits at and after that pc are compared, yet they are counted as outside the window.",
+    "scenario": "cross_boundary_access.RAM_start_x_X has baseline 1. Every run fetches 0x80000000 exactly once, so count <= baseline holds in all 636 usable runs and the bin is PENDING OUTSIDE_COMPARE_WINDOW, although that fetch is the first compared commit.",
+    "fix": "Take the baseline from the boot prefix only, stopping before the first 0x80000000 commit. At minimum remove this one entry with a recorded justification. The other three OUTSIDE bins (MEIP and SEIP no-take) are genuinely outside the window."
+   },
+   {
+    "severity": "credit_lost",
+    "location": "fusiondv-cva6-integration-v110/tools/cva6_oracle.py:317-332 with :225",
+    "problem": "FFLAGS and FPR_RESULT are per-run, so an unrelated FDIV/FSQRT mismatch withholds a bin whose own instruction matched Spike.",
+    "scenario": "FCVT_W_S_x_zero is PENDING FFLAGS. In c70:009, c70:025 and c70:028 all 7 instances have boxed +0, rd=0 and DUT flags 0, with no c1 from Spike and GPR compared; c70:009 has GPR_RESULT PASS. The FFLAGS FAIL is elsewhere, e.g. pc 0x800008cc op flags 0x18. FCVT_S_WU_x_max_in_range: all 6 usable runs have matching FPR results and flags consistent with Spike at each instance (RNE/RUP 0x4F800000, RTZ 0x4F7FFFFF, DUT NX, Spike c1 present), but the run classes FAIL. NX was already accrued (before=17 or 19), so Spike's log does not prove NX for that bin. The directed ELF with cva6_fp_ref is the right evidence.",
+    "fix": "Either scope FFLAGS and FPR by mnemonic family, or evaluate these two bins from R rows. A clean directed ELF per bin is the simplest option and needs no oracle change. No credit change should be made until that result exists."
+   },
+   {
+    "severity": "credit_lost",
+    "location": "wt_oracle_classes.json:126 (rule 13; gen_oracle_classes.py:64)",
+    "problem": "cp_branch_outcome.taken and not_taken are MICROARCH only because a wrong-path branch can also hit. That risk is removed if the commit trace itself shows a retired conditional branch with that outcome, which already passes COMMIT_FLOW.",
+    "scenario": "In any usable run with a retired taken conditional branch, the bin is genuinely hit by that branch. Yet both bins stay PENDING in 284 and 108 usable runs.",
+    "fix": "Add a derived check from next-pc in the compared trace and drop MICROARCH for these 2 bins only. The other 7 superscalar bins have no reference and stay PENDING."
+   },
+   {
+    "severity": "doc",
+    "location": "wt_oracle_classes.json rules 55, 58, 64, 71-73 (e.g. :807); cva6_oracle.py:326-327",
+    "problem": "Rationales still describe the R6 sampler ('no box check', 'zero is falsely reachable', 'false-credit paths'). FP_OPERAND_BOX is now listed in `required` and the ledger but is never evaluated. The skip is not tied to the sampler build.",
+    "scenario": "A reader of ledger.tsv sees FP_OPERAND_BOX as checked evidence. A replay on an R6 sampler would skip the class and regain the false credit.",
+    "fix": "Update the rationales, label the class as met by sampler patch 0002, and have replay assert the sampler hash."
+   },
+   {
+    "severity": "doc",
+    "location": "wt_oracle_classes.json:248 (rule 25; gen_oracle_classes.py:86)",
+    "problem": "The rationale says presence or absence of the store must agree, but cva6_oracle.py:163-171 does not compare absence for a failed SC.",
+    "scenario": "cp_sc_outcome.failure is KEEP on c70:239 alone: 8 failed SC at 0x80002000 with no later load of that address. The bin's predicate is rd != 0, so the credit is correct, but the stated evidence is not what was checked.",
+    "fix": "Reword the rationale to say the evidence is rd status only."
+   }
+  ],
+  "checked": [
+   "Method: replayed the Python oracle over 636 usable audit runs (r7/audit logs). A prototype is in /tmp/claude-1000/-home-kiman-fusiondv-cva6-integration-v110/59b85b8f-bb45-4429-a3a0-710a9ed59f6c/scratchpad/review/classtable/ (oracle_p.py, a11.py, patched.json). Nothing under /home/kiman/fusiondv-r7-wip was modified. The DUT was not rerun.",
+   "Prototype totals, against 1375 KEEP / 248 PENDING now. S1 oracle compare only (findings 4-7): KEEP 1501, PENDING 122, 0 bins lost, by group perf 83, interrupt 19, trap_vector 17, csr 3, pmp 2, trap_context 2. S2, S1 plus table changes (findings 8, 9) and the baseline entry (finding 10): KEEP 1537, PENDING 86. These are prototype numbers, not a new ledger. Findings 1-3 and 12 are not included in S1/S2.",
+   "cg_perf 118. 80 CSR_STATE self-blocking: fixed by finding 6, no rebuild. 3 (minstret_read, S_instret, U_instret) blocked by an mcycle read in the same run: fixed by finding 7. 19 MICROARCH too strong: table fix, finding 8. 7 event_select_if_defined: stay PENDING, because event meaning has no reference. 9 only in void runs (hpm[0-5]_x_machine_read, hpm[0-2]_x_machine_write): the ELFs branch on the counter value so Spike diverges. These need a new ELF with no value-dependent branch, not an oracle change.",
+   "cg_memory_map 32. 16 MICROARCH too strong: table fix, finding 9. 1 RAM_start_x_X: baseline, finding 10. 7 control_0x02010000 window bins stay PENDING: wt_b:009 shows the DUT and Spike differ at that window. 7 void stay PENDING: BOOTROM_middle/end (4 bins; Spike faults at 0x18000 and 0x1fff8, the DUT returns data) and control start_base (3 bins). 1 BOOTROM_start_x_X stays PENDING: boot fetch before the window.",
+   "cg_interrupt 22. 19 INTERRUPT: fixed by findings 4 and 5 together. 3 OUTSIDE_COMPARE_WINDOW (cp_irq_source.MEIP, MEIP_x_pending0_no_take, SEIP_x_pending0_no_take) stay PENDING: the 32-cycle no-take hold fires once during boot and hits never exceed baseline in any of the 636 runs. SEIP needs a directed ELF that clears the bit and holds 32 cycles. I found no software path for MEIP in this corpus.",
+   "cg_csr 19. 2 implemented_RO_x_S/U_x_commit: finding 6. 1 misa: finding 7. 14 custom cache CSR bins (0x7C0/0x7C1) stay PENDING: rule has MICROARCH, only void runs, Spike has no such CSR. 2 marchid/mvendorid: only void selfcheck runs. They need an ELF with no branch on the value and a reference constant instead of Spike, as gen_oracle_classes.py:418 already notes.",
+   "cg_sv39 17: PENDING is correct. All 17 sample TLB refill or ptw_error with no commit qualifier (sv39_cov.sv PTW block), and Spike logs no walk data. No small safe change exists. It would need a logged walk record plus a Python Sv39 walker tied to retired accesses and DUT rebuild for the log.",
+   "cg_trap_vector 17: all are INTERRUPT only, and all 17 go to KEEP with findings 4 and 5. No other class is unmet.",
+   "Other PENDING: 7 superscalar bins (issue, retire, mispredict) have no reference and need a project decision, not an oracle change. cg_reset_boot 4 are pre-window by nature.",
+   "Dropped, AMO store evidence: every supporter of cp_amo_opcode_width has a proven readback by a later same-address load with a real rd. The compare at cva6_oracle.py:167 does not exclude an intervening store, but no instance exists in the corpus.",
+   "Dropped, vacuous TRAP: 35 KEEP bins have TRAP VACUOUS in all supporters, but all are retire-or-fault unions. No trap-only bin is vacuous, and no LOAD_MEM or STORE_MEM vacuity exists.",
+   "Dropped, FP_OPERAND_BOX gaps: the r7 patch covers arith, fma, misc and bnd_mask. FLW, FSW and FMV.X.W correctly use raw bits, and d_ext has no f32 value classification (FCVT_D_S is an opcode bin only).",
+   "Dropped, mstatus CSR_STATE FAIL in 15 runs (0xa00003000 vs 0xa00002000): not an FS tracking issue. The startup write sets bit 12, i.e. reserved MPP=2. The DUT keeps it and Spike logs a legalized value. It is a real difference and should stay FAIL.",
+   "Checked with no defect: r7/provenance/oracle_classes.json is byte-identical to configs/wt_oracle_classes.json, the boot baseline copies are identical, rule regexes split store/load/compressed/Zcb bins correctly, and cp_tval_* and xtval bins all get TRAP_TVAL from the naming rule."
+  ]
+ },
+ {
+  "lens": "code",
+  "findings": [
+   {
+    "severity": "credit_wrong",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:453 (also :415 and cva6_hole_analysis.py baseline_r6)",
+    "problem": "--post-r6 starts from the 1623 R6 bins rebuilt under the old run-level rule and never reads r7/audit_result/ledger.json. The ledger has 1375 KEEP and 248 PENDING, and all 248 PENDING bins are in the starting val set. This is a reporting problem: no new credit is granted, but unaudited credit is carried into the R7 cumulative. There is a credit_lost side too: credit_bins only considers applicable - val, and the planner only sees scope - val, so a campaign can never re-validate or target a PENDING bin.",
+    "scenario": "run_fresh_r7.sh uses --post-r6. r7/runs/fair_stimulus/claude/summary.json reports baseline [1664,1623] and final [1664,1628], and scope WT_R6_FINAL carries no sign that 248 of those bins are unaudited. Example PENDING bins are cg_csr.cp_id_csr.misa and cg_csr.cp_cache_csr.dcache_0x7C1. Even a run that passes CSR_STATE on such a bin produces no delta, because the bin is already in val. This conflicts with the user's rule of no credit movement before audit results.",
+    "fix": "Add an R7 baseline built from the ledger: val = KEEP bins, with PENDING kept observed-only. Alternatively, report kept and pending counts separately in summary.json. Let PENDING bins be eligible for credit_bins and packet()."
+   },
+   {
+    "severity": "bug",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:382 (unpacked at :602)",
+    "problem": "replay() returns the 2-tuple (result, hits) when the DUT does not complete, but run_trial unpacks three values. Every DUT failure becomes a generic FAILED row, and the dut_status, dut_returncode, cycles and gate fields are lost. The DUT_FAILED status at line 603 is now dead code.",
+    "scenario": "Ran `smoke --provider deterministic --goal STATE --max-cycles 5` from the copy. Result: status=FAILED, error='not enough values to unpack (expected 3, got 2)', rc=2. performance.replay_attempts also undercounts, because 'dut_completed' never reaches the row. No false credit results; hang and timeout rounds simply lose their diagnosis.",
+    "fix": "Return `result, hits, {}` at line 382 and add a regression test that drives the non-completing path."
+   },
+   {
+    "severity": "bug",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:530 (replay side :395-397)",
+    "problem": "Resume recomputes native_hit with .get('native_target_hit', True). When the STATE property replay raised, the stored state_replay is {error: ...} with no such key, and live replay() used native_hit=False. Resume therefore gets gate PASS_SCOPED against a stored WITHHELD.",
+    "scenario": "Copied a finished campaign and reshaped round 1 into a STATE row with state_replay={error:...} and gate WITHHELD/TARGET_NOT_HIT, which is the row the live path writes. `--resume` failed with 'ValueError: Resume gate differs from stored traces', rc=1. The campaign cannot be resumed past any STATE round whose RVFI property rejected. It fails loudly, so no wrong credit results.",
+    "fix": "Store result['state_replay']['native_target_hit']=False in the except branch, or default to False when state_replay has 'error'."
+   },
+   {
+    "severity": "bug",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_oracle.py:178 (compared at cva6_campaign_wt.py:531)",
+    "problem": "STORE_MEM first_mismatch stores tuples (rtl=x['store'], ref=y['store']). JSON turns them into lists in feedback.json, so `verdict['classes'] != row['oracle']` is always true for such a round. STORE_MEM FAIL does not block the run gate, so these rounds are stored normally and then break resume.",
+    "scenario": "Flipped one bit of a data store in a stored trace, re-evaluated and stored the row as the live path would (gate PASS_SCOPED, STORE_MEM FAIL). `--resume` failed with 'Resume gate differs from stored traces'. A direct comparison after the JSON round trip also returned False. Any campaign containing a store mismatch, which is the case most worth keeping, becomes non-resumable.",
+    "fix": "Store lists in first_mismatch, or normalise with json.loads(json.dumps(classes)) before comparing at line 531."
+   },
+   {
+    "severity": "bug",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_wt_directed_fp.py:129 (rm emitted at :121)",
+    "problem": "The generator always appends a rounding operand, but fcvt.d.w and fcvt.d.wu take none on the pinned toolchain (GNU as 2.42). validate_stimulus and the planner still accept those instructions with all six rm values.",
+    "scenario": "An assembly sweep over 16 conversions and 6 rm values gave 84 of 96 OK. All 12 fcvt.d.w and fcvt.d.wu combinations fail with 'illegal operands' and raise 'Directed FP compiler failed'. Two open bound targets are affected: FCVT_D_W and FCVT_D_WU x_just_below_min_or_above_max. The deterministic control arm picks bound targets in order, so it would produce a FAILED row, and a FAILED row also resets the plateau counter. Those two bins are UNREACHABLE_PROVEN, so the effect is lost rounds and not lost credit.",
+    "fix": "Omit the rm operand for fcvt.d.w and fcvt.d.wu. Also consider not offering agent_stimulus bindings for bins with fp_mask.can_emit false: 8 of the 23 bound targets are UNREACHABLE_PROVEN."
+   },
+   {
+    "severity": "bug",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_wt_directed_fp.py:90 (schema description at :58)",
+    "problem": "validate_stimulus rejects boxed=false for every non-S source, but neither the schema nor stimulus_contract says that boxed must be true for integer or D sources. The description only covers S sources. A natural boxed=false on fcvt.s.wu is treated as a plan error.",
+    "scenario": "In r7/runs/fair_stimulus/claude, the first decision was rejected with 'Only an S source can be left unboxed' in 3 of the 4 executable rounds (rounds 1, 3 and 4). Each one cost an extra LLM call of about 20 seconds. With --agent-retries 0 the same reply ends the campaign with AGENT_UNAVAILABLE.",
+    "fix": "Ignore or canonicalise boxed for non-S sources, or state the rule in the schema description and PREDICATE."
+   },
+   {
+    "severity": "credit_lost",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/configs/wt_oracle_classes.json (via cva6_oracle.py:309 and cva6_campaign_wt.py:412-416)",
+    "problem": "Benchmark mode uses the 2213-bin C70 scope, but the class table has only the 2020 WT bins. 193 C70 in-scope bins have no classification, and required_classes returns None for them. They are cg_perf.cp_hpm_scenario 127, cg_compressed.cross_c_alu_imm 32, cg_csr.cross_status_field_value 16, cg_rv64i_alu.cross_opcode_operand 10 and cg_m_ext.cross_div_opcode_signed_overflow 8.",
+    "scenario": "Any hit on those bins in either benchmark arm gets NO_ORACLE_CLASS and can never validate, so val == scope is unreachable. Measured: all 193 are missing from the table, with 0 observed and 0 validated in the C70 baseline. A one-round benchmark from the copy hit none of them, so the current effect is on the denominator and on future hits. Neither arm is favoured.",
+    "fix": "Classify the 193 bins, or report the benchmark denominator as 2020 classifiable bins plus 193 unclassified, and print the NO_ORACLE_CLASS count in the summary."
+   },
+   {
+    "severity": "bug",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/scenario_wt_r2.py:40 and scenario_wt_r3.py:65",
+    "problem": "Both scripts still unpack replay() into two values. replay() now returns three on success, so they crash at the replay step, after planning and generation have run.",
+    "scenario": "Called wt.replay on a real STATE ELF with the same two-value unpack from the copy: 'ValueError: too many values to unpack (expected 2)'. cva6_audit_wt_r3.py and cva6_hole_analysis.py are not affected, since they use apply_feedback and checkpoint only.",
+    "fix": "Unpack `result, hits, _`. Note also that these scripts assert PASS_SCOPED, and that gate now means the per-class rule."
+   },
+   {
+    "severity": "bug",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_agent.py:73",
+    "problem": "client.with_options(timeout=timeout) leaves the SDK's default max_retries=2, so --llm-timeout does not bound the call. select() then adds its own retries on top.",
+    "scenario": "With anthropic==2.6.0 against a local mock server that hangs and timeout=2: 3 requests and 7.3 seconds of wall time. With the defaults (--llm-timeout 240, --agent-retries 1) a hung API can hold one round for about 1440 seconds, while the --seconds budget is only checked at admission between rounds.",
+    "fix": "Use with_options(timeout=timeout, max_retries=0) and let select() own retries, or enforce a total deadline."
+   },
+   {
+    "severity": "bug",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_agent.py:231 (and cva6_campaign_wt.py:500-501)",
+    "problem": "Server-side fallback use is recorded only in decision_N_metrics.json. select() returns the provider name, so the row's selected_by and the summary's provider/model still show claude and the requested model.",
+    "scenario": "The mock fallback response returned claude-opus-4-8 with fallback_used=True in metrics, yet the campaign row and summary would attribute that plan to claude-opus-5-5. An arm comparison could therefore credit a plan to the wrong model.",
+    "fix": "Copy returned_model and fallback_used from the accepted metrics into the plan or row, and count fallback rounds in summary.json."
+   },
+   {
+    "severity": "bug",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:483-484",
+    "problem": "source_sha256 omits cva6_fp_ref.py, the new reference that computes the expected result and flags embedded in every agent ELF. The resume binding and provenance therefore do not cover it.",
+    "scenario": "det3/campaign_config.json lists 16 sources and cva6_fp_ref.py is not among them. If the reference is edited between interrupted rounds, resume still accepts the run, so rounds in one campaign can use different expected-value logic. Credit stays bound to the ELF hash, DUT and Spike, so this is a provenance gap.",
+    "fix": "Add cva6_fp_ref.py to the source list in line 484."
+   },
+   {
+    "severity": "doc",
+    "location": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_wt_planner.py:137 (also :41 and cva6_campaign_wt.py:689)",
+    "problem": "The planner packet hard-codes checkpoint WT_R3_FINAL even on --post-r6 runs. The --plateau help still says 'measured zero-delta rounds', although ENHANCEMENT_PLAN rows now count.",
+    "scenario": "det3 selector_context.json shows checkpoint WT_R3_FINAL with coverage validated 1623, so the model receives an inconsistent checkpoint label.",
+    "fix": "Pass the real checkpoint name into packet(), and update the help text."
+   }
+  ],
+  "checked": [
+   "Unit suite in the copy: 221 tests OK, 4 skipped. It does not cover the early replay return or either resume failure.",
+   "Native keys: the R7 DUT's coverage keys match the WT Stage F and C70 checkpoint keys exactly (0 differences), so the metadata check does not break smoke or benchmark.",
+   "Smoke with deterministic provider: DATA, STATE and SEQUENCE all ran to MEASURED, rc=0.",
+   "Legacy planner: --post-r3 and --post-r6 without --wt-evidence both ran to MEASURED. Resume of an unmodified 3-round evidence campaign passed.",
+   "Benchmark with conventional and FusionDV arms on C70 ran end to end, rc=0, with comparison.json written.",
+   "ENHANCEMENT plateau change: read the live and resume paths; stale counting matches and there is no double count. FAILED rounds still reset the streak, as in R6.",
+   "Summary and time metrics: read seconds, previous_seconds and validated_target_seconds; no defect beyond replay_attempts undercounting on DUT failure.",
+   "hole_analysis preflight with the R7 pin: passes for DirectedFP and STATE (preflight_failures empty). No R6 SIM hash remains in tools; read_commits and gate survive only in a provenance generator script's text.",
+   "cva6_audit_wt_r3.py and cva6_hole_analysis.py do not call replay(); check_r7_offline.py only uses baseline_r6 and the pins.",
+   "Claude API adapter with anthropic==2.6.0 against a local mock (no LLM called): request shape, beta header, fallback block, refusal, max_tokens and 5xx paths all behave as coded; no key in stored artifacts.",
+   "Structured-output schema: anyOf, additionalProperties:false, enum and description are on the documented supported list; a live claude-code run accepted it.",
+   "Argv size for claude -p: schema about 2 KB and system prompt 1.8 KB, far below the 128 KiB single-argument limit, so suspicion dropped. Stored request and response artifacts hold no secrets.",
+   "Planner packet budget: at most 8333 bytes over 59 simulated rounds including 200 bytes of validator feedback, against a 16500-byte budget, so suspicion dropped.",
+   "Stimulus generator: operands, rm and instruction are all validated against fixed sets, so no assembler injection. Worst-case 8 cases with 64-bit immediates is 620 bytes of text, so the 4 KiB tohost layout holds.",
+   "cva6_fp_ref.py matched Spike on 1568 boundary and random cases across 14 conversions, including DYN frm.",
+   "PREDICATE text matches bnd_mask in src-r7 f_ext_cov.sv and d_ext_cov.sv.",
+   "The DATA-round CSR_STATE FAIL on mstatus is genuine (MPP write 0b10: Spike 0x...2000, DUT 0x...3000), so it is not reported as an oracle defect."
+  ]
+ }
+]

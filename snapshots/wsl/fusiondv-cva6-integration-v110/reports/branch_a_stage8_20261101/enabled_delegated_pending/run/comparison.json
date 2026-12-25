@@ -1,0 +1,29 @@
+{
+  "status": "MATCH_SCOPED",
+  "rtl_commits": 465,
+  "spike_commits": 465,
+  "first_mismatch": null,
+  "return_codes": [
+    0,
+    0
+  ],
+  "complete_through_tohost": true,
+  "commands": [
+    [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/branch_a_stage8_enabled_pending_20261101/enabled_delegated_pending/enabled_delegated_pending.elf"
+    ],
+    [
+      "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+      "--max-cycles=200000",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/branch_a_stage8_enabled_pending_20261101/enabled_delegated_pending/enabled_delegated_pending.elf",
+      "+tohost_addr=80004000"
+    ]
+  ],
+  "elf": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/branch_a_stage8_enabled_pending_20261101/enabled_delegated_pending/enabled_delegated_pending.elf",
+  "elf_sha256": "08833015d5693d5b7aee167b16b6ecbf7064a67b1ce78d440d927ee67bd07cc8",
+  "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+}

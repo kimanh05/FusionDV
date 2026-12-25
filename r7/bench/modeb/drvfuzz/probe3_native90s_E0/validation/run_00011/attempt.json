@@ -1,0 +1,133 @@
+{
+ "index": 11,
+ "t": 12.925,
+ "in_budget": true,
+ "role": "PRIMARY",
+ "reported_by_drvfuzz": true,
+ "dut_returncode": 0,
+ "dut_seconds": 0.513,
+ "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165623990483719_15403",
+ "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165622_630111004_rv64_1_w00/iter_000/CVA6",
+ "adapter": {
+  "status": "OK",
+  "stores_with_lanes": 13,
+  "exceptions_annotated": 24,
+  "dropped_second_port_exception": 8
+ },
+ "new_validated": [
+  "cg_csr.cp_csr_addr_class.unimplemented",
+  "cg_csr.cross_csr_legality.implemented_RO_x_M_x_Illegal_Instruction",
+  "cg_csr.cross_csr_legality.unimplemented_x_M_x_Illegal_Instruction",
+  "cg_exception.cp_instruction_exception_cause.cause3_breakpoint",
+  "cg_m_ext.cp_signed_overflow_case.signed_overflow",
+  "cg_m_ext.cross_div_opcode_signed_overflow.DIV_x_signed_overflow",
+  "cg_m_ext.cross_div_opcode_signed_overflow.REM_x_signed_overflow",
+  "cg_perf.cp_counter_scenario.instret_write_trap_or_spec_defined_illegal",
+  "cg_rv64i_mem.cp_store_byte_lane.SH_lane[3]"
+ ],
+ "new_observed": [
+  "cg_csr.cp_csr_addr_class.unimplemented",
+  "cg_csr.cp_csr_op.CSRRCI",
+  "cg_csr.cross_csr_legality.implemented_RO_x_M_x_Illegal_Instruction",
+  "cg_csr.cross_csr_legality.unimplemented_x_M_x_Illegal_Instruction",
+  "cg_exception.cp_instruction_exception_cause.cause3_breakpoint",
+  "cg_exception.cp_tval_contract_scenario.software_EBREAK_PC",
+  "cg_fp_ctrl.cp_fflags.UF",
+  "cg_m_ext.cp_signed_overflow_case.signed_overflow",
+  "cg_m_ext.cross_div_opcode_signed_overflow.DIV_x_signed_overflow",
+  "cg_m_ext.cross_div_opcode_signed_overflow.REM_x_signed_overflow",
+  "cg_perf.cp_counter_scenario.instret_write_trap_or_spec_defined_illegal"
+ ],
+ "tohost": 2147487744,
+ "native_observed_open": 92,
+ "status": "MEASURED",
+ "gate": "PASS_SCOPED",
+ "blockers": [],
+ "deviation_ids": [
+  "DEV_074_EBREAK_TVAL"
+ ],
+ "withheld_reasons": {
+  "CSR_STATE": 43,
+  "FFLAGS": 37,
+  "FPR_RESULT": 33,
+  "TRAP_TVAL": 7,
+  "MICROARCH": 15,
+  "OUTSIDE_COMPARE_WINDOW": 26,
+  "MIP_READ": 17
+ },
+ "signatures": [
+  "DEVIATION:DEV_074_EBREAK_TVAL",
+  "FPR_RESULT:fdiv.s",
+  "CSR_STATE:0x300",
+  "TRAP_TVAL:cause3"
+ ],
+ "validate_seconds": 1.192,
+ "oracle": {
+  "COMMIT_FLOW": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "GPR_RESULT": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "FPR_RESULT": {
+   "status": "FAIL",
+   "first_mismatch": {
+    "index": 722,
+    "pc": "0x80000510",
+    "rtl": {
+     "f13": 18446744072322555821
+    },
+    "ref": {
+     "f13": 18446744072322555820
+    }
+   }
+  },
+  "STORE_MEM": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "LOAD_MEM": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "FFLAGS": {
+   "status": "PARTIAL",
+   "first_mismatch": null
+  },
+  "CSR_STATE": {
+   "status": "FAIL",
+   "first_mismatch": {
+    "index": 6,
+    "csr": "0x300",
+    "dut": "0xa00003000",
+    "ref": "0xa00002000"
+   }
+  },
+  "TRAP": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "TRAP_TVAL": {
+   "status": "FAIL",
+   "first_mismatch": {
+    "event": 11,
+    "cause": 3,
+    "epc": "0x8000048c",
+    "dut": "0x9002",
+    "ref": "0x8000048c"
+   }
+  },
+  "INTERRUPT": {
+   "status": "VACUOUS",
+   "first_mismatch": null
+  },
+  "MIP_READ": {
+   "status": "UNAVAILABLE",
+   "first_mismatch": null
+  }
+ },
+ "validation_dir": "validation/run_00011",
+ "backend": "DRVFUZZ"
+}

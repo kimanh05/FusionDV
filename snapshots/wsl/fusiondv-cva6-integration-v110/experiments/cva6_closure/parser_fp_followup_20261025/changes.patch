@@ -1,0 +1,259 @@
+--- before/cva6_dut_worker_v115.py
++++ after/cva6_dut_worker_v115.py
+@@ -14,6 +14,7 @@
+ import subprocess
+ import time
+ import uuid
++import cva6_deviation as deviation
+ 
+ EXPECTED_ELF = '05cbed20b214accc87f940607c3608d64c2f35034b4162c016e2e226ec43916c'
+ UNIVERSE = 'cva6_cov_8006298144a3ce6c'
+@@ -103,7 +104,7 @@
+             if not shutil.which(tool):
+                 raise ValueError('missing tool: ' + tool)
+         result.update(command=command, cwd=str(cva6), timeout=args.timeout, max_cycles=args.max_cycles,
+-                      inputs={str(p): sha(p) for p in (elf, baseline, binary, bridge_path, plan, runner / 'result.json')})
++                      inputs={str(p): sha(p) for p in (elf, baseline, binary, bridge_path, plan, runner / 'result.json', Path(deviation.__file__))})
+         result['status'] = 'DRY_RUN_VALIDATED'
+         if args.execute:
+             # All cooperating workers must acquire this exact lock. Never remove it.
+@@ -149,8 +150,7 @@
+                     text = (out / 'dut.log').read_text(errors='replace')
+                     result['status'] = classify(rc, text)
+                     result['dut_completion'] = result['status']
+-                    result['deviation_lines'] = [line for line in text.splitlines() if re.search(r'dev[_ -]?\d+|deviation|mismatch|assert|fatal|error', line, re.I)]
+-                    result['deviation_review'] = 'REVIEW_REQUIRED' if result['deviation_lines'] else 'NO_MATCH_IN_LOG_NOT_ISA_PROOF'
++                    result.update(deviation.parse(text))
+                 finally:
+                     if shared.exists():
+                         shared.rename(out / 'coverage_isolated.dat')
+--- before/cva6_dut_adapter_v116.py
++++ after/cva6_dut_adapter_v116.py
+@@ -14,6 +14,7 @@
+ import subprocess
+ import time
+ import uuid
++import cva6_deviation as deviation
+ 
+ EXPECTED_ELF = '05cbed20b214accc87f940607c3608d64c2f35034b4162c016e2e226ec43916c'
+ UNIVERSE = 'cva6_cov_8006298144a3ce6c'
+@@ -110,7 +111,7 @@
+             if not shutil.which(tool):
+                 raise ValueError('missing tool: ' + tool)
+         result.update(command=command, cwd=str(cva6), timeout=args.timeout, max_cycles=args.max_cycles,
+-                      inputs={str(p): sha(p) for p in (elf, baseline, binary, bridge_path, plan, runner / 'result.json')})
++                      inputs={str(p): sha(p) for p in (elf, baseline, binary, bridge_path, plan, runner / 'result.json', Path(deviation.__file__))})
+         result['status'] = 'DRY_RUN_VALIDATED'
+         if args.execute:
+             # All cooperating workers must acquire this exact lock. Never remove it.
+@@ -158,8 +159,7 @@
+                     text = (out / 'dut.log').read_text(errors='replace')
+                     result['status'] = classify(rc, text)
+                     result['dut_completion'] = result['status']
+-                    result['deviation_lines'] = [line for line in text.splitlines() if re.search(r'dev[_ -]?\d+|deviation|mismatch|assert|fatal|error', line, re.I)]
+-                    result['deviation_review'] = 'REVIEW_REQUIRED' if result['deviation_lines'] else 'NO_MATCH_IN_LOG_NOT_ISA_PROOF'
++                    result.update(deviation.parse(text))
+                 finally:
+                     if shared.exists():
+                         shared.rename(out / 'coverage_isolated.dat')
+--- before/cva6_feedback_plan_v115.py
++++ after/cva6_feedback_plan_v115.py
+@@ -10,6 +10,7 @@
+ import uuid
+ import cva6_coverage_plan_v114 as planner
+ import cva6_dut_worker_v115 as worker
++import cva6_deviation as deviation
+ 
+ def observation_state(hits):
+     """Native hit evidence is not architectural verification; never auto-promote."""
+@@ -29,6 +30,11 @@
+     log = (run / 'dut.log').read_text()
+     if worker.classify(r['returncode'], log) != 'DUT_COMPLETED':
+         raise ValueError('missing completion marker')
++    parsed = deviation.parse(log, differential_mismatch=deviation.has_differential_failure(r))
++    if r.get('deviation_log_sha256') and r['deviation_log_sha256'] != parsed['deviation_log_sha256']:
++        raise ValueError('DUT log provenance changed')
++    if any(line not in log.splitlines() for line in r.get('deviation_lines', [])):
++        raise ValueError('recorded diagnostic evidence changed')
+     baseline = cva6 / 'logs/round1g/coverage_round1g_merged.dat'
+     bridge_path = cva6 / 'tests/round1e/cva6_verilator_bridge.py'
+     isolated = run / 'coverage_isolated.dat'
+@@ -60,14 +66,15 @@
+         target=dict(comparison['target'], observation_state=observation_state(comparison['target']['isolated'])),
+         evidence_validation='NATIVE_COUNTS_AND_INPUT_HASHES_RECHECKED',
+         hit_verification='NOT_VERIFIED',
+-        deviation_review='REVIEW_REQUIRED' if 'DEVIATION' in log else r.get('deviation_review','NOT_REVIEWED'),
+-        deviation_ids=sorted(set(re.findall(r'\bDEV_[A-Z0-9_]+', log))),
++        deviation_review=parsed['deviation_review'],
++        deviation_parse=parsed,
++        deviation_ids=parsed['deviation_ids'],
+         state_policy='MISS = no isolated hit; HIT_CANDIDATE = observed only; HIT_VERIFIED reserved for independent architectural and sampling review; never inferred from completion or ISS exit.',
+         agent_gain='NOT_OFFICIALLY_MERGED',
+-        deviations=[s for s in log.splitlines() if 'DEVIATION' in s],
++        deviations=parsed['deviation_lines'],
+         lesson=measured_lesson(r.get('generator_action','EXPLORE_M_GENERATOR'), comparison['target']),
+         diagnostic_policy='ISOLATED_NOT_AGENT_GAIN_NEVER_MERGE',
+-        provenance={str(p): planner.sha(p) for p in (run / 'result.json', run / 'dut.log', isolated, baseline, bridge_path)})
++        provenance={str(p): planner.sha(p) for p in (run / 'result.json', run / 'dut.log', isolated, baseline, bridge_path, Path(deviation.__file__))})
+ 
+ def main():
+     ap = argparse.ArgumentParser(description=__doc__)
+--- before/test_cva6_feedback_plan_v115.py
++++ after/test_cva6_feedback_plan_v115.py
+@@ -20,6 +20,24 @@
+             with self.assertRaisesRegex(ValueError, 'missing completion'):
+                 p.verified_feedback(run, run, None)
+ 
++    def test_reject_tampered_log_digest(self):
++        import cva6_deviation
++        with tempfile.TemporaryDirectory() as d:
++            run = Path(d)
++            log = '*** SUCCESS *** (tohost = 0)'
++            (run / 'dut.log').write_text(log + '\nchanged')
++            (run / 'result.json').write_text(json.dumps(dict(status='DUT_COMPLETED', returncode=0, coverage_merge='NOT_RUN', deviation_log_sha256=cva6_deviation.parse(log)['deviation_log_sha256'])))
++            with self.assertRaisesRegex(ValueError, 'DUT log provenance changed'):
++                p.verified_feedback(run, run, None)
++
++    def test_reject_legacy_event_removed(self):
++        with tempfile.TemporaryDirectory() as d:
++            run = Path(d)
++            (run / 'dut.log').write_text('*** SUCCESS *** (tohost = 0)\n[CVA6_COV][DEVIATION] summary (scenario mode): 0 event(s)')
++            (run / 'result.json').write_text(json.dumps(dict(status='DUT_COMPLETED', returncode=0, coverage_merge='NOT_RUN', deviation_lines=['[CVA6_COV][DEVIATION] DEV_074_EBREAK_TVAL #1 @1: evidence'])))
++            with self.assertRaisesRegex(ValueError, 'recorded diagnostic evidence changed'):
++                p.verified_feedback(run, run, None)
++
+     def test_reject_stale_provenance(self):
+         with tempfile.TemporaryDirectory() as d:
+             run = Path(d)
+--- /dev/null
++++ after/cva6_deviation.py
+@@ -0,0 +1,46 @@
++"""Conservative monitor parser. Zero summary is not architectural equivalence."""
++import re
++import hashlib
++PREFIX = '[CVA6_COV][DEVIATION]'
++def parse(log, differential_mismatch=False):
++    events, summaries, counts, diagnostics, unknown = [], [], {}, [], []
++    raw = []
++    for line in log.splitlines():
++        if PREFIX in line:
++            raw.append(line)
++            body = line.split(PREFIX, 1)[1].strip()
++            summary = re.fullmatch(r'summary \(\s*(scenario|strict) mode\): (\d+) event\(s\)', body)
++            event = re.fullmatch(r'(DEV_[A-Z0-9_]+) #([1-9]\d*) @([^:]+): (.+)', body)
++            count = re.fullmatch(r'(DEV_[A-Z0-9_]+)\s+(\d+)', body)
++            if summary: summaries.append(int(summary[2]))
++            elif event: events.append((event[1], int(event[2])))
++            elif count:
++                if count[1] in counts: unknown.append(line)
++                counts[count[1]] = int(count[2])
++            else: unknown.append(line)
++        elif re.search(r'dev[_ -]?\d+|deviation|mismatch|assert|fatal|error', line, re.I):
++            diagnostics.append(line)
++    issues = list(unknown)
++    if len(summaries) > 1 or (summaries and summaries[0] != len(events)):
++        issues.append('summary/event count conflict')
++    observed = {}
++    for name, ordinal in events:
++        observed[name] = observed.get(name, 0) + 1
++        if ordinal != observed[name]: issues.append('event ordinal conflict')
++    if counts and counts != observed: issues.append('per-ID count conflict')
++    review = bool(events or any(counts.values()) or any(summaries) or diagnostics or issues or differential_mismatch)
++    return dict(deviation_lines=raw+diagnostics, deviation_ids=sorted(set(observed)|set(counts)),
++        deviation_event_count=len(events), deviation_summary_counts=summaries,
++        deviation_parse_issues=issues, deviation_log_sha256=hashlib.sha256(log.encode()).hexdigest(),
++        deviation_review='REVIEW_REQUIRED' if review else 'NO_MATCH_IN_LOG_NOT_ISA_PROOF')
++
++def has_differential_failure(result):
++    """Retain structured differential failures even when monitor reports zero."""
++    def failed(value):
++        if isinstance(value, dict):
++            return any((k in ('status', 'result') and v in ('FAIL', 'MISMATCH', 'FAILED')) or
++                       (('mismatch' in k or k == 'register_write_differences') and bool(v)) or
++                       (isinstance(v, (dict, list)) and failed(v)) for k, v in value.items())
++        if isinstance(value, list): return any(failed(v) for v in value)
++        return isinstance(value, str) and value in ('FAIL', 'MISMATCH', 'FAILED')
++    return any((bool(v) if k in ('register_write_differences', 'mismatch') else failed(v)) for k, v in result.items() if 'differential' in k or k in ('register_write_differences', 'mismatch'))
+--- /dev/null
++++ after/test_cva6_deviation.py
+@@ -0,0 +1,30 @@
++import unittest
++from cva6_deviation import parse, has_differential_failure
++P='[CVA6_COV][DEVIATION] '
++def summary(n): return P+f'summary (   scenario mode): {n} event(s)'
++def event(n): return P+f'DEV_074_EBREAK_TVAL #{n} @123: evidence'
++class ParserTests(unittest.TestCase):
++ def test_zero(self):
++  self.assertEqual(parse(summary(0))['deviation_review'],'NO_MATCH_IN_LOG_NOT_ISA_PROOF')
++ def test_events(self):
++  for n in (1,3):
++   p=parse('\n'.join([event(i+1) for i in range(n)]+[summary(n),P+f'DEV_074_EBREAK_TVAL {n}']))
++   self.assertEqual(p['deviation_event_count'],n); self.assertFalse(p['deviation_parse_issues']); self.assertEqual(p['deviation_review'],'REVIEW_REQUIRED')
++ def test_malformed(self):
++  for line in (P+'summary (scenario mode): zero event(s)',P+'unknown',P+'DEV_074_EBREAK_TVAL 1'):
++   self.assertEqual(parse(line)['deviation_review'],'REVIEW_REQUIRED')
++ def test_conflict(self):
++  for log in (event(1)+'\n'+summary(0),summary(0)+'\n'+summary(1),event(2)+'\n'+summary(1),event(1)+'\n'+P+'DEV_074_EBREAK_TVAL 2'):
++   self.assertTrue(parse(log)['deviation_parse_issues'])
++ def test_mismatch(self):
++  for log in (summary(0)+'\ndifferential mismatch',summary(0)+'\nFATAL failure'):
++   self.assertEqual(parse(log)['deviation_review'],'REVIEW_REQUIRED')
++  self.assertEqual(parse(summary(0),True)['deviation_review'],'REVIEW_REQUIRED')
++ def test_structured_differential(self):
++  for r in ({'differential_status':'FAIL'},{'differential_validation':{'status':'MISMATCH'}},{'register_write_differences':[{'pc':1}]}):
++   self.assertTrue(has_differential_failure(r))
++   self.assertEqual(parse(summary(0),has_differential_failure(r))['deviation_review'],'REVIEW_REQUIRED')
++  self.assertFalse(has_differential_failure({'differential_status':'INCONCLUSIVE'}))
++ def test_tamper_hash(self):
++  self.assertNotEqual(parse(summary(0))['deviation_log_sha256'],parse(summary(1))['deviation_log_sha256'])
++if __name__=='__main__': unittest.main()
+--- /dev/null
++++ after/cva6_differential_gate.py
+@@ -0,0 +1,30 @@
++"""Strict ordered bounded commit gate; never authorizes coverage promotion."""
++import re, hashlib
++
++def commits(text, spike, start, end):
++ rows=[]
++ for line in text.splitlines():
++  if spike: line=re.sub(r'^core\s+0:\s+', '', line)
++  m=re.match(r'[0-3]\s+(0x[0-9a-f]+)\s+\((0x[0-9a-f]+)\)',line)
++  if not m: continue
++  pc,raw=(int(x,16) for x in m.groups())
++  if not start<=pc<end: continue
++  writes={k+n:int(v,16) for k,n,v in re.findall(r'\b([xf])\s*(\d+)\s+(0x[0-9a-f]+)',line) if k+n!='x0'}
++  rows.append(dict(pc=pc,raw=raw,writes=writes))
++ return rows
++
++def validate(dut, spike, *, traps_dut=None, traps_spike=None, provenance_ok=False):
++ # Traps must be normalized ordered (pc,cause,tval) records from a proven decoder.
++ # Missing fields/decoders cannot be treated as an empty trap stream.
++ errors=[]
++ if not provenance_ok: errors.append('unverified provenance')
++ if not dut or not spike: errors.append('empty commit stream')
++ if dut!=spike: errors.append('ordered GPR/FPR commit mismatch')
++ traps_known=traps_dut is not None and traps_spike is not None
++ if traps_known:
++  if any(set(x)!={'pc','cause','tval'} for x in traps_dut+traps_spike): errors.append('incomplete trap record')
++  elif traps_dut!=traps_spike: errors.append('trap mismatch')
++ status='FAIL' if errors else ('PASS_SCOPED' if traps_known else 'INCONCLUSIVE')
++ return dict(status=status,errors=errors,trap_scope='CHECKED' if traps_known else 'UNAVAILABLE',
++  policy='Exact ordered bounded PC/raw/GPR/FPR commits and explicit trap records; no CSR/memory equivalence; missing trace/trap evidence fails closed.',
++  architectural_equivalence='NOT_ESTABLISHED',hit_verification='NOT_VERIFIED',coverage_merge='NOT_RUN')
+--- /dev/null
++++ after/test_cva6_differential_gate.py
+@@ -0,0 +1,14 @@
++import unittest
++from cva6_differential_gate import validate,commits
++class GateTests(unittest.TestCase):
++ def test_policy(self):
++  a=[dict(pc=1,raw=2,writes={'f1':3})]
++  self.assertEqual(validate(a,a,traps_dut=[],traps_spike=[],provenance_ok=True)['status'],'PASS_SCOPED')
++  self.assertEqual(validate(a,a,provenance_ok=True)['status'],'INCONCLUSIVE')
++  for b in ([],a+a,[dict(pc=1,raw=2,writes={'f1':4})]):
++   self.assertEqual(validate(a,b,provenance_ok=True)['status'],'FAIL')
++  self.assertEqual(validate(a,a)['status'],'FAIL')
++  self.assertEqual(validate(a,a,traps_dut=[{'pc':1,'cause':3,'tval':1}],traps_spike=[],provenance_ok=True)['status'],'FAIL')
++ def test_parse(self):
++  self.assertEqual(commits('core   0: 3 0x80000000 (0x53) f18 0xffffffff4f2543d6',True,0x80000000,0x80001000)[0]['writes']['f18'],0xffffffff4f2543d6)
++if __name__=='__main__': unittest.main()

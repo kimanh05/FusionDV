@@ -1,0 +1,9 @@
+#!/usr/bin/python3 -I
+"""CVA6 wrapper for DRVFuzz Mode B (RISCV_WRAPPER_CVA6_RV64_BIN). See fusiondv_modeb.py."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fusiondv_modeb  # noqa: E402
+
+sys.exit(fusiondv_modeb.shim_main(sys.argv[1:]))

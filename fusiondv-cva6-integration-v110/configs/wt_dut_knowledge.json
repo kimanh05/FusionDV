@@ -1,0 +1,584 @@
+{
+ "version": 1,
+ "sources": {
+  "known_issues": {
+   "path": "r7/knowledge/known_issues.json",
+   "sha256": "2d694d7e803314659c850f7ebcb4563adc5d3b367036211a2c285b77407de950"
+  },
+  "dut_profile": {
+   "path": "r7/knowledge/dut_profile.json",
+   "sha256": "5b82b4595042ad5e2f943729cafdf6992d29e5930b5108fa13bee7a446a4a089"
+  },
+  "scope": {
+   "path": "fusiondv-cva6-integration-v110/configs/wt_scope_r7.json",
+   "sha256": "033bb29b9b73ab1cce1ccf75e034a19aebc31eb07b0d58ef760926e80676c5e0"
+  }
+ },
+ "status_meaning": {
+  "VERIFIED": "checked against RTL, build config or runs in R7",
+  "DOCUMENTED_ONLY": "stated in a document or earlier report, not rechecked",
+  "UNVERIFIED": "hypothesis, not checked",
+  "SAME/DIFFERENT/DUT_ONLY/DOC_ONLY": "profile comparison of Viettel docs with the DUT tree"
+ },
+ "dut": "CVA6 PULP v1.0.0 cv64a6_imafdc_sv39, WT D-cache, 8 PMP, single issue, CVXIF on",
+ "reference": "Spike rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei --pmpregions=8",
+ "rules": [
+  {
+   "id": "SN-001",
+   "status": "VERIFIED",
+   "rule": "Avoid MRET/SRET to S/U with MPRV=1, LR faults, LR on R-only PMP, non-canonical VA: run is voided"
+  },
+  {
+   "id": "KI-044",
+   "status": "VERIFIED",
+   "rule": "Program vectored stvec with a 256B-aligned base"
+  },
+  {
+   "id": "OL-SPIKE-ISA",
+   "status": "VERIFIED",
+   "rule": "Never emit Zcb or czero.* in campaign ELFs"
+  },
+  {
+   "id": "KI-DIVSQRT-RM",
+   "status": "VERIFIED",
+   "rule": "FDIV/FSQRT: use RNE/RTZ only; RDN/RUP/RMM misround on this RTL"
+  },
+  {
+   "id": "KI-DIVSQRT-BOX",
+   "status": "VERIFIED",
+   "rule": "Never feed un-NaN-boxed single operands to FSQRT.S"
+  },
+  {
+   "id": "SN-NANBOX",
+   "status": "VERIFIED",
+   "rule": "FP32 operands must be NaN-boxed; unboxed values sample as qNaN"
+  },
+  {
+   "id": "KI-PMP-TOR",
+   "status": "VERIFIED",
+   "rule": "Do not write pmpaddr[i] below a locked TOR entry while entry i is not TOR"
+  },
+  {
+   "id": "KI-MPP2",
+   "status": "VERIFIED",
+   "rule": "Do not write mstatus.MPP=2"
+  },
+  {
+   "id": "OL-IRQ",
+   "status": "VERIFIED",
+   "rule": "Interrupt tests must read mip while the source is pending"
+  }
+ ],
+ "profile": [
+  {
+   "topic": "Core configuration identity",
+   "status": "DIFFERENT",
+   "note": "DUT cv64a6_imafdc_sv39 WT; docs describe VtCPU cv64a6_sc_imafdc_sv39_wb (not in tree)"
+  },
+  {
+   "topic": "ISA: ZEXT.H (Zbb) and C.ZEXT.H (Zcb)",
+   "status": "DIFFERENT",
+   "note": "RV64 zext.h (OP-32) and c.zext.h not decoded as ZEXTH; see KI-ZEXTH"
+  },
+  {
+   "topic": "Custom CSR 0x7C2 (ACC_CONS)",
+   "status": "DUT_ONLY",
+   "note": "DUT-only CSR 0x7C2; behaviour with accelerator off not checked"
+  },
+  {
+   "topic": "PMP entry count",
+   "status": "DIFFERENT",
+   "note": "8 PMP entries (docs say 16); entries 8-15 read 0; Spike --pmpregions=8"
+  },
+  {
+   "topic": "HPM event encodings",
+   "status": "DUT_ONLY",
+   "note": "22 event selectors in perf_counters.sv; no reference for counter values"
+  },
+  {
+   "topic": "PLIC sources/targets (SoC level)",
+   "status": "UNVERIFIED",
+   "note": "Only apb_timer (0x1800_0000) drives PLIC sources [6:3]; UART/SPI/Ethernet tied 0"
+  },
+  {
+   "topic": "Superscalar issue / commit ports",
+   "status": "DIFFERENT",
+   "note": "Single issue, 2 commit ports; issue_2 is out of scope"
+  },
+  {
+   "topic": "Data cache type",
+   "status": "DIFFERENT",
+   "note": "WT D-cache; no dirty eviction or FENCE-triggered flush (WB only)"
+  },
+  {
+   "topic": "HPDcache",
+   "status": "DUT_ONLY",
+   "note": "Compiled but not elaborated; ignore"
+  },
+  {
+   "topic": "Cache geometry",
+   "status": "UNVERIFIED",
+   "note": "I$ 16KiB 4-way, D$ 32KiB 8-way; target geometry unknown"
+  },
+  {
+   "topic": "CVXIF coprocessor",
+   "status": "DUT_ONLY",
+   "note": "CvxifEn=1; illegal words go to CVXIF, custom-1/2 may not trap; avoid them"
+  },
+  {
+   "topic": "Memory map: main RAM",
+   "status": "DIFFERENT",
+   "note": "DRAM 0x8000_0000 + 1GiB decoded, 256MiB storage; aliasing above not checked"
+  },
+  {
+   "topic": "Memory map: cache-controlled 0x0800_0000",
+   "status": "DOC_ONLY",
+   "note": "No slave at 0x0800_0000 in the DUT TB (decode error)"
+  },
+  {
+   "topic": "Memory map: UART",
+   "status": "DIFFERENT",
+   "note": "DUT UART at 0x1000_0000 (mock); sampler/doc use 0x1002_0000, which is unmapped"
+  },
+  {
+   "topic": "Memory map: PLIC",
+   "status": "DIFFERENT",
+   "note": "Sampler PLIC_end_minus_1 0x0FFF_FFFF is outside the DUT PLIC decode"
+  },
+  {
+   "topic": "Memory map: CLINT",
+   "status": "DIFFERENT",
+   "note": "CLINT 0x0200_0000 len 0xC0000; doc control window 0x0201_0000 lands on CLINT"
+  },
+  {
+   "topic": "Memory map: control/reset/clock/peripheral windows",
+   "status": "DOC_ONLY",
+   "note": "Only 0x0201_0000 decoded; reset/clock/peripheral windows unmapped"
+  },
+  {
+   "topic": "Memory map: Debug region",
+   "status": "UNVERIFIED",
+   "note": "Debug region 0x0-0x1000; normal-mode protection not found"
+  },
+  {
+   "topic": "Memory map: DUT-only peripherals",
+   "status": "DUT_ONLY",
+   "note": "Timer 0x1800_0000, SPI/Ethernet/GPIO windows; SPI and Ethernet disabled"
+  },
+  {
+   "topic": "Data-side PMA and bus-error reporting",
+   "status": "DIFFERENT",
+   "note": "Data path checks PMP only; decode errors likely do not trap (code read)"
+  },
+  {
+   "topic": "Sampler's own memory map",
+   "status": "DIFFERENT",
+   "note": "Sampler compiles the VtCPU doc map, not the DUT TB map (93 bins)"
+  },
+  {
+   "topic": "Spike reference ISA string",
+   "status": "DIFFERENT",
+   "note": "Spike lacks Zicond, Zcb, fence.t, custom CSRs: such ops break lockstep"
+  },
+  {
+   "topic": "Crosswalk provenance",
+   "status": "DIFFERENT",
+   "note": "COV/FL/TP links are partial hints; none verified for this DUT"
+  }
+ ],
+ "issues": [
+  {
+   "id": "SN-001",
+   "kind": "SAMPLER_NOTE",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_atomic_permission\\.cp_lrsc_permission_scenario\\.LR_R_denied|cg_exception\\.cp_load_exception_scenario\\.LR_.*|cg_pmp\\.cp_pmp_permission_scenario\\.LR_Ronly.*|cg_privilege\\.(cp_mprv_clear|cross_xret_mprv_clear).*|cg_exception\\.cp_tval_contract_scenario\\.(software_EBREAK_PC|ECALL_0|interrupt_0)|cg_sv39\\.cp_sv39_translation_scenario\\.noncanonical_VA_fault"
+   },
+   "planning": "Never put a stimulus that triggers DEV_042/044/060/065/071 (MRET/SRET with MPRV=1 to S/U, vectored IRQ via non-256B-aligned stvec, LR on R-only PMP or LR faults, non-canonical VA under translation) into a run meant to earn credit for other bins: the whole run is voided."
+  },
+  {
+   "id": "KI-042",
+   "kind": "KNOWN_RTL_ISSUE",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_privilege\\.(cp_mprv_clear|cross_xret_mprv_clear)\\."
+   },
+   "planning": "Do not target cg_privilege MPRV-clear bins: the only way to hit them is the deviation itself (run voided by SN-001); MRET_to_M_x_required_and_observed is additionally unreachable (SN-010). Needs a reviewed waiver, not tests."
+  },
+  {
+   "id": "KI-071",
+   "kind": "KNOWN_RTL_ISSUE",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_exception\\.cp_load_exception_scenario\\.LR_|cg_atomic_permission\\.cp_lrsc_permission_scenario\\.LR_R_denied"
+   },
+   "planning": "Do not target LR_cause4/5/13 or LR_R_denied: every hit comes with DEV_071 (run voided) and TRAP cause differs from Spike; waiver required."
+  },
+  {
+   "id": "KI-060",
+   "kind": "KNOWN_RTL_ISSUE",
+   "status": "VERIFIED",
+   "match": {
+    "ids": [
+     "cg_pmp.cp_pmp_permission_scenario.LR_Ronly_allow"
+    ]
+   },
+   "planning": "Skip LR_Ronly_allow: on this RTL the bin is only hit through the fault path, which carries DEV_060/071 and a Spike TRAP mismatch."
+  },
+  {
+   "id": "KI-074",
+   "kind": "KNOWN_RTL_ISSUE",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_exception\\.cp_tval_contract_scenario\\.(ECALL_0|software_EBREAK_PC|interrupt_0)|cg_trap_context\\.cp_tval_payload_class\\.PC"
+   },
+   "planning": "ECALL/EBREAK/IRQ tests remain usable for cause/epc/privilege bins (TVAL deviations do not void runs), but do not target the ECALL_0/software_EBREAK_PC/interrupt_0 tval bins; cp_tval_payload_class.PC also looks unreachable (see notes)."
+  },
+  {
+   "id": "KI-044",
+   "kind": "KNOWN_RTL_ISSUE",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_trap_vector\\.(cp_target_check\\.PC_equals_BASE_plus_4xcause|cross_mode_target_check\\..*4xcause|cross_vectored_csr_cause\\.stvec_)"
+   },
+   "planning": "Always program stvec (vectored) with a 256B-aligned base; a misaligned base fires DEV_044 and voids the run."
+  },
+  {
+   "id": "KI-065",
+   "kind": "KNOWN_RTL_ISSUE",
+   "status": "VERIFIED",
+   "match": {
+    "ids": [
+     "cg_sv39.cp_sv39_translation_scenario.noncanonical_VA_fault"
+    ]
+   },
+   "planning": "Do not target noncanonical_VA_fault and keep non-canonical addresses out of translated multi-bin tests: the hit fires DEV_065 (run voided) and TRAP/TRAP_TVAL differ from Spike."
+  },
+  {
+   "id": "KI-MPP2",
+   "kind": "KNOWN_RTL_ISSUE",
+   "status": "VERIFIED",
+   "match": {
+    "ids": [
+     "cg_csr.cross_status_field_value.MPP_x_value_2"
+    ]
+   },
+   "planning": "Do not write MPP=2 in credit runs; MPP_x_value_2 stays in scope as KNOWN_RTL_ISSUE"
+  },
+  {
+   "id": "KI-ZEXTH",
+   "kind": "KNOWN_RTL_ISSUE",
+   "status": "VERIFIED",
+   "match": {
+    "ids": [
+     "cg_extra_isa.cp_zbb_opcode.ZEXT_H",
+     "cg_extra_isa.cp_exact_opcode.C_ZEXT_H"
+    ]
+   },
+   "planning": "Do not target ZEXT_H/C_ZEXT_H; they are unreachable on this RTL (always illegal-instruction trap)."
+  },
+  {
+   "id": "KI-FCVT-NV",
+   "kind": "KNOWN_RTL_ISSUE",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_[fd]_ext_conv\\.cross_conv_opcode_boundary\\.FCVT_(W|L)_[SD]_x_min_in_range"
+   },
+   "planning": "FP->int W: any |x| >= 2^31 sets NV even when it rounds to INT_MIN (R7 DUT, r7/runs/scope_r7/mismatch_r5); L uses the same RTL condition, not run. A failing case stops the program, so later cases never run"
+  },
+  {
+   "id": "KI-DIVSQRT-RM",
+   "kind": "KNOWN_RTL_ISSUE",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_[fd]_ext_arith\\.cp_[fd]_arith_opcode\\.(FDIV|FSQRT)_[SD]|cg_fp_ctrl\\.cp_rm\\.(RDN|RUP|RMM)"
+   },
+   "planning": "In generated FP tests use only RNE/RTZ for FDIV/FSQRT (static or via frm) unless the target needs RDN/RUP/RMM, in which case expect FPR_RESULT mismatch and no credit."
+  },
+  {
+   "id": "SI-DIVSQRT-FLAGS",
+   "kind": "SUSPECTED_RTL_ISSUE",
+   "status": "DOCUMENTED_ONLY",
+   "match": {
+    "globs": [
+     "cg_fp_ctrl.cp_fflags.OF",
+     "cg_fp_ctrl.cp_fflags.UF"
+    ]
+   },
+   "planning": "Avoid infinity operands and exact-subnormal quotients in FDIV/FSQRT when the run must pass FFLAGS; adjudication (who is right) not automated."
+  },
+  {
+   "id": "SN-FCVT-REACH:unreachable_by_math",
+   "kind": "SAMPLER_NOTE",
+   "status": "UNVERIFIED",
+   "match": {
+    "regex": "cg_[fd]_ext_conv\\.cross_conv_opcode_boundary\\.(FCVT_W_S_x_max_in_range|FCVT_WU_S_x_max_in_range|FCVT_L_S_x_max_in_range|FCVT_LU_S_x_max_in_range|FCVT_L_D_x_max_in_range|FCVT_LU_D_x_max_in_range)"
+   },
+   "planning": "UNVERIFIED: likely unreachable, float spacing makes the exact bound unrepresentable; spend at most one attempt"
+  },
+  {
+   "id": "SN-FCVT-REACH:unreachable_by_KI-FCVT-NV",
+   "kind": "SAMPLER_NOTE",
+   "status": "UNVERIFIED",
+   "match": {
+    "regex": "cg_[fd]_ext_conv\\.cross_conv_opcode_boundary\\.(FCVT_W_S_x_min_in_range|FCVT_L_S_x_min_in_range|FCVT_L_D_x_min_in_range)"
+   },
+   "planning": "UNVERIFIED: exact INT_MIN sets NV on this RTL (KI-FCVT-NV), so min_in_range is likely unreachable"
+  },
+  {
+   "id": "SN-FCVT-REACH:reachable_candidate",
+   "kind": "SAMPLER_NOTE",
+   "status": "UNVERIFIED",
+   "match": {
+    "regex": "cg_[fd]_ext_conv\\.cross_conv_opcode_boundary\\.(FCVT_W_D_x_min_in_range)"
+   },
+   "planning": "UNVERIFIED candidate: non-integer operand just above -2^31 that rounds to INT_MIN with NV=0, e.g. -2147483647.5 RNE"
+  },
+  {
+   "id": "SN-NANBOX",
+   "kind": "SAMPLER_NOTE",
+   "status": "VERIFIED",
+   "match": {
+    "globs": [
+     "cg_f_ext_arith.cp_f32_value_class.*",
+     "cg_f_ext_conv.*",
+     "cg_f_ext_misc.*"
+    ]
+   },
+   "planning": "Plan FP32 stimuli with properly NaN-boxed operands (fmv.w.x / flw); unboxed operands now classify as qNaN, and only the R7 DUT (62842db5...) counts correctly."
+  },
+  {
+   "id": "SN-STALE-SRC",
+   "kind": "SAMPLER_NOTE",
+   "status": "VERIFIED",
+   "match": {
+    "globs": [
+     "cg_atomic.*",
+     "cg_pmp.*",
+     "cg_debug.*"
+    ]
+   },
+   "planning": "Re-derive any cg_atomic/cg_pmp hole reasoning from r7/build/src-r7/src/cov, not from R4/R5 inventories; stale-source conclusions about atomic BootROM crosses or PMP entry ids are not trustworthy."
+  },
+  {
+   "id": "SN-UNREACH-R5",
+   "kind": "SAMPLER_NOTE",
+   "status": "DOCUMENTED_ONLY",
+   "match": {
+    "regex": "cg_compressed\\.cross_c_alu_(reg|imm)\\.|cg_[fd]_ext_conv\\.cross_conv_opcode_boundary\\.(FCVT_[SD]_[SD]|FMV_)"
+   },
+   "planning": "Do not schedule R5 UNREACHABLE_PROVEN ids; note 3 compressed zero-shift bins were later proven reachable (LED:57), so re-check any compressed id against src-r7 before discarding."
+  },
+  {
+   "id": "SN-DELEG",
+   "kind": "SAMPLER_NOTE",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_interrupt\\.cross_irq_source_scenario\\.M(E|S|T)IP_x_(eligible_delegated_take_S|delegated_pending_visible_via_sip_sie)|cg_trap_vector\\.cross_vectored_csr_cause\\.stvec_x_M",
+    "ids": [
+     "cg_exception.cross_ecall_source_target.M_x_S",
+     "cg_exception.cross_ecall_source_target.S_x_S"
+    ]
+   },
+   "planning": "Do not target M-interrupt delegation or ECALL->S from S/M; they cannot occur on this RTL."
+  },
+  {
+   "id": "SN-PROOFS-R5",
+   "kind": "SAMPLER_NOTE",
+   "status": "VERIFIED",
+   "match": {
+    "ids": [
+     "cg_trap_vector.cross_mode_target_check.Direct_x_PC_equals_BASE_plus_4xcause",
+     "cg_privilege.cross_xret_mprv_clear.MRET_to_M_x_required_and_observed"
+    ]
+   },
+   "planning": "Never schedule these two ids."
+  },
+  {
+   "id": "SN-CSR-WL",
+   "kind": "SAMPLER_NOTE",
+   "status": "DOCUMENTED_ONLY",
+   "match": {
+    "regex": "cg_csr\\.cross_csr_legality\\.unimplemented_x_[MSU]_x_commit"
+   },
+   "planning": "Treat as unreachable unless the whitelist is proven equal to RTL decode; do not spend runs."
+  },
+  {
+   "id": "SN-FENCEI",
+   "kind": "SAMPLER_NOTE",
+   "status": "DOCUMENTED_ONLY",
+   "match": {
+    "regex": "cg_fence\\.cp_fencei_visibility\\."
+   },
+   "planning": "A self-modifying-code test may pass functionally yet not hit the bin; check sampler fence_cov.sv before investing more than one attempt."
+  },
+  {
+   "id": "SN-TVAL-NAME",
+   "kind": "SAMPLER_NOTE",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "(?i)tval"
+   },
+   "planning": "Any tval-named bin needs a run whose trap tval matches Spike exactly; ECALL/EBREAK/IRQ traps never satisfy this on this RTL (KI-074)."
+  },
+  {
+   "id": "OL-CUSTOM",
+   "kind": "ORACLE_LIMIT",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_fence_t\\..*|cg_csr\\.(cp_cache|cross_cache).*|cg_fp_ctrl\\.(cp_ftran_pattern|cp_fp_csr\\.ftran).*"
+   },
+   "planning": "No Spike credit path exists; only a reviewed custom oracle (self-check + reference constants) could validate these - do not plan Spike-compare runs for them."
+  },
+  {
+   "id": "OL-MICROARCH",
+   "kind": "ORACLE_LIMIT",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_superscalar\\..*|cg_sv39\\.(cp_sv39_translation_scenario\\.L.*|cp_translation_access_type|cp_ad_access_scenario|cp_walker_update|cp_mapping_visibility).*"
+   },
+   "planning": "Do not plan runs to newly validate MICROARCH bins; they stay PENDING/unvalidated regardless of stimulus until a microarchitectural oracle exists."
+  },
+  {
+   "id": "OL-BOOT",
+   "kind": "ORACLE_LIMIT",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_reset_boot\\.|BOOTROM"
+   },
+   "planning": "Reset/boot bins and boot-ROM-only hits cannot gain credit by new tests; skip them."
+  },
+  {
+   "id": "OL-PLATFORM",
+   "kind": "ORACLE_LIMIT",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_memory_map\\."
+   },
+   "planning": "Memory-map bins need the independent RVFI/PC oracle used in WT stage B/F, not Spike lockstep; plan only with that oracle."
+  },
+  {
+   "id": "OL-COUNTERS",
+   "kind": "ORACLE_LIMIT",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_perf\\."
+   },
+   "planning": "Perf bins that read counters into rd cannot pass write lockstep; only access-legality bins (r7_overrides in configs/wt_oracle_classes.json) are plannable."
+  },
+  {
+   "id": "OL-PMP-G",
+   "kind": "ORACLE_LIMIT",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_pmp\\.(cp_na4_attempt_outcome|cp_bit0_readback)\\."
+   },
+   "planning": "Do not rely on Spike for NA4/bit0 behaviour; needs Spike --pmpgranularity matching G or a dedicated oracle."
+  },
+  {
+   "id": "OL-MISA",
+   "kind": "ORACLE_LIMIT",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_csr\\..*misa|cg_core_config\\.cp_xlen\\."
+   },
+   "planning": "misa bins need the independent WARL oracle; never expect Spike to match a misa write."
+  },
+  {
+   "id": "OL-IDCSR",
+   "kind": "ORACLE_LIMIT",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_csr\\.cp_id_csr\\."
+   },
+   "planning": "Plan only with a reference-constant oracle."
+  },
+  {
+   "id": "OL-IRQ",
+   "kind": "ORACLE_LIMIT",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_interrupt\\."
+   },
+   "planning": "Every interrupt test must read mip (csrr) while the source is pending and compare it; otherwise credit is withheld."
+  },
+  {
+   "id": "OL-VOID",
+   "kind": "ORACLE_LIMIT",
+   "status": "VERIFIED",
+   "match": {
+    "ids": [
+     "cg_csr.cp_cache_access_kind.read",
+     "cg_csr.cp_cache_access_kind.write",
+     "cg_csr.cp_cache_csr.dcache_0x7C1",
+     "cg_csr.cp_cache_csr.icache_0x7C0",
+     "cg_csr.cp_cache_value.value_0",
+     "cg_csr.cp_cache_value.value_1",
+     "cg_csr.cp_id_csr.marchid",
+     "cg_csr.cp_id_csr.mvendorid",
+     "cg_csr.cross_cache_csr_access_kind.dcache_0x7C1_x_read",
+     "cg_csr.cross_cache_csr_access_kind.dcache_0x7C1_x_write",
+     "cg_csr.cross_cache_csr_access_kind.icache_0x7C0_x_read",
+     "cg_csr.cross_cache_csr_access_kind.icache_0x7C0_x_write",
+     "cg_csr.cross_cache_csr_value.dcache_0x7C1_x_value_0",
+     "cg_csr.cross_cache_csr_value.dcache_0x7C1_x_value_1",
+     "cg_csr.cross_cache_csr_value.icache_0x7C0_x_value_0",
+     "cg_csr.cross_cache_csr_value.icache_0x7C0_x_value_1",
+     "cg_fence.cp_fencei_visibility.old_instruction_observed_before_fence",
+     "cg_memory_map.cp_boundary_address.BOOTROM_end_minus_1",
+     "cg_memory_map.cp_boundary_address.BOOTROM_middle",
+     "cg_memory_map.cp_boundary_class.start_base",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_W",
+     "cg_perf.cp_hpm_scenario.hpm[0]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[0]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[1]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[1]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[2]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[2]_x_machine_write",
+     "cg_perf.cp_hpm_scenario.hpm[3]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[4]_x_machine_read",
+     "cg_perf.cp_hpm_scenario.hpm[5]_x_machine_read",
+     "cg_pmp.cp_na4_attempt_outcome.A_field_unchanged",
+     "cg_pmp.cp_na4_attempt_outcome.no_trap",
+     "cg_pmp.cp_na4_attempt_outcome.write_attempted"
+    ]
+   },
+   "planning": "These are the most plannable PENDING bins: a fresh clean run (no deviations, commit-flow match, required classes PASS) can re-validate them unless they also carry MICROARCH."
+  },
+  {
+   "id": "TL-HOOKS",
+   "kind": "TESTBENCH_LIMIT",
+   "status": "VERIFIED",
+   "match": {
+    "regex": "cg_pmp\\.(cp_fault_combination|cp_selected_fault)\\..*|cg_exception\\.cp_priority_scenario\\.(data_misaligned_plus_page|data_page_plus_access|crafted_fetch|illegal_vs_lower).*"
+   },
+   "planning": "Unreachable until a harness hook writer exists; request harness work instead of tests."
+  },
+  {
+   "id": "TL-HARNESS",
+   "kind": "TESTBENCH_LIMIT",
+   "status": "DOCUMENTED_ONLY",
+   "match": {
+    "regex": "cg_atomic\\.cross_atomic_kind_region\\.|cg_atomic\\.cp_region_capability\\.|cg_memory_map\\."
+   },
+   "planning": "Prefer harness requests over stimulus for these; atomic BootROM crosses are additionally SV ignore_bins (SE-IGN99)."
+  },
+  {
+   "id": "SE-DEBUG",
+   "kind": "SCOPE_EXCLUSION",
+   "status": "VERIFIED",
+   "match": {
+    "globs": [
+     "cg_debug.*"
+    ]
+   },
+   "planning": "Nothing to plan for COV-081..084."
+  }
+ ],
+ "missing": [
+  "Original mentor Known Issues document (2026-10-23) not found; derived copies used"
+ ]
+}

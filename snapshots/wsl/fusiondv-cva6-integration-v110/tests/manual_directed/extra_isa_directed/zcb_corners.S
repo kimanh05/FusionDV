@@ -1,0 +1,121 @@
+/* COV-035/037 FL-029/031 TP-018: exact ZEXT.H, Zicond and Zcb selfchecks. See matrix mapping in report. */
+.section .text.init,"ax",@progbits
+.option norvc
+.option norelax
+.globl _start
+_start:
+  la t0,unexpected_trap
+  csrw mtvec,t0
+  la s1,buffer
+  li t0,0x80
+  sb t0,0(s1)
+  li t0,0x8001
+  sh t0,2(s1)
+  li s10,6
+.option rvc
+  c.lbu a0,0(s1)
+.option norvc
+  li t3,0x0000000000000080
+  bne a0,t3,fail
+  li s10,7
+.option rvc
+  c.lhu a0,2(s1)
+.option norvc
+  li t3,0x0000000000008001
+  bne a0,t3,fail
+  li s10,8
+.option rvc
+  c.lh a0,2(s1)
+.option norvc
+  li t3,0xffffffffffff8001
+  bne a0,t3,fail
+  li s10,9
+  li a0,0xa5
+.option rvc
+  c.sb a0,0(s1)
+.option norvc
+  lbu t2,0(s1)
+  li t3,0x00000000000000a5
+  bne t2,t3,fail
+  li s10,10
+  li a0,0xbeef
+.option rvc
+  c.sh a0,2(s1)
+.option norvc
+  lhu t2,2(s1)
+  li t3,0x000000000000beef
+  bne t2,t3,fail
+  li s10,11
+  li a0,0xffffffffffffffab
+.option rvc
+  c.zext.b a0
+.option norvc
+  li t3,0x00000000000000ab
+  bne a0,t3,fail
+  li s10,12
+  li a0,0xab
+.option rvc
+  c.sext.b a0
+.option norvc
+  li t3,0xffffffffffffffab
+  bne a0,t3,fail
+  li s10,13
+  li a0,0xffffffffffffabcd
+.option rvc
+  c.zext.h a0
+.option norvc
+  li t3,0x000000000000abcd
+  bne a0,t3,fail
+  li s10,14
+  li a0,0xabcd
+.option rvc
+  c.sext.h a0
+.option norvc
+  li t3,0xffffffffffffabcd
+  bne a0,t3,fail
+  li s10,15
+  li a0,0xfedcba9889abcdef
+.option rvc
+  c.zext.w a0
+.option norvc
+  li t3,0x0000000089abcdef
+  bne a0,t3,fail
+  li s10,16
+  li a0,0x1234
+.option rvc
+  c.not a0
+.option norvc
+  li t3,0xffffffffffffedcb
+  bne a0,t3,fail
+  li s10,17
+  li a0,-7
+  li a1,3
+.option rvc
+  c.mul a0,a1
+.option norvc
+  li t3,0xffffffffffffffeb
+  bne a0,t3,fail
+  li a0,1
+  j finish
+fail:
+  slli a0,s10,1
+  ori a0,a0,1
+finish:
+  la t0,tohost
+  sd a0,0(t0)
+  fence rw,rw
+halt: j halt
+unexpected_trap:
+  csrr s8,mcause
+  csrr s9,mtval
+  j fail
+.section .data,"aw",@progbits
+.balign 8
+buffer: .zero 16
+.section .tohost,"aw",@progbits
+.align 6
+.globl tohost
+tohost: .dword 0
+.align 6
+.globl fromhost
+fromhost: .dword 0

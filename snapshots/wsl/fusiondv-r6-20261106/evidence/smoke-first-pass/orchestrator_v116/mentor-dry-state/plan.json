@@ -1,0 +1,447 @@
+{
+  "schema": "fusiondv.coverage_plan.v1.14",
+  "created_at_utc": "2026-11-05T10:13:47.518289+00:00",
+  "source_report": "/tmp/fusiondv-mentor-final/riscv-tools/cva6-pulp-v1.0.0/logs/round1g/bridge/round1g_coverage.json",
+  "model_id": "cva6_cov_8006298144a3ce6c",
+  "coverage": {
+    "covered": 506,
+    "total": 2275
+  },
+  "candidates": [
+    {
+      "missing_bin_count": 1,
+      "example_bin_ids": [
+        "cg_m_ext.cp_operand_corner.max_signed"
+      ],
+      "exact_bin_to_cov": {
+        "cg_m_ext.cp_operand_corner.max_signed": "COV-013"
+      },
+      "mapping_status": "VERIFIED_LOCAL_RTL_AND_MATRIX",
+      "sampling_predicate": "rst_n && ret[i].valid && ret[i].ops_vld && mnemonic in {MUL,MULH,MULHU,MULHSU,MULW} && (opa == 0x7fffffffffffffff || opb == 0x7fffffffffffffff); int_cls uses full 64 bits even for MULW",
+      "strategy": "DATA",
+      "execution_ready": false,
+      "id": "DATA_M_MUL_MAX_SIGNED",
+      "target": "Exact multiply max_signed condition",
+      "backend": "DIRECTED_DIAGNOSTIC_ONLY",
+      "capability": "DIRECTED_DIAGNOSTIC_ONLY",
+      "profile": null,
+      "preflight": "Diagnostic MUL t0=0x7fffffffffffffff,t1=1 reached bin; not an Agent gain. No verified DRVFuzz exact-operand interface. Autonomous execution unsupported."
+    },
+    {
+      "missing_bin_count": 1,
+      "example_bin_ids": [
+        "cg_m_ext.cp_operand_corner.max_signed"
+      ],
+      "exact_bin_to_cov": {
+        "cg_m_ext.cp_operand_corner.max_signed": "COV-013"
+      },
+      "mapping_status": "VERIFIED_LOCAL_RTL_AND_MATRIX",
+      "sampling_predicate": "rst_n && ret[i].valid && ret[i].ops_vld && mnemonic in {MUL,MULH,MULHU,MULHSU,MULW} && (opa == 0x7fffffffffffffff || opb == 0x7fffffffffffffff); int_cls uses full 64 bits even for MULW",
+      "strategy": "DATA",
+      "execution_ready": false,
+      "id": "EXPLORE_M_GENERATOR",
+      "target": "Bounded random CVA6 generation; exact operand hit NOT guaranteed",
+      "backend": "DRVFuzz CVA6 RV64",
+      "capability": "GENERATOR_CAPABLE_UNCONSTRAINED",
+      "profile": "DRVFUZZ_CVA6_RV64_PROVEN",
+      "preflight": "Generate one ELF using pinned proven profile; inspect assembly. Generator can emit M opcodes but exact max_signed operands are NOT guaranteed; no coverage reward until measured DUT feedback."
+    },
+    {
+      "id": "SEQ_COMPRESSED_CONTROL",
+      "target": "Compressed control flow",
+      "strategy": "SEQUENCE",
+      "backend": "RISCV-DV PyFlow",
+      "missing_bin_count": 5,
+      "example_bin_ids": [
+        "cg_compressed.cp_branch_outcome.not_taken",
+        "cg_compressed.cp_c_ctrl_opcode.c_beqz",
+        "cg_compressed.cp_c_ctrl_opcode.c_ebreak",
+        "cg_compressed.cp_c_ctrl_opcode.c_jalr",
+        "cg_compressed.cp_c_ctrl_opcode.c_jr"
+      ],
+      "preflight": "Verify PyFlow branch/jump generation with +no_branch_jump=0 in a single new seed; inspect generated .S before CVA6 execution.",
+      "execution_ready": false,
+      "exact_bin_to_cov": {
+        "cg_compressed.cp_branch_outcome.not_taken": null,
+        "cg_compressed.cp_c_ctrl_opcode.c_beqz": null,
+        "cg_compressed.cp_c_ctrl_opcode.c_ebreak": null,
+        "cg_compressed.cp_c_ctrl_opcode.c_jalr": null,
+        "cg_compressed.cp_c_ctrl_opcode.c_jr": null
+      },
+      "mapping_status": "NOT_VERIFIED",
+      "sampling_predicate": "NOT_VERIFIED: inspect corresponding RTL sampler and matrix before execution",
+      "capability": "EXPERIMENTAL_UNSUPPORTED",
+      "profile": null
+    },
+    {
+      "id": "SEQ_ATOMIC_SUPPORT",
+      "target": "LR/SC/AMO A-extension",
+      "strategy": "SEQUENCE",
+      "backend": "RISCV-DV PyFlow",
+      "missing_bin_count": 65,
+      "example_bin_ids": [
+        "cg_atomic.cp_amo_opcode_width.AMOADD_D",
+        "cg_atomic.cp_amo_opcode_width.AMOADD_W",
+        "cg_atomic.cp_amo_opcode_width.AMOAND_D",
+        "cg_atomic.cp_amo_opcode_width.AMOAND_W",
+        "cg_atomic.cp_amo_opcode_width.AMOMAXU_D",
+        "cg_atomic.cp_amo_opcode_width.AMOMAXU_W",
+        "cg_atomic.cp_amo_opcode_width.AMOMAX_D",
+        "cg_atomic.cp_amo_opcode_width.AMOMAX_W",
+        "cg_atomic.cp_amo_opcode_width.AMOMINU_D",
+        "cg_atomic.cp_amo_opcode_width.AMOMINU_W",
+        "cg_atomic.cp_amo_opcode_width.AMOMIN_D",
+        "cg_atomic.cp_amo_opcode_width.AMOMIN_W"
+      ],
+      "preflight": "Confirm the installed PyFlow release supports and actually emits A-extension LR/SC/AMO tests with legal writable memory; do not assume available.",
+      "execution_ready": false,
+      "exact_bin_to_cov": {
+        "cg_atomic.cp_amo_opcode_width.AMOADD_D": null,
+        "cg_atomic.cp_amo_opcode_width.AMOADD_W": null,
+        "cg_atomic.cp_amo_opcode_width.AMOAND_D": null,
+        "cg_atomic.cp_amo_opcode_width.AMOAND_W": null,
+        "cg_atomic.cp_amo_opcode_width.AMOMAXU_D": null,
+        "cg_atomic.cp_amo_opcode_width.AMOMAXU_W": null,
+        "cg_atomic.cp_amo_opcode_width.AMOMAX_D": null,
+        "cg_atomic.cp_amo_opcode_width.AMOMAX_W": null,
+        "cg_atomic.cp_amo_opcode_width.AMOMINU_D": null,
+        "cg_atomic.cp_amo_opcode_width.AMOMINU_W": null,
+        "cg_atomic.cp_amo_opcode_width.AMOMIN_D": null,
+        "cg_atomic.cp_amo_opcode_width.AMOMIN_W": null
+      },
+      "mapping_status": "NOT_VERIFIED",
+      "sampling_predicate": "NOT_VERIFIED: inspect corresponding RTL sampler and matrix before execution",
+      "capability": "EXPERIMENTAL_UNSUPPORTED",
+      "profile": null
+    },
+    {
+      "id": "EXPLORE_SEQUENCE_CASCADE",
+      "target": "Bounded branch/control sequence exploration; no hit guarantee",
+      "backend": "Cascade",
+      "strategy": "SEQUENCE",
+      "profile": "CASCADE_CVA6_HANDOFF_V117",
+      "capability": "GENERATOR_CAPABLE_UNCONSTRAINED",
+      "execution_ready": false,
+      "missing_bin_count": 106,
+      "example_bin_ids": [
+        "cg_compressed.cp_branch_outcome.not_taken",
+        "cg_compressed.cp_c_ctrl_opcode.c_beqz",
+        "cg_compressed.cp_c_ctrl_opcode.c_ebreak",
+        "cg_compressed.cp_c_ctrl_opcode.c_jalr",
+        "cg_compressed.cp_c_ctrl_opcode.c_jr",
+        "cg_compressed.cp_c_mem_opcode.c_ld",
+        "cg_compressed.cp_c_mem_opcode.c_ldsp",
+        "cg_compressed.cp_c_mem_opcode.c_lw"
+      ],
+      "exact_bin_to_cov": {
+        "cg_compressed.cp_branch_outcome.not_taken": null,
+        "cg_compressed.cp_c_ctrl_opcode.c_beqz": null,
+        "cg_compressed.cp_c_ctrl_opcode.c_ebreak": null,
+        "cg_compressed.cp_c_ctrl_opcode.c_jalr": null,
+        "cg_compressed.cp_c_ctrl_opcode.c_jr": null,
+        "cg_compressed.cp_c_mem_opcode.c_ld": null,
+        "cg_compressed.cp_c_mem_opcode.c_ldsp": null,
+        "cg_compressed.cp_c_mem_opcode.c_lw": null
+      },
+      "sampling_predicate": "Unconstrained generated sequence; no exact bin mapping or hit claim",
+      "mapping_status": "NOT_VERIFIED",
+      "preflight": "Pinned Cascade handoff, bounded seeds; ELF and patched-ELF Spike completion required"
+    },
+    {
+      "id": "EXPLORE_STATE_BMC",
+      "target": "cg_rv64i_ctrl.cp_jalr_preclear_bit0.preclear_bit0_1",
+      "backend": "CVA6 branch_unit RTL proxy BMC",
+      "strategy": "STATE",
+      "profile": "CVA6_JALR_PROXY_BMC_V120",
+      "capability": "BOUNDED_PROXY_FORMAL_WITNESS_TO_NATIVE_DUT",
+      "execution_ready": false,
+      "missing_bin_count": 1,
+      "example_bin_ids": [
+        "cg_rv64i_ctrl.cp_jalr_preclear_bit0.preclear_bit0_1"
+      ],
+      "exact_bin_to_cov": {
+        "cg_rv64i_ctrl.cp_jalr_preclear_bit0.preclear_bit0_1": null
+      },
+      "mapping_status": "PINNED_NATIVE_SAMPLER_REQUIRES_REPLAY",
+      "sampling_predicate": "JALR retired with ops_vld; (opa + signed immediate)[0] == 1; verify RVFI input, target and link plus native bin",
+      "preflight": "Fresh solver witness -> synthesized ELF -> isolated full DUT -> RVFI and native target HIT required. RTL_BRANCH_UNIT_PROXY_ONLY; full-core temporal/internal FSM equivalence NOT_CHECKED; not a CVA6 BMCFuzz port"
+    }
+  ],
+  "relevant_matrix_rows": [
+    {
+      "Cov ID": "COV-013",
+      "Feature": "[M] Multiply",
+      "Covergroup Name": "cg_m_ext",
+      "Coverpoint / Cross": "cp_mul_opcode; cp_operand_corner",
+      "Sampling Point (trigger)": "WHEN=RETIRE(i)=CORE.commit_stage_i.commit_ack_o[i] && !CORE.commit_stage_i.commit_drop_i[i] (i=0,1; port 0 older). SAMPLE=CORE.commit_stage_i.commit_instr_i[i].op, wdata_o[i] + full raw encoding from scoreboard by trans_id; divide corner requires rs1/rs2 operand *values* traced from regfile/model."
+    }
+  ],
+  "compact_experience": {
+    "latest_cumulative": {
+      "round": "round1g",
+      "path": "/tmp/fusiondv-mentor-final/riscv-tools/cva6-pulp-v1.0.0/logs/round1g/coverage_round1g_merged.dat",
+      "model_id": "cva6_cov_8006298144a3ce6c",
+      "covered": 506,
+      "total": 2275
+    },
+    "history_counts": {
+      "coverage_timeline": 1,
+      "planner_decision_history": 0,
+      "measured_backend_outcomes": 0
+    },
+    "recent_measured_outcomes": [],
+    "backend_capabilities": {
+      "cva6_dut_completion_from_drvfuzz": {
+        "status": "NOT_ESTABLISHED",
+        "evidence_elf": [],
+        "evidence_sim_logs": [],
+        "meaning": "ELF exists and CVA6 simulation reported successful tohost; not ISA equivalence"
+      },
+      "exact_4_m_corner_generation_guaranteed": "NOT_ESTABLISHED",
+      "spike_dut_architectural_equivalence": "NOT_ESTABLISHED",
+      "bmc_backend_executed": "NOT_ESTABLISHED"
+    },
+    "note": "Full memory preserved in source; historical missing targets are not current holes."
+  },
+  "verified_previous_round_feedback": {
+    "execution": "NO_PRIOR_RUN_IN_RELEASE"
+  },
+  "provenance": {
+    "/tmp/fusiondv-mentor-final/riscv-tools/cva6-pulp-v1.0.0/src/cov/m_ext_cov.sv": "189a00832ccc1f1366ff6e326b068185ec8063a8449e23784971cd1123a82faa",
+    "/tmp/fusiondv-mentor-final/riscv-tools/cva6-pulp-v1.0.0/src/cov/cva6_cov_pkg.sv": "a0ab0af67c319080e4203c4e5708f26766a5e8e5cc99567c79a23ee3271c9d8e",
+    "/tmp/fusiondv-mentor-final/riscv-tools/cva6-pulp-v1.0.0/logs/round1g/bridge/round1g_coverage.json": "20b2eaf97bc51905c475990fb6e7c9b322f447cef23e3332fb8e47fea3ee17fe",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv": "e130be1aad72cae2aed786448a0191ee6ba4cf603a77b62146c7c30dfc940740",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/tools/cva6_coverage_plan_v114.py": "000d728c728f35423310b1655f88c7e9c54b58246a8a5a85aaffb2e4d6f7414d",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/tools/cva6_coverage_plan_v113.py": "ff8556eb802c1740568eccc67af60275bcd3f70546075327362084889ad28d63",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/experiments/cva6_closure/orchestrator_v116/mentor-dry-state/before_context.json": "78dc5195158faf917dd6d04017e6d6a9c1e64e6c5abb85e69d02fb653e04536d",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/experiments/cva6_closure/orchestrator_v116/mentor-dry-state/plan_pending_input.json": "b4f3d059e9fa6e9a211be4a525bba22fe13b37f2496d34f49e9caed971dcc6ff",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/experiments/cva6_closure/orchestrator_v116/mentor-dry-state/plan_feedback_input.json": "9d479a4131fe91a2697a649f09fa7fc58c0be36da71905cdf4266c3fc333cf69",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/configs/cva6_runner_profiles_v114.json": "9c86f9d9601a9384d12cbdb1d99eeb0787a7893c490a4651662a46c89f37ad15",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/tools/cva6_orchestrator_v116.py": "d853d904eaad18ada9f6a89288bf39e1c5602b1f40233740f9699b788438a184",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/tools/cva6_dut_adapter_v116.py": "ee58e3981ff5918883c770d27802be1dca6ccda4cf79f8c118145c6c3cbbe64f",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/tools/cva6_dut_worker_v115.py": "270456bc45b413a4c111c85e2c6dca6c4dafff00304729859271494ef5d9b1b7",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/tools/cva6_feedback_plan_v115.py": "207f7e1cb9717b6c8a8327e80a6b1a0f0767bc8d2941f7eada2852230500b412",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/tools/cva6_qwen_compact_v116.py": "dc45b2185cb24e083010c95e379d24783133f975665a5d0dee9f26042177d296",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/tools/cva6_execution_runner_v114.py": "fd3914337fa849c1a3c36e45aa9c09bf7d4f12893aab020fec2121f64f4f9b4d",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/tools/cva6_generators_v116.py": "9eab00e25538abc369057be1f9ccc8614bf5c5cea5d3f7fcc7163858639a6979",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/tools/cva6_pending_coverage_v116.py": "e0a8bdb7ad92e24850a3cb743db5af6e51564cc91db9d27cc0d34eb5609ecf08",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/configs/cva6_sequence_cascade_v117.json": "9b86419ecedc8e5cef774f0b87b39b4bce43e51418dfdf768b16060e1b04dc3c",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/tools/cva6_state_proxy_v120.py": "ab2f6fd110292b5456a61e2376aa3c3be47fc6983511b7496bc536aaf1aaf666",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/configs/cva6_state_proxy_v120.json": "f5198d5f9067b3ca970b8e11c4658257e1f71d130aa55795c6a9b70a27f771f6",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/src/backends/state/cva6_jalr_proxy_v120.sv.in": "1b3c1116685d7ca4fdc96f4c2f929deaf05be33e45493c728355f1943f41988d",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/tools/cva6_cascade_release.py": "f017178ac8ba6306c1b3bfc343fc6d0c866745158308f6b1d71117058895f0af",
+    "/tmp/fusiondv-mentor-final/fusiondv-cva6-integration-v110/tools/fusiondv_release_paths.py": "fd73b4922dc865bd044d54a6b1a99033e13f39104328bcd3d2ed40d84787defb"
+  },
+  "execution": "NOT_RUN",
+  "mode": "PLAN_ONLY",
+  "architectural_equivalence": "NOT_CHECKED",
+  "closure_claim": "NOT_ESTABLISHED",
+  "diagnostic_policy": "ISOLATED_NOT_AGENT_GAIN_NO_MERGE",
+  "issue_policy": "REPORT_ONLY_NO_AUTOMATIC_COVERAGE_EXCLUSION",
+  "cov_bin_mapping_otherwise": "NOT_VERIFIED",
+  "decision": {
+    "action_id": "EXPLORE_STATE_BMC",
+    "reason": "Explore one new bounded random testcase; coverage remains unmerged.",
+    "first_check": "Generate one new ELF with the proven profile for this round.",
+    "execution_ready": false
+  },
+  "generator_interface": "v116",
+  "state_binding": {
+    "profile": "CVA6_JALR_PROXY_BMC_V120",
+    "target": "cg_rv64i_ctrl.cp_jalr_preclear_bit0.preclear_bit0_1",
+    "profile_sha256": "f5198d5f9067b3ca970b8e11c4658257e1f71d130aa55795c6a9b70a27f771f6",
+    "scope": "RTL_BRANCH_UNIT_PROXY_ONLY; full-core temporal/internal FSM equivalence NOT_CHECKED; not a CVA6 BMCFuzz port"
+  },
+  "executable_generator_actions": [
+    "EXPLORE_STATE_BMC",
+    "EXPLORE_M_GENERATOR"
+  ],
+  "generator_capabilities": {
+    "EXPLORE_STATE_BMC": "EXECUTABLE_GENERATOR",
+    "EXPLORE_M_GENERATOR": "EXECUTABLE_GENERATOR",
+    "EXPLORE_SEQUENCE_CASCADE": "UNAVAILABLE: Command '['/tmp/fusiondv-mentor-final/riscv-tools/cascade-venv/bin/python3', '-c', 'import numpy, filelock, tqdm']' returned non-zero exit status 1."
+  },
+  "requested_goal": "STATE",
+  "pending_coverage_summary": {
+    "official_hit": 506,
+    "official_total": 2275,
+    "official_coverage_pct": 22.24,
+    "distinct_candidate_count": 0,
+    "cumulative_candidate_hit": 506,
+    "cumulative_candidate_pct": 22.24,
+    "not_yet_observed_count": 1769,
+    "strategies": {},
+    "bins": [
+      {
+        "id": "cg_atomic.cp_amo_opcode_width.AMOADD_D",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_atomic.cp_amo_opcode_width.AMOADD_W",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_atomic.cp_amo_opcode_width.AMOAND_D",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_atomic.cp_amo_opcode_width.AMOAND_W",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_atomic.cp_amo_opcode_width.AMOMAXU_D",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_atomic.cp_amo_opcode_width.AMOMAXU_W",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_atomic.cp_amo_opcode_width.AMOMAX_D",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_atomic.cp_amo_opcode_width.AMOMAX_W",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_atomic.cp_amo_opcode_width.AMOMINU_D",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_atomic.cp_amo_opcode_width.AMOMINU_W",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_atomic.cp_amo_opcode_width.AMOMIN_D",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_atomic.cp_amo_opcode_width.AMOMIN_W",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_compressed.cp_branch_outcome.not_taken",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_compressed.cp_c_ctrl_opcode.c_beqz",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_compressed.cp_c_ctrl_opcode.c_ebreak",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_compressed.cp_c_ctrl_opcode.c_jalr",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_compressed.cp_c_ctrl_opcode.c_jr",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_compressed.cp_c_mem_opcode.c_ld",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_compressed.cp_c_mem_opcode.c_ldsp",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_compressed.cp_c_mem_opcode.c_lw",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_m_ext.cp_operand_corner.max_signed",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      },
+      {
+        "id": "cg_rv64i_ctrl.cp_jalr_preclear_bit0.preclear_bit0_1",
+        "pending_state": "MISS",
+        "candidate_run_count": 0,
+        "recent_candidate_rounds": [],
+        "hit_verification": "NOT_VERIFIED"
+      }
+    ],
+    "coverage_scope": "ALL_REVERIFIED_UNMERGED_RUNS",
+    "coverage_merge": "NOT_RUN",
+    "architectural_equivalence": "NOT_CHECKED",
+    "state_policy": "HIT_CANDIDATE is observed native coverage only. Prioritize never-observed bins for exploration. Never automatically promote to HIT_VERIFIED."
+  },
+  "planner": "MOCK_NOT_MEASURED",
+  "resume_binding": {
+    "schema": "fusiondv.resume.v1.16",
+    "round": "round1j",
+    "baseline_path": "/tmp/fusiondv-mentor-final/riscv-tools/cva6-pulp-v1.0.0/logs/round1g/coverage_round1g_merged.dat",
+    "baseline_sha256": "7ac44081d707dfe8f76c2efb15c2640f9cd68124120fdc5a2e1ebb34507eccba",
+    "model_id": "cva6_cov_8006298144a3ce6c",
+    "llm_model": "qwen3:4b-instruct",
+    "feedback_sha256": "9eec61a14e9cd053b4501ba5a905ce5e0f87ade537117fd14a77d42ea1dd8990",
+    "requested_goal": "STATE"
+  },
+  "llm_model": "qwen3:4b-instruct"
+}

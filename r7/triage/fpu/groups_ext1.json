@@ -1,0 +1,1047 @@
+{
+ "KI-DIVSQRT-BOX": {
+  "instances": 2405,
+  "campaigns": 12,
+  "backends": {
+   "DRVFUZZ": 2405
+  },
+  "rm": {
+   "rtz": 384,
+   "rne": 835,
+   "rdn": 362,
+   "rmm": 417,
+   "rup": 407
+  },
+  "ops": {
+   "fsqrt.s": 1099,
+   "fdiv.s": 1306
+  },
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_005/attempt_3",
+    "pc": "0x80000390",
+    "op": "fsqrt",
+    "w": 32,
+    "rm_name": "rtz",
+    "operands": [
+     9221120237041090560
+    ],
+    "dut_result": "0x0",
+    "names": {
+     "dut": "-",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0x7fc00000",
+    "ieee_result": "0x7fc00000",
+    "ieee_flags": 0,
+    "dut_flags": 0
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_005/attempt_6",
+    "pc": "0x800009be",
+    "op": "fsqrt",
+    "w": 32,
+    "rm_name": "rne",
+    "operands": [
+     1
+    ],
+    "dut_result": "0x1a3504f3",
+    "names": {
+     "dut": "NX",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0x7fc00000",
+    "ieee_result": "0x7fc00000",
+    "ieee_flags": 0,
+    "dut_flags": 1
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_005/attempt_7",
+    "pc": "0x80000414",
+    "op": "fdiv",
+    "w": 32,
+    "rm_name": "rdn",
+    "operands": [
+     18446744070739984384,
+     3822231920974216253
+    ],
+    "dut_result": "0x339ac25f",
+    "names": {
+     "dut": "-",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0x7fc00000",
+    "ieee_result": "0x7fc00000",
+    "ieee_flags": 0,
+    "dut_flags": 0
+   }
+  ],
+  "spike_matches_ieee": 2405,
+  "spike_known": 2405
+ },
+ "KI-DIVSQRT-RM": {
+  "instances": 1521,
+  "campaigns": 12,
+  "backends": {
+   "DRVFUZZ": 1521
+  },
+  "rm": {
+   "rup": 698,
+   "rmm": 233,
+   "rdn": 590
+  },
+  "ops": {
+   "fdiv.d": 601,
+   "fdiv.s": 582,
+   "fsqrt.s": 232,
+   "fsqrt.d": 106
+  },
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_001/attempt_1",
+    "pc": "0x8000091e",
+    "op": "fdiv",
+    "w": 64,
+    "rm_name": "rup",
+    "operands": [
+     5282972663027725669,
+     16834737359828626490
+    ],
+    "dut_result": "0x9f9fc9d104f2242d",
+    "names": {
+     "dut": "NX",
+     "ieee": "NX",
+     "spike_op": "-"
+    },
+    "spike_result": "0x9f9fc9d104f2242c",
+    "ieee_result": "0x9f9fc9d104f2242c",
+    "ieee_flags": 1,
+    "dut_flags": 1
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_002/attempt_2",
+    "pc": "0x80000b5a",
+    "op": "fdiv",
+    "w": 32,
+    "rm_name": "rmm",
+    "operands": [
+     18446744069896289809,
+     18446744073278251052
+    ],
+    "dut_result": "0x80000003",
+    "names": {
+     "dut": "UF|NX",
+     "ieee": "UF|NX",
+     "spike_op": "UF"
+    },
+    "spike_result": "0x80000004",
+    "ieee_result": "0x80000004",
+    "ieee_flags": 3,
+    "dut_flags": 3
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_002/attempt_3",
+    "pc": "0x8000056e",
+    "op": "fdiv",
+    "w": 32,
+    "rm_name": "rup",
+    "operands": [
+     18446744070748877233,
+     18446744070689703608
+    ],
+    "dut_result": "0x4306e04c",
+    "names": {
+     "dut": "NX",
+     "ieee": "NX",
+     "spike_op": "-"
+    },
+    "spike_result": "0x4306e04d",
+    "ieee_result": "0x4306e04d",
+    "ieee_flags": 1,
+    "dut_flags": 1
+   }
+  ],
+  "spike_matches_ieee": 1520,
+  "spike_known": 1521
+ },
+ "DIVSQRT_OVERFLOW_BRANCH": {
+  "instances": 315,
+  "campaigns": 12,
+  "backends": {
+   "DRVFUZZ": 315
+  },
+  "rm": {
+   "rdn": 47,
+   "rne": 43,
+   "rtz": 93,
+   "rup": 96,
+   "rmm": 36
+  },
+  "ops": {
+   "fdiv.d": 172,
+   "fdiv.s": 143
+  },
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_002/attempt_6",
+    "pc": "0x8000097a",
+    "op": "fdiv",
+    "w": 64,
+    "rm_name": "rdn",
+    "operands": [
+     9218868437227405311,
+     4503599627370496
+    ],
+    "dut_result": "0x7ff0000000000000",
+    "names": {
+     "dut": "OF",
+     "ieee": "OF|NX",
+     "spike_op": "OF"
+    },
+    "spike_result": "0x7fefffffffffffff",
+    "ieee_result": "0x7fefffffffffffff",
+    "ieee_flags": 5,
+    "dut_flags": 4
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_011/attempt_2",
+    "pc": "0x800007cc",
+    "op": "fdiv",
+    "w": 64,
+    "rm_name": "rdn",
+    "operands": [
+     9218868437227405311,
+     4503599627370496
+    ],
+    "dut_result": "0x7ff0000000000000",
+    "names": {
+     "dut": "OF",
+     "ieee": "OF|NX",
+     "spike_op": "OF"
+    },
+    "spike_result": "0x7fefffffffffffff",
+    "ieee_result": "0x7fefffffffffffff",
+    "ieee_flags": 5,
+    "dut_flags": 4
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_012/attempt_1",
+    "pc": "0x80000320",
+    "op": "fdiv",
+    "w": 32,
+    "rm_name": "rdn",
+    "operands": [
+     18446744070891432881,
+     18446744071718273755
+    ],
+    "dut_result": "0xff800000",
+    "names": {
+     "dut": "OF",
+     "ieee": "OF|NX",
+     "spike_op": "OF|NX"
+    },
+    "spike_result": "0xff800000",
+    "ieee_result": "0xff800000",
+    "ieee_flags": 5,
+    "dut_flags": 4
+   }
+  ],
+  "spike_matches_ieee": 315,
+  "spike_known": 315
+ },
+ "KI-DIVSQRT-RM:FLAGS_ONLY": {
+  "instances": 139,
+  "campaigns": 12,
+  "backends": {
+   "DRVFUZZ": 139
+  },
+  "rm": {
+   "rmm": 57,
+   "rdn": 44,
+   "rup": 38
+  },
+  "ops": {
+   "fdiv.s": 91,
+   "fdiv.d": 47,
+   "fsqrt.d": 1
+  },
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_005/attempt_6",
+    "pc": "0x800004ae",
+    "op": "fdiv",
+    "w": 32,
+    "rm_name": "rmm",
+    "operands": [
+     18446744072821584045,
+     18446744070259254495
+    ],
+    "dut_result": "0xd82d5691",
+    "names": {
+     "dut": "-",
+     "ieee": "NX",
+     "spike_op": "-"
+    },
+    "spike_result": "0xd82d5691",
+    "ieee_result": "0xd82d5691",
+    "ieee_flags": 1,
+    "dut_flags": 0
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_018/attempt_9",
+    "pc": "0x8000069a",
+    "op": "fdiv",
+    "w": 64,
+    "rm_name": "rmm",
+    "operands": [
+     9691655055514533087,
+     12694501807716308839
+    ],
+    "dut_result": "0x1642253f81629b35",
+    "names": {
+     "dut": "-",
+     "ieee": "NX",
+     "spike_op": "-"
+    },
+    "spike_result": "0x1642253f81629b35",
+    "ieee_result": "0x1642253f81629b35",
+    "ieee_flags": 1,
+    "dut_flags": 0
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_019/attempt_10",
+    "pc": "0x80000c0e",
+    "op": "fdiv",
+    "w": 32,
+    "rm_name": "rmm",
+    "operands": [
+     18446744070801435481,
+     18446744072103001700
+    ],
+    "dut_result": "0xf1e49d5a",
+    "names": {
+     "dut": "-",
+     "ieee": "NX",
+     "spike_op": "NX"
+    },
+    "spike_result": "0xf1e49d5a",
+    "ieee_result": "0xf1e49d5a",
+    "ieee_flags": 1,
+    "dut_flags": 0
+   }
+  ],
+  "spike_matches_ieee": 139,
+  "spike_known": 139
+ },
+ "FDIV_0_DIV_0_DZ": {
+  "instances": 115,
+  "campaigns": 12,
+  "backends": {
+   "DRVFUZZ": 115
+  },
+  "rm": {
+   "rup": 20,
+   "rdn": 28,
+   "rmm": 21,
+   "rtz": 23,
+   "rne": 23
+  },
+  "ops": {
+   "fdiv.s": 83,
+   "fdiv.d": 32
+  },
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_002/attempt_1",
+    "pc": "0x800005f6",
+    "op": "fdiv",
+    "w": 32,
+    "rm_name": "rup",
+    "operands": [
+     18446744071562067968,
+     18446744069414584320
+    ],
+    "dut_result": "0x7fc00000",
+    "names": {
+     "dut": "NV|DZ",
+     "ieee": "NV",
+     "spike_op": "-"
+    },
+    "spike_result": "0x7fc00000",
+    "ieee_result": "0x7fc00000",
+    "ieee_flags": 16,
+    "dut_flags": 24
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_002/attempt_2",
+    "pc": "0x80000460",
+    "op": "fdiv",
+    "w": 32,
+    "rm_name": "rdn",
+    "operands": [
+     18446744071562067968,
+     18446744069414584320
+    ],
+    "dut_result": "0x7fc00000",
+    "names": {
+     "dut": "NV|DZ",
+     "ieee": "NV",
+     "spike_op": "-"
+    },
+    "spike_result": "0x7fc00000",
+    "ieee_result": "0x7fc00000",
+    "ieee_flags": 16,
+    "dut_flags": 24
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_011/attempt_1",
+    "pc": "0x80000320",
+    "op": "fdiv",
+    "w": 64,
+    "rm_name": "rup",
+    "operands": [
+     9223372036854775808,
+     0
+    ],
+    "dut_result": "0x7ff8000000000000",
+    "names": {
+     "dut": "NV|DZ",
+     "ieee": "NV",
+     "spike_op": "NV"
+    },
+    "spike_result": "0x7ff8000000000000",
+    "ieee_result": "0x7ff8000000000000",
+    "ieee_flags": 16,
+    "dut_flags": 24
+   }
+  ],
+  "spike_matches_ieee": 115,
+  "spike_known": 115
+ },
+ "DIVSQRT_RTZ_FLAGS:extra=-:missing=NX": {
+  "instances": 91,
+  "campaigns": 12,
+  "backends": {
+   "DRVFUZZ": 91
+  },
+  "rm": {
+   "rtz": 91
+  },
+  "ops": {
+   "fdiv.d": 48,
+   "fdiv.s": 40,
+   "fsqrt.s": 3
+  },
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_001/attempt_4",
+    "pc": "0x800005ec",
+    "op": "fdiv",
+    "w": 64,
+    "rm_name": "rtz",
+    "operands": [
+     1167578240976239166,
+     8750295487602128031
+    ],
+    "dut_result": "0x0",
+    "names": {
+     "dut": "UF",
+     "ieee": "UF|NX",
+     "spike_op": "UF|NX"
+    },
+    "spike_result": "0x0",
+    "ieee_result": "0x0",
+    "ieee_flags": 3,
+    "dut_flags": 2
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_002/attempt_5",
+    "pc": "0x80000b04",
+    "op": "fdiv",
+    "w": 32,
+    "rm_name": "rtz",
+    "operands": [
+     18446744072365494720,
+     18446744072924138036
+    ],
+    "dut_result": "0x1e25c1ab",
+    "names": {
+     "dut": "-",
+     "ieee": "NX",
+     "spike_op": "-"
+    },
+    "spike_result": "0x1e25c1ab",
+    "ieee_result": "0x1e25c1ab",
+    "ieee_flags": 1,
+    "dut_flags": 0
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_026/attempt_9",
+    "pc": "0x800003fa",
+    "op": "fdiv",
+    "w": 32,
+    "rm_name": "rtz",
+    "operands": [
+     18446744070169276710,
+     18446744072894534323
+    ],
+    "dut_result": "0x9d089d04",
+    "names": {
+     "dut": "-",
+     "ieee": "NX",
+     "spike_op": "-"
+    },
+    "spike_result": "0x9d089d04",
+    "ieee_result": "0x9d089d04",
+    "ieee_flags": 1,
+    "dut_flags": 0
+   }
+  ],
+  "spike_matches_ieee": 91,
+  "spike_known": 91
+ },
+ "DIVSQRT_RNE_FLAGS:extra=-:missing=NX": {
+  "instances": 60,
+  "campaigns": 12,
+  "backends": {
+   "DRVFUZZ": 60
+  },
+  "rm": {
+   "rne": 60
+  },
+  "ops": {
+   "fdiv.d": 22,
+   "fdiv.s": 35,
+   "fsqrt.s": 2,
+   "fsqrt.d": 1
+  },
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_020/attempt_8",
+    "pc": "0x800002da",
+    "op": "fdiv",
+    "w": 64,
+    "rm_name": "rne",
+    "operands": [
+     13085070327185398413,
+     14141279403067802644
+    ],
+    "dut_result": "0x314791d40cbf9a45",
+    "names": {
+     "dut": "-",
+     "ieee": "NX",
+     "spike_op": "NX"
+    },
+    "spike_result": "0x314791d40cbf9a45",
+    "ieee_result": "0x314791d40cbf9a45",
+    "ieee_flags": 1,
+    "dut_flags": 0
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/drvfuzz/seed5/round_073/attempt_1",
+    "pc": "0x80000364",
+    "op": "fdiv",
+    "w": 32,
+    "rm_name": "rne",
+    "operands": [
+     18446744072233893830,
+     18446744069641966354
+    ],
+    "dut_result": "0xd9fbcb90",
+    "names": {
+     "dut": "-",
+     "ieee": "NX",
+     "spike_op": "-"
+    },
+    "spike_result": "0xd9fbcb90",
+    "ieee_result": "0xd9fbcb90",
+    "ieee_flags": 1,
+    "dut_flags": 0
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/drvfuzz/seed5/round_1027/attempt_1",
+    "pc": "0x8000078c",
+    "op": "fdiv",
+    "w": 32,
+    "rm_name": "rne",
+    "operands": [
+     18446744070921925578,
+     18446744070162077582
+    ],
+    "dut_result": "0x6cc31a89",
+    "names": {
+     "dut": "-",
+     "ieee": "NX",
+     "spike_op": "-"
+    },
+    "spike_result": "0x6cc31a89",
+    "ieee_result": "0x6cc31a89",
+    "ieee_flags": 1,
+    "dut_flags": 0
+   }
+  ],
+  "spike_matches_ieee": 60,
+  "spike_known": 60
+ },
+ "DIVSQRT_RNE_RESULT": {
+  "instances": 43,
+  "campaigns": 9,
+  "backends": {
+   "DRVFUZZ": 43
+  },
+  "rm": {
+   "rne": 43
+  },
+  "ops": {
+   "fdiv.d": 11,
+   "fdiv.s": 31,
+   "fsqrt.d": 1
+  },
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_001/attempt_2",
+    "pc": "0x800009a8",
+    "op": "fdiv",
+    "w": 64,
+    "rm_name": "rne",
+    "operands": [
+     7239454470843979917,
+     5924438448568770509
+    ],
+    "dut_result": "0x522fd52d20a01c7e",
+    "names": {
+     "dut": "NX",
+     "ieee": "NX",
+     "spike_op": "-"
+    },
+    "spike_result": "0x522fd52d20a01c7f",
+    "ieee_result": "0x522fd52d20a01c7f",
+    "ieee_flags": 1,
+    "dut_flags": 1
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_011/attempt_6",
+    "pc": "0x800007b8",
+    "op": "fdiv",
+    "w": 32,
+    "rm_name": "rne",
+    "operands": [
+     18446744073492397944,
+     18446744071369626065
+    ],
+    "dut_result": "0xbe068a9e",
+    "names": {
+     "dut": "NX",
+     "ieee": "NX",
+     "spike_op": "-"
+    },
+    "spike_result": "0xbe068a9f",
+    "ieee_result": "0xbe068a9f",
+    "ieee_flags": 1,
+    "dut_flags": 1
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_023/attempt_7",
+    "pc": "0x800002f4",
+    "op": "fsqrt",
+    "w": 64,
+    "rm_name": "rne",
+    "operands": [
+     8950180113515273142
+    ],
+    "dut_result": "0x5e12840f66f49058",
+    "names": {
+     "dut": "NX",
+     "ieee": "NX",
+     "spike_op": "-"
+    },
+    "spike_result": "0x5e12840f66f49059",
+    "ieee_result": "0x5e12840f66f49059",
+    "ieee_flags": 1,
+    "dut_flags": 1
+   }
+  ],
+  "spike_matches_ieee": 43,
+  "spike_known": 43
+ },
+ "SI-DIVSQRT-FLAGS:INF_OPERAND_OF": {
+  "instances": 30,
+  "campaigns": 11,
+  "backends": {
+   "DRVFUZZ": 30
+  },
+  "rm": {
+   "rtz": 5,
+   "rne": 10,
+   "rmm": 6,
+   "rdn": 6,
+   "rup": 3
+  },
+  "ops": {
+   "fdiv.d": 2,
+   "fsqrt.s": 9,
+   "fdiv.s": 12,
+   "fsqrt.d": 7
+  },
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_035/attempt_10",
+    "pc": "0x80000474",
+    "op": "fdiv",
+    "w": 64,
+    "rm_name": "rtz",
+    "operands": [
+     0,
+     9218868437227405312
+    ],
+    "dut_result": "0x0",
+    "names": {
+     "dut": "OF",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0x0",
+    "ieee_result": "0x0",
+    "ieee_flags": 0,
+    "dut_flags": 4
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/drvfuzz/seed5/round_1040/attempt_1",
+    "pc": "0x800005ca",
+    "op": "fsqrt",
+    "w": 32,
+    "rm_name": "rne",
+    "operands": [
+     18446744071553679360
+    ],
+    "dut_result": "0x7f800000",
+    "names": {
+     "dut": "OF",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0x7f800000",
+    "ieee_result": "0x7f800000",
+    "ieee_flags": 0,
+    "dut_flags": 4
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/drvfuzz/seed5/round_1050/attempt_1",
+    "pc": "0x8000043c",
+    "op": "fdiv",
+    "w": 32,
+    "rm_name": "rmm",
+    "operands": [
+     18446744072873820732,
+     18446744073701163008
+    ],
+    "dut_result": "0x0",
+    "names": {
+     "dut": "OF",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0x0",
+    "ieee_result": "0x0",
+    "ieee_flags": 0,
+    "dut_flags": 4
+   }
+  ],
+  "spike_matches_ieee": 29,
+  "spike_known": 30
+ },
+ "FCVT_D_S_INF_NX": {
+  "instances": 13,
+  "campaigns": 7,
+  "backends": {
+   "DRVFUZZ": 13
+  },
+  "rm": {
+   "rne": 13
+  },
+  "ops": {
+   "fcvt.d.s": 13
+  },
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/drvfuzz_native_guided/seed5/validation/run_00628",
+    "pc": "0x80000650",
+    "op": "fcvt.d.s",
+    "w": 64,
+    "rm_name": "rne",
+    "operands": [
+     18446744073701163008
+    ],
+    "dut_result": "0xfff0000000000000",
+    "names": {
+     "dut": "NX",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0xfff0000000000000",
+    "ieee_result": "0xfff0000000000000",
+    "ieee_flags": 0,
+    "dut_flags": 1
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/hybrid/seed5/round_320/attempt_1",
+    "pc": "0x8000076e",
+    "op": "fcvt.d.s",
+    "w": 64,
+    "rm_name": "rne",
+    "operands": [
+     18446744073701163008
+    ],
+    "dut_result": "0xfff0000000000000",
+    "names": {
+     "dut": "NX",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0xfff0000000000000",
+    "ieee_result": "0xfff0000000000000",
+    "ieee_flags": 0,
+    "dut_flags": 1
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/round_robin/seed5/round_479/attempt_1",
+    "pc": "0x80000602",
+    "op": "fcvt.d.s",
+    "w": 64,
+    "rm_name": "rne",
+    "operands": [
+     18446744071553679360
+    ],
+    "dut_result": "0x7ff0000000000000",
+    "names": {
+     "dut": "NX",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0x7ff0000000000000",
+    "ieee_result": "0x7ff0000000000000",
+    "ieee_flags": 0,
+    "dut_flags": 1
+   }
+  ],
+  "spike_matches_ieee": 13,
+  "spike_known": 13
+ },
+ "FCVT_S_D:extra=NX:missing=-:result_ok=False": {
+  "instances": 8,
+  "campaigns": 2,
+  "backends": {
+   "DRVFUZZ": 8
+  },
+  "rm": {
+   "rdn": 2,
+   "rup": 6
+  },
+  "ops": {
+   "fcvt.s.d": 8
+  },
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/round_robin/seed5/round_025/attempt_1",
+    "pc": "0x800006d4",
+    "op": "fcvt.s.d",
+    "w": 32,
+    "rm_name": "rdn",
+    "operands": [
+     9218868437227405312
+    ],
+    "dut_result": "0x7f7fffff",
+    "names": {
+     "dut": "NX",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0x7f800000",
+    "ieee_result": "0x7f800000",
+    "ieee_flags": 0,
+    "dut_flags": 1
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/round_robin/seed5/round_025/attempt_1",
+    "pc": "0x800006d4",
+    "op": "fcvt.s.d",
+    "w": 32,
+    "rm_name": "rdn",
+    "operands": [
+     9218868437227405312
+    ],
+    "dut_result": "0x7f7fffff",
+    "names": {
+     "dut": "NX",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0x7f800000",
+    "ieee_result": "0x7f800000",
+    "ieee_flags": 0,
+    "dut_flags": 1
+   },
+   {
+    "dir": "r7/bench/runs/ext1/R7/drvfuzz_native_guided/seed5/validation/run_00241",
+    "pc": "0x800005c4",
+    "op": "fcvt.s.d",
+    "w": 32,
+    "rm_name": "rup",
+    "operands": [
+     18442240474082181120
+    ],
+    "dut_result": "0xff7fffff",
+    "names": {
+     "dut": "NX",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0xff800000",
+    "ieee_result": "0xff800000",
+    "ieee_flags": 0,
+    "dut_flags": 1
+   }
+  ],
+  "spike_matches_ieee": 8,
+  "spike_known": 8
+ },
+ "FCVT_S_D:extra=NX:missing=-:result_ok=True": {
+  "instances": 7,
+  "campaigns": 6,
+  "backends": {
+   "DRVFUZZ": 7
+  },
+  "rm": {
+   "rne": 6,
+   "rmm": 1
+  },
+  "ops": {
+   "fcvt.s.d": 7
+  },
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_005/attempt_5",
+    "pc": "0x800004d0",
+    "op": "fcvt.s.d",
+    "w": 32,
+    "rm_name": "rne",
+    "operands": [
+     9218868437227405312
+    ],
+    "dut_result": "0x7f800000",
+    "names": {
+     "dut": "NX",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0x7f800000",
+    "ieee_result": "0x7f800000",
+    "ieee_flags": 0,
+    "dut_flags": 1
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/drvfuzz/seed5/round_353/attempt_1",
+    "pc": "0x80000400",
+    "op": "fcvt.s.d",
+    "w": 32,
+    "rm_name": "rne",
+    "operands": [
+     9218868437227405312
+    ],
+    "dut_result": "0x7f800000",
+    "names": {
+     "dut": "NX",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0x7f800000",
+    "ieee_result": "0x7f800000",
+    "ieee_flags": 0,
+    "dut_flags": 1
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/drvfuzz_native_guided/seed5/validation/run_00691",
+    "pc": "0x800005bc",
+    "op": "fcvt.s.d",
+    "w": 32,
+    "rm_name": "rne",
+    "operands": [
+     18442240474082181120
+    ],
+    "dut_result": "0xff800000",
+    "names": {
+     "dut": "NX",
+     "ieee": "-",
+     "spike_op": null
+    },
+    "spike_result": "0xff800000",
+    "ieee_result": "0xff800000",
+    "ieee_flags": 0,
+    "dut_flags": 1
+   }
+  ],
+  "spike_matches_ieee": 7,
+  "spike_known": 7
+ },
+ "DUT_MATCHES_IEEE": {
+  "instances": 2,
+  "campaigns": 2,
+  "backends": {
+   "DRVFUZZ": 2
+  },
+  "rm": {
+   "rne": 2
+  },
+  "ops": {
+   "fsqrt.s": 1,
+   "fcvt.s.d": 1
+  },
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/round_robin/seed5/round_263/attempt_1",
+    "pc": "0x80000372",
+    "op": "fsqrt",
+    "w": 32,
+    "rm_name": "rne",
+    "operands": [
+     18446744070365439885
+    ],
+    "dut_result": "0x3c14c47c",
+    "names": {
+     "dut": "NX",
+     "ieee": "NX",
+     "spike_op": null
+    },
+    "spike_result": "0x7fc00000",
+    "ieee_result": "0x3c14c47c",
+    "ieee_flags": 1,
+    "dut_flags": 1
+   },
+   {
+    "dir": "r7/bench/runs/ext1/R7/drvfuzz_native_guided/seed5/validation/run_00624",
+    "pc": "0x800002d0",
+    "op": "fcvt.s.d",
+    "w": 32,
+    "rm_name": "rne",
+    "operands": [
+     5573573621593976839
+    ],
+    "dut_result": "0x7f800000",
+    "names": {
+     "dut": "OF|NX",
+     "ieee": "OF|NX",
+     "spike_op": "OF|NX"
+    },
+    "spike_result": "0x7f800000",
+    "ieee_result": "0x7f800000",
+    "ieee_flags": 5,
+    "dut_flags": 5
+   }
+  ],
+  "spike_matches_ieee": 1,
+  "spike_known": 2
+ }
+}

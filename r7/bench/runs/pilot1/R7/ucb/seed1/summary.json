@@ -1,0 +1,142 @@
+{
+ "arm": "ucb",
+ "checkpoint": "R7",
+ "seed": 1,
+ "stop": "WALL_BUDGET",
+ "seconds": 302.278,
+ "start": [
+  1664,
+  1539
+ ],
+ "final": [
+  1664,
+  1542
+ ],
+ "denominator": 1935,
+ "new_validated": [
+  "cg_exception.cp_store_exception_scenario.store_cause6_misaligned",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_min_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_zero"
+ ],
+ "new_observed": [],
+ "attempts": 81,
+ "rounds": 81,
+ "agent_seconds": 0,
+ "agent_cost_usd_list_price": 0,
+ "validator_rejections": 0,
+ "backend_counts": {
+  "DRVFUZZ": 39,
+  "CASCADE": 42
+ },
+ "failed_attempts": 0,
+ "voided_attempts": 0,
+ "bugs": {
+  "DEVIATION:DEV_074_EBREAK_TVAL": {
+   "sig": "DEVIATION:DEV_074_EBREAK_TVAL",
+   "category": "KNOWN_RTL_ISSUE",
+   "ki": "KI-074",
+   "first_t": 2.47,
+   "first_attempt": 1,
+   "backend": "DRVFUZZ",
+   "count": 12,
+   "reproduced": "REPRODUCED",
+   "elf": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/pilot1/R7/ucb/seed1/round_001/attempt_1/generator/generated/program.elf"
+  },
+  "FPR_RESULT:fdiv.d": {
+   "sig": "FPR_RESULT:fdiv.d",
+   "category": "RTL_CANDIDATE",
+   "ki": "KI-DIVSQRT-RM/BOX",
+   "index": 237,
+   "first_t": 2.47,
+   "first_attempt": 1,
+   "backend": "DRVFUZZ",
+   "count": 2,
+   "reproduced": "REPRODUCED",
+   "elf": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/pilot1/R7/ucb/seed1/round_001/attempt_1/generator/generated/program.elf"
+  },
+  "CSR_STATE:0x300": {
+   "sig": "CSR_STATE:0x300",
+   "category": "CONFIG_OR_REFERENCE",
+   "ki": null,
+   "index": 6,
+   "first_t": 2.47,
+   "first_attempt": 1,
+   "backend": "DRVFUZZ",
+   "count": 39,
+   "reproduced": null,
+   "elf": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/pilot1/R7/ucb/seed1/round_001/attempt_1/generator/generated/program.elf"
+  },
+  "TRAP_TVAL:cause3": {
+   "sig": "TRAP_TVAL:cause3",
+   "category": "KNOWN_RTL_ISSUE",
+   "ki": "KI-074",
+   "index": null,
+   "first_t": 2.47,
+   "first_attempt": 1,
+   "backend": "DRVFUZZ",
+   "count": 12,
+   "reproduced": "REPRODUCED",
+   "elf": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/pilot1/R7/ucb/seed1/round_001/attempt_1/generator/generated/program.elf"
+  },
+  "GPR_RESULT:csr_read_0x1": {
+   "sig": "GPR_RESULT:csr_read_0x1",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 412,
+   "first_t": 29.079,
+   "first_attempt": 9,
+   "backend": "DRVFUZZ",
+   "count": 5,
+   "reproduced": null,
+   "elf": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/pilot1/R7/ucb/seed1/round_009/attempt_1/generator/generated/program.elf"
+  },
+  "FFLAGS:fdiv.s": {
+   "sig": "FFLAGS:fdiv.s",
+   "category": "RTL_CANDIDATE",
+   "ki": "SI-DIVSQRT-FLAGS",
+   "index": 411,
+   "first_t": 29.079,
+   "first_attempt": 9,
+   "backend": "DRVFUZZ",
+   "count": 3,
+   "reproduced": "REPRODUCED",
+   "elf": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/pilot1/R7/ucb/seed1/round_009/attempt_1/generator/generated/program.elf"
+  },
+  "FFLAGS:fdiv.d": {
+   "sig": "FFLAGS:fdiv.d",
+   "category": "RTL_CANDIDATE",
+   "ki": "SI-DIVSQRT-FLAGS",
+   "index": 475,
+   "first_t": 32.575,
+   "first_attempt": 10,
+   "backend": "DRVFUZZ",
+   "count": 3,
+   "reproduced": "REPRODUCED",
+   "elf": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/pilot1/R7/ucb/seed1/round_010/attempt_1/generator/generated/program.elf"
+  },
+  "FFLAGS:fsqrt.s": {
+   "sig": "FFLAGS:fsqrt.s",
+   "category": "RTL_CANDIDATE",
+   "ki": "SI-DIVSQRT-FLAGS",
+   "index": 270,
+   "first_t": 87.956,
+   "first_attempt": 26,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "reproduced": "REPRODUCED",
+   "elf": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/pilot1/R7/ucb/seed1/round_026/attempt_1/generator/generated/program.elf"
+  },
+  "FPR_RESULT:fdiv.s": {
+   "sig": "FPR_RESULT:fdiv.s",
+   "category": "RTL_CANDIDATE",
+   "ki": "KI-DIVSQRT-RM/BOX",
+   "index": 899,
+   "first_t": 250.71,
+   "first_attempt": 68,
+   "backend": "DRVFUZZ",
+   "count": 2,
+   "reproduced": "REPRODUCED",
+   "elf": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/pilot1/R7/ucb/seed1/round_068/attempt_1/generator/generated/program.elf"
+  }
+ }
+}

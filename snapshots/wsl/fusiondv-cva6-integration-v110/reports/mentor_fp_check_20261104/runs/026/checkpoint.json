@@ -1,0 +1,174 @@
+{
+  "result": {
+    "name": "fsgnjn_d",
+    "cases": [
+      {
+        "op": "fsgnjn.d",
+        "precision": "d",
+        "inputs": [
+          "0x0",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "pz",
+        "pc": "0x80000030",
+        "flags_pc": "0x80000034"
+      },
+      {
+        "op": "fsgnjn.d",
+        "precision": "d",
+        "inputs": [
+          "0x8000000000000000",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "nz",
+        "pc": "0x80000058",
+        "flags_pc": "0x8000005c"
+      },
+      {
+        "op": "fsgnjn.d",
+        "precision": "d",
+        "inputs": [
+          "0x3ff0000000000000",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "one",
+        "pc": "0x80000080",
+        "flags_pc": "0x80000084"
+      },
+      {
+        "op": "fsgnjn.d",
+        "precision": "d",
+        "inputs": [
+          "0xbff0000000000000",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "negone",
+        "pc": "0x800000a8",
+        "flags_pc": "0x800000ac"
+      },
+      {
+        "op": "fsgnjn.d",
+        "precision": "d",
+        "inputs": [
+          "0x7ff0000000000000",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "pi",
+        "pc": "0x800000d0",
+        "flags_pc": "0x800000d4"
+      },
+      {
+        "op": "fsgnjn.d",
+        "precision": "d",
+        "inputs": [
+          "0xfff0000000000000",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "ni",
+        "pc": "0x800000f8",
+        "flags_pc": "0x800000fc"
+      },
+      {
+        "op": "fsgnjn.d",
+        "precision": "d",
+        "inputs": [
+          "0x7ff8000000000001",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "qn",
+        "pc": "0x80000128",
+        "flags_pc": "0x8000012c"
+      },
+      {
+        "op": "fsgnjn.d",
+        "precision": "d",
+        "inputs": [
+          "0x7ff0000000000001",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "sn",
+        "pc": "0x80000154",
+        "flags_pc": "0x80000158"
+      },
+      {
+        "op": "fsgnjn.d",
+        "precision": "d",
+        "inputs": [
+          "0x1",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "sub",
+        "pc": "0x80000178",
+        "flags_pc": "0x8000017c"
+      }
+    ],
+    "kind": "MISC_MATRIX",
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/fsgnjn_d/test.elf",
+    "elf_sha256": "57a8b25ded6219247896f1a94e0dbb6f9bf1c264fbdabc72e93233740cf4b4da",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/fsgnjn_d/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "index": 26,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/026/attempt-1793783046125073931",
+    "validation": "MATCH_SCOPED",
+    "coverage_eligible": true,
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/fsgnjn_d/test.elf",
+        "+tohost_addr=80004000",
+        "+time_out=200000"
+      ],
+      "returncode": 0,
+      "seconds": 0.382
+    },
+    "dut_completion": true,
+    "deviations": [],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/026/attempt-1793783046125073931/logs/round1b/coverage_smoke.dat",
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "-l",
+        "--log-commits",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/fsgnjn_d/test.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.068
+    },
+    "trace_commits": [
+      102,
+      102
+    ],
+    "first_mismatch": null,
+    "validation_scope": "Ordered PC/opcode/privilege/GPR/FPR through tohost; no full memory/CSR/trap equivalence",
+    "validated_eligible": true
+  },
+  "evidence": {
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/026/attempt-1793783046125073931/dut.log": "4053e0bf6cbdd595a20383d7935373b98f1fdb878968691c3aa735fbabfc1d0e",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/026/attempt-1793783046125073931/spike.log": "6faa4ae042b2d55e32d17c45d08a1a81f079f2e9dbed4321b323814655efe099",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/026/attempt-1793783046125073931/trace_rvfi_hart_00.dasm": "2efa1f1c18883273e8cb413f6dceef768cda9ce96067e6ee28a5c72c4aef952c",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/026/attempt-1793783046125073931/result.json": "ddaf71f1798bc3c3af3e5020a6db181e2d8013ff57fd527c4f495a3797b4858c",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/026/attempt-1793783046125073931/trace_hart_0.dasm": "ffb39313d6069bf316dbb4f5b52fbec26be08f11e206fcc66a841e6db03e1aa8",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/026/attempt-1793783046125073931/normalized.json": "dd5004b7cbc8db4eee1cff084830f12d517b98c18f4ceecae66ef5b0d9f0a0de",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/026/attempt-1793783046125073931/logs/round1b/coverage_smoke.dat": "fed36e7f07a1dc66d763e274ec8a35bac3ffb1472dacfe63d12007117762e9b0"
+  }
+}

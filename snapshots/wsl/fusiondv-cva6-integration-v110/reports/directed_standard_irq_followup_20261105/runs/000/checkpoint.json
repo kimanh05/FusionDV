@@ -1,0 +1,71 @@
+{
+  "result": {
+    "name": "timer_rearm_no_retrigger",
+    "target": [
+      "cg_interrupt.cp_mtip_eligibility_scenario.source_cleared_or_advanced_no_retrigger"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_followup_20261105/tests/timer_rearm_no_retrigger/test.elf",
+    "elf_sha256": "512b932b7686f1e7219099f7a2a0028365f4ae3aed4514dee78ee8b6b2485cbd",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_followup_20261105/tests/timer_rearm_no_retrigger/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": [],
+    "gate": "IRQ_ROUTING",
+    "index": 0,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_followup_20261105/runs/000/attempt-1793867080099848572",
+    "validation": "MATCH_SCOPED",
+    "coverage_eligible": true,
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_followup_20261105/tests/timer_rearm_no_retrigger/test.elf",
+        "+tohost_addr=80004000",
+        "+time_out=200000"
+      ],
+      "returncode": 0,
+      "seconds": 0.719
+    },
+    "dut_completion": true,
+    "deviations": [
+      "DEV_074_IRQ_TVAL"
+    ],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_followup_20261105/runs/000/attempt-1793867080099848572/logs/round1b/coverage_smoke.dat",
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "-l",
+        "--log-commits",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_followup_20261105/tests/timer_rearm_no_retrigger/test.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.369
+    },
+    "trace_commits": [
+      1065,
+      1065
+    ],
+    "first_mismatch": null,
+    "validation_scope": "Ordered PC/opcode/privilege/GPR/FPR through tohost; no full memory/CSR/trap equivalence",
+    "validated_eligible": false
+  },
+  "evidence": {
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_followup_20261105/runs/000/attempt-1793867080099848572/dut.log": "0522ac4838b8b15677aeb5b367d26d13c7fe64170741eced3ef867abe8f5bab0",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_followup_20261105/runs/000/attempt-1793867080099848572/spike.log": "70e845abeebc850188e253e5ec122650802a3c94032ae06e76f845c6273778ce",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_followup_20261105/runs/000/attempt-1793867080099848572/trace_rvfi_hart_00.dasm": "3715e2a294d7f552745fe10673a5b2372e20ecc890d07b97464ec1e010faf852",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_followup_20261105/runs/000/attempt-1793867080099848572/result.json": "79a8e4ebd0ceac771e714162821297657674de561969746aef95c6729fff3aba",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_followup_20261105/runs/000/attempt-1793867080099848572/trace_hart_0.dasm": "2720786cfffaf92d6186382298b9b83f7bf077fdf4b6f837ec9cf5151275cf21",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_followup_20261105/runs/000/attempt-1793867080099848572/normalized.json": "1c94c84a0f6f4ed5423cf0a4488da794412721a00efa6ebddfe5b03e64f693b7",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_followup_20261105/runs/000/attempt-1793867080099848572/logs/round1b/coverage_smoke.dat": "f625be17830c672c263de3c0f8c060e77da0542dbd83430b2db48587b1d2529a"
+  }
+}

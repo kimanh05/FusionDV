@@ -1,0 +1,34 @@
+{
+  "mutation": "Wrong self-check expected FP value",
+  "dut": [
+    "/tmp/fusiondv-r3-3qAcnc/release/riscv-tools/cva6-pulp-v1.0.0/work-ver-wt/Variane_native_signature",
+    "--seed=20261028",
+    "--max-cycles=30000",
+    "+debug_disable=1",
+    "/tmp/fusiondv-r3-3qAcnc/release/runs/fp-cast-selfcheck-negative/program.elf",
+    "+tohost_addr=80001000",
+    "+time_out=30000"
+  ],
+  "spike": [
+    "/tmp/fusiondv-r3-3qAcnc/release/riscv-tools/cva6-pulp-v1.0.0/work-ver-wt/spike",
+    "-l",
+    "--log-commits",
+    "--isa=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+    "--pmpregions=8",
+    "/tmp/fusiondv-r3-3qAcnc/release/runs/fp-cast-selfcheck-negative/program.elf"
+  ],
+  "observed_tohost": [
+    3,
+    3
+  ],
+  "returncodes": [
+    1,
+    1
+  ],
+  "commits": [
+    12,
+    12
+  ],
+  "elf_sha256": "d6563d89fcbdf19937310752f22529c287e1399b92bf4d47bd37b15053d78fce",
+  "coverage_credit": 0
+}

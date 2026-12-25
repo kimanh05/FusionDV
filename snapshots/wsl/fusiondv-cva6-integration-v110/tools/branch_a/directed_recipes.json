@@ -1,0 +1,353 @@
+{
+  "fp_flags_fma": {
+    "directory": "fp_directed",
+    "cov_ids": [
+      "COV-021",
+      "COV-022",
+      "COV-026",
+      "COV-027",
+      "COV-030"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "fence_masks_smc": {
+    "directory": "fence_directed",
+    "cov_ids": [
+      "COV-012"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "fp_positive_and_inf": {
+    "directory": "fp_directed",
+    "cov_ids": [
+      "COV-024",
+      "COV-026",
+      "COV-029"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "sv39_success": {
+    "directory": "sv39_directed",
+    "cov_ids": [
+      "COV-065",
+      "COV-067"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED; COV-065 noncanonical known issue NOT exercised"
+  },
+  "sv39_permission_faults": {
+    "directory": "sv39_directed",
+    "cov_ids": [
+      "COV-067"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "tvm_satp_sfence": {
+    "directory": "sv39_directed",
+    "cov_ids": [
+      "COV-069"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "fp_exact_boundaries": {
+    "directory": "fp_directed",
+    "cov_ids": [
+      "COV-024",
+      "COV-029"
+    ],
+    "policy": "QUARANTINED_MISMATCH; reproduction only; never counted by default"
+  },
+  "sv39_superpage_faults": {
+    "directory": "sv39_directed",
+    "cov_ids": [
+      "COV-065"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "sv39_user_fetch": {
+    "directory": "sv39_directed",
+    "cov_ids": [
+      "COV-067"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "zicond_corners": {
+    "directory": "extra_isa_directed",
+    "cov_ids": [
+      "COV-037"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED",
+    "spike_profile": "configs/branch_a/spike_extra_isa.json",
+    "march": "rv64imafdc_zba_zbb_zbc_zbs_zicond_zcb_zicsr_zifencei"
+  },
+  "zcb_without_zext_h": {
+    "directory": "extra_isa_directed",
+    "cov_ids": [
+      "COV-037"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED",
+    "spike_profile": "configs/branch_a/spike_extra_isa.json",
+    "march": "rv64imafdc_zba_zbb_zbc_zbs_zicond_zcb_zicsr_zifencei"
+  },
+  "pmp_lock_napot_only": {
+    "directory": "pmp_directed",
+    "cov_ids": [
+      "COV-058",
+      "COV-061"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED",
+    "spike_profile": "configs/branch_a/spike_pmp8.json"
+  },
+  "tsr_tw_gating": {
+    "directory": "privilege_directed",
+    "cov_ids": [
+      "COV-049"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "sret_s_delegated_trap": {
+    "directory": "privilege_directed",
+    "cov_ids": [
+      "COV-041",
+      "COV-042",
+      "COV-043"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "fp_class_fs_off": {
+    "directory": "fp_directed",
+    "cov_ids": [
+      "COV-028",
+      "COV-030"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "amo_write_denied": {
+    "directory": "atomic_directed",
+    "cov_ids": [
+      "COV-018"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED",
+    "spike_profile": "configs/branch_a/spike_pmp8.json"
+  },
+  "pmp_permission_faults": {
+    "directory": "pmp_directed",
+    "cov_ids": [
+      "COV-018",
+      "COV-060"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED",
+    "spike_profile": "configs/branch_a/spike_pmp8.json"
+  },
+  "pmp_fetch_denied": {
+    "directory": "pmp_directed",
+    "cov_ids": [
+      "COV-060",
+      "COV-070"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED",
+    "spike_profile": "configs/branch_a/spike_pmp8.json"
+  },
+  "hpm9_31_warl_noop": {
+    "directory": "perf_directed",
+    "cov_ids": [
+      "COV-089"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "pmp_napot_lock": {
+    "directory": "pmp_directed",
+    "cov_ids": [
+      "COV-058",
+      "COV-061"
+    ],
+    "policy": "QUARANTINED_REFERENCE_OR_DUT_MISMATCH; reproduction only",
+    "spike_profile": "configs/branch_a/spike_pmp8.json"
+  },
+  "pmp_na4_warl": {
+    "directory": "pmp_directed",
+    "cov_ids": [
+      "COV-058"
+    ],
+    "policy": "QUARANTINED_REFERENCE_OR_DUT_MISMATCH; reproduction only",
+    "spike_profile": "configs/branch_a/spike_pmp8.json"
+  },
+  "zcb_corners": {
+    "directory": "extra_isa_directed",
+    "cov_ids": [
+      "COV-037"
+    ],
+    "policy": "QUARANTINED_REFERENCE_OR_DUT_MISMATCH; reproduction only",
+    "spike_profile": "configs/branch_a/spike_extra_isa.json",
+    "march": "rv64imafdc_zba_zbb_zbc_zbs_zicond_zcb_zicsr_zifencei"
+  },
+  "csr_privilege_legality": {
+    "directory": "csr_directed",
+    "cov_ids": [
+      "COV-038",
+      "COV-039"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED",
+    "spike_profile": "configs/branch_a/spike_counters.json"
+  },
+  "hpm3_8_su_gates": {
+    "directory": "perf_directed",
+    "cov_ids": [
+      "COV-089"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED",
+    "spike_profile": "configs/branch_a/spike_counters.json"
+  },
+  "cycle_instret_denied": {
+    "directory": "perf_directed",
+    "cov_ids": [
+      "COV-088"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED",
+    "spike_profile": "configs/branch_a/spike_counters.json"
+  },
+  "id_zero_csrs": {
+    "directory": "csr_directed",
+    "cov_ids": [
+      "COV-047"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "sc_write_denied": {
+    "directory": "pmp_directed",
+    "cov_ids": [
+      "COV-017",
+      "COV-060"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED",
+    "spike_profile": "configs/branch_a/spike_pmp8.json"
+  },
+  "pmp_tor_lower_bound": {
+    "directory": "pmp_directed",
+    "cov_ids": [
+      "COV-061"
+    ],
+    "policy": "QUARANTINED_DUT_OR_REFERENCE_MISMATCH; reproduction only",
+    "spike_profile": "configs/branch_a/spike_pmp8.json"
+  },
+  "hpm3_8_storage": {
+    "directory": "perf_directed",
+    "cov_ids": [
+      "COV-089"
+    ],
+    "policy": "QUARANTINED_DUT_OR_REFERENCE_MISMATCH; reproduction only",
+    "spike_profile": "configs/branch_a/spike_counters.json"
+  },
+  "cycle_instret_frozen": {
+    "directory": "perf_directed",
+    "cov_ids": [
+      "COV-088"
+    ],
+    "policy": "QUARANTINED_DUT_OR_REFERENCE_MISMATCH; reproduction only",
+    "spike_profile": "configs/branch_a/spike_counters.json"
+  },
+  "pmp_tor_lower_bound_confirm": {
+    "directory": "pmp_directed",
+    "cov_ids": [
+      "COV-061"
+    ],
+    "policy": "QUARANTINED_DUT_LOCK_LOWER_BOUND_MISMATCH; reproduction only",
+    "spike_profile": "configs/branch_a/spike_pmp8.json"
+  },
+  "amo_misaligned": {
+    "directory": "atomic_directed",
+    "cov_ids": [
+      "COV-072"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED",
+    "spike_profile": "configs/branch_a/spike_pmp8.json"
+  },
+  "sc_misaligned": {
+    "directory": "atomic_directed",
+    "cov_ids": [
+      "COV-072"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED",
+    "spike_profile": "configs/branch_a/spike_pmp8.json"
+  },
+  "sc_page_write_denied": {
+    "directory": "atomic_directed",
+    "cov_ids": [
+      "COV-017",
+      "COV-072"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED",
+    "spike_profile": "configs/branch_a/spike_pmp8.json"
+  },
+  "fence_sd_patch": {
+    "directory": "fence_directed",
+    "cov_ids": [
+      "COV-012"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "cache_control_csrs": {
+    "directory": "csr_directed",
+    "cov_ids": [
+      "COV-047"
+    ],
+    "policy": "QUARANTINED_REFERENCE_CUSTOM_CSR_GAP; reproduction only"
+  },
+  "ftran_patterns": {
+    "directory": "fp_directed",
+    "cov_ids": [
+      "COV-030"
+    ],
+    "policy": "QUARANTINED_REFERENCE_CUSTOM_CSR_GAP; reproduction only"
+  },
+  "delegated_pending_no_take": {
+    "directory": "interrupt_directed",
+    "cov_ids": [
+      "COV-040",
+      "COV-079"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "clint_no_take_gates": {
+    "directory": "interrupt_directed",
+    "cov_ids": [
+      "COV-076",
+      "COV-077",
+      "COV-079",
+      "COV-053"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "wfi_m_pending": {
+    "directory": "interrupt_directed",
+    "cov_ids": [
+      "COV-048",
+      "COV-049"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "wfi_s_pending": {
+    "directory": "interrupt_directed",
+    "cov_ids": [
+      "COV-048",
+      "COV-049"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED",
+    "spike_profile": "configs/branch_a/spike_pmp8.json"
+  },
+  "wfi_no_event_timer": {
+    "directory": "interrupt_directed",
+    "cov_ids": [
+      "COV-048",
+      "COV-049"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  },
+  "enabled_delegated_pending": {
+    "directory": "interrupt_directed",
+    "cov_ids": [
+      "COV-040",
+      "COV-079"
+    ],
+    "policy": "SCOPED_PASS_REQUIRED"
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "reason": "is_boxed_i is declared but unused in fpnew_divsqrt_multi; operand bits pass directly to the unit. Unboxed FP32 inputs with low32=0 produce +0 rather than canonical NaN. Both historical operands reproduce independently.",
+  "source": [
+    {
+      "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpnew_divsqrt_multi.sv",
+      "sha256": "730dcc585a0f93542282708273ecb0355df7b9ccd4f16c214f680fcff07315f2",
+      "lines": [
+        [
+          29,
+          "  input  logic                        clk_i,"
+        ],
+        [
+          30,
+          "  input  logic                        rst_ni,"
+        ],
+        [
+          31,
+          "  // Input signals"
+        ],
+        [
+          32,
+          "  input  logic [1:0][WIDTH-1:0]       operands_i, // 2 operands"
+        ],
+        [
+          33,
+          "  input  logic [NUM_FORMATS-1:0][1:0] is_boxed_i, // 2 operands"
+        ],
+        [
+          34,
+          "  input  fpnew_pkg::roundmode_e       rnd_mode_i,"
+        ],
+        [
+          35,
+          "  input  fpnew_pkg::operation_e       op_i,"
+        ],
+        [
+          36,
+          "  input  fpnew_pkg::fp_format_e       dst_fmt_i,"
+        ]
+      ]
+    },
+    {
+      "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpnew_divsqrt_multi.sv",
+      "sha256": "730dcc585a0f93542282708273ecb0355df7b9ccd4f16c214f680fcff07315f2",
+      "lines": [
+        [
+          99,
+          "  // Input stage: First element of pipeline is taken from inputs"
+        ],
+        [
+          100,
+          "  assign inp_pipe_operands_q[0] = operands_i;"
+        ],
+        [
+          101,
+          "  assign inp_pipe_rnd_mode_q[0] = rnd_mode_i;"
+        ],
+        [
+          102,
+          "  assign inp_pipe_op_q[0]       = op_i;"
+        ],
+        [
+          103,
+          "  assign inp_pipe_dst_fmt_q[0]  = dst_fmt_i;"
+        ],
+        [
+          104,
+          "  assign inp_pipe_tag_q[0]      = tag_i;"
+        ],
+        [
+          105,
+          "  assign inp_pipe_mask_q[0]     = mask_i;"
+        ],
+        [
+          106,
+          "  assign inp_pipe_aux_q[0]      = aux_i;"
+        ],
+        [
+          107,
+          "  assign inp_pipe_valid_q[0]    = in_valid_i;"
+        ],
+        [
+          108,
+          "  // Input stage: Propagate pipeline ready signal to updtream circuitry"
+        ]
+      ]
+    },
+    {
+      "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpnew_divsqrt_multi.sv",
+      "sha256": "730dcc585a0f93542282708273ecb0355df7b9ccd4f16c214f680fcff07315f2",
+      "lines": [
+        [
+          154,
+          ""
+        ],
+        [
+          155,
+          "    // Only if FP8 is enabled"
+        ],
+        [
+          156,
+          "    input_is_fp8 = FpFmtConfig[fpnew_pkg::FP8] & (dst_fmt_q == fpnew_pkg::FP8);"
+        ],
+        [
+          157,
+          ""
+        ],
+        [
+          158,
+          "    // If FP8 is supported, map it to an FP16 value"
+        ],
+        [
+          159,
+          "    divsqrt_operands[0] = input_is_fp8 ? operands_q[0] << 8 : operands_q[0];"
+        ],
+        [
+          160,
+          "    divsqrt_operands[1] = input_is_fp8 ? operands_q[1] << 8 : operands_q[1];"
+        ],
+        [
+          161,
+          "  end"
+        ],
+        [
+          162,
+          ""
+        ],
+        [
+          163,
+          "  // ------------"
+        ],
+        [
+          164,
+          "  // Control FSM"
+        ],
+        [
+          165,
+          "  // ------------"
+        ]
+      ]
+    }
+  ],
+  "matrix_case_count": 2,
+  "representative": {
+    "op": "fsqrt.s",
+    "precision": "s",
+    "inputs": [
+      "0x7ff800000000"
+    ],
+    "rm": "rne",
+    "label": "original_seed5132",
+    "pc": "0x8000002c",
+    "flags_pc": "0x80000030",
+    "test": "repro_fsqrt_s_unboxed_5132",
+    "status": "MISMATCH",
+    "rtl": {
+      "pc": "0x8000002c",
+      "opcode": "0x58000153",
+      "privilege": 3,
+      "writes": {
+        "f2": 18446744069414584320
+      }
+    },
+    "spike": {
+      "pc": "0x8000002c",
+      "opcode": "0x58000153",
+      "privilege": 3,
+      "writes": {
+        "f2": 18446744071557873664
+      }
+    },
+    "rtl_fflags": {
+      "pc": "0x80000030",
+      "opcode": "0x102ff3",
+      "privilege": 3,
+      "writes": {
+        "x31": 0
+      }
+    },
+    "spike_fflags": {
+      "pc": "0x80000030",
+      "opcode": "0x102ff3",
+      "privilege": 3,
+      "writes": {
+        "x31": 0
+      }
+    },
+    "failure_family": "NAN_BOXING_INPUT_IGNORED"
+  },
+  "isolated_test": "isolated_54_fsqrt_s_rne",
+  "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/isolated_54_fsqrt_s_rne/test.elf",
+  "elf_sha256": "cfedf74b68a0d886b9eb1f7e0c3a110799d149333712638a049f12a938c3ed2e",
+  "strict_first_mismatch": {
+    "index": 11,
+    "rtl": {
+      "pc": "0x8000002c",
+      "opcode": "0x58000153",
+      "privilege": 3,
+      "writes": {
+        "f2": 18446744069414584320
+      }
+    },
+    "spike": {
+      "pc": "0x8000002c",
+      "opcode": "0x58000153",
+      "privilege": 3,
+      "writes": {
+        "f2": 18446744071557873664
+      }
+    }
+  },
+  "verified_by": "Whole ordered trace + result + explicit fflags read; independent one-operation ELF reproducer",
+  "disassembly": "\n/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/isolated_54_fsqrt_s_rne/test.elf:     file format elf64-littleriscv\n\n\nDisassembly of section .text:\n\n0000000080000000 <_start>:\n    80000000:\t00000297          \tauipc\tt0,0x0\n    80000004:\t04028293          \taddi\tt0,t0,64 # 80000040 <fail>\n    80000008:\t30529073          \tcsrw\tmtvec,t0\n    8000000c:\t000062b7          \tlui\tt0,0x6\n    80000010:\t3002a073          \tcsrs\tmstatus,t0\n    80000014:\t00301073          \tfscsr\tzero\n    80000018:\t00101073          \tfsflags\tzero\n    8000001c:\t000012b7          \tlui\tt0,0x1\n    80000020:\tfff2829b          \taddiw\tt0,t0,-1 # fff <_start-0x7ffff001>\n    80000024:\t02329293          \tslli\tt0,t0,0x23\n    80000028:\tf2028053          \tfmv.d.x\tft0,t0\n\n000000008000002c <case_0>:\n    8000002c:\t58000153          \tfsqrt.s\tft2,ft0,rne\n\n0000000080000030 <flags_0>:\n    80000030:\t00102ff3          \tfrflags\tt6\n    80000034:\te2010e53          \tfmv.x.d\tt3,ft2\n    80000038:\t00100513          \tli\ta0,1\n    8000003c:\t0080006f          \tj\t80000044 <finish>\n\n0000000080000040 <fail>:\n    80000040:\t00300513          \tli\ta0,3\n\n0000000080000044 <finish>:\n    80000044:\t00004297          \tauipc\tt0,0x4\n    80000048:\tfbc28293          \taddi\tt0,t0,-68 # 80004000 <tohost>\n    8000004c:\t00a2b023          \tsd\ta0,0(t0)\n    80000050:\t0330000f          \tfence\trw,rw\n\n0000000080000054 <halt>:\n    80000054:\t0000006f          \tj\t80000054 <halt>\n"
+}

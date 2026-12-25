@@ -1,0 +1,258 @@
+{
+ "schema": "fusiondv.backend_capabilities.v1",
+ "note": "Each knob maps to a real input of the upstream tool. Unsupported controls are listed so the planner never assumes them. Routing is plausibility from the tool's instruction set, not a hit guarantee.",
+ "backends": {
+  "DRVFUZZ": {
+   "tool": "DRVFuzz (Yu et al., USENIX Security 2026), CVA6 port",
+   "algorithm": "Per-extension random instruction sampling, shuffled, straight-line (branches/jumps/system instructions removed); SDModel injects boundary operands, FP operand classes, rounding modes and exception triggers with probability p.",
+   "entry_point": "DRVFuzz generate --config <toml> --riscv-impl cva6 --isa rv64 --run-dir <dir> [--sdmodel] [--sdmodel-probability p]",
+   "evidence": [
+    "riscv-tools/DRVFuzz-cva6-rv64imafdc/DRVFuzz/src/main.rs (generate subcommand, --sdmodel, --sdmodel-probability)",
+    "riscv-tools/DRVFuzz-cva6-rv64imafdc/DRVFuzz/src/riscv_impls_vec.rs:42-157 (testcase_config keys)",
+    "riscv-tools/DRVFuzz-cva6-rv64imafdc/DRVFuzz/src/data_sensitive.rs:147-283 (SDModel)",
+    "riscv-tools/DRVFuzz-cva6-rv64imafdc/DRVFuzz/src/impls/cva6/config.rs:81-87 (I,M,F,D,C,Zicsr,Zifencei)"
+   ],
+   "knobs": {
+    "profile": {
+     "type": "enum",
+     "choices": [
+      "GENERAL",
+      "FP_CONVERSIONS"
+     ],
+     "default": "GENERAL",
+     "maps_to": "pinned binary + base TOML: GENERAL=DRVFuzz + rv64_fusiondv.toml; FP_CONVERSIONS=DRVFuzz-wt-fp + rv64_fusiondv_wt_fp.toml (FusionDV patch random_config.fp_conversions_only keeps 16 fcvt int<->F/D mnemonics)"
+    },
+    "sdmodel": {
+     "type": "bool",
+     "default": true,
+     "maps_to": "CLI --sdmodel",
+     "note": "DRVFuzz as published uses SDModel; the CLI default probability is 0.5"
+    },
+    "sdmodel_probability": {
+     "type": "float",
+     "min": 0.05,
+     "max": 1.0,
+     "default": 0.5,
+     "maps_to": "CLI --sdmodel-probability (only with sdmodel)"
+    },
+    "insts_per_extension": {
+     "type": "int",
+     "min": 5,
+     "max": 100,
+     "default": "pinned base profile: extension_inst_scaling multiplier 1.0, min 10, max 20 (per-extension clamp)",
+     "maps_to": "TOML testcase_config.extension_inst_scaling {multiplier=1.0, min_insts=n, max_insts=n}",
+     "max_by_profile": {
+      "GENERAL": 36,
+      "FP_CONVERSIONS": 100
+     },
+     "limit_evidence": "DRVFuzz CVA6 port keeps .text below tohost 0x80001000 because test data starts at 0x80002000 (riscv-tools/DRVFuzz-cva6-rv64imafdc/DRVFuzz/src/impls/cva6/config.rs:95-115). Measured with SDModel p=1.0, 8 programs each: GENERAL 36 -> 8/8 fit, 40 -> 7/8, 50 -> 0/8; FP_CONVERSIONS fits up to 100 (post-filter keeps only fcvt)."
+    },
+    "csr_groups": {
+     "type": "subset",
+     "choices": [
+      "machine",
+      "floating",
+      "debug"
+     ],
+     "default": "pinned base profile (GENERAL: machine+floating+debug; FP_CONVERSIONS: floating only)",
+     "maps_to": "TOML testcase_config.random_config.csr_config.enable_{machine,floating,debug}_csrs",
+     "profiles": [
+      "GENERAL"
+     ],
+     "note": "no effect with FP_CONVERSIONS: the fp_conversions_only post-filter drops every Zicsr instruction"
+    }
+   },
+   "controlled_by_benchmark": {},
+   "unsupported": {
+    "seed": "rand::rng() everywhere; runs are not reproducible from a seed",
+    "opcode_weights": "no per-opcode weight or allowlist upstream; only the extension set, counts and the FusionDV FP_CONVERSIONS profile",
+    "operand_values": "SDModel uses fixed boundary tables; no user operand values",
+    "control_flow": "branches, jumps, ECALL/EBREAK/MRET/WFI/AUIPC are removed",
+    "coverage_target": "no coverage input; guided modes exist only in diff/diff-spike on DRVFuzz wrappers, not on the WT DUT",
+    "atomics": "the CVA6 port extension list has no A extension"
+   },
+   "output": "testcase.json, program.S, program.elf (tohost 0x80001000)",
+   "routing": {
+    "GENERAL": [
+     "cg_rv64i_alu",
+     "cg_rv64i_mem",
+     "cg_rv64_width",
+     "cg_m_ext",
+     "cg_compressed",
+     "cg_f_ext_",
+     "cg_d_ext_",
+     "cg_fp_ctrl",
+     "cg_csr",
+     "cg_perf",
+     "cg_fence",
+     "cg_exception",
+     "cg_trap_context"
+    ],
+    "FP_CONVERSIONS": [
+     "cg_f_ext_conv",
+     "cg_d_ext_conv"
+    ]
+   },
+   "excluded_bin_patterns": [
+    "mcountinhibit",
+    "hpm",
+    "mcycle",
+    "minstret",
+    "sscratch",
+    "medeleg",
+    "mideleg",
+    "0x7C[01]",
+    "mconfigptr",
+    "ftran",
+    "ecall",
+    "_x_[SU]_x_",
+    "priv\\.[SU]$",
+    "target_priv\\.S",
+    "(^|\\.)[SU]_(x_|cycle|instret)",
+    "lower_priv",
+    "delegat",
+    "AMO_",
+    "SC_",
+    "LR_",
+    "page_fault",
+    "instruction_access_fault",
+    "fencei_visibility"
+   ],
+   "excluded_bin_patterns_note": "Programs never leave M-mode (impls/cva6/config.rs:143-190, MRET/ECALL removed), supervisor CSRs are off in the base TOML, CSR tables have no mcountinhibit/mcycle/minstret/hpm/0x7C0/0x7C1/mconfigptr/ftran, no A extension, satp stays bare (no page faults).",
+   "native_mode": {
+    "status": "NATIVE_WITH_TRACE_ADAPTER",
+    "runner": "tools/fusiondv_modeb.py drvfuzz",
+    "command": "DRVFuzz diff-spike --riscv-impl cva6 --sdmodel --sdmodel-probability p [--transition-guided]",
+    "fusiondv_components": [
+     "DUT shim (coverage directory + common-runner harness args)",
+     "RVFI trace adapter (store lanes, exception encodings, second-port trap line)"
+    ],
+    "evidence": "r7/bench/modeb/MODEB_AUDIT.json"
+   }
+  },
+  "CASCADE": {
+   "tool": "Cascade (Solt et al., USENIX Security 2024), unmodified upstream cascade-meta",
+   "algorithm": "Seeded random program generation: per-seed random ISA-class weights, basic blocks with interdependent control and data flow, operands/immediates/rounding random, Spike pre-simulation resolves producers so control flow terminates.",
+   "entry_point": "cascade.fuzzfromdescriptor.gen_fuzzerstate_elf_expectedvals(memsize, design_name='cva6', randseed, nmax_bbs, authorize_privileges=False, check_pc_spike_again=False, max_num_instructions, no_dependency_bias) via tools/cascade_cva6_handoff_v2.py",
+   "evidence": [
+    "riscv-tools/cascade-meta/fuzzer/cascade/fuzzfromdescriptor.py:26-51",
+    "riscv-tools/cascade-meta/fuzzer/cascade/randomize/pickinstrtype.py:133-148 (cva6 zero weights)",
+    "riscv-tools/cascade-meta/fuzzer/cascade/randomize/pickisainstrclass.py:17-45 (AMO weight 0)",
+    "riscv-tools/cascade-designs/cascade-cva6/cascade/meta/cfg.json (rv64g, privlvs msu, mmu sv39)"
+   ],
+   "knobs": {
+    "nmax_bbs": {
+     "type": "int",
+     "min": 1,
+     "max": 99,
+     "default": "upstream: uniform [20,100) per program; unset when max_num_instructions is given and nmax_bbs is omitted",
+     "maps_to": "nmax_bbs"
+    },
+    "memsize": {
+     "type": "int",
+     "min": 32768,
+     "max": 1048575,
+     "default": "upstream: uniform [2^14,2^20) per program, clamped to >=32768 for the FusionDV tohost region",
+     "maps_to": "memsize"
+    },
+    "max_num_instructions": {
+     "type": "int_or_null",
+     "min": 50,
+     "max": 20000,
+     "default": null,
+     "maps_to": "max_num_instructions",
+     "note": "Upstream semantics: with an instruction cap and no nmax_bbs, nmax_bbs is left unset (top/fuzzdesigntiming.py:88-89), so the cap binds. If both are set, generation stops at whichever limit comes first (basicblock.py:68)."
+    },
+    "no_dependency_bias": {
+     "type": "bool",
+     "default": false,
+     "maps_to": "no_dependency_bias"
+    }
+   },
+   "controlled_by_benchmark": {
+    "randseed": "explicit per-attempt seed from the campaign seed schedule; recorded; never derived from LLM text"
+   },
+   "unsupported": {
+    "opcode_weights": "module constants re-randomized per seed; not an input",
+    "operand_values": "random; no input",
+    "coverage_target": "no coverage input upstream",
+    "compressed": "cva6 cfg marchflags rv64g: no RVC",
+    "atomics": "AMO class weight 0",
+    "excluded_opcodes_on_cva6": "fsqrt.d, fsqrt.s, fdiv.s, fdiv.d, fcvt.d.s, fcvt.s.d, fcvt.wu.d have weight 0 for design cva6",
+    "external_stimulus": "no instruction-list or ELF import",
+    "authorize_privileges": "Upstream knob exists, but privileged generation calls get_medeleg_mask(), which needs Cascade's design profiling run on Cascade's own Verilator build of the core (common/profiledesign.py: runtest_verilator_forprofiling). The FusionDV WT harness does not provide it, so FusionDV always passes authorize_privileges=False (upstream default draws True with p=0.05)."
+   },
+   "output": "patched ELF (tohost 0x80004000), Spike completion check",
+   "routing": {
+    "default": [
+     "cg_rv64i_alu",
+     "cg_rv64i_ctrl",
+     "cg_rv64i_mem",
+     "cg_rv64_width",
+     "cg_m_ext",
+     "cg_f_ext_",
+     "cg_d_ext_",
+     "cg_fp_ctrl"
+    ]
+   },
+   "excluded_bin_tokens": [
+    "FSQRT",
+    "FDIV",
+    "FCVT_D_S",
+    "FCVT_S_D",
+    "FCVT_WU_D",
+    "CP_FFLAGS.DZ",
+    "FS_OFF_ACCESS",
+    "CP_FS_STATE.CLEAN"
+   ],
+   "native_mode": {
+    "status": "NATIVE_MODE_UNSUPPORTED",
+    "reason": "needs Cascade's own instrumented Verilator build of its CVA6 fork (absent; different DUT: c1dd64b2 vs pinned 9338c2ca) and its stop-request/register-dump harness",
+    "evidence": "r7/bench/modeb/MODEB_AUDIT.json"
+   }
+  },
+  "BMC_PROXY": {
+   "tool": "FusionDV bounded module-level cover harnesses (yosys-slang + yosys-smtbmc -t 2, z3). Not BMCFuzz; no full-core BMC.",
+   "algorithm": "SMT solver finds a witness for one registered cover property on an isolated CVA6 module; the witness fills a per-property assembly template; the ELF is replayed on the full WT DUT.",
+   "entry_point": "cva6_state_proxy_v120.generate(directory, plan, round, timeout, execute=True)",
+   "evidence": [
+    "tools/cva6_state_proxy_v120.py:137-145 (7 properties)",
+    "tools/cva6_state_proxy_v120.py:309-343 (generate)"
+   ],
+   "knobs": {
+    "target": {
+     "type": "enum",
+     "choices": "registered, auto-eligible, open and preflight-passing property targets at the current checkpoint",
+     "default": "first available"
+    }
+   },
+   "controlled_by_benchmark": {
+    "search_window": "derived from a deterministic plan file (target, round, seed); contains no LLM text"
+   },
+   "unsupported": {
+    "depth": "fixed -t 2",
+    "solver": "fixed z3",
+    "new_properties": "only the 7 registered harnesses; no property generation",
+    "full_core": "module proxies only"
+   },
+   "output": "witness, harness, program.elf (tohost 0x80001000)",
+   "routing": {
+    "exact": "only the registered target bin"
+   },
+   "native_mode": {
+    "status": "NATIVE_MODE_UNSUPPORTED",
+    "reason": "BMCFuzz upstream supports NutShell/Rocket/BOOM only; the proxy is a module-level SMT cover witness, not BMCFuzz",
+    "evidence": "r7/bench/modeb/MODEB_AUDIT.json"
+   }
+  },
+  "RISCV_DV": {
+   "reference_only": true,
+   "tool": "chipsalliance/riscv-dv PyFlow generator (Python/pyvsc), gen+gcc_compile steps only; executed on the Verilator WT DUT. Not a full VCS/UVM constrained-random regression.",
+   "knobs": {},
+   "controlled_by_benchmark": {
+    "test": "cycled from the 5 riscv-dv tests used by the E0 corpus (riscv_rand_instr_test fails in PyFlow and is excluded)",
+    "seed": "explicit per-attempt seed"
+   }
+  }
+ }
+}

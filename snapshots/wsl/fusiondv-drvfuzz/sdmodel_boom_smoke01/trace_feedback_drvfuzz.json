@@ -1,0 +1,74 @@
+{
+  "status": "TRACE_ANALYZED",
+  "execution_mode": "SPIKE_ISS",
+  "trace_file": "/home/kiman/fusiondv-drvfuzz/sdmodel_boom_smoke01/program_compat.spike.trace",
+  "trace_sha256": "47fa925934b3d3d6daa605cb97ff3c90f1b1d34565e564419d4791983f46c213",
+  "instruction_log_lines": 4928,
+  "retired_div_rem_counts": {
+    "divu": 2,
+    "div": 5,
+    "remu": 5,
+    "rem": 1
+  },
+  "oracle_checked_instructions": 13,
+  "oracle_failure_count": 0,
+  "unknown_operand_events": 0,
+  "goals": {
+    "DIV_OVERFLOW": {
+      "definition": "signed DIV with INT_MIN / -1",
+      "iss_goal_condition": "HIT",
+      "matching_retired_instructions": 2,
+      "oracle_pass_count": 2,
+      "examples": [
+        {
+          "pc": "0x0000000080000644",
+          "op": "div",
+          "rs1": "x15",
+          "rs1_value": "0x8000000000000000",
+          "rs2": "x13",
+          "rs2_value": "0xffffffffffffffff",
+          "rd": "x16",
+          "observed_rd": "0x8000000000000000",
+          "expected_rd": "0x8000000000000000",
+          "oracle_check": "PASS"
+        },
+        {
+          "pc": "0x00000000800019e2",
+          "op": "div",
+          "rs1": "x14",
+          "rs1_value": "0x8000000000000000",
+          "rs2": "x15",
+          "rs2_value": "0xffffffffffffffff",
+          "rd": "x15",
+          "observed_rd": "0x8000000000000000",
+          "expected_rd": "0x8000000000000000",
+          "oracle_check": "PASS"
+        }
+      ]
+    },
+    "DIV_BY_ZERO_NONZERO": {
+      "definition": "signed DIV with nonzero dividend and zero divisor",
+      "iss_goal_condition": "MISS",
+      "matching_retired_instructions": 0,
+      "oracle_pass_count": 0,
+      "examples": []
+    },
+    "REM_OVERFLOW": {
+      "definition": "signed REM with INT_MIN % -1",
+      "iss_goal_condition": "MISS",
+      "matching_retired_instructions": 0,
+      "oracle_pass_count": 0,
+      "examples": []
+    },
+    "REM_BY_ZERO_NEGATIVE": {
+      "definition": "signed REM with negative dividend and zero divisor",
+      "iss_goal_condition": "MISS",
+      "matching_retired_instructions": 0,
+      "oracle_pass_count": 0,
+      "examples": []
+    }
+  },
+  "oracle_failures_examples": [],
+  "dut_coverage_measured": false,
+  "note": "These are user-defined ISS trace conditions, not RTL functional-coverage bins or DUT correctness."
+}

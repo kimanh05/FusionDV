@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:4b-instruct",
+  "created_at": "2026-11-06T03:04:51.455158Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"backend\": \"DirectedFP\",\n  \"citations\": [\n    \"cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S\",\n    \"src/cov/d_ext_cov.sv:97@5848b6e950cc\",\n    \"COV-029\",\n    \"FL-023\",\n    \"TP-014\",\n    \"RUN-c177c405285037e5\"\n  ],\n  \"expected_hit\": \"Convert +1.5 S to D with RNE, verify raw bits and zero fflags in assembly\",\n  \"interpretation\": \"Hole persists due to no validated raw bit comparison or flag zeroing in assembly; backend-only run with zero gain indicates no execution of exact predicate.\",\n  \"oracle\": \"WT_SPIKE_STRICT\",\n  \"status\": \"EXECUTABLE\",\n  \"stimulus\": \"Pinned operand +1.5, RNE rounding, enable FS, clear fflags, convert, compare raw bits and flags to Spike reference\",\n  \"strategy\": \"Run directed FP conversion with pinned operand and CSR controls to achieve exact predicate hit and architectural validation\",\n  \"target_id\": \"cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S\",\n  \"tradeoff\": \"High precision required; execution time increases with raw bit comparison and spike trace alignment\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 138439151700,
+  "load_duration": 91170100,
+  "prompt_eval_count": 1729,
+  "prompt_eval_cached_count": 241,
+  "prompt_eval_duration": 68571215000,
+  "eval_count": 298,
+  "eval_duration": 67959859000
+}

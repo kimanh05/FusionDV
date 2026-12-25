@@ -1,0 +1,155 @@
+[
+ {
+  "defects": [
+   {
+    "claim": "Section 1 table: \"Giữ credit nhưng phải thay bằng chứng | 1 (`FCVT_W_S_x_zero`), đã tính trong 1.538\" (and section 3: \"`FCVT_W_D_x_zero` cũng được bổ sung bằng chứng định hướng ... Bằng chứng cũ của bin này không sai; nó chỉ cần một lượt chạy có `FFLAGS` sạch\")",
+    "problem": "In the R7 audit, FCVT_W_D_x_zero is KEEP only because of the new R7 ELF. It has supporters=1 and its only supporter is example ['r7:oracle:fcvt_w_d_zero']. None of its old R2 evidence passes the R7 gate, which matches the report's own remark that it 'needs a run with clean FFLAGS'. So two bins, not one, keep credit only through evidence created in R7. The report calls the second one 'supplemented', but it was in fact replaced. credit_ledger.json evidence_replaced lists only FCVT_W_S_x_zero, so the ledger understates this too.",
+    "correction": "2 bins keep credit only through new R7 evidence: FCVT_W_S_x_zero (old evidence invalid because of the sampler NaN-box bug) and FCVT_W_D_x_zero (old evidence does not pass the R7 gate; sole supporter is r7:oracle:fcvt_w_d_zero). Both are counted in the 1.538.",
+    "evidence": "/home/kiman/fusiondv-r7-wip/r7/audit_result/ledger.json results['cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_W_D_x_zero'] = {verdict: KEEP, supporters: 1, example: ['r7:oracle:fcvt_w_d_zero'], old.stage: R2}; same file FCVT_W_S_x_zero supporters 1 example ['r7:oracle:fcvt_w_s_zero']. No other KEEP bin has only r7:* supporters. /home/kiman/fusiondv-r7-wip/r7/audit_result/credit_ledger.json evidence_replaced has 1 entry."
+   },
+   {
+    "claim": "Section 5: \"Có 66 lượt chạy so với 68 bản ghim. **6 nguồn `evidence/r5-development` đã mất**\"",
+    "problem": "The sentence presents the 68→66 gap as caused only by the lost R5 sources. Diffing the history with the repo's own index_diff key (run_id, scope, baseline) shows 6 pinned runs missing AND 4 runs added that the pinned index does not have: RUN-13ea33e1a5073468, RUN-4cf53eecbe1839af, RUN-3faedfbcce3b6ec4 and RUN-f48395a40ea91ac9, from evidence/r6/r6-deterministic and r6-windows-ollama. The net is −2 (68 − 6 + 4 = 66), so the history does not match the pinned index apart from the 6 lost runs.",
+    "correction": "Rebuilt index: 66 runs against 68 pinned = 6 pinned runs missing (all 6 sources are evidence/r5-development/*/feedback.json) + 4 runs that are only in the rebuild (evidence/r6/r6-deterministic round1wt_1-2, r6-windows-ollama round1wt_1-2). The 66 runs are not a subset of the 68.",
+    "evidence": "/home/kiman/fusiondv-r7-wip/r7/index/index_1.json (history len 66) vs /home/kiman/fusiondv-r7-wip/wt_evidence.json (history len 68), compared with the key from /home/kiman/fusiondv-r7-wip/r7/tools/index_diff.py: missing=6, added=4."
+   },
+   {
+    "claim": "Section 5: \"bộ R6 công bố 38 đạt\"",
+    "problem": "The log shows 38 tests run with 1 skipped, so 37 passed. A similar issue: \"`tools/` **330 đạt** (3 skip vì cần evidence live)\": 330 tests were run including the 3 skips, so 327 passed, not 330.",
+    "correction": "R6 suite: 38 run, 37 pass, 1 skip. tools/: 330 run, 327 pass, 3 skip.",
+    "evidence": "/home/kiman/fusiondv-r7-wip/r7/regression/r6_documented.log: 'Ran 38 tests ... OK (skipped=1)'; /home/kiman/fusiondv-r7-wip/r7/regression/tools_venv_final.log: 'Ran 330 tests ... OK (skipped=3)'."
+   }
+  ],
+  "held": [
+   "R6 credit 1.623, KEEP 1.538, PENDING 85, revoked 0 (ledger.tsv 1623 rows: 1538 KEEP/85 PENDING; credit_ledger.json matches)",
+   "1 promoted (FCVT_S_WU_x_max_in_range) and 11 awaiting_decision (credit_ledger.json; new_eligible has 12 = 1+11)",
+   "1.624/2.020 = 80,40% and 1.539/2.020 = 76,19% (count_keeping_pending=1624, count_proven_only=1539)",
+   "wt_r7_checkpoint.json: kept 1538 + promoted 1 = 1539, pending 85; fair_r7 baseline [1664,1539]",
+   "Promotion: 30 instructions = 3 upper patterns (0x0, 0xFFFFFFFF, 0x12345678) x 5 rm x {static, DYN}; expected_instructions 30, target_count 30",
+   "Expected values: RNE/RUP/RMM 0x4F800000, RTZ/RDN 0x4F7FFFFF, fflags=1 (NX), consistent with the promotion.json samples and exact arithmetic for 0xFFFFFFFF",
+   "8 checks in promotion.json are all true; 5 negatives (fffffffe, 7fffffff, 80000000, 1, 0) each have target_count 0",
+   "Promoted bin is KEEP in the R7 audit, with supporters r7:oracle:fcvt_s_wu_max and r7:claude:round4 (round4 ELF comes from r7/runs/fair_stimulus/claude)",
+   "NaN-box fix touches 4 sites (f_ext_cov.sv:162 bnd_mask, :194 arith f32_cls, :204 misc f32_cls, :199 fma_disc_s) per nanbox_scope.json fix",
+   "null_equiv 68/68 identical on rc, cov and rvfi; probe_equiv 68/68 on rc, cov, rvfi and log; r7_equiv 68/68; R7 DUT sha 62842db5... confirmed by sha256sum at riscv-tools/cva6-pulp-v1.0.0/work-ver-wt-r7/Variane_native_signature",
+   "Sampler delta: 822 ELFs, keys_identical 822, 52 ELFs changed, 28 bins changed, all cg_f_ext*, qnan up (arith +26, misc +29)",
+   "FCVT_W_S_x_zero: old evidence ev:r2:auto-r2:round1wt_1; new evidence 10/10 positive; negative r6_count 15 and r7_count 0 (verdict.json)",
+   "Regression table 5+8+3 = 16 (internally consistent; the takeover failure log was not found among artifacts)",
+   "tests/ 77 pass (tests_dir_final.log)",
+   "SHA256SUMS has 11.290 lines, sha256 483ee6286ffb...",
+   "index_1.json and index_2.json are byte-identical; holes, crosswalk, documents and contracts equal pinned wt_evidence.json; 6 missing sources are all evidence/r5-development",
+   "r7_overrides count 15 and wt_oracle_classes bins = 2020",
+   "Fair run: 6 rounds each, both from the --post-r7 checkpoint, ran sequentially (det 09:06:39-09:06:51, claude to 09:08:33)",
+   "Det: 0 new bins, 11,1 s (11.078), inference 0.007 s (~0 s), 0 rejected, cost 0",
+   "Claude: 4 new bins (FCVT_S_W_x_max, FCVT_WU_S_x_min, FCVT_S_WU_x_min, FCVT_S_WU_x_zero), 101,1 s, inference sum 93,9 s, all 6 decisions ACCEPTED (0 rejected), list cost sum $0,479 = $0,48, 3 targets marked BLOCKED_NEEDS_EXTENSION",
+   "Mutation 194/204 killed, 10 survived; result.json (09:02) predates the fair_r7_failed_keyerror run (09:05)",
+   "Pending-by-group table sums to 85 (17+16+16+15+9+4+3+3+1+1) and matches pending_by_group in credit_ledger.json",
+   "43 PENDING bins have manual=True (ledger.tsv and pending_bins.tsv old_manual both give 43/42)"
+  ]
+ },
+ {
+  "defects": [
+   {
+    "claim": "§8.1: \"Phân xử bằng số học chính xác (`r7/audit_result/fpu_findings.json`) ... **Bỏ qua NaN-box:** `FSQRT.S`/`FDIV.S` với operand không NaN-box trả +0 thay vì canonical NaN ... **Cờ sai:** bật OF với operand vô cực, bật UF với kết quả chính xác.\"",
+    "problem": "fpu_findings.json has only 4 unboxed_operand rows. All 4 are I_FSQRT_S at RNE: two operands (0xfff000000000 and 0x7ff800000000), each seen in two runs. There is no FDIV.S unboxed row. Also, all 4 unboxed rows and all 80 flag rows have arbiter=null. Only the 28 result rows were checked by exact arithmetic (DUT_WRONG).",
+    "correction": "Unboxed operand returning +0 was observed only for FSQRT.S (4 rows). For FDIV.S it is only inferred from the RTL, where is_boxed_i is unused. The OF/UF flag findings (60 OF rows with infinite operands, 20 UF rows with exact results) are DUT-vs-Spike disagreements, not results arbitrated by exact arithmetic. Only the 28 RDN/RUP/RMM result errors are arbitrated.",
+    "evidence": "/home/kiman/fusiondv-r7-wip/r7/audit_result/fpu_findings.json (summary: I_FSQRT_S unboxed_operand count 4; kind counts flags 80 / result 28 / unboxed_operand 4; arbiter set only on result rows); /home/kiman/fusiondv-r7-wip/r7/tools/fpu_findings.py (arbiter is computed only when boxed and a result exists)"
+   },
+   {
+    "claim": "§4: \"Credit chung một hàm cho cả campaign (`credit_bins`) lẫn audit.\"",
+    "problem": "The audit does not call credit_bins. r7/tools/audit_verdict.py calls oracle.run_blockers and oracle.unmet directly, and it does not apply the campaign-only TARGET_NOT_HIT blocker from evaluate_round. What the two paths share are the helper functions in cva6_oracle.py, not credit_bins.",
+    "correction": "The campaign (credit_bins / evaluate_round) and the audit (audit_verdict.py) use the same cva6_oracle.run_blockers and cva6_oracle.unmet.",
+    "evidence": "/home/kiman/fusiondv-r7-wip/r7/tools/audit_verdict.py:14-15,37; /home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:367-380,431-442"
+   },
+   {
+    "claim": "§4 Gate: \"Gate chặn khi: ... Hit chỉ nằm trong boot ROM (`OUTSIDE_COMPARE_WINDOW`). Log bị cắt cụt hoặc có sự kiện sau tohost.\"",
+    "problem": "run_blockers stops a whole run only for DUT/Spike not completing, NO_TRACE, COMMIT_FLOW mismatch, MONITOR_UNREADABLE, DEVIATION_REVIEW and DIAGNOSTIC_IN_LOG, plus TARGET_NOT_HIT in evaluate_round. The list leaves out TARGET_NOT_HIT, NO_TRACE and NO_ORACLE_CLASS. OUTSIDE_COMPARE_WINDOW is a per-bin unmet reason. A truncated commit log, or trap/CSR events after the window, only make the commit-log classes PARTIAL or UNAVAILABLE, so a bin that needs only COMMIT_FLOW is not blocked. RVFI commits after tohost are ignored on purpose: test_commits_after_tohost_are_outside_the_window asserts COMMIT_FLOW PASS.",
+    "correction": "Separate the run-level blockers from the per-bin reasons. OUTSIDE_COMPARE_WINDOW, NO_ORACLE_CLASS and unsatisfied classes are per bin. Truncation and post-window trap/CSR events taint only the commit-log classes (LOAD_MEM, FFLAGS, CSR_STATE, TRAP, TRAP_TVAL, INTERRUPT). Commits after tohost are excluded, not blocked.",
+    "evidence": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_oracle.py:387-403 (run_blockers), 427-447 (unmet), 333-370 (tail/unseen -> PARTIAL/UNAVAILABLE); test_cva6_gate_gaps.py:78-81"
+   },
+   {
+    "claim": "§4: \"Bin chỉ được validate khi mọi lớp nó cần đều PASS, hoặc VACUOUS nghĩa là cả hai bên đều không có sự kiện.\" (and the class table, which lists no FP_OPERAND_BOX)",
+    "problem": "The code also has a 14th class, FP_OPERAND_BOX, assigned to 37 bins. unmet() skips it without any check (`continue`) because the R7 sampler is pinned. MIP_READ needs PASS plus the matching pending bit; VACUOUS is not enough. The table and the rule leave out both points.",
+    "correction": "Add FP_OPERAND_BOX (37 bins, treated as met by the pinned R7 sampler, not by Spike comparison) to the table. Say that MIP_READ needs a compared read or taken interrupt that shows the source pending.",
+    "evidence": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_oracle.py:10-12,437-442; configs/wt_oracle_classes.json class counter: FP_OPERAND_BOX 37"
+   },
+   {
+    "claim": "§7: \"Thông số chung: `claude-opus-5-5`, adaptive thinking, effort `high`, structured output, xử lý `refusal`.\"",
+    "problem": "Only the SDK path sets thinking={type: adaptive} and checks stop_reason == 'refusal'. The claude-code path passes only --model, --effort, --json-schema, --tools '' and related flags. It sets no thinking configuration and has no refusal check: a refusal shows up only as a missing structured_output ValueError. The live fair-run argv confirms there is no thinking flag.",
+    "correction": "Common to both: model claude-opus-5-5, effort high, schema-bound output. Adaptive thinking and explicit refusal handling apply only to the `claude` SDK branch.",
+    "evidence": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_agent.py:63-66,82-84 (SDK) vs 96-123 (claude-code); /home/kiman/fusiondv-r7-wip/r7/runs/fair_r7/claude/round1wt_1/decision_0_request.json"
+   },
+   {
+    "claim": "§7: \"`claude-code` (mặc định khi không có API key)\"; §9: \"bash run.sh campaign $F --out runs/my_claude          # mặc định: claude-code, claude-opus-5-5\"",
+    "problem": "default_provider() checks FUSIONDV_PROVIDER first. Otherwise it picks `claude` when either ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN is set. The §9 command would therefore switch to the untested SDK branch as soon as the key requested in §10 is exported.",
+    "correction": "Default: FUSIONDV_PROVIDER if set; else `claude` (SDK) if ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN is set; else `claude-code`. The §9 comment should note this.",
+    "evidence": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/cva6_agent.py:46-51; cva6_campaign_wt.py:693"
+   },
+   {
+    "claim": "§5 Input history: \"Có 66 lượt chạy so với 68 bản ghim. **6 nguồn `evidence/r5-development` đã mất**\"",
+    "problem": "66 = 68 − 2 hides the real change. The rebuilt index has 62 runs in common with the pinned index. 6 pinned runs are missing (evidence/r5-development deterministic rounds 1-4 and windows-ollama rounds 1-2). 4 runs are new and not in the pinned index (RUN-f48395a40ea91ac9, RUN-3faedfbcce3b6ec4, RUN-4cf53eecbe1839af, RUN-13ea33e1a5073468 from evidence/r6/r6-windows-ollama and r6-deterministic rounds 1-2). All 62 common runs also differ in their `sources` field: origin is the R6 ZIP instead of the R5 ZIP plus fusiondv-r5-work.",
+    "correction": "Rebuilt history: 66 runs = 62 shared + 4 R6 runs absent from the pinned index; 6 pinned R5-development runs cannot be rebuilt; the 62 shared runs differ only in source provenance.",
+    "evidence": "/home/kiman/fusiondv-r7-wip/r7/index/index_1.json vs /home/kiman/fusiondv-r7-wip/wt_evidence.json history (recomputed with python3 -B)"
+   },
+   {
+    "claim": "§1: \"Giữ credit nhưng phải thay bằng chứng | 1 (`FCVT_W_S_x_zero`)\"; §3: \"Audit lại credit: chỉ đúng 1 bin mất bằng chứng gốc.\"",
+    "problem": "In the audit ledger, FCVT_W_D_x_zero is KEEP with supporters=1, and that supporter is only r7:oracle:fcvt_w_d_zero, the new R7 directed ELF. No original run satisfies its classes. So two R6 bins keep credit only through new R7 evidence. The table counts one.",
+    "correction": "2 bins keep credit only through new R7 directed evidence: FCVT_W_S_x_zero (old evidence invalid) and FCVT_W_D_x_zero (old evidence not wrong but failed the per-class gate on FFLAGS).",
+    "evidence": "/home/kiman/fusiondv-r7-wip/r7/audit_result/ledger.json results['cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_W_D_x_zero'] = KEEP, supporters 1, example ['r7:oracle:fcvt_w_d_zero']; credit_ledger.json evidence_replaced lists only FCVT_W_S_x_zero"
+   },
+   {
+    "claim": "§4: \"**Kiểm thử đột biến** (`r7/mutation/result.json`): 194/204 đột biến bị bắt.\"",
+    "problem": "236 mutants are defined. 32 of them no longer match the code and were not run. These include rs_no_recompute (resume trusts feedback.json), rs_drop_action and um_fp_box_miss. A reader would take 204 to be the full mutant set. The resume-recompute property in particular is covered by unit tests, not by a mutant.",
+    "correction": "194/204 applicable mutants were killed; 32 more of the 236 defined mutants no longer apply to the current code (listed in not_applicable).",
+    "evidence": "/home/kiman/fusiondv-r7-wip/r7/mutation/result.json (not_applicable: 32 ids); /home/kiman/fusiondv-r7-wip/r7/mutation/console_run3.log line 1"
+   },
+   {
+    "claim": "§4: \"**Vòng rà soát đối kháng:** dựng lại sự kiện cho 317 bin rủi ro, không tìm thấy bin KEEP nào sai.\"",
+    "problem": "No artifact path is cited, and none was found under r7/ (provenance, audit_result, mutation, logs) that records a 317-bin review or its result. The claim cannot be checked from the work tree.",
+    "correction": "Cite the artifact that records the 317 bins and their reconstruction, or describe this as an unrecorded manual review.",
+    "evidence": "grep for a 317-bin review over /home/kiman/fusiondv-r7-wip/r7 (*.json, *.py, *.log, *.tsv, *.md) found only unrelated matches (c70:317 ELF ids)"
+   },
+   {
+    "claim": "§5: \"**Hiện tại:** `tools/` **330 đạt** (3 skip vì cần evidence live), `tests/` **77 đạt**, bộ R6 công bố 38 đạt.\"",
+    "problem": "tools_venv_final.log reports 'Ran 330 tests ... OK (skipped=3)', so 327 passed. r6_documented.log reports 'Ran 38 tests ... OK (skipped=1)', so 37 passed. The report counts skipped tests as passed and does not mention the R6 skip at all.",
+    "correction": "tools/: 330 run, 327 pass, 3 skipped; tests/: 77 pass; R6 documented suite: 38 run, 37 pass, 1 skipped.",
+    "evidence": "/home/kiman/fusiondv-r7-wip/r7/regression/tools_venv_final.log, /home/kiman/fusiondv-r7-wip/r7/regression/r6_documented.log"
+   },
+   {
+    "claim": "§6: \"Đổi operand, rounding, `frm` hoặc boxing thì ảnh load đổi; cùng stimulus thì ảnh giống hệt.\"",
+    "problem": "test_boxing_choice_changes_the_move_instruction compares only the generated assembly text (fmv.w.x vs fmv.d.x), not the ELF image. Only the operand, rounding and frm tests assert that the image bytes differ.",
+    "correction": "Operand, rounding and frm changes are shown to change the image. A boxing change is shown to change the emitted move instruction in the assembly.",
+    "evidence": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/test_cva6_agent_stimulus.py:60-65 vs 39-58"
+   }
+  ],
+  "held": [
+   "No evidence/ file and not wt_evidence.json changed: 2874 baseline entries recomputed, 0 differ, 0 missing, 0 new; only 15 tool/script files changed; the R6 install also verifies against its own SHA256SUMS (0 mismatches)",
+   "SHA256SUMS has 11290 lines, sha 483ee628..., and all entries verify",
+   "Index rebuilds index_1/index_2 are byte-identical; holes, crosswalk, documents and contracts equal the pinned index",
+   "6 lost runs are exactly evidence/r5-development (deterministic rounds 1-4, windows-ollama rounds 1-2); no R5 ZIP or work dir found under /home/kiman",
+   "Takeover regression: tools 10 (1 FAIL + 9 ERROR), tests 6; the 4 STATE failures disappear with oss-cad-suite; the 5/8/3 split matches the tracebacks (PYTHONPATH for fusiondv_trace_checker; missing scripts/fixtures; --num-predict 300 vs 160, mock signature TypeError, /registry mock path)",
+   "3 stale src/cov files (atomic_cov, cva6_cov_top, pmp_cov) differ between the R6 ZIP and the build source",
+   "fpnew_divsqrt_multi.sv declares is_boxed_i and never uses it (the PULP divsqrt is the instantiated path)",
+   "28 rounding errors, all DUT_WRONG, only in RDN (10), RUP (10) and RMM (8)",
+   "99 ignore_bins bins in the denominator, 4 of them validated in R6 (oracle_classes_notes.json source_ignored_policy_included)",
+   "Ledger: 1623 R6, 1538 KEEP, 85 PENDING, 0 revoked, 1 promoted, 11 awaiting; 1624 and 1539 counts and the percentages are correct",
+   "PENDING groups sum to 85 with the stated per-group counts; 43 have manual credit origin",
+   "wt_oracle_classes.json covers 2020 bins with 15 r7_overrides",
+   "Run blockers include MONITOR_UNREADABLE, DIAGNOSTIC_IN_LOG and DEV_074_*_TVAL scoping as stated",
+   "Resume recomputes the gate from traces and rejects a gate mismatch or a missing replay record",
+   "SDK path: max_retries=0, fallbacks='default' with beta server-side-fallback-2026-07-01 (not for Haiku), anthropic==2.6.0, header 2026-10-21 tested against a local HTTP server; selected_by becomes 'claude:fallback:<model>' when a fallback is used",
+   "SDK branch was never called against the live API; claude-code ran live (session ids, total_cost_usd)",
+   "Fair run: same checkpoint 1539, 6 rounds, same config, sequential; det 0 bins / 11.08 s; Claude 4 bins / 101.1 s / 93.9 s LLM / 0 rejected / $0.479; 3 BLOCKED_NEEDS_EXTENSION targets",
+   "Claude's stimulus_plan passed through to the ELF unchanged; the deterministic arm uses default_stimulus (0x1 boxed RNE)",
+   "Stimulus: at most 8 cases, schema fields operand/boxed/rm/frm, expected values from cva6_fp_ref, BLOCKED_NEEDS_EXTENSION allowed, end-to-end DUT tests for right operand (validates) and wrong operand (TARGET_NOT_HIT)",
+   "fair_r7_failed_keyerror made no model calls; the 204 mutants still apply to the post-fix code, so the planner fix did not touch mutated text",
+   "Mutation: 204 run, 194 killed, 10 survivors with stated rationale",
+   "FCVT_S_WU_x_max_in_range promotion: 8 checks true, 30 instructions, 5 negatives silent; KEEP via r7:oracle:fcvt_s_wu_max and r7:claude:round4 (fair_stimulus round 4)",
+   "FCVT_W_S_x_zero new evidence: positive 10, negative r6 15 / r7 0",
+   "Sampler delta: 822 ELFs, keys identical, 52 changed, 28 f_ext bins changed, the 2 qnan bins went up",
+   "Equivalence 68/68 for null, probe and r7; DUT R7 sha 62842db5...",
+   "NaN-box fix covers 4 sites (lines 162, 194, 199, 204)",
+   "C70 scope has 193 bins without an oracle class",
+   "mstatus mismatch with DUT MPP=2 vs Spike 0 is present in 17 audit runs"
+  ]
+ }
+]

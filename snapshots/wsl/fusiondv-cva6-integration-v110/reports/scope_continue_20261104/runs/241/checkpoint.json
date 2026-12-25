@@ -1,0 +1,75 @@
+{
+  "result": {
+    "origin": "POST_E0_DIRECTED",
+    "name": "amo_write_denied_20261101",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/amo_write_denied.elf",
+    "elf_sha256": "773effe32e435578a1e2c3177b75d4215618eab7bf3b83a0aebdb4e46fbcc1c3",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "--param",
+      "/top/core/0/pmpregions_max:uint64_t=8",
+      "--param",
+      "/top/core/0/pmpregions_writable:uint64_t=8",
+      "--param",
+      "/top/core/0/pmp_granularity:uint64_t=8",
+      "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/amo_write_denied.elf"
+    ],
+    "recipe_source": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/amo_write_denied_20261101/comparison.json",
+    "index": 241,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/241/attempt-1793780374718351123",
+    "validation": "MATCH_SCOPED",
+    "coverage_eligible": true,
+    "dut": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov-scoped-hpdcfg/Variane_testharness",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/amo_write_denied.elf",
+        "+tohost_addr=80004000",
+        "+time_out=200000"
+      ],
+      "returncode": 0,
+      "seconds": 28.812
+    },
+    "dut_completion": true,
+    "deviations": [],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/241/attempt-1793780374718351123/logs/round1b/coverage_smoke.dat",
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "-l",
+        "--log-commits",
+        "--isa=rv64gc",
+        "--param",
+        "/top/core/0/pmpregions_max:uint64_t=8",
+        "--param",
+        "/top/core/0/pmpregions_writable:uint64_t=8",
+        "--param",
+        "/top/core/0/pmp_granularity:uint64_t=8",
+        "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/amo_write_denied.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.181
+    },
+    "trace_commits": [
+      368,
+      368
+    ],
+    "first_mismatch": null,
+    "validation_scope": "Ordered PC/opcode/privilege/GPR/FPR through tohost; no full memory/CSR/trap equivalence",
+    "validated_eligible": true
+  },
+  "evidence": {
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/241/attempt-1793780374718351123/dut.log": "cae59fd343a6d328c90c5b19269309c68fa42b0722315fd3cdd090f0b2a650f7",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/241/attempt-1793780374718351123/spike.log": "3a9814e3af1f985c4a3fcaaeca08b44a17bc8e90471181eea80a10210046fd30",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/241/attempt-1793780374718351123/trace_rvfi_hart_00.dasm": "8f04aa9d42f02ffbc862b36f3f1b137e6dc3b4bce8339b8f9ff018e11be85f94",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/241/attempt-1793780374718351123/result.json": "631c2846620d2a08ecbabe038d171d70f258b2df4cf56a881536a646458ff622",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/241/attempt-1793780374718351123/trace_hart_0.dasm": "d4f6047d499a33cc86db7d519410b4542be66099e1f18395acd465c4b7800f13",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/241/attempt-1793780374718351123/normalized.json": "15fbe09094dbc98222dd2e400cbeb4dddc18d8c5775e5c29d24d13af2810b361",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/241/attempt-1793780374718351123/logs/round1b/coverage_smoke.dat": "ccc3ad5a11ed92da927b1972f199ead4682d84244130039eeebf68b1343c42f3"
+  }
+}

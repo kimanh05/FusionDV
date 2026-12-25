@@ -1,0 +1,450 @@
+{
+  "checkpoint": {
+    "name": "R7",
+    "denominator": 1935,
+    "observed": 1664,
+    "validated": 1539,
+    "start": [
+      1664,
+      1539
+    ]
+  },
+  "budget": {
+    "seconds_total": 120,
+    "seconds_used": 0,
+    "seconds_left": 120,
+    "attempts_used": 0,
+    "attempts_total": 12,
+    "attempts_left": 12,
+    "planning_seconds_used": 0,
+    "mean_planning_seconds_per_round": null
+  },
+  "backends": {
+    "DRVFUZZ": {
+      "algorithm": "Per-extension random instruction sampling, shuffled, straight-line (branches/jumps/system instructions removed); SDModel injects boundary operands, FP operand classes, rounding modes and exception triggers with probability p.",
+      "knobs": {
+        "profile": {
+          "type": "enum",
+          "choices": [
+            "GENERAL",
+            "FP_CONVERSIONS"
+          ],
+          "default": "GENERAL",
+          "maps_to": "pinned binary + base TOML: GENERAL=DRVFuzz + rv64_fusiondv.toml; FP_CONVERSIONS=DRVFuzz-wt-fp + rv64_fusiondv_wt_fp.toml (FusionDV patch random_config.fp_conversions_only keeps 16 fcvt int<->F/D mnemonics)"
+        },
+        "sdmodel": {
+          "type": "bool",
+          "default": true,
+          "maps_to": "CLI --sdmodel",
+          "note": "DRVFuzz as published uses SDModel; the CLI default probability is 0.5"
+        },
+        "sdmodel_probability": {
+          "type": "float",
+          "min": 0.05,
+          "max": 1.0,
+          "default": 0.5,
+          "maps_to": "CLI --sdmodel-probability (only with sdmodel)"
+        },
+        "insts_per_extension": {
+          "type": "int",
+          "min": 5,
+          "max": 100,
+          "default": "pinned base profile: extension_inst_scaling multiplier 1.0, min 10, max 20 (per-extension clamp)",
+          "maps_to": "TOML testcase_config.extension_inst_scaling {multiplier=1.0, min_insts=n, max_insts=n}",
+          "max_by_profile": {
+            "GENERAL": 36,
+            "FP_CONVERSIONS": 100
+          },
+          "limit_evidence": "DRVFuzz CVA6 port keeps .text below tohost 0x80001000 because test data starts at 0x80002000 (riscv-tools/DRVFuzz-cva6-rv64imafdc/DRVFuzz/src/impls/cva6/config.rs:95-115). Measured with SDModel p=1.0, 8 programs each: GENERAL 36 -> 8/8 fit, 40 -> 7/8, 50 -> 0/8; FP_CONVERSIONS fits up to 100 (post-filter keeps only fcvt)."
+        },
+        "csr_groups": {
+          "type": "subset",
+          "choices": [
+            "machine",
+            "floating",
+            "debug"
+          ],
+          "default": "pinned base profile (GENERAL: machine+floating+debug; FP_CONVERSIONS: floating only)",
+          "maps_to": "TOML testcase_config.random_config.csr_config.enable_{machine,floating,debug}_csrs",
+          "profiles": [
+            "GENERAL"
+          ],
+          "note": "no effect with FP_CONVERSIONS: the fp_conversions_only post-filter drops every Zicsr instruction"
+        }
+      },
+      "unsupported": {
+        "seed": "rand::rng() everywhere; runs are not reproducible from a seed",
+        "opcode_weights": "no per-opcode weight or allowlist upstream; only the extension set, counts and the FusionDV FP_CONVERSIONS profile",
+        "operand_values": "SDModel uses fixed boundary tables; no user operand values",
+        "control_flow": "branches, jumps, ECALL/EBREAK/MRET/WFI/AUIPC are removed",
+        "coverage_target": "no coverage input; guided modes exist only in diff/diff-spike on DRVFuzz wrappers, not on the WT DUT",
+        "atomics": "the CVA6 port extension list has no A extension"
+      },
+      "benchmark_controls": {}
+    },
+    "CASCADE": {
+      "algorithm": "Seeded random program generation: per-seed random ISA-class weights, basic blocks with interdependent control and data flow, operands/immediates/rounding random, Spike pre-simulation resolves producers so control flow terminates.",
+      "knobs": {
+        "nmax_bbs": {
+          "type": "int",
+          "min": 1,
+          "max": 99,
+          "default": "upstream: uniform [20,100) per program; unset when max_num_instructions is given and nmax_bbs is omitted",
+          "maps_to": "nmax_bbs"
+        },
+        "memsize": {
+          "type": "int",
+          "min": 32768,
+          "max": 1048575,
+          "default": "upstream: uniform [2^14,2^20) per program, clamped to >=32768 for the FusionDV tohost region",
+          "maps_to": "memsize"
+        },
+        "max_num_instructions": {
+          "type": "int_or_null",
+          "min": 50,
+          "max": 20000,
+          "default": null,
+          "maps_to": "max_num_instructions",
+          "note": "Upstream semantics: with an instruction cap and no nmax_bbs, nmax_bbs is left unset (top/fuzzdesigntiming.py:88-89), so the cap binds. If both are set, generation stops at whichever limit comes first (basicblock.py:68)."
+        },
+        "no_dependency_bias": {
+          "type": "bool",
+          "default": false,
+          "maps_to": "no_dependency_bias"
+        }
+      },
+      "unsupported": {
+        "opcode_weights": "module constants re-randomized per seed; not an input",
+        "operand_values": "random; no input",
+        "coverage_target": "no coverage input upstream",
+        "compressed": "cva6 cfg marchflags rv64g: no RVC",
+        "atomics": "AMO class weight 0",
+        "excluded_opcodes_on_cva6": "fsqrt.d, fsqrt.s, fdiv.s, fdiv.d, fcvt.d.s, fcvt.s.d, fcvt.wu.d have weight 0 for design cva6",
+        "external_stimulus": "no instruction-list or ELF import",
+        "authorize_privileges": "Upstream knob exists, but privileged generation calls get_medeleg_mask(), which needs Cascade's design profiling run on Cascade's own Verilator build of the core (common/profiledesign.py: runtest_verilator_forprofiling). The FusionDV WT harness does not provide it, so FusionDV always passes authorize_privileges=False (upstream default draws True with p=0.05)."
+      },
+      "benchmark_controls": {
+        "randseed": "explicit per-attempt seed from the campaign seed schedule; recorded; never derived from LLM text"
+      }
+    },
+    "BMC_PROXY": {
+      "algorithm": "SMT solver finds a witness for one registered cover property on an isolated CVA6 module; the witness fills a per-property assembly template; the ELF is replayed on the full WT DUT.",
+      "knobs": {
+        "target": {
+          "type": "enum",
+          "choices": "registered, auto-eligible, open and preflight-passing property targets at the current checkpoint",
+          "default": "first available"
+        }
+      },
+      "unsupported": {
+        "depth": "fixed -t 2",
+        "solver": "fixed z3",
+        "new_properties": "only the 7 registered harnesses; no property generation",
+        "full_core": "module proxies only"
+      },
+      "benchmark_controls": {
+        "search_window": "derived from a deterministic plan file (target, round, seed); contains no LLM text"
+      },
+      "available_targets": [],
+      "unavailable": {
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_min_in_range": "already validated at this checkpoint",
+        "cg_pmp.cp_pmp_permission_scenario.LR_Ronly_allow": "diagnostic-only property (known RTL issue)",
+        "cg_pmp.cp_pmp_permission_scenario.R_allow_load": "already validated at this checkpoint",
+        "cg_pmp.cp_pmp_permission_scenario.W_allow_store": "already validated at this checkpoint",
+        "cg_rv64i_ctrl.cp_jalr_preclear_bit0.preclear_bit0_0": "already validated at this checkpoint",
+        "cg_rv64i_ctrl.cp_jalr_preclear_bit0.preclear_bit0_1": "already validated at this checkpoint",
+        "cg_rv64i_ctrl.cross_branch_opcode_taken.BEQ_x_taken": "already validated at this checkpoint"
+      }
+    }
+  },
+  "holes": [
+    {
+      "group": "cg_memory_map",
+      "open": 151,
+      "observed_unvalidated": 17,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "NO_BACKEND_CAPABILITY": 4,
+        "NO_REFERENCE_ORACLE": 147
+      },
+      "examples": []
+    },
+    {
+      "group": "cg_fence_t",
+      "open": 69,
+      "observed_unvalidated": 1,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "NO_REFERENCE_ORACLE": 69
+      },
+      "examples": []
+    },
+    {
+      "group": "cg_perf",
+      "open": 22,
+      "observed_unvalidated": 22,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "NO_REFERENCE_ORACLE": 20,
+        "NO_BACKEND_CAPABILITY": 2
+      },
+      "examples": []
+    },
+    {
+      "group": "cg_sv39",
+      "open": 22,
+      "observed_unvalidated": 21,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "NO_REFERENCE_ORACLE": 18,
+        "NO_BACKEND_CAPABILITY": 3,
+        "KNOWN_RTL_ISSUE KI-065": 1
+      },
+      "examples": []
+    },
+    {
+      "group": "cg_csr",
+      "open": 21,
+      "observed_unvalidated": 19,
+      "routable": 3,
+      "plausible": {
+        "DRVFUZZ:GENERAL": 3
+      },
+      "no_backend": {
+        "NO_REFERENCE_ORACLE": 17,
+        "KNOWN_RTL_ISSUE KI-MPP2": 1
+      },
+      "examples": [
+        "cp_id_csr.marchid",
+        "cp_id_csr.mvendorid",
+        "cross_csr_legality.WARL_noop_x_M_x_Illegal_Instruction"
+      ]
+    },
+    {
+      "group": "cg_interrupt",
+      "open": 15,
+      "observed_unvalidated": 9,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "NO_BACKEND_CAPABILITY": 15
+      },
+      "examples": []
+    },
+    {
+      "group": "cg_exception",
+      "open": 12,
+      "observed_unvalidated": 4,
+      "routable": 2,
+      "plausible": {
+        "DRVFUZZ:GENERAL": 2
+      },
+      "no_backend": {
+        "KNOWN_RTL_ISSUE KI-071": 3,
+        "NO_REFERENCE_ORACLE": 4,
+        "KNOWN_RTL_ISSUE KI-074": 3
+      },
+      "examples": [
+        "cp_priority_scenario.data_misaligned_plus_access_selects_misaligned",
+        "cp_store_exception_scenario.store_cause6_misaligned"
+      ]
+    },
+    {
+      "group": "cg_d_ext_conv",
+      "open": 11,
+      "observed_unvalidated": 0,
+      "routable": 4,
+      "plausible": {
+        "DRVFUZZ:GENERAL": 4,
+        "DRVFUZZ:FP_CONVERSIONS": 4,
+        "CASCADE:default": 4
+      },
+      "no_backend": {
+        "UNREACHABLE_PROVEN": 7
+      },
+      "examples": [
+        "cross_conv_opcode_boundary.FCVT_LU_D_x_max_in_range",
+        "cross_conv_opcode_boundary.FCVT_L_D_x_max_in_range",
+        "cross_conv_opcode_boundary.FCVT_L_D_x_min_in_range"
+      ]
+    },
+    {
+      "group": "cg_pmp",
+      "open": 11,
+      "observed_unvalidated": 3,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "NO_REFERENCE_ORACLE": 7,
+        "NO_BACKEND_CAPABILITY": 3,
+        "KNOWN_RTL_ISSUE KI-060": 1
+      },
+      "examples": []
+    },
+    {
+      "group": "cg_f_ext_conv",
+      "open": 10,
+      "observed_unvalidated": 4,
+      "routable": 10,
+      "plausible": {
+        "DRVFUZZ:GENERAL": 10,
+        "DRVFUZZ:FP_CONVERSIONS": 10,
+        "CASCADE:default": 10
+      },
+      "no_backend": {},
+      "examples": [
+        "cross_conv_opcode_boundary.FCVT_LU_S_x_max_in_range",
+        "cross_conv_opcode_boundary.FCVT_L_S_x_max_in_range",
+        "cross_conv_opcode_boundary.FCVT_L_S_x_min_in_range"
+      ]
+    },
+    {
+      "group": "cg_fp_ctrl",
+      "open": 10,
+      "observed_unvalidated": 10,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "NO_REFERENCE_ORACLE": 10
+      },
+      "examples": []
+    },
+    {
+      "group": "cg_atomic",
+      "open": 9,
+      "observed_unvalidated": 0,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "NO_REFERENCE_ORACLE": 9
+      },
+      "examples": []
+    },
+    {
+      "group": "cg_superscalar",
+      "open": 9,
+      "observed_unvalidated": 9,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "NO_REFERENCE_ORACLE": 9
+      },
+      "examples": []
+    },
+    {
+      "group": "cg_trap_vector",
+      "open": 6,
+      "observed_unvalidated": 0,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "NO_BACKEND_CAPABILITY": 5,
+        "UNREACHABLE_PROVEN": 1
+      },
+      "examples": []
+    },
+    {
+      "group": "cg_privilege",
+      "open": 5,
+      "observed_unvalidated": 0,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "KNOWN_RTL_ISSUE KI-042": 5
+      },
+      "examples": []
+    },
+    {
+      "group": "cg_reset_boot",
+      "open": 4,
+      "observed_unvalidated": 4,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "NO_REFERENCE_ORACLE": 4
+      },
+      "examples": []
+    },
+    {
+      "group": "cg_compressed",
+      "open": 3,
+      "observed_unvalidated": 0,
+      "routable": 3,
+      "plausible": {
+        "DRVFUZZ:GENERAL": 3
+      },
+      "no_backend": {},
+      "examples": [
+        "cp_c_ctrl_opcode.c_ebreak",
+        "cross_c_alu_imm.c_nop_x_max_legal",
+        "cross_c_alu_imm.c_nop_x_min_legal"
+      ]
+    },
+    {
+      "group": "cg_extra_isa",
+      "open": 2,
+      "observed_unvalidated": 0,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "KNOWN_RTL_ISSUE KI-ZEXTH": 2
+      },
+      "examples": []
+    },
+    {
+      "group": "cg_trap_context",
+      "open": 2,
+      "observed_unvalidated": 1,
+      "routable": 1,
+      "plausible": {
+        "DRVFUZZ:GENERAL": 1
+      },
+      "no_backend": {
+        "KNOWN_RTL_ISSUE KI-074": 1
+      },
+      "examples": [
+        "cp_tval_payload_class.zero"
+      ]
+    },
+    {
+      "group": "cg_atomic_permission",
+      "open": 1,
+      "observed_unvalidated": 0,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "KNOWN_RTL_ISSUE KI-071": 1
+      },
+      "examples": []
+    },
+    {
+      "group": "cg_fence",
+      "open": 1,
+      "observed_unvalidated": 1,
+      "routable": 0,
+      "plausible": {},
+      "no_backend": {
+        "NO_REFERENCE_ORACLE": 1
+      },
+      "examples": []
+    }
+  ],
+  "history": {
+    "per_backend": {},
+    "recent_rounds": []
+  },
+  "known_issues": [
+    "Bins of KI-042/071/060/065/074(tval)/MPP2/ZEXTH are blocked by verified RTL issues on this DUT; their hits void runs or never validate.",
+    "Verified FPU issues: FDIV/FSQRT misround RDN/RUP/RMM (KI-DIVSQRT-RM); FSQRT.S with an un-NaN-boxed operand (KI-DIVSQRT-BOX); FCVT.W/L raises NV for exact INT_MIN or values rounding to INT_MIN (KI-FCVT-NV). These give oracle mismatches that withhold the affected bins."
+  ],
+  "round": 1,
+  "gpt_call_budget": {
+    "limit": 3,
+    "used": 0,
+    "remaining": 3
+  }
+}

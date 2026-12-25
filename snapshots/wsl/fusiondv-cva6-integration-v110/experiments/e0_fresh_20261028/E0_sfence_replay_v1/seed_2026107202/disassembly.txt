@@ -1,0 +1,3249 @@
+
+/home/kiman/fusiondv-cva6-integration-v110/experiments/e0_fresh_20261028/E0_sfence_replay_v1/seed_2026107202/generated/asm_test/riscv_sfence_exception_test_0.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000080000000 <_start>:
+    80000000:	f14022f3          	csrr	t0,mhartid
+    80000004:	4301                	li	t1,0
+    80000006:	00628263          	beq	t0,t1,8000000a <_start+0xa>
+    8000000a:	00000b97          	auipc	s7,0x0
+    8000000e:	00cb8b93          	addi	s7,s7,12 # 80000016 <h0_start>
+    80000012:	000b8067          	jr	s7
+
+0000000080000016 <h0_start>:
+    80000016:	00041fb7          	lui	t6,0x41
+    8000001a:	12df8f9b          	addiw	t6,t6,301 # 4112d <_start-0x7ffbeed3>
+    8000001e:	301f9073          	csrw	misa,t6
+
+0000000080000022 <kernel_sp>:
+    80000022:	0001d797          	auipc	a5,0x1d
+    80000026:	c1678793          	addi	a5,a5,-1002 # 8001cc38 <kernel_stack_end>
+
+000000008000002a <trap_vec_init>:
+    8000002a:	00001f97          	auipc	t6,0x1
+    8000002e:	fd6f8f93          	addi	t6,t6,-42 # 80001000 <mtvec_handler>
+    80000032:	001fef93          	ori	t6,t6,1
+    80000036:	305f9073          	csrw	mtvec,t6
+
+000000008000003a <mepc_setup>:
+    8000003a:	00000f97          	auipc	t6,0x0
+    8000003e:	028f8f93          	addi	t6,t6,40 # 80000062 <init>
+    80000042:	341f9073          	csrw	mepc,t6
+
+0000000080000046 <init_machine_mode>:
+    80000046:	00500fb7          	lui	t6,0x500
+    8000004a:	0c1f8f9b          	addiw	t6,t6,193 # 5000c1 <_start-0x7fafff3f>
+    8000004e:	0fb6                	slli	t6,t6,0xd
+    80000050:	a00f8f93          	addi	t6,t6,-1536
+    80000054:	300f9073          	csrw	mstatus,t6
+    80000058:	4f81                	li	t6,0
+    8000005a:	304f9073          	csrw	mie,t6
+    8000005e:	30200073          	mret
+
+0000000080000062 <init>:
+    80000062:	0006a037          	lui	zero,0x6a
+    80000066:	7c70001b          	addiw	zero,zero,1991
+    8000006a:	00d01013          	slli	zero,zero,0xd
+    8000006e:	61100013          	li	zero,1553
+    80000072:	000f00b7          	lui	ra,0xf0
+    80000076:	1430809b          	addiw	ra,ra,323 # f0143 <_start-0x7ff0febd>
+    8000007a:	00b2                	slli	ra,ra,0xc
+    8000007c:	cee08093          	addi	ra,ra,-786
+    80000080:	0010011b          	addiw	sp,zero,1
+    80000084:	017e                	slli	sp,sp,0x1f
+    80000086:	0010019b          	addiw	gp,zero,1
+    8000008a:	01fe                	slli	gp,gp,0x1f
+    8000008c:	000fc237          	lui	tp,0xfc
+    80000090:	5472021b          	addiw	tp,tp,1351 # fc547 <_start-0x7ff03ab9>
+    80000094:	0232                	slli	tp,tp,0xc
+    80000096:	54f20213          	addi	tp,tp,1359 # 54f <_start-0x7ffffab1>
+    8000009a:	207f22b7          	lui	t0,0x207f2
+    8000009e:	7052829b          	addiw	t0,t0,1797 # 207f2705 <_start-0x5f80d8fb>
+    800000a2:	4339                	li	t1,14
+    800000a4:	000fd3b7          	lui	t2,0xfd
+    800000a8:	9ef3839b          	addiw	t2,t2,-1553 # fc9ef <_start-0x7ff03611>
+    800000ac:	03b2                	slli	t2,t2,0xc
+    800000ae:	c6c38393          	addi	t2,t2,-916
+    800000b2:	0010041b          	addiw	s0,zero,1
+    800000b6:	047e                	slli	s0,s0,0x1f
+    800000b8:	000ee4b7          	lui	s1,0xee
+    800000bc:	f5d4849b          	addiw	s1,s1,-163 # edf5d <_start-0x7ff120a3>
+    800000c0:	04b2                	slli	s1,s1,0xc
+    800000c2:	73148493          	addi	s1,s1,1841
+    800000c6:	0010051b          	addiw	a0,zero,1
+    800000ca:	057e                	slli	a0,a0,0x1f
+    800000cc:	4635                	li	a2,13
+    800000ce:	5cd606b7          	lui	a3,0x5cd60
+    800000d2:	ae56869b          	addiw	a3,a3,-1307 # 5cd5fae5 <_start-0x232a051b>
+    800000d6:	00100737          	lui	a4,0x100
+    800000da:	a5b7071b          	addiw	a4,a4,-1445 # ffa5b <_start-0x7ff005a5>
+    800000de:	0732                	slli	a4,a4,0xc
+    800000e0:	8f970713          	addi	a4,a4,-1799
+    800000e4:	0010081b          	addiw	a6,zero,1
+    800000e8:	087e                	slli	a6,a6,0x1f
+    800000ea:	0007c8b7          	lui	a7,0x7c
+    800000ee:	fa98889b          	addiw	a7,a7,-87 # 7bfa9 <_start-0x7ff84057>
+    800000f2:	08b6                	slli	a7,a7,0xd
+    800000f4:	41f88893          	addi	a7,a7,1055
+    800000f8:	0010091b          	addiw	s2,zero,1
+    800000fc:	097e                	slli	s2,s2,0x1f
+    800000fe:	4981                	li	s3,0
+    80000100:	4e01da37          	lui	s4,0x4e01d
+    80000104:	c91a0a1b          	addiw	s4,s4,-879 # 4e01cc91 <_start-0x31fe336f>
+    80000108:	4ab1                	li	s5,12
+    8000010a:	4b35                	li	s6,13
+    8000010c:	000fbbb7          	lui	s7,0xfb
+    80000110:	b6db8b9b          	addiw	s7,s7,-1171 # fab6d <_start-0x7ff05493>
+    80000114:	0bb2                	slli	s7,s7,0xc
+    80000116:	a7bb8b93          	addi	s7,s7,-1413
+    8000011a:	0003cc37          	lui	s8,0x3c
+    8000011e:	10dc0c1b          	addiw	s8,s8,269 # 3c10d <_start-0x7ffc3ef3>
+    80000122:	0c3a                	slli	s8,s8,0xe
+    80000124:	777c0c13          	addi	s8,s8,1911
+    80000128:	000f0cb7          	lui	s9,0xf0
+    8000012c:	5a5c8c9b          	addiw	s9,s9,1445 # f05a5 <_start-0x7ff0fa5b>
+    80000130:	0cb2                	slli	s9,s9,0xc
+    80000132:	f72c8c93          	addi	s9,s9,-142
+    80000136:	4d25                	li	s10,9
+    80000138:	6dd1                	lui	s11,0x14
+    8000013a:	ebdd8d9b          	addiw	s11,s11,-323 # 13ebd <_start-0x7ffec143>
+    8000013e:	0dbe                	slli	s11,s11,0xf
+    80000140:	a7cd8d93          	addi	s11,s11,-1412
+    80000144:	4e01                	li	t3,0
+    80000146:	50784eb7          	lui	t4,0x50784
+    8000014a:	4f0e8e9b          	addiw	t4,t4,1264 # 507844f0 <_start-0x2f87bb10>
+    8000014e:	000fcf37          	lui	t5,0xfc
+    80000152:	bbbf0f1b          	addiw	t5,t5,-1093 # fbbbb <_start-0x7ff04445>
+    80000156:	0f32                	slli	t5,t5,0xc
+    80000158:	d09f0f13          	addi	t5,t5,-759
+    8000015c:	4f89                	li	t6,2
+    8000015e:	00013597          	auipc	a1,0x13
+    80000162:	ada58593          	addi	a1,a1,-1318 # 80012c38 <user_stack_end>
+
+0000000080000166 <main>:
+    80000166:	00006097          	auipc	ra,0x6
+    8000016a:	c1908093          	addi	ra,ra,-999 # 80005d7f <region_1+0xd37>
+    8000016e:	ff60b003          	ld	zero,-10(ra)
+    80000172:	fe008b23          	sb	zero,-10(ra)
+    80000176:	ff60a483          	lw	s1,-10(ra)
+    8000017a:	ff60b003          	ld	zero,-10(ra)
+    8000017e:	fe00ab23          	sw	zero,-10(ra)
+    80000182:	ff60a483          	lw	s1,-10(ra)
+    80000186:	ff60c703          	lbu	a4,-10(ra)
+    8000018a:	ff60ea83          	lwu	s5,-10(ra)
+    8000018e:	b651e293          	ori	t0,gp,-1179
+    80000192:	ff60ea83          	lwu	s5,-10(ra)
+    80000196:	ff609f83          	lh	t6,-10(ra)
+    8000019a:	ff60c703          	lbu	a4,-10(ra)
+    8000019e:	ff60c703          	lbu	a4,-10(ra)
+    800001a2:	ff60a483          	lw	s1,-10(ra)
+    800001a6:	032d39b3          	mulhu	s3,s10,s2
+    800001aa:	ff60d483          	lhu	s1,-10(ra)
+    800001ae:	fe00ab23          	sw	zero,-10(ra)
+
+00000000800001b2 <main_1>:
+    800001b2:	02c00fef          	jal	t6,800001de <main_1+0x2c>
+    800001b6:	030000ef          	jal	800001e6 <main_1+0x34>
+    800001ba:	034000ef          	jal	800001ee <main_1+0x3c>
+    800001be:	01400d6f          	jal	s10,800001d2 <main_1+0x20>
+    800001c2:	ff5ff0ef          	jal	800001b6 <main_1+0x4>
+    800001c6:	ff5ffdef          	jal	s11,800001ba <main_1+0x8>
+    800001ca:	ff5ff1ef          	jal	gp,800001be <main_1+0xc>
+    800001ce:	014008ef          	jal	a7,800001e2 <main_1+0x30>
+    800001d2:	008000ef          	jal	800001da <main_1+0x28>
+    800001d6:	0140056f          	jal	a0,800001ea <main_1+0x38>
+    800001da:	fe9ff0ef          	jal	800001c2 <main_1+0x10>
+    800001de:	ff1ff2ef          	jal	t0,800001ce <main_1+0x1c>
+    800001e2:	fe9ff0ef          	jal	800001ca <main_1+0x18>
+    800001e6:	ff1ffaef          	jal	s5,800001d6 <main_1+0x24>
+    800001ea:	fddff1ef          	jal	gp,800001c6 <main_1+0x14>
+    800001ee:	8649                	srai	a2,a2,0x12
+    800001f0:	e611                	bnez	a2,800001fc <main_1+0x4a>
+    800001f2:	03a5beb3          	mulhu	t4,a1,s10
+    800001f6:	4195dc1b          	sraiw	s8,a1,0x19
+    800001fa:	21cd                	addiw	gp,gp,19
+    800001fc:	014e5eb3          	srl	t4,t3,s4
+    80000200:	0a1b1763          	bne	s6,ra,800002ae <main_1+0xfc>
+    80000204:	038dd63b          	divuw	a2,s11,s8
+    80000208:	c555                	beqz	a0,800002b4 <main_1+0x102>
+    8000020a:	08645e63          	bge	s0,t1,800002a6 <main_1+0xf4>
+    8000020e:	0149e133          	or	sp,s3,s4
+    80000212:	0005d99b          	srliw	s3,a1,0x0
+    80000216:	50b92097          	auipc	ra,0x50b92
+    8000021a:	00853ab3          	sltu	s5,a0,s0
+    8000021e:	015551b3          	srl	gp,a0,s5
+    80000222:	40b0deb3          	sra	t4,ra,a1
+    80000226:	8e89                	sub	a3,a3,a0
+    80000228:	03b71cb3          	mulh	s9,a4,s11
+    8000022c:	b3d47213          	andi	tp,s0,-1219
+    80000230:	8e95                	sub	a3,a3,a3
+    80000232:	03257a3b          	remuw	s4,a0,s2
+    80000236:	017b513b          	srlw	sp,s6,s7
+    8000023a:	009e151b          	slliw	a0,t3,0x9
+    8000023e:	00006d17          	auipc	s10,0x6
+    80000242:	d5fd0d13          	addi	s10,s10,-673 # 80005f9d <region_1+0xf55>
+    80000246:	031714b3          	mulh	s1,a4,a7
+    8000024a:	01a91cb3          	sll	s9,s2,s10
+    8000024e:	f1709f83          	lh	t6,-233(ra) # d0b9212d <_end+0x50b754ed>
+    80000252:	0083823b          	addw	tp,t2,s0
+    80000256:	fbf0d483          	lhu	s1,-65(ra)
+    8000025a:	41635693          	srai	a3,t1,0x16
+    8000025e:	b2c73017          	auipc	zero,0xb2c73
+    80000262:	0600a9a3          	sw	zero,115(ra)
+    80000266:	02f4f293          	andi	t0,s1,47
+    8000026a:	fe00a323          	sw	zero,-26(ra)
+    8000026e:	be35809b          	addiw	ra,a1,-1053
+    80000272:	017d0e33          	add	t3,s10,s7
+    80000276:	8655                	srai	a2,a2,0x15
+    80000278:	022a42bb          	divw	t0,s4,sp
+    8000027c:	68c1                	lui	a7,0x10
+    8000027e:	0bb0b003          	ld	zero,187(ra)
+    80000282:	003b54b3          	srl	s1,s6,gp
+    80000286:	07509f83          	lh	t6,117(ra)
+    8000028a:	0a00a623          	sw	zero,172(ra)
+    8000028e:	f5bd16a3          	sh	s11,-179(s10)
+    80000292:	f3bd1ea3          	sh	s11,-195(s10)
+    80000296:	f1e0ea83          	lwu	s5,-226(ra)
+    8000029a:	fa00af23          	sw	zero,-66(ra)
+    8000029e:	4094501b          	sraiw	zero,s0,0x9
+    800002a2:	0a40c703          	lbu	a4,164(ra)
+    800002a6:	01741763          	bne	s0,s7,800002b4 <main_1+0x102>
+    800002aa:	00b89393          	slli	t2,a7,0xb
+    800002ae:	8d71                	and	a0,a0,a2
+    800002b0:	01454733          	xor	a4,a0,s4
+    800002b4:	0001                	nop
+    800002b6:	01e961b3          	or	gp,s2,t5
+    800002ba:	026bdeb3          	divu	t4,s7,t1
+    800002be:	007f8033          	add	zero,t6,t2
+    800002c2:	12b18c93          	addi	s9,gp,299
+    800002c6:	00c95c63          	bge	s2,a2,800002de <main_1+0x12c>
+    800002ca:	0074151b          	slliw	a0,s0,0x7
+    800002ce:	86fe                	mv	a3,t6
+    800002d0:	e305                	bnez	a4,800002f0 <main_1+0x13e>
+    800002d2:	03acd463          	bge	s9,s10,800002fa <main_1+0x148>
+    800002d6:	00144a33          	xor	s4,s0,ra
+    800002da:	01da6cb3          	or	s9,s4,t4
+    800002de:	4415c693          	xori	a3,a1,1089
+    800002e2:	0001                	nop
+    800002e4:	de9da013          	slti	zero,s11,-535
+    800002e8:	40d08e33          	sub	t3,ra,a3
+    800002ec:	00a19433          	sll	s0,gp,a0
+    800002f0:	03a69033          	mulh	zero,a3,s10
+    800002f4:	9eb1                	addw	a3,a3,a2
+    800002f6:	7a1e8f1b          	addiw	t5,t4,1953
+    800002fa:	40d500bb          	subw	ra,a0,a3
+    800002fe:	8d2d                	xor	a0,a0,a1
+    80000300:	00000b97          	auipc	s7,0x0
+    80000304:	00cb8b93          	addi	s7,s7,12 # 8000030c <test_done>
+    80000308:	000b8067          	jr	s7
+
+000000008000030c <test_done>:
+    8000030c:	4185                	li	gp,1
+    8000030e:	00000073          	ecall
+
+0000000080000312 <write_tohost>:
+    80000312:	00004f17          	auipc	t5,0x4
+    80000316:	ce3f2723          	sw	gp,-786(t5) # 80004000 <tohost>
+
+000000008000031a <_exit>:
+    8000031a:	bfe5                	j	80000312 <write_tohost>
+
+000000008000031c <instr_end>:
+    8000031c:	0001                	nop
+
+000000008000031e <mmode_intr_vector_1>:
+    8000031e:	340595f3          	csrrw	a1,mscratch,a1
+    80000322:	000785b3          	add	a1,a5,zero
+    80000326:	f0858593          	addi	a1,a1,-248
+    8000032a:	0015b423          	sd	ra,8(a1)
+    8000032e:	0025b823          	sd	sp,16(a1)
+    80000332:	0035bc23          	sd	gp,24(a1)
+    80000336:	0245b023          	sd	tp,32(a1)
+    8000033a:	0255b423          	sd	t0,40(a1)
+    8000033e:	0265b823          	sd	t1,48(a1)
+    80000342:	0275bc23          	sd	t2,56(a1)
+    80000346:	e1a0                	sd	s0,64(a1)
+    80000348:	e5a4                	sd	s1,72(a1)
+    8000034a:	e9a8                	sd	a0,80(a1)
+    8000034c:	edac                	sd	a1,88(a1)
+    8000034e:	f1b0                	sd	a2,96(a1)
+    80000350:	f5b4                	sd	a3,104(a1)
+    80000352:	f9b8                	sd	a4,112(a1)
+    80000354:	fdbc                	sd	a5,120(a1)
+    80000356:	0905b023          	sd	a6,128(a1)
+    8000035a:	0915b423          	sd	a7,136(a1)
+    8000035e:	0925b823          	sd	s2,144(a1)
+    80000362:	0935bc23          	sd	s3,152(a1)
+    80000366:	0b45b023          	sd	s4,160(a1)
+    8000036a:	0b55b423          	sd	s5,168(a1)
+    8000036e:	0b65b823          	sd	s6,176(a1)
+    80000372:	0b75bc23          	sd	s7,184(a1)
+    80000376:	0d85b023          	sd	s8,192(a1)
+    8000037a:	0d95b423          	sd	s9,200(a1)
+    8000037e:	0da5b823          	sd	s10,208(a1)
+    80000382:	0db5bc23          	sd	s11,216(a1)
+    80000386:	0fc5b023          	sd	t3,224(a1)
+    8000038a:	0fd5b423          	sd	t4,232(a1)
+    8000038e:	0fe5b823          	sd	t5,240(a1)
+    80000392:	0ff5bc23          	sd	t6,248(a1)
+    80000396:	34202ff3          	csrr	t6,mcause
+    8000039a:	03ffdf93          	srli	t6,t6,0x3f
+    8000039e:	000f8463          	beqz	t6,800003a6 <mmode_intr_vector_1+0x88>
+    800003a2:	45f0106f          	j	80002000 <mmode_intr_handler>
+    800003a6:	00000b97          	auipc	s7,0x0
+    800003aa:	f66b8b93          	addi	s7,s7,-154 # 8000030c <test_done>
+    800003ae:	000b8067          	jr	s7
+
+00000000800003b2 <mmode_intr_vector_2>:
+    800003b2:	340595f3          	csrrw	a1,mscratch,a1
+    800003b6:	000785b3          	add	a1,a5,zero
+    800003ba:	f0858593          	addi	a1,a1,-248
+    800003be:	0015b423          	sd	ra,8(a1)
+    800003c2:	0025b823          	sd	sp,16(a1)
+    800003c6:	0035bc23          	sd	gp,24(a1)
+    800003ca:	0245b023          	sd	tp,32(a1)
+    800003ce:	0255b423          	sd	t0,40(a1)
+    800003d2:	0265b823          	sd	t1,48(a1)
+    800003d6:	0275bc23          	sd	t2,56(a1)
+    800003da:	e1a0                	sd	s0,64(a1)
+    800003dc:	e5a4                	sd	s1,72(a1)
+    800003de:	e9a8                	sd	a0,80(a1)
+    800003e0:	edac                	sd	a1,88(a1)
+    800003e2:	f1b0                	sd	a2,96(a1)
+    800003e4:	f5b4                	sd	a3,104(a1)
+    800003e6:	f9b8                	sd	a4,112(a1)
+    800003e8:	fdbc                	sd	a5,120(a1)
+    800003ea:	0905b023          	sd	a6,128(a1)
+    800003ee:	0915b423          	sd	a7,136(a1)
+    800003f2:	0925b823          	sd	s2,144(a1)
+    800003f6:	0935bc23          	sd	s3,152(a1)
+    800003fa:	0b45b023          	sd	s4,160(a1)
+    800003fe:	0b55b423          	sd	s5,168(a1)
+    80000402:	0b65b823          	sd	s6,176(a1)
+    80000406:	0b75bc23          	sd	s7,184(a1)
+    8000040a:	0d85b023          	sd	s8,192(a1)
+    8000040e:	0d95b423          	sd	s9,200(a1)
+    80000412:	0da5b823          	sd	s10,208(a1)
+    80000416:	0db5bc23          	sd	s11,216(a1)
+    8000041a:	0fc5b023          	sd	t3,224(a1)
+    8000041e:	0fd5b423          	sd	t4,232(a1)
+    80000422:	0fe5b823          	sd	t5,240(a1)
+    80000426:	0ff5bc23          	sd	t6,248(a1)
+    8000042a:	34202ff3          	csrr	t6,mcause
+    8000042e:	03ffdf93          	srli	t6,t6,0x3f
+    80000432:	000f8463          	beqz	t6,8000043a <mmode_intr_vector_2+0x88>
+    80000436:	3cb0106f          	j	80002000 <mmode_intr_handler>
+    8000043a:	00000b97          	auipc	s7,0x0
+    8000043e:	ed2b8b93          	addi	s7,s7,-302 # 8000030c <test_done>
+    80000442:	000b8067          	jr	s7
+
+0000000080000446 <mmode_intr_vector_3>:
+    80000446:	340595f3          	csrrw	a1,mscratch,a1
+    8000044a:	000785b3          	add	a1,a5,zero
+    8000044e:	f0858593          	addi	a1,a1,-248
+    80000452:	0015b423          	sd	ra,8(a1)
+    80000456:	0025b823          	sd	sp,16(a1)
+    8000045a:	0035bc23          	sd	gp,24(a1)
+    8000045e:	0245b023          	sd	tp,32(a1)
+    80000462:	0255b423          	sd	t0,40(a1)
+    80000466:	0265b823          	sd	t1,48(a1)
+    8000046a:	0275bc23          	sd	t2,56(a1)
+    8000046e:	e1a0                	sd	s0,64(a1)
+    80000470:	e5a4                	sd	s1,72(a1)
+    80000472:	e9a8                	sd	a0,80(a1)
+    80000474:	edac                	sd	a1,88(a1)
+    80000476:	f1b0                	sd	a2,96(a1)
+    80000478:	f5b4                	sd	a3,104(a1)
+    8000047a:	f9b8                	sd	a4,112(a1)
+    8000047c:	fdbc                	sd	a5,120(a1)
+    8000047e:	0905b023          	sd	a6,128(a1)
+    80000482:	0915b423          	sd	a7,136(a1)
+    80000486:	0925b823          	sd	s2,144(a1)
+    8000048a:	0935bc23          	sd	s3,152(a1)
+    8000048e:	0b45b023          	sd	s4,160(a1)
+    80000492:	0b55b423          	sd	s5,168(a1)
+    80000496:	0b65b823          	sd	s6,176(a1)
+    8000049a:	0b75bc23          	sd	s7,184(a1)
+    8000049e:	0d85b023          	sd	s8,192(a1)
+    800004a2:	0d95b423          	sd	s9,200(a1)
+    800004a6:	0da5b823          	sd	s10,208(a1)
+    800004aa:	0db5bc23          	sd	s11,216(a1)
+    800004ae:	0fc5b023          	sd	t3,224(a1)
+    800004b2:	0fd5b423          	sd	t4,232(a1)
+    800004b6:	0fe5b823          	sd	t5,240(a1)
+    800004ba:	0ff5bc23          	sd	t6,248(a1)
+    800004be:	34202ff3          	csrr	t6,mcause
+    800004c2:	03ffdf93          	srli	t6,t6,0x3f
+    800004c6:	000f8463          	beqz	t6,800004ce <mmode_intr_vector_3+0x88>
+    800004ca:	3370106f          	j	80002000 <mmode_intr_handler>
+    800004ce:	00000b97          	auipc	s7,0x0
+    800004d2:	e3eb8b93          	addi	s7,s7,-450 # 8000030c <test_done>
+    800004d6:	000b8067          	jr	s7
+
+00000000800004da <mmode_intr_vector_4>:
+    800004da:	340595f3          	csrrw	a1,mscratch,a1
+    800004de:	000785b3          	add	a1,a5,zero
+    800004e2:	f0858593          	addi	a1,a1,-248
+    800004e6:	0015b423          	sd	ra,8(a1)
+    800004ea:	0025b823          	sd	sp,16(a1)
+    800004ee:	0035bc23          	sd	gp,24(a1)
+    800004f2:	0245b023          	sd	tp,32(a1)
+    800004f6:	0255b423          	sd	t0,40(a1)
+    800004fa:	0265b823          	sd	t1,48(a1)
+    800004fe:	0275bc23          	sd	t2,56(a1)
+    80000502:	e1a0                	sd	s0,64(a1)
+    80000504:	e5a4                	sd	s1,72(a1)
+    80000506:	e9a8                	sd	a0,80(a1)
+    80000508:	edac                	sd	a1,88(a1)
+    8000050a:	f1b0                	sd	a2,96(a1)
+    8000050c:	f5b4                	sd	a3,104(a1)
+    8000050e:	f9b8                	sd	a4,112(a1)
+    80000510:	fdbc                	sd	a5,120(a1)
+    80000512:	0905b023          	sd	a6,128(a1)
+    80000516:	0915b423          	sd	a7,136(a1)
+    8000051a:	0925b823          	sd	s2,144(a1)
+    8000051e:	0935bc23          	sd	s3,152(a1)
+    80000522:	0b45b023          	sd	s4,160(a1)
+    80000526:	0b55b423          	sd	s5,168(a1)
+    8000052a:	0b65b823          	sd	s6,176(a1)
+    8000052e:	0b75bc23          	sd	s7,184(a1)
+    80000532:	0d85b023          	sd	s8,192(a1)
+    80000536:	0d95b423          	sd	s9,200(a1)
+    8000053a:	0da5b823          	sd	s10,208(a1)
+    8000053e:	0db5bc23          	sd	s11,216(a1)
+    80000542:	0fc5b023          	sd	t3,224(a1)
+    80000546:	0fd5b423          	sd	t4,232(a1)
+    8000054a:	0fe5b823          	sd	t5,240(a1)
+    8000054e:	0ff5bc23          	sd	t6,248(a1)
+    80000552:	34202ff3          	csrr	t6,mcause
+    80000556:	03ffdf93          	srli	t6,t6,0x3f
+    8000055a:	000f8463          	beqz	t6,80000562 <mmode_intr_vector_4+0x88>
+    8000055e:	2a30106f          	j	80002000 <mmode_intr_handler>
+    80000562:	00000b97          	auipc	s7,0x0
+    80000566:	daab8b93          	addi	s7,s7,-598 # 8000030c <test_done>
+    8000056a:	000b8067          	jr	s7
+
+000000008000056e <mmode_intr_vector_5>:
+    8000056e:	340595f3          	csrrw	a1,mscratch,a1
+    80000572:	000785b3          	add	a1,a5,zero
+    80000576:	f0858593          	addi	a1,a1,-248
+    8000057a:	0015b423          	sd	ra,8(a1)
+    8000057e:	0025b823          	sd	sp,16(a1)
+    80000582:	0035bc23          	sd	gp,24(a1)
+    80000586:	0245b023          	sd	tp,32(a1)
+    8000058a:	0255b423          	sd	t0,40(a1)
+    8000058e:	0265b823          	sd	t1,48(a1)
+    80000592:	0275bc23          	sd	t2,56(a1)
+    80000596:	e1a0                	sd	s0,64(a1)
+    80000598:	e5a4                	sd	s1,72(a1)
+    8000059a:	e9a8                	sd	a0,80(a1)
+    8000059c:	edac                	sd	a1,88(a1)
+    8000059e:	f1b0                	sd	a2,96(a1)
+    800005a0:	f5b4                	sd	a3,104(a1)
+    800005a2:	f9b8                	sd	a4,112(a1)
+    800005a4:	fdbc                	sd	a5,120(a1)
+    800005a6:	0905b023          	sd	a6,128(a1)
+    800005aa:	0915b423          	sd	a7,136(a1)
+    800005ae:	0925b823          	sd	s2,144(a1)
+    800005b2:	0935bc23          	sd	s3,152(a1)
+    800005b6:	0b45b023          	sd	s4,160(a1)
+    800005ba:	0b55b423          	sd	s5,168(a1)
+    800005be:	0b65b823          	sd	s6,176(a1)
+    800005c2:	0b75bc23          	sd	s7,184(a1)
+    800005c6:	0d85b023          	sd	s8,192(a1)
+    800005ca:	0d95b423          	sd	s9,200(a1)
+    800005ce:	0da5b823          	sd	s10,208(a1)
+    800005d2:	0db5bc23          	sd	s11,216(a1)
+    800005d6:	0fc5b023          	sd	t3,224(a1)
+    800005da:	0fd5b423          	sd	t4,232(a1)
+    800005de:	0fe5b823          	sd	t5,240(a1)
+    800005e2:	0ff5bc23          	sd	t6,248(a1)
+    800005e6:	34202ff3          	csrr	t6,mcause
+    800005ea:	03ffdf93          	srli	t6,t6,0x3f
+    800005ee:	000f8463          	beqz	t6,800005f6 <mmode_intr_vector_5+0x88>
+    800005f2:	20f0106f          	j	80002000 <mmode_intr_handler>
+    800005f6:	00000b97          	auipc	s7,0x0
+    800005fa:	d16b8b93          	addi	s7,s7,-746 # 8000030c <test_done>
+    800005fe:	000b8067          	jr	s7
+
+0000000080000602 <mmode_intr_vector_6>:
+    80000602:	340595f3          	csrrw	a1,mscratch,a1
+    80000606:	000785b3          	add	a1,a5,zero
+    8000060a:	f0858593          	addi	a1,a1,-248
+    8000060e:	0015b423          	sd	ra,8(a1)
+    80000612:	0025b823          	sd	sp,16(a1)
+    80000616:	0035bc23          	sd	gp,24(a1)
+    8000061a:	0245b023          	sd	tp,32(a1)
+    8000061e:	0255b423          	sd	t0,40(a1)
+    80000622:	0265b823          	sd	t1,48(a1)
+    80000626:	0275bc23          	sd	t2,56(a1)
+    8000062a:	e1a0                	sd	s0,64(a1)
+    8000062c:	e5a4                	sd	s1,72(a1)
+    8000062e:	e9a8                	sd	a0,80(a1)
+    80000630:	edac                	sd	a1,88(a1)
+    80000632:	f1b0                	sd	a2,96(a1)
+    80000634:	f5b4                	sd	a3,104(a1)
+    80000636:	f9b8                	sd	a4,112(a1)
+    80000638:	fdbc                	sd	a5,120(a1)
+    8000063a:	0905b023          	sd	a6,128(a1)
+    8000063e:	0915b423          	sd	a7,136(a1)
+    80000642:	0925b823          	sd	s2,144(a1)
+    80000646:	0935bc23          	sd	s3,152(a1)
+    8000064a:	0b45b023          	sd	s4,160(a1)
+    8000064e:	0b55b423          	sd	s5,168(a1)
+    80000652:	0b65b823          	sd	s6,176(a1)
+    80000656:	0b75bc23          	sd	s7,184(a1)
+    8000065a:	0d85b023          	sd	s8,192(a1)
+    8000065e:	0d95b423          	sd	s9,200(a1)
+    80000662:	0da5b823          	sd	s10,208(a1)
+    80000666:	0db5bc23          	sd	s11,216(a1)
+    8000066a:	0fc5b023          	sd	t3,224(a1)
+    8000066e:	0fd5b423          	sd	t4,232(a1)
+    80000672:	0fe5b823          	sd	t5,240(a1)
+    80000676:	0ff5bc23          	sd	t6,248(a1)
+    8000067a:	34202ff3          	csrr	t6,mcause
+    8000067e:	03ffdf93          	srli	t6,t6,0x3f
+    80000682:	000f8463          	beqz	t6,8000068a <mmode_intr_vector_6+0x88>
+    80000686:	17b0106f          	j	80002000 <mmode_intr_handler>
+    8000068a:	00000b97          	auipc	s7,0x0
+    8000068e:	c82b8b93          	addi	s7,s7,-894 # 8000030c <test_done>
+    80000692:	000b8067          	jr	s7
+
+0000000080000696 <mmode_intr_vector_7>:
+    80000696:	340595f3          	csrrw	a1,mscratch,a1
+    8000069a:	000785b3          	add	a1,a5,zero
+    8000069e:	f0858593          	addi	a1,a1,-248
+    800006a2:	0015b423          	sd	ra,8(a1)
+    800006a6:	0025b823          	sd	sp,16(a1)
+    800006aa:	0035bc23          	sd	gp,24(a1)
+    800006ae:	0245b023          	sd	tp,32(a1)
+    800006b2:	0255b423          	sd	t0,40(a1)
+    800006b6:	0265b823          	sd	t1,48(a1)
+    800006ba:	0275bc23          	sd	t2,56(a1)
+    800006be:	e1a0                	sd	s0,64(a1)
+    800006c0:	e5a4                	sd	s1,72(a1)
+    800006c2:	e9a8                	sd	a0,80(a1)
+    800006c4:	edac                	sd	a1,88(a1)
+    800006c6:	f1b0                	sd	a2,96(a1)
+    800006c8:	f5b4                	sd	a3,104(a1)
+    800006ca:	f9b8                	sd	a4,112(a1)
+    800006cc:	fdbc                	sd	a5,120(a1)
+    800006ce:	0905b023          	sd	a6,128(a1)
+    800006d2:	0915b423          	sd	a7,136(a1)
+    800006d6:	0925b823          	sd	s2,144(a1)
+    800006da:	0935bc23          	sd	s3,152(a1)
+    800006de:	0b45b023          	sd	s4,160(a1)
+    800006e2:	0b55b423          	sd	s5,168(a1)
+    800006e6:	0b65b823          	sd	s6,176(a1)
+    800006ea:	0b75bc23          	sd	s7,184(a1)
+    800006ee:	0d85b023          	sd	s8,192(a1)
+    800006f2:	0d95b423          	sd	s9,200(a1)
+    800006f6:	0da5b823          	sd	s10,208(a1)
+    800006fa:	0db5bc23          	sd	s11,216(a1)
+    800006fe:	0fc5b023          	sd	t3,224(a1)
+    80000702:	0fd5b423          	sd	t4,232(a1)
+    80000706:	0fe5b823          	sd	t5,240(a1)
+    8000070a:	0ff5bc23          	sd	t6,248(a1)
+    8000070e:	34202ff3          	csrr	t6,mcause
+    80000712:	03ffdf93          	srli	t6,t6,0x3f
+    80000716:	000f8463          	beqz	t6,8000071e <mmode_intr_vector_7+0x88>
+    8000071a:	0e70106f          	j	80002000 <mmode_intr_handler>
+    8000071e:	00000b97          	auipc	s7,0x0
+    80000722:	beeb8b93          	addi	s7,s7,-1042 # 8000030c <test_done>
+    80000726:	000b8067          	jr	s7
+
+000000008000072a <mmode_intr_vector_8>:
+    8000072a:	340595f3          	csrrw	a1,mscratch,a1
+    8000072e:	000785b3          	add	a1,a5,zero
+    80000732:	f0858593          	addi	a1,a1,-248
+    80000736:	0015b423          	sd	ra,8(a1)
+    8000073a:	0025b823          	sd	sp,16(a1)
+    8000073e:	0035bc23          	sd	gp,24(a1)
+    80000742:	0245b023          	sd	tp,32(a1)
+    80000746:	0255b423          	sd	t0,40(a1)
+    8000074a:	0265b823          	sd	t1,48(a1)
+    8000074e:	0275bc23          	sd	t2,56(a1)
+    80000752:	e1a0                	sd	s0,64(a1)
+    80000754:	e5a4                	sd	s1,72(a1)
+    80000756:	e9a8                	sd	a0,80(a1)
+    80000758:	edac                	sd	a1,88(a1)
+    8000075a:	f1b0                	sd	a2,96(a1)
+    8000075c:	f5b4                	sd	a3,104(a1)
+    8000075e:	f9b8                	sd	a4,112(a1)
+    80000760:	fdbc                	sd	a5,120(a1)
+    80000762:	0905b023          	sd	a6,128(a1)
+    80000766:	0915b423          	sd	a7,136(a1)
+    8000076a:	0925b823          	sd	s2,144(a1)
+    8000076e:	0935bc23          	sd	s3,152(a1)
+    80000772:	0b45b023          	sd	s4,160(a1)
+    80000776:	0b55b423          	sd	s5,168(a1)
+    8000077a:	0b65b823          	sd	s6,176(a1)
+    8000077e:	0b75bc23          	sd	s7,184(a1)
+    80000782:	0d85b023          	sd	s8,192(a1)
+    80000786:	0d95b423          	sd	s9,200(a1)
+    8000078a:	0da5b823          	sd	s10,208(a1)
+    8000078e:	0db5bc23          	sd	s11,216(a1)
+    80000792:	0fc5b023          	sd	t3,224(a1)
+    80000796:	0fd5b423          	sd	t4,232(a1)
+    8000079a:	0fe5b823          	sd	t5,240(a1)
+    8000079e:	0ff5bc23          	sd	t6,248(a1)
+    800007a2:	34202ff3          	csrr	t6,mcause
+    800007a6:	03ffdf93          	srli	t6,t6,0x3f
+    800007aa:	000f8463          	beqz	t6,800007b2 <mmode_intr_vector_8+0x88>
+    800007ae:	0530106f          	j	80002000 <mmode_intr_handler>
+    800007b2:	00000b97          	auipc	s7,0x0
+    800007b6:	b5ab8b93          	addi	s7,s7,-1190 # 8000030c <test_done>
+    800007ba:	000b8067          	jr	s7
+
+00000000800007be <mmode_intr_vector_9>:
+    800007be:	340595f3          	csrrw	a1,mscratch,a1
+    800007c2:	000785b3          	add	a1,a5,zero
+    800007c6:	f0858593          	addi	a1,a1,-248
+    800007ca:	0015b423          	sd	ra,8(a1)
+    800007ce:	0025b823          	sd	sp,16(a1)
+    800007d2:	0035bc23          	sd	gp,24(a1)
+    800007d6:	0245b023          	sd	tp,32(a1)
+    800007da:	0255b423          	sd	t0,40(a1)
+    800007de:	0265b823          	sd	t1,48(a1)
+    800007e2:	0275bc23          	sd	t2,56(a1)
+    800007e6:	e1a0                	sd	s0,64(a1)
+    800007e8:	e5a4                	sd	s1,72(a1)
+    800007ea:	e9a8                	sd	a0,80(a1)
+    800007ec:	edac                	sd	a1,88(a1)
+    800007ee:	f1b0                	sd	a2,96(a1)
+    800007f0:	f5b4                	sd	a3,104(a1)
+    800007f2:	f9b8                	sd	a4,112(a1)
+    800007f4:	fdbc                	sd	a5,120(a1)
+    800007f6:	0905b023          	sd	a6,128(a1)
+    800007fa:	0915b423          	sd	a7,136(a1)
+    800007fe:	0925b823          	sd	s2,144(a1)
+    80000802:	0935bc23          	sd	s3,152(a1)
+    80000806:	0b45b023          	sd	s4,160(a1)
+    8000080a:	0b55b423          	sd	s5,168(a1)
+    8000080e:	0b65b823          	sd	s6,176(a1)
+    80000812:	0b75bc23          	sd	s7,184(a1)
+    80000816:	0d85b023          	sd	s8,192(a1)
+    8000081a:	0d95b423          	sd	s9,200(a1)
+    8000081e:	0da5b823          	sd	s10,208(a1)
+    80000822:	0db5bc23          	sd	s11,216(a1)
+    80000826:	0fc5b023          	sd	t3,224(a1)
+    8000082a:	0fd5b423          	sd	t4,232(a1)
+    8000082e:	0fe5b823          	sd	t5,240(a1)
+    80000832:	0ff5bc23          	sd	t6,248(a1)
+    80000836:	34202ff3          	csrr	t6,mcause
+    8000083a:	03ffdf93          	srli	t6,t6,0x3f
+    8000083e:	000f8463          	beqz	t6,80000846 <mmode_intr_vector_9+0x88>
+    80000842:	7be0106f          	j	80002000 <mmode_intr_handler>
+    80000846:	00000b97          	auipc	s7,0x0
+    8000084a:	ac6b8b93          	addi	s7,s7,-1338 # 8000030c <test_done>
+    8000084e:	000b8067          	jr	s7
+
+0000000080000852 <mmode_intr_vector_10>:
+    80000852:	340595f3          	csrrw	a1,mscratch,a1
+    80000856:	000785b3          	add	a1,a5,zero
+    8000085a:	f0858593          	addi	a1,a1,-248
+    8000085e:	0015b423          	sd	ra,8(a1)
+    80000862:	0025b823          	sd	sp,16(a1)
+    80000866:	0035bc23          	sd	gp,24(a1)
+    8000086a:	0245b023          	sd	tp,32(a1)
+    8000086e:	0255b423          	sd	t0,40(a1)
+    80000872:	0265b823          	sd	t1,48(a1)
+    80000876:	0275bc23          	sd	t2,56(a1)
+    8000087a:	e1a0                	sd	s0,64(a1)
+    8000087c:	e5a4                	sd	s1,72(a1)
+    8000087e:	e9a8                	sd	a0,80(a1)
+    80000880:	edac                	sd	a1,88(a1)
+    80000882:	f1b0                	sd	a2,96(a1)
+    80000884:	f5b4                	sd	a3,104(a1)
+    80000886:	f9b8                	sd	a4,112(a1)
+    80000888:	fdbc                	sd	a5,120(a1)
+    8000088a:	0905b023          	sd	a6,128(a1)
+    8000088e:	0915b423          	sd	a7,136(a1)
+    80000892:	0925b823          	sd	s2,144(a1)
+    80000896:	0935bc23          	sd	s3,152(a1)
+    8000089a:	0b45b023          	sd	s4,160(a1)
+    8000089e:	0b55b423          	sd	s5,168(a1)
+    800008a2:	0b65b823          	sd	s6,176(a1)
+    800008a6:	0b75bc23          	sd	s7,184(a1)
+    800008aa:	0d85b023          	sd	s8,192(a1)
+    800008ae:	0d95b423          	sd	s9,200(a1)
+    800008b2:	0da5b823          	sd	s10,208(a1)
+    800008b6:	0db5bc23          	sd	s11,216(a1)
+    800008ba:	0fc5b023          	sd	t3,224(a1)
+    800008be:	0fd5b423          	sd	t4,232(a1)
+    800008c2:	0fe5b823          	sd	t5,240(a1)
+    800008c6:	0ff5bc23          	sd	t6,248(a1)
+    800008ca:	34202ff3          	csrr	t6,mcause
+    800008ce:	03ffdf93          	srli	t6,t6,0x3f
+    800008d2:	000f8463          	beqz	t6,800008da <mmode_intr_vector_10+0x88>
+    800008d6:	72a0106f          	j	80002000 <mmode_intr_handler>
+    800008da:	00000b97          	auipc	s7,0x0
+    800008de:	a32b8b93          	addi	s7,s7,-1486 # 8000030c <test_done>
+    800008e2:	000b8067          	jr	s7
+
+00000000800008e6 <mmode_intr_vector_11>:
+    800008e6:	340595f3          	csrrw	a1,mscratch,a1
+    800008ea:	000785b3          	add	a1,a5,zero
+    800008ee:	f0858593          	addi	a1,a1,-248
+    800008f2:	0015b423          	sd	ra,8(a1)
+    800008f6:	0025b823          	sd	sp,16(a1)
+    800008fa:	0035bc23          	sd	gp,24(a1)
+    800008fe:	0245b023          	sd	tp,32(a1)
+    80000902:	0255b423          	sd	t0,40(a1)
+    80000906:	0265b823          	sd	t1,48(a1)
+    8000090a:	0275bc23          	sd	t2,56(a1)
+    8000090e:	e1a0                	sd	s0,64(a1)
+    80000910:	e5a4                	sd	s1,72(a1)
+    80000912:	e9a8                	sd	a0,80(a1)
+    80000914:	edac                	sd	a1,88(a1)
+    80000916:	f1b0                	sd	a2,96(a1)
+    80000918:	f5b4                	sd	a3,104(a1)
+    8000091a:	f9b8                	sd	a4,112(a1)
+    8000091c:	fdbc                	sd	a5,120(a1)
+    8000091e:	0905b023          	sd	a6,128(a1)
+    80000922:	0915b423          	sd	a7,136(a1)
+    80000926:	0925b823          	sd	s2,144(a1)
+    8000092a:	0935bc23          	sd	s3,152(a1)
+    8000092e:	0b45b023          	sd	s4,160(a1)
+    80000932:	0b55b423          	sd	s5,168(a1)
+    80000936:	0b65b823          	sd	s6,176(a1)
+    8000093a:	0b75bc23          	sd	s7,184(a1)
+    8000093e:	0d85b023          	sd	s8,192(a1)
+    80000942:	0d95b423          	sd	s9,200(a1)
+    80000946:	0da5b823          	sd	s10,208(a1)
+    8000094a:	0db5bc23          	sd	s11,216(a1)
+    8000094e:	0fc5b023          	sd	t3,224(a1)
+    80000952:	0fd5b423          	sd	t4,232(a1)
+    80000956:	0fe5b823          	sd	t5,240(a1)
+    8000095a:	0ff5bc23          	sd	t6,248(a1)
+    8000095e:	34202ff3          	csrr	t6,mcause
+    80000962:	03ffdf93          	srli	t6,t6,0x3f
+    80000966:	000f8463          	beqz	t6,8000096e <mmode_intr_vector_11+0x88>
+    8000096a:	6960106f          	j	80002000 <mmode_intr_handler>
+    8000096e:	00000b97          	auipc	s7,0x0
+    80000972:	99eb8b93          	addi	s7,s7,-1634 # 8000030c <test_done>
+    80000976:	000b8067          	jr	s7
+
+000000008000097a <mmode_intr_vector_12>:
+    8000097a:	340595f3          	csrrw	a1,mscratch,a1
+    8000097e:	000785b3          	add	a1,a5,zero
+    80000982:	f0858593          	addi	a1,a1,-248
+    80000986:	0015b423          	sd	ra,8(a1)
+    8000098a:	0025b823          	sd	sp,16(a1)
+    8000098e:	0035bc23          	sd	gp,24(a1)
+    80000992:	0245b023          	sd	tp,32(a1)
+    80000996:	0255b423          	sd	t0,40(a1)
+    8000099a:	0265b823          	sd	t1,48(a1)
+    8000099e:	0275bc23          	sd	t2,56(a1)
+    800009a2:	e1a0                	sd	s0,64(a1)
+    800009a4:	e5a4                	sd	s1,72(a1)
+    800009a6:	e9a8                	sd	a0,80(a1)
+    800009a8:	edac                	sd	a1,88(a1)
+    800009aa:	f1b0                	sd	a2,96(a1)
+    800009ac:	f5b4                	sd	a3,104(a1)
+    800009ae:	f9b8                	sd	a4,112(a1)
+    800009b0:	fdbc                	sd	a5,120(a1)
+    800009b2:	0905b023          	sd	a6,128(a1)
+    800009b6:	0915b423          	sd	a7,136(a1)
+    800009ba:	0925b823          	sd	s2,144(a1)
+    800009be:	0935bc23          	sd	s3,152(a1)
+    800009c2:	0b45b023          	sd	s4,160(a1)
+    800009c6:	0b55b423          	sd	s5,168(a1)
+    800009ca:	0b65b823          	sd	s6,176(a1)
+    800009ce:	0b75bc23          	sd	s7,184(a1)
+    800009d2:	0d85b023          	sd	s8,192(a1)
+    800009d6:	0d95b423          	sd	s9,200(a1)
+    800009da:	0da5b823          	sd	s10,208(a1)
+    800009de:	0db5bc23          	sd	s11,216(a1)
+    800009e2:	0fc5b023          	sd	t3,224(a1)
+    800009e6:	0fd5b423          	sd	t4,232(a1)
+    800009ea:	0fe5b823          	sd	t5,240(a1)
+    800009ee:	0ff5bc23          	sd	t6,248(a1)
+    800009f2:	34202ff3          	csrr	t6,mcause
+    800009f6:	03ffdf93          	srli	t6,t6,0x3f
+    800009fa:	000f8463          	beqz	t6,80000a02 <mmode_intr_vector_12+0x88>
+    800009fe:	6020106f          	j	80002000 <mmode_intr_handler>
+    80000a02:	00000b97          	auipc	s7,0x0
+    80000a06:	90ab8b93          	addi	s7,s7,-1782 # 8000030c <test_done>
+    80000a0a:	000b8067          	jr	s7
+
+0000000080000a0e <mmode_intr_vector_13>:
+    80000a0e:	340595f3          	csrrw	a1,mscratch,a1
+    80000a12:	000785b3          	add	a1,a5,zero
+    80000a16:	f0858593          	addi	a1,a1,-248
+    80000a1a:	0015b423          	sd	ra,8(a1)
+    80000a1e:	0025b823          	sd	sp,16(a1)
+    80000a22:	0035bc23          	sd	gp,24(a1)
+    80000a26:	0245b023          	sd	tp,32(a1)
+    80000a2a:	0255b423          	sd	t0,40(a1)
+    80000a2e:	0265b823          	sd	t1,48(a1)
+    80000a32:	0275bc23          	sd	t2,56(a1)
+    80000a36:	e1a0                	sd	s0,64(a1)
+    80000a38:	e5a4                	sd	s1,72(a1)
+    80000a3a:	e9a8                	sd	a0,80(a1)
+    80000a3c:	edac                	sd	a1,88(a1)
+    80000a3e:	f1b0                	sd	a2,96(a1)
+    80000a40:	f5b4                	sd	a3,104(a1)
+    80000a42:	f9b8                	sd	a4,112(a1)
+    80000a44:	fdbc                	sd	a5,120(a1)
+    80000a46:	0905b023          	sd	a6,128(a1)
+    80000a4a:	0915b423          	sd	a7,136(a1)
+    80000a4e:	0925b823          	sd	s2,144(a1)
+    80000a52:	0935bc23          	sd	s3,152(a1)
+    80000a56:	0b45b023          	sd	s4,160(a1)
+    80000a5a:	0b55b423          	sd	s5,168(a1)
+    80000a5e:	0b65b823          	sd	s6,176(a1)
+    80000a62:	0b75bc23          	sd	s7,184(a1)
+    80000a66:	0d85b023          	sd	s8,192(a1)
+    80000a6a:	0d95b423          	sd	s9,200(a1)
+    80000a6e:	0da5b823          	sd	s10,208(a1)
+    80000a72:	0db5bc23          	sd	s11,216(a1)
+    80000a76:	0fc5b023          	sd	t3,224(a1)
+    80000a7a:	0fd5b423          	sd	t4,232(a1)
+    80000a7e:	0fe5b823          	sd	t5,240(a1)
+    80000a82:	0ff5bc23          	sd	t6,248(a1)
+    80000a86:	34202ff3          	csrr	t6,mcause
+    80000a8a:	03ffdf93          	srli	t6,t6,0x3f
+    80000a8e:	000f8463          	beqz	t6,80000a96 <mmode_intr_vector_13+0x88>
+    80000a92:	56e0106f          	j	80002000 <mmode_intr_handler>
+    80000a96:	00000b97          	auipc	s7,0x0
+    80000a9a:	876b8b93          	addi	s7,s7,-1930 # 8000030c <test_done>
+    80000a9e:	000b8067          	jr	s7
+
+0000000080000aa2 <mmode_intr_vector_14>:
+    80000aa2:	340595f3          	csrrw	a1,mscratch,a1
+    80000aa6:	000785b3          	add	a1,a5,zero
+    80000aaa:	f0858593          	addi	a1,a1,-248
+    80000aae:	0015b423          	sd	ra,8(a1)
+    80000ab2:	0025b823          	sd	sp,16(a1)
+    80000ab6:	0035bc23          	sd	gp,24(a1)
+    80000aba:	0245b023          	sd	tp,32(a1)
+    80000abe:	0255b423          	sd	t0,40(a1)
+    80000ac2:	0265b823          	sd	t1,48(a1)
+    80000ac6:	0275bc23          	sd	t2,56(a1)
+    80000aca:	e1a0                	sd	s0,64(a1)
+    80000acc:	e5a4                	sd	s1,72(a1)
+    80000ace:	e9a8                	sd	a0,80(a1)
+    80000ad0:	edac                	sd	a1,88(a1)
+    80000ad2:	f1b0                	sd	a2,96(a1)
+    80000ad4:	f5b4                	sd	a3,104(a1)
+    80000ad6:	f9b8                	sd	a4,112(a1)
+    80000ad8:	fdbc                	sd	a5,120(a1)
+    80000ada:	0905b023          	sd	a6,128(a1)
+    80000ade:	0915b423          	sd	a7,136(a1)
+    80000ae2:	0925b823          	sd	s2,144(a1)
+    80000ae6:	0935bc23          	sd	s3,152(a1)
+    80000aea:	0b45b023          	sd	s4,160(a1)
+    80000aee:	0b55b423          	sd	s5,168(a1)
+    80000af2:	0b65b823          	sd	s6,176(a1)
+    80000af6:	0b75bc23          	sd	s7,184(a1)
+    80000afa:	0d85b023          	sd	s8,192(a1)
+    80000afe:	0d95b423          	sd	s9,200(a1)
+    80000b02:	0da5b823          	sd	s10,208(a1)
+    80000b06:	0db5bc23          	sd	s11,216(a1)
+    80000b0a:	0fc5b023          	sd	t3,224(a1)
+    80000b0e:	0fd5b423          	sd	t4,232(a1)
+    80000b12:	0fe5b823          	sd	t5,240(a1)
+    80000b16:	0ff5bc23          	sd	t6,248(a1)
+    80000b1a:	34202ff3          	csrr	t6,mcause
+    80000b1e:	03ffdf93          	srli	t6,t6,0x3f
+    80000b22:	000f8463          	beqz	t6,80000b2a <mmode_intr_vector_14+0x88>
+    80000b26:	4da0106f          	j	80002000 <mmode_intr_handler>
+    80000b2a:	fffffb97          	auipc	s7,0xfffff
+    80000b2e:	7e2b8b93          	addi	s7,s7,2018 # 8000030c <test_done>
+    80000b32:	000b8067          	jr	s7
+
+0000000080000b36 <mmode_intr_vector_15>:
+    80000b36:	340595f3          	csrrw	a1,mscratch,a1
+    80000b3a:	000785b3          	add	a1,a5,zero
+    80000b3e:	f0858593          	addi	a1,a1,-248
+    80000b42:	0015b423          	sd	ra,8(a1)
+    80000b46:	0025b823          	sd	sp,16(a1)
+    80000b4a:	0035bc23          	sd	gp,24(a1)
+    80000b4e:	0245b023          	sd	tp,32(a1)
+    80000b52:	0255b423          	sd	t0,40(a1)
+    80000b56:	0265b823          	sd	t1,48(a1)
+    80000b5a:	0275bc23          	sd	t2,56(a1)
+    80000b5e:	e1a0                	sd	s0,64(a1)
+    80000b60:	e5a4                	sd	s1,72(a1)
+    80000b62:	e9a8                	sd	a0,80(a1)
+    80000b64:	edac                	sd	a1,88(a1)
+    80000b66:	f1b0                	sd	a2,96(a1)
+    80000b68:	f5b4                	sd	a3,104(a1)
+    80000b6a:	f9b8                	sd	a4,112(a1)
+    80000b6c:	fdbc                	sd	a5,120(a1)
+    80000b6e:	0905b023          	sd	a6,128(a1)
+    80000b72:	0915b423          	sd	a7,136(a1)
+    80000b76:	0925b823          	sd	s2,144(a1)
+    80000b7a:	0935bc23          	sd	s3,152(a1)
+    80000b7e:	0b45b023          	sd	s4,160(a1)
+    80000b82:	0b55b423          	sd	s5,168(a1)
+    80000b86:	0b65b823          	sd	s6,176(a1)
+    80000b8a:	0b75bc23          	sd	s7,184(a1)
+    80000b8e:	0d85b023          	sd	s8,192(a1)
+    80000b92:	0d95b423          	sd	s9,200(a1)
+    80000b96:	0da5b823          	sd	s10,208(a1)
+    80000b9a:	0db5bc23          	sd	s11,216(a1)
+    80000b9e:	0fc5b023          	sd	t3,224(a1)
+    80000ba2:	0fd5b423          	sd	t4,232(a1)
+    80000ba6:	0fe5b823          	sd	t5,240(a1)
+    80000baa:	0ff5bc23          	sd	t6,248(a1)
+    80000bae:	34202ff3          	csrr	t6,mcause
+    80000bb2:	03ffdf93          	srli	t6,t6,0x3f
+    80000bb6:	000f8463          	beqz	t6,80000bbe <mmode_intr_vector_15+0x88>
+    80000bba:	4460106f          	j	80002000 <mmode_intr_handler>
+    80000bbe:	fffffb97          	auipc	s7,0xfffff
+    80000bc2:	74eb8b93          	addi	s7,s7,1870 # 8000030c <test_done>
+    80000bc6:	000b8067          	jr	s7
+    80000bca:	00000013          	nop
+    80000bce:	00000013          	nop
+    80000bd2:	00000013          	nop
+    80000bd6:	00000013          	nop
+    80000bda:	00000013          	nop
+    80000bde:	00000013          	nop
+    80000be2:	00000013          	nop
+    80000be6:	00000013          	nop
+    80000bea:	00000013          	nop
+    80000bee:	00000013          	nop
+    80000bf2:	00000013          	nop
+    80000bf6:	00000013          	nop
+    80000bfa:	00000013          	nop
+    80000bfe:	00000013          	nop
+    80000c02:	00000013          	nop
+    80000c06:	00000013          	nop
+    80000c0a:	00000013          	nop
+    80000c0e:	00000013          	nop
+    80000c12:	00000013          	nop
+    80000c16:	00000013          	nop
+    80000c1a:	00000013          	nop
+    80000c1e:	00000013          	nop
+    80000c22:	00000013          	nop
+    80000c26:	00000013          	nop
+    80000c2a:	00000013          	nop
+    80000c2e:	00000013          	nop
+    80000c32:	00000013          	nop
+    80000c36:	00000013          	nop
+    80000c3a:	00000013          	nop
+    80000c3e:	00000013          	nop
+    80000c42:	00000013          	nop
+    80000c46:	00000013          	nop
+    80000c4a:	00000013          	nop
+    80000c4e:	00000013          	nop
+    80000c52:	00000013          	nop
+    80000c56:	00000013          	nop
+    80000c5a:	00000013          	nop
+    80000c5e:	00000013          	nop
+    80000c62:	00000013          	nop
+    80000c66:	00000013          	nop
+    80000c6a:	00000013          	nop
+    80000c6e:	00000013          	nop
+    80000c72:	00000013          	nop
+    80000c76:	00000013          	nop
+    80000c7a:	00000013          	nop
+    80000c7e:	00000013          	nop
+    80000c82:	00000013          	nop
+    80000c86:	00000013          	nop
+    80000c8a:	00000013          	nop
+    80000c8e:	00000013          	nop
+    80000c92:	00000013          	nop
+    80000c96:	00000013          	nop
+    80000c9a:	00000013          	nop
+    80000c9e:	00000013          	nop
+    80000ca2:	00000013          	nop
+    80000ca6:	00000013          	nop
+    80000caa:	00000013          	nop
+    80000cae:	00000013          	nop
+    80000cb2:	00000013          	nop
+    80000cb6:	00000013          	nop
+    80000cba:	00000013          	nop
+    80000cbe:	00000013          	nop
+    80000cc2:	00000013          	nop
+    80000cc6:	00000013          	nop
+    80000cca:	00000013          	nop
+    80000cce:	00000013          	nop
+    80000cd2:	00000013          	nop
+    80000cd6:	00000013          	nop
+    80000cda:	00000013          	nop
+    80000cde:	00000013          	nop
+    80000ce2:	00000013          	nop
+    80000ce6:	00000013          	nop
+    80000cea:	00000013          	nop
+    80000cee:	00000013          	nop
+    80000cf2:	00000013          	nop
+    80000cf6:	00000013          	nop
+    80000cfa:	00000013          	nop
+    80000cfe:	00000013          	nop
+    80000d02:	00000013          	nop
+    80000d06:	00000013          	nop
+    80000d0a:	00000013          	nop
+    80000d0e:	00000013          	nop
+    80000d12:	00000013          	nop
+    80000d16:	00000013          	nop
+    80000d1a:	00000013          	nop
+    80000d1e:	00000013          	nop
+    80000d22:	00000013          	nop
+    80000d26:	00000013          	nop
+    80000d2a:	00000013          	nop
+    80000d2e:	00000013          	nop
+    80000d32:	00000013          	nop
+    80000d36:	00000013          	nop
+    80000d3a:	00000013          	nop
+    80000d3e:	00000013          	nop
+    80000d42:	00000013          	nop
+    80000d46:	00000013          	nop
+    80000d4a:	00000013          	nop
+    80000d4e:	00000013          	nop
+    80000d52:	00000013          	nop
+    80000d56:	00000013          	nop
+    80000d5a:	00000013          	nop
+    80000d5e:	00000013          	nop
+    80000d62:	00000013          	nop
+    80000d66:	00000013          	nop
+    80000d6a:	00000013          	nop
+    80000d6e:	00000013          	nop
+    80000d72:	00000013          	nop
+    80000d76:	00000013          	nop
+    80000d7a:	00000013          	nop
+    80000d7e:	00000013          	nop
+    80000d82:	00000013          	nop
+    80000d86:	00000013          	nop
+    80000d8a:	00000013          	nop
+    80000d8e:	00000013          	nop
+    80000d92:	00000013          	nop
+    80000d96:	00000013          	nop
+    80000d9a:	00000013          	nop
+    80000d9e:	00000013          	nop
+    80000da2:	00000013          	nop
+    80000da6:	00000013          	nop
+    80000daa:	00000013          	nop
+    80000dae:	00000013          	nop
+    80000db2:	00000013          	nop
+    80000db6:	00000013          	nop
+    80000dba:	00000013          	nop
+    80000dbe:	00000013          	nop
+    80000dc2:	00000013          	nop
+    80000dc6:	00000013          	nop
+    80000dca:	00000013          	nop
+    80000dce:	00000013          	nop
+    80000dd2:	00000013          	nop
+    80000dd6:	00000013          	nop
+    80000dda:	00000013          	nop
+    80000dde:	00000013          	nop
+    80000de2:	00000013          	nop
+    80000de6:	00000013          	nop
+    80000dea:	00000013          	nop
+    80000dee:	00000013          	nop
+    80000df2:	00000013          	nop
+    80000df6:	00000013          	nop
+    80000dfa:	00000013          	nop
+    80000dfe:	00000013          	nop
+    80000e02:	00000013          	nop
+    80000e06:	00000013          	nop
+    80000e0a:	00000013          	nop
+    80000e0e:	00000013          	nop
+    80000e12:	00000013          	nop
+    80000e16:	00000013          	nop
+    80000e1a:	00000013          	nop
+    80000e1e:	00000013          	nop
+    80000e22:	00000013          	nop
+    80000e26:	00000013          	nop
+    80000e2a:	00000013          	nop
+    80000e2e:	00000013          	nop
+    80000e32:	00000013          	nop
+    80000e36:	00000013          	nop
+    80000e3a:	00000013          	nop
+    80000e3e:	00000013          	nop
+    80000e42:	00000013          	nop
+    80000e46:	00000013          	nop
+    80000e4a:	00000013          	nop
+    80000e4e:	00000013          	nop
+    80000e52:	00000013          	nop
+    80000e56:	00000013          	nop
+    80000e5a:	00000013          	nop
+    80000e5e:	00000013          	nop
+    80000e62:	00000013          	nop
+    80000e66:	00000013          	nop
+    80000e6a:	00000013          	nop
+    80000e6e:	00000013          	nop
+    80000e72:	00000013          	nop
+    80000e76:	00000013          	nop
+    80000e7a:	00000013          	nop
+    80000e7e:	00000013          	nop
+    80000e82:	00000013          	nop
+    80000e86:	00000013          	nop
+    80000e8a:	00000013          	nop
+    80000e8e:	00000013          	nop
+    80000e92:	00000013          	nop
+    80000e96:	00000013          	nop
+    80000e9a:	00000013          	nop
+    80000e9e:	00000013          	nop
+    80000ea2:	00000013          	nop
+    80000ea6:	00000013          	nop
+    80000eaa:	00000013          	nop
+    80000eae:	00000013          	nop
+    80000eb2:	00000013          	nop
+    80000eb6:	00000013          	nop
+    80000eba:	00000013          	nop
+    80000ebe:	00000013          	nop
+    80000ec2:	00000013          	nop
+    80000ec6:	00000013          	nop
+    80000eca:	00000013          	nop
+    80000ece:	00000013          	nop
+    80000ed2:	00000013          	nop
+    80000ed6:	00000013          	nop
+    80000eda:	00000013          	nop
+    80000ede:	00000013          	nop
+    80000ee2:	00000013          	nop
+    80000ee6:	00000013          	nop
+    80000eea:	00000013          	nop
+    80000eee:	00000013          	nop
+    80000ef2:	00000013          	nop
+    80000ef6:	00000013          	nop
+    80000efa:	00000013          	nop
+    80000efe:	00000013          	nop
+    80000f02:	00000013          	nop
+    80000f06:	00000013          	nop
+    80000f0a:	00000013          	nop
+    80000f0e:	00000013          	nop
+    80000f12:	00000013          	nop
+    80000f16:	00000013          	nop
+    80000f1a:	00000013          	nop
+    80000f1e:	00000013          	nop
+    80000f22:	00000013          	nop
+    80000f26:	00000013          	nop
+    80000f2a:	00000013          	nop
+    80000f2e:	00000013          	nop
+    80000f32:	00000013          	nop
+    80000f36:	00000013          	nop
+    80000f3a:	00000013          	nop
+    80000f3e:	00000013          	nop
+    80000f42:	00000013          	nop
+    80000f46:	00000013          	nop
+    80000f4a:	00000013          	nop
+    80000f4e:	00000013          	nop
+    80000f52:	00000013          	nop
+    80000f56:	00000013          	nop
+    80000f5a:	00000013          	nop
+    80000f5e:	00000013          	nop
+    80000f62:	00000013          	nop
+    80000f66:	00000013          	nop
+    80000f6a:	00000013          	nop
+    80000f6e:	00000013          	nop
+    80000f72:	00000013          	nop
+    80000f76:	00000013          	nop
+    80000f7a:	00000013          	nop
+    80000f7e:	00000013          	nop
+    80000f82:	00000013          	nop
+    80000f86:	00000013          	nop
+    80000f8a:	00000013          	nop
+    80000f8e:	00000013          	nop
+    80000f92:	00000013          	nop
+    80000f96:	00000013          	nop
+    80000f9a:	00000013          	nop
+    80000f9e:	00000013          	nop
+    80000fa2:	00000013          	nop
+    80000fa6:	00000013          	nop
+    80000faa:	00000013          	nop
+    80000fae:	00000013          	nop
+    80000fb2:	00000013          	nop
+    80000fb6:	00000013          	nop
+    80000fba:	00000013          	nop
+    80000fbe:	00000013          	nop
+    80000fc2:	00000013          	nop
+    80000fc6:	00000013          	nop
+    80000fca:	00000013          	nop
+    80000fce:	00000013          	nop
+    80000fd2:	00000013          	nop
+    80000fd6:	00000013          	nop
+    80000fda:	00000013          	nop
+    80000fde:	00000013          	nop
+    80000fe2:	00000013          	nop
+    80000fe6:	00000013          	nop
+    80000fea:	00000013          	nop
+    80000fee:	00000013          	nop
+    80000ff2:	00000013          	nop
+    80000ff6:	00000013          	nop
+    80000ffa:	00000013          	nop
+    80000ffe:	0001                	nop
+
+0000000080001000 <mtvec_handler>:
+    80001000:	0400006f          	j	80001040 <mmode_exception_handler>
+    80001004:	b1aff06f          	j	8000031e <mmode_intr_vector_1>
+    80001008:	baaff06f          	j	800003b2 <mmode_intr_vector_2>
+    8000100c:	c3aff06f          	j	80000446 <mmode_intr_vector_3>
+    80001010:	ccaff06f          	j	800004da <mmode_intr_vector_4>
+    80001014:	d5aff06f          	j	8000056e <mmode_intr_vector_5>
+    80001018:	deaff06f          	j	80000602 <mmode_intr_vector_6>
+    8000101c:	e7aff06f          	j	80000696 <mmode_intr_vector_7>
+    80001020:	f0aff06f          	j	8000072a <mmode_intr_vector_8>
+    80001024:	f9aff06f          	j	800007be <mmode_intr_vector_9>
+    80001028:	82bff06f          	j	80000852 <mmode_intr_vector_10>
+    8000102c:	8bbff06f          	j	800008e6 <mmode_intr_vector_11>
+    80001030:	94bff06f          	j	8000097a <mmode_intr_vector_12>
+    80001034:	9dbff06f          	j	80000a0e <mmode_intr_vector_13>
+    80001038:	a6bff06f          	j	80000aa2 <mmode_intr_vector_14>
+    8000103c:	afbff06f          	j	80000b36 <mmode_intr_vector_15>
+
+0000000080001040 <mmode_exception_handler>:
+    80001040:	340595f3          	csrrw	a1,mscratch,a1
+    80001044:	000785b3          	add	a1,a5,zero
+    80001048:	f0858593          	addi	a1,a1,-248
+    8000104c:	0015b423          	sd	ra,8(a1)
+    80001050:	0025b823          	sd	sp,16(a1)
+    80001054:	0035bc23          	sd	gp,24(a1)
+    80001058:	0245b023          	sd	tp,32(a1)
+    8000105c:	0255b423          	sd	t0,40(a1)
+    80001060:	0265b823          	sd	t1,48(a1)
+    80001064:	0275bc23          	sd	t2,56(a1)
+    80001068:	e1a0                	sd	s0,64(a1)
+    8000106a:	e5a4                	sd	s1,72(a1)
+    8000106c:	e9a8                	sd	a0,80(a1)
+    8000106e:	edac                	sd	a1,88(a1)
+    80001070:	f1b0                	sd	a2,96(a1)
+    80001072:	f5b4                	sd	a3,104(a1)
+    80001074:	f9b8                	sd	a4,112(a1)
+    80001076:	fdbc                	sd	a5,120(a1)
+    80001078:	0905b023          	sd	a6,128(a1)
+    8000107c:	0915b423          	sd	a7,136(a1)
+    80001080:	0925b823          	sd	s2,144(a1)
+    80001084:	0935bc23          	sd	s3,152(a1)
+    80001088:	0b45b023          	sd	s4,160(a1)
+    8000108c:	0b55b423          	sd	s5,168(a1)
+    80001090:	0b65b823          	sd	s6,176(a1)
+    80001094:	0b75bc23          	sd	s7,184(a1)
+    80001098:	0d85b023          	sd	s8,192(a1)
+    8000109c:	0d95b423          	sd	s9,200(a1)
+    800010a0:	0da5b823          	sd	s10,208(a1)
+    800010a4:	0db5bc23          	sd	s11,216(a1)
+    800010a8:	0fc5b023          	sd	t3,224(a1)
+    800010ac:	0fd5b423          	sd	t4,232(a1)
+    800010b0:	0fe5b823          	sd	t5,240(a1)
+    800010b4:	0ff5bc23          	sd	t6,248(a1)
+    800010b8:	34102ff3          	csrr	t6,mepc
+    800010bc:	34202ff3          	csrr	t6,mcause
+    800010c0:	472d                	li	a4,11
+    800010c2:	00ef8d63          	beq	t6,a4,800010dc <ecall_handler>
+    800010c6:	4709                	li	a4,2
+    800010c8:	0aef8463          	beq	t6,a4,80001170 <illegal_instr_handler>
+    800010cc:	34302773          	csrr	a4,mtval
+    800010d0:	fffffb97          	auipc	s7,0xfffff
+    800010d4:	23cb8b93          	addi	s7,s7,572 # 8000030c <test_done>
+    800010d8:	000b80e7          	jalr	s7
+
+00000000800010dc <ecall_handler>:
+    800010dc:	ffffff97          	auipc	t6,0xfffff
+    800010e0:	f24f8f93          	addi	t6,t6,-220 # 80000000 <_start>
+    800010e4:	000fb023          	sd	zero,0(t6)
+    800010e8:	001fb423          	sd	ra,8(t6)
+    800010ec:	002fb823          	sd	sp,16(t6)
+    800010f0:	003fbc23          	sd	gp,24(t6)
+    800010f4:	024fb023          	sd	tp,32(t6)
+    800010f8:	025fb423          	sd	t0,40(t6)
+    800010fc:	026fb823          	sd	t1,48(t6)
+    80001100:	027fbc23          	sd	t2,56(t6)
+    80001104:	048fb023          	sd	s0,64(t6)
+    80001108:	049fb423          	sd	s1,72(t6)
+    8000110c:	04afb823          	sd	a0,80(t6)
+    80001110:	04bfbc23          	sd	a1,88(t6)
+    80001114:	06cfb023          	sd	a2,96(t6)
+    80001118:	06dfb423          	sd	a3,104(t6)
+    8000111c:	06efb823          	sd	a4,112(t6)
+    80001120:	06ffbc23          	sd	a5,120(t6)
+    80001124:	090fb023          	sd	a6,128(t6)
+    80001128:	091fb423          	sd	a7,136(t6)
+    8000112c:	092fb823          	sd	s2,144(t6)
+    80001130:	093fbc23          	sd	s3,152(t6)
+    80001134:	0b4fb023          	sd	s4,160(t6)
+    80001138:	0b5fb423          	sd	s5,168(t6)
+    8000113c:	0b6fb823          	sd	s6,176(t6)
+    80001140:	0b7fbc23          	sd	s7,184(t6)
+    80001144:	0d8fb023          	sd	s8,192(t6)
+    80001148:	0d9fb423          	sd	s9,200(t6)
+    8000114c:	0dafb823          	sd	s10,208(t6)
+    80001150:	0dbfbc23          	sd	s11,216(t6)
+    80001154:	0fcfb023          	sd	t3,224(t6)
+    80001158:	0fdfb423          	sd	t4,232(t6)
+    8000115c:	0fefb823          	sd	t5,240(t6)
+    80001160:	0fffbc23          	sd	t6,248(t6)
+    80001164:	fffffb97          	auipc	s7,0xfffff
+    80001168:	1aeb8b93          	addi	s7,s7,430 # 80000312 <write_tohost>
+    8000116c:	000b8067          	jr	s7
+
+0000000080001170 <illegal_instr_handler>:
+    80001170:	34102ff3          	csrr	t6,mepc
+    80001174:	0f91                	addi	t6,t6,4
+    80001176:	341f9073          	csrw	mepc,t6
+    8000117a:	0085b083          	ld	ra,8(a1)
+    8000117e:	0105b103          	ld	sp,16(a1)
+    80001182:	0185b183          	ld	gp,24(a1)
+    80001186:	0205b203          	ld	tp,32(a1)
+    8000118a:	0285b283          	ld	t0,40(a1)
+    8000118e:	0305b303          	ld	t1,48(a1)
+    80001192:	0385b383          	ld	t2,56(a1)
+    80001196:	61a0                	ld	s0,64(a1)
+    80001198:	65a4                	ld	s1,72(a1)
+    8000119a:	69a8                	ld	a0,80(a1)
+    8000119c:	6dac                	ld	a1,88(a1)
+    8000119e:	71b0                	ld	a2,96(a1)
+    800011a0:	75b4                	ld	a3,104(a1)
+    800011a2:	79b8                	ld	a4,112(a1)
+    800011a4:	7dbc                	ld	a5,120(a1)
+    800011a6:	0805b803          	ld	a6,128(a1)
+    800011aa:	0885b883          	ld	a7,136(a1)
+    800011ae:	0905b903          	ld	s2,144(a1)
+    800011b2:	0985b983          	ld	s3,152(a1)
+    800011b6:	0a05ba03          	ld	s4,160(a1)
+    800011ba:	0a85ba83          	ld	s5,168(a1)
+    800011be:	0b05bb03          	ld	s6,176(a1)
+    800011c2:	0b85bb83          	ld	s7,184(a1)
+    800011c6:	0c05bc03          	ld	s8,192(a1)
+    800011ca:	0c85bc83          	ld	s9,200(a1)
+    800011ce:	0d05bd03          	ld	s10,208(a1)
+    800011d2:	0d85bd83          	ld	s11,216(a1)
+    800011d6:	0e05be03          	ld	t3,224(a1)
+    800011da:	0e85be83          	ld	t4,232(a1)
+    800011de:	0f05bf03          	ld	t5,240(a1)
+    800011e2:	0f85bf83          	ld	t6,248(a1)
+    800011e6:	0f858593          	addi	a1,a1,248
+    800011ea:	000587b3          	add	a5,a1,zero
+    800011ee:	340595f3          	csrrw	a1,mscratch,a1
+    800011f2:	30200073          	mret
+
+00000000800011f6 <pt_fault_handler>:
+    800011f6:	00000013          	nop
+    800011fa:	00000013          	nop
+    800011fe:	00000013          	nop
+    80001202:	00000013          	nop
+    80001206:	00000013          	nop
+    8000120a:	00000013          	nop
+    8000120e:	00000013          	nop
+    80001212:	00000013          	nop
+    80001216:	00000013          	nop
+    8000121a:	00000013          	nop
+    8000121e:	00000013          	nop
+    80001222:	00000013          	nop
+    80001226:	00000013          	nop
+    8000122a:	00000013          	nop
+    8000122e:	00000013          	nop
+    80001232:	00000013          	nop
+    80001236:	00000013          	nop
+    8000123a:	00000013          	nop
+    8000123e:	00000013          	nop
+    80001242:	00000013          	nop
+    80001246:	00000013          	nop
+    8000124a:	00000013          	nop
+    8000124e:	00000013          	nop
+    80001252:	00000013          	nop
+    80001256:	00000013          	nop
+    8000125a:	00000013          	nop
+    8000125e:	00000013          	nop
+    80001262:	00000013          	nop
+    80001266:	00000013          	nop
+    8000126a:	00000013          	nop
+    8000126e:	00000013          	nop
+    80001272:	00000013          	nop
+    80001276:	00000013          	nop
+    8000127a:	00000013          	nop
+    8000127e:	00000013          	nop
+    80001282:	00000013          	nop
+    80001286:	00000013          	nop
+    8000128a:	00000013          	nop
+    8000128e:	00000013          	nop
+    80001292:	00000013          	nop
+    80001296:	00000013          	nop
+    8000129a:	00000013          	nop
+    8000129e:	00000013          	nop
+    800012a2:	00000013          	nop
+    800012a6:	00000013          	nop
+    800012aa:	00000013          	nop
+    800012ae:	00000013          	nop
+    800012b2:	00000013          	nop
+    800012b6:	00000013          	nop
+    800012ba:	00000013          	nop
+    800012be:	00000013          	nop
+    800012c2:	00000013          	nop
+    800012c6:	00000013          	nop
+    800012ca:	00000013          	nop
+    800012ce:	00000013          	nop
+    800012d2:	00000013          	nop
+    800012d6:	00000013          	nop
+    800012da:	00000013          	nop
+    800012de:	00000013          	nop
+    800012e2:	00000013          	nop
+    800012e6:	00000013          	nop
+    800012ea:	00000013          	nop
+    800012ee:	00000013          	nop
+    800012f2:	00000013          	nop
+    800012f6:	00000013          	nop
+    800012fa:	00000013          	nop
+    800012fe:	00000013          	nop
+    80001302:	00000013          	nop
+    80001306:	00000013          	nop
+    8000130a:	00000013          	nop
+    8000130e:	00000013          	nop
+    80001312:	00000013          	nop
+    80001316:	00000013          	nop
+    8000131a:	00000013          	nop
+    8000131e:	00000013          	nop
+    80001322:	00000013          	nop
+    80001326:	00000013          	nop
+    8000132a:	00000013          	nop
+    8000132e:	00000013          	nop
+    80001332:	00000013          	nop
+    80001336:	00000013          	nop
+    8000133a:	00000013          	nop
+    8000133e:	00000013          	nop
+    80001342:	00000013          	nop
+    80001346:	00000013          	nop
+    8000134a:	00000013          	nop
+    8000134e:	00000013          	nop
+    80001352:	00000013          	nop
+    80001356:	00000013          	nop
+    8000135a:	00000013          	nop
+    8000135e:	00000013          	nop
+    80001362:	00000013          	nop
+    80001366:	00000013          	nop
+    8000136a:	00000013          	nop
+    8000136e:	00000013          	nop
+    80001372:	00000013          	nop
+    80001376:	00000013          	nop
+    8000137a:	00000013          	nop
+    8000137e:	00000013          	nop
+    80001382:	00000013          	nop
+    80001386:	00000013          	nop
+    8000138a:	00000013          	nop
+    8000138e:	00000013          	nop
+    80001392:	00000013          	nop
+    80001396:	00000013          	nop
+    8000139a:	00000013          	nop
+    8000139e:	00000013          	nop
+    800013a2:	00000013          	nop
+    800013a6:	00000013          	nop
+    800013aa:	00000013          	nop
+    800013ae:	00000013          	nop
+    800013b2:	00000013          	nop
+    800013b6:	00000013          	nop
+    800013ba:	00000013          	nop
+    800013be:	00000013          	nop
+    800013c2:	00000013          	nop
+    800013c6:	00000013          	nop
+    800013ca:	00000013          	nop
+    800013ce:	00000013          	nop
+    800013d2:	00000013          	nop
+    800013d6:	00000013          	nop
+    800013da:	00000013          	nop
+    800013de:	00000013          	nop
+    800013e2:	00000013          	nop
+    800013e6:	00000013          	nop
+    800013ea:	00000013          	nop
+    800013ee:	00000013          	nop
+    800013f2:	00000013          	nop
+    800013f6:	00000013          	nop
+    800013fa:	00000013          	nop
+    800013fe:	00000013          	nop
+    80001402:	00000013          	nop
+    80001406:	00000013          	nop
+    8000140a:	00000013          	nop
+    8000140e:	00000013          	nop
+    80001412:	00000013          	nop
+    80001416:	00000013          	nop
+    8000141a:	00000013          	nop
+    8000141e:	00000013          	nop
+    80001422:	00000013          	nop
+    80001426:	00000013          	nop
+    8000142a:	00000013          	nop
+    8000142e:	00000013          	nop
+    80001432:	00000013          	nop
+    80001436:	00000013          	nop
+    8000143a:	00000013          	nop
+    8000143e:	00000013          	nop
+    80001442:	00000013          	nop
+    80001446:	00000013          	nop
+    8000144a:	00000013          	nop
+    8000144e:	00000013          	nop
+    80001452:	00000013          	nop
+    80001456:	00000013          	nop
+    8000145a:	00000013          	nop
+    8000145e:	00000013          	nop
+    80001462:	00000013          	nop
+    80001466:	00000013          	nop
+    8000146a:	00000013          	nop
+    8000146e:	00000013          	nop
+    80001472:	00000013          	nop
+    80001476:	00000013          	nop
+    8000147a:	00000013          	nop
+    8000147e:	00000013          	nop
+    80001482:	00000013          	nop
+    80001486:	00000013          	nop
+    8000148a:	00000013          	nop
+    8000148e:	00000013          	nop
+    80001492:	00000013          	nop
+    80001496:	00000013          	nop
+    8000149a:	00000013          	nop
+    8000149e:	00000013          	nop
+    800014a2:	00000013          	nop
+    800014a6:	00000013          	nop
+    800014aa:	00000013          	nop
+    800014ae:	00000013          	nop
+    800014b2:	00000013          	nop
+    800014b6:	00000013          	nop
+    800014ba:	00000013          	nop
+    800014be:	00000013          	nop
+    800014c2:	00000013          	nop
+    800014c6:	00000013          	nop
+    800014ca:	00000013          	nop
+    800014ce:	00000013          	nop
+    800014d2:	00000013          	nop
+    800014d6:	00000013          	nop
+    800014da:	00000013          	nop
+    800014de:	00000013          	nop
+    800014e2:	00000013          	nop
+    800014e6:	00000013          	nop
+    800014ea:	00000013          	nop
+    800014ee:	00000013          	nop
+    800014f2:	00000013          	nop
+    800014f6:	00000013          	nop
+    800014fa:	00000013          	nop
+    800014fe:	00000013          	nop
+    80001502:	00000013          	nop
+    80001506:	00000013          	nop
+    8000150a:	00000013          	nop
+    8000150e:	00000013          	nop
+    80001512:	00000013          	nop
+    80001516:	00000013          	nop
+    8000151a:	00000013          	nop
+    8000151e:	00000013          	nop
+    80001522:	00000013          	nop
+    80001526:	00000013          	nop
+    8000152a:	00000013          	nop
+    8000152e:	00000013          	nop
+    80001532:	00000013          	nop
+    80001536:	00000013          	nop
+    8000153a:	00000013          	nop
+    8000153e:	00000013          	nop
+    80001542:	00000013          	nop
+    80001546:	00000013          	nop
+    8000154a:	00000013          	nop
+    8000154e:	00000013          	nop
+    80001552:	00000013          	nop
+    80001556:	00000013          	nop
+    8000155a:	00000013          	nop
+    8000155e:	00000013          	nop
+    80001562:	00000013          	nop
+    80001566:	00000013          	nop
+    8000156a:	00000013          	nop
+    8000156e:	00000013          	nop
+    80001572:	00000013          	nop
+    80001576:	00000013          	nop
+    8000157a:	00000013          	nop
+    8000157e:	00000013          	nop
+    80001582:	00000013          	nop
+    80001586:	00000013          	nop
+    8000158a:	00000013          	nop
+    8000158e:	00000013          	nop
+    80001592:	00000013          	nop
+    80001596:	00000013          	nop
+    8000159a:	00000013          	nop
+    8000159e:	00000013          	nop
+    800015a2:	00000013          	nop
+    800015a6:	00000013          	nop
+    800015aa:	00000013          	nop
+    800015ae:	00000013          	nop
+    800015b2:	00000013          	nop
+    800015b6:	00000013          	nop
+    800015ba:	00000013          	nop
+    800015be:	00000013          	nop
+    800015c2:	00000013          	nop
+    800015c6:	00000013          	nop
+    800015ca:	00000013          	nop
+    800015ce:	00000013          	nop
+    800015d2:	00000013          	nop
+    800015d6:	00000013          	nop
+    800015da:	00000013          	nop
+    800015de:	00000013          	nop
+    800015e2:	00000013          	nop
+    800015e6:	00000013          	nop
+    800015ea:	00000013          	nop
+    800015ee:	00000013          	nop
+    800015f2:	00000013          	nop
+    800015f6:	00000013          	nop
+    800015fa:	00000013          	nop
+    800015fe:	00000013          	nop
+    80001602:	00000013          	nop
+    80001606:	00000013          	nop
+    8000160a:	00000013          	nop
+    8000160e:	00000013          	nop
+    80001612:	00000013          	nop
+    80001616:	00000013          	nop
+    8000161a:	00000013          	nop
+    8000161e:	00000013          	nop
+    80001622:	00000013          	nop
+    80001626:	00000013          	nop
+    8000162a:	00000013          	nop
+    8000162e:	00000013          	nop
+    80001632:	00000013          	nop
+    80001636:	00000013          	nop
+    8000163a:	00000013          	nop
+    8000163e:	00000013          	nop
+    80001642:	00000013          	nop
+    80001646:	00000013          	nop
+    8000164a:	00000013          	nop
+    8000164e:	00000013          	nop
+    80001652:	00000013          	nop
+    80001656:	00000013          	nop
+    8000165a:	00000013          	nop
+    8000165e:	00000013          	nop
+    80001662:	00000013          	nop
+    80001666:	00000013          	nop
+    8000166a:	00000013          	nop
+    8000166e:	00000013          	nop
+    80001672:	00000013          	nop
+    80001676:	00000013          	nop
+    8000167a:	00000013          	nop
+    8000167e:	00000013          	nop
+    80001682:	00000013          	nop
+    80001686:	00000013          	nop
+    8000168a:	00000013          	nop
+    8000168e:	00000013          	nop
+    80001692:	00000013          	nop
+    80001696:	00000013          	nop
+    8000169a:	00000013          	nop
+    8000169e:	00000013          	nop
+    800016a2:	00000013          	nop
+    800016a6:	00000013          	nop
+    800016aa:	00000013          	nop
+    800016ae:	00000013          	nop
+    800016b2:	00000013          	nop
+    800016b6:	00000013          	nop
+    800016ba:	00000013          	nop
+    800016be:	00000013          	nop
+    800016c2:	00000013          	nop
+    800016c6:	00000013          	nop
+    800016ca:	00000013          	nop
+    800016ce:	00000013          	nop
+    800016d2:	00000013          	nop
+    800016d6:	00000013          	nop
+    800016da:	00000013          	nop
+    800016de:	00000013          	nop
+    800016e2:	00000013          	nop
+    800016e6:	00000013          	nop
+    800016ea:	00000013          	nop
+    800016ee:	00000013          	nop
+    800016f2:	00000013          	nop
+    800016f6:	00000013          	nop
+    800016fa:	00000013          	nop
+    800016fe:	00000013          	nop
+    80001702:	00000013          	nop
+    80001706:	00000013          	nop
+    8000170a:	00000013          	nop
+    8000170e:	00000013          	nop
+    80001712:	00000013          	nop
+    80001716:	00000013          	nop
+    8000171a:	00000013          	nop
+    8000171e:	00000013          	nop
+    80001722:	00000013          	nop
+    80001726:	00000013          	nop
+    8000172a:	00000013          	nop
+    8000172e:	00000013          	nop
+    80001732:	00000013          	nop
+    80001736:	00000013          	nop
+    8000173a:	00000013          	nop
+    8000173e:	00000013          	nop
+    80001742:	00000013          	nop
+    80001746:	00000013          	nop
+    8000174a:	00000013          	nop
+    8000174e:	00000013          	nop
+    80001752:	00000013          	nop
+    80001756:	00000013          	nop
+    8000175a:	00000013          	nop
+    8000175e:	00000013          	nop
+    80001762:	00000013          	nop
+    80001766:	00000013          	nop
+    8000176a:	00000013          	nop
+    8000176e:	00000013          	nop
+    80001772:	00000013          	nop
+    80001776:	00000013          	nop
+    8000177a:	00000013          	nop
+    8000177e:	00000013          	nop
+    80001782:	00000013          	nop
+    80001786:	00000013          	nop
+    8000178a:	00000013          	nop
+    8000178e:	00000013          	nop
+    80001792:	00000013          	nop
+    80001796:	00000013          	nop
+    8000179a:	00000013          	nop
+    8000179e:	00000013          	nop
+    800017a2:	00000013          	nop
+    800017a6:	00000013          	nop
+    800017aa:	00000013          	nop
+    800017ae:	00000013          	nop
+    800017b2:	00000013          	nop
+    800017b6:	00000013          	nop
+    800017ba:	00000013          	nop
+    800017be:	00000013          	nop
+    800017c2:	00000013          	nop
+    800017c6:	00000013          	nop
+    800017ca:	00000013          	nop
+    800017ce:	00000013          	nop
+    800017d2:	00000013          	nop
+    800017d6:	00000013          	nop
+    800017da:	00000013          	nop
+    800017de:	00000013          	nop
+    800017e2:	00000013          	nop
+    800017e6:	00000013          	nop
+    800017ea:	00000013          	nop
+    800017ee:	00000013          	nop
+    800017f2:	00000013          	nop
+    800017f6:	00000013          	nop
+    800017fa:	00000013          	nop
+    800017fe:	00000013          	nop
+    80001802:	00000013          	nop
+    80001806:	00000013          	nop
+    8000180a:	00000013          	nop
+    8000180e:	00000013          	nop
+    80001812:	00000013          	nop
+    80001816:	00000013          	nop
+    8000181a:	00000013          	nop
+    8000181e:	00000013          	nop
+    80001822:	00000013          	nop
+    80001826:	00000013          	nop
+    8000182a:	00000013          	nop
+    8000182e:	00000013          	nop
+    80001832:	00000013          	nop
+    80001836:	00000013          	nop
+    8000183a:	00000013          	nop
+    8000183e:	00000013          	nop
+    80001842:	00000013          	nop
+    80001846:	00000013          	nop
+    8000184a:	00000013          	nop
+    8000184e:	00000013          	nop
+    80001852:	00000013          	nop
+    80001856:	00000013          	nop
+    8000185a:	00000013          	nop
+    8000185e:	00000013          	nop
+    80001862:	00000013          	nop
+    80001866:	00000013          	nop
+    8000186a:	00000013          	nop
+    8000186e:	00000013          	nop
+    80001872:	00000013          	nop
+    80001876:	00000013          	nop
+    8000187a:	00000013          	nop
+    8000187e:	00000013          	nop
+    80001882:	00000013          	nop
+    80001886:	00000013          	nop
+    8000188a:	00000013          	nop
+    8000188e:	00000013          	nop
+    80001892:	00000013          	nop
+    80001896:	00000013          	nop
+    8000189a:	00000013          	nop
+    8000189e:	00000013          	nop
+    800018a2:	00000013          	nop
+    800018a6:	00000013          	nop
+    800018aa:	00000013          	nop
+    800018ae:	00000013          	nop
+    800018b2:	00000013          	nop
+    800018b6:	00000013          	nop
+    800018ba:	00000013          	nop
+    800018be:	00000013          	nop
+    800018c2:	00000013          	nop
+    800018c6:	00000013          	nop
+    800018ca:	00000013          	nop
+    800018ce:	00000013          	nop
+    800018d2:	00000013          	nop
+    800018d6:	00000013          	nop
+    800018da:	00000013          	nop
+    800018de:	00000013          	nop
+    800018e2:	00000013          	nop
+    800018e6:	00000013          	nop
+    800018ea:	00000013          	nop
+    800018ee:	00000013          	nop
+    800018f2:	00000013          	nop
+    800018f6:	00000013          	nop
+    800018fa:	00000013          	nop
+    800018fe:	00000013          	nop
+    80001902:	00000013          	nop
+    80001906:	00000013          	nop
+    8000190a:	00000013          	nop
+    8000190e:	00000013          	nop
+    80001912:	00000013          	nop
+    80001916:	00000013          	nop
+    8000191a:	00000013          	nop
+    8000191e:	00000013          	nop
+    80001922:	00000013          	nop
+    80001926:	00000013          	nop
+    8000192a:	00000013          	nop
+    8000192e:	00000013          	nop
+    80001932:	00000013          	nop
+    80001936:	00000013          	nop
+    8000193a:	00000013          	nop
+    8000193e:	00000013          	nop
+    80001942:	00000013          	nop
+    80001946:	00000013          	nop
+    8000194a:	00000013          	nop
+    8000194e:	00000013          	nop
+    80001952:	00000013          	nop
+    80001956:	00000013          	nop
+    8000195a:	00000013          	nop
+    8000195e:	00000013          	nop
+    80001962:	00000013          	nop
+    80001966:	00000013          	nop
+    8000196a:	00000013          	nop
+    8000196e:	00000013          	nop
+    80001972:	00000013          	nop
+    80001976:	00000013          	nop
+    8000197a:	00000013          	nop
+    8000197e:	00000013          	nop
+    80001982:	00000013          	nop
+    80001986:	00000013          	nop
+    8000198a:	00000013          	nop
+    8000198e:	00000013          	nop
+    80001992:	00000013          	nop
+    80001996:	00000013          	nop
+    8000199a:	00000013          	nop
+    8000199e:	00000013          	nop
+    800019a2:	00000013          	nop
+    800019a6:	00000013          	nop
+    800019aa:	00000013          	nop
+    800019ae:	00000013          	nop
+    800019b2:	00000013          	nop
+    800019b6:	00000013          	nop
+    800019ba:	00000013          	nop
+    800019be:	00000013          	nop
+    800019c2:	00000013          	nop
+    800019c6:	00000013          	nop
+    800019ca:	00000013          	nop
+    800019ce:	00000013          	nop
+    800019d2:	00000013          	nop
+    800019d6:	00000013          	nop
+    800019da:	00000013          	nop
+    800019de:	00000013          	nop
+    800019e2:	00000013          	nop
+    800019e6:	00000013          	nop
+    800019ea:	00000013          	nop
+    800019ee:	00000013          	nop
+    800019f2:	00000013          	nop
+    800019f6:	00000013          	nop
+    800019fa:	00000013          	nop
+    800019fe:	00000013          	nop
+    80001a02:	00000013          	nop
+    80001a06:	00000013          	nop
+    80001a0a:	00000013          	nop
+    80001a0e:	00000013          	nop
+    80001a12:	00000013          	nop
+    80001a16:	00000013          	nop
+    80001a1a:	00000013          	nop
+    80001a1e:	00000013          	nop
+    80001a22:	00000013          	nop
+    80001a26:	00000013          	nop
+    80001a2a:	00000013          	nop
+    80001a2e:	00000013          	nop
+    80001a32:	00000013          	nop
+    80001a36:	00000013          	nop
+    80001a3a:	00000013          	nop
+    80001a3e:	00000013          	nop
+    80001a42:	00000013          	nop
+    80001a46:	00000013          	nop
+    80001a4a:	00000013          	nop
+    80001a4e:	00000013          	nop
+    80001a52:	00000013          	nop
+    80001a56:	00000013          	nop
+    80001a5a:	00000013          	nop
+    80001a5e:	00000013          	nop
+    80001a62:	00000013          	nop
+    80001a66:	00000013          	nop
+    80001a6a:	00000013          	nop
+    80001a6e:	00000013          	nop
+    80001a72:	00000013          	nop
+    80001a76:	00000013          	nop
+    80001a7a:	00000013          	nop
+    80001a7e:	00000013          	nop
+    80001a82:	00000013          	nop
+    80001a86:	00000013          	nop
+    80001a8a:	00000013          	nop
+    80001a8e:	00000013          	nop
+    80001a92:	00000013          	nop
+    80001a96:	00000013          	nop
+    80001a9a:	00000013          	nop
+    80001a9e:	00000013          	nop
+    80001aa2:	00000013          	nop
+    80001aa6:	00000013          	nop
+    80001aaa:	00000013          	nop
+    80001aae:	00000013          	nop
+    80001ab2:	00000013          	nop
+    80001ab6:	00000013          	nop
+    80001aba:	00000013          	nop
+    80001abe:	00000013          	nop
+    80001ac2:	00000013          	nop
+    80001ac6:	00000013          	nop
+    80001aca:	00000013          	nop
+    80001ace:	00000013          	nop
+    80001ad2:	00000013          	nop
+    80001ad6:	00000013          	nop
+    80001ada:	00000013          	nop
+    80001ade:	00000013          	nop
+    80001ae2:	00000013          	nop
+    80001ae6:	00000013          	nop
+    80001aea:	00000013          	nop
+    80001aee:	00000013          	nop
+    80001af2:	00000013          	nop
+    80001af6:	00000013          	nop
+    80001afa:	00000013          	nop
+    80001afe:	00000013          	nop
+    80001b02:	00000013          	nop
+    80001b06:	00000013          	nop
+    80001b0a:	00000013          	nop
+    80001b0e:	00000013          	nop
+    80001b12:	00000013          	nop
+    80001b16:	00000013          	nop
+    80001b1a:	00000013          	nop
+    80001b1e:	00000013          	nop
+    80001b22:	00000013          	nop
+    80001b26:	00000013          	nop
+    80001b2a:	00000013          	nop
+    80001b2e:	00000013          	nop
+    80001b32:	00000013          	nop
+    80001b36:	00000013          	nop
+    80001b3a:	00000013          	nop
+    80001b3e:	00000013          	nop
+    80001b42:	00000013          	nop
+    80001b46:	00000013          	nop
+    80001b4a:	00000013          	nop
+    80001b4e:	00000013          	nop
+    80001b52:	00000013          	nop
+    80001b56:	00000013          	nop
+    80001b5a:	00000013          	nop
+    80001b5e:	00000013          	nop
+    80001b62:	00000013          	nop
+    80001b66:	00000013          	nop
+    80001b6a:	00000013          	nop
+    80001b6e:	00000013          	nop
+    80001b72:	00000013          	nop
+    80001b76:	00000013          	nop
+    80001b7a:	00000013          	nop
+    80001b7e:	00000013          	nop
+    80001b82:	00000013          	nop
+    80001b86:	00000013          	nop
+    80001b8a:	00000013          	nop
+    80001b8e:	00000013          	nop
+    80001b92:	00000013          	nop
+    80001b96:	00000013          	nop
+    80001b9a:	00000013          	nop
+    80001b9e:	00000013          	nop
+    80001ba2:	00000013          	nop
+    80001ba6:	00000013          	nop
+    80001baa:	00000013          	nop
+    80001bae:	00000013          	nop
+    80001bb2:	00000013          	nop
+    80001bb6:	00000013          	nop
+    80001bba:	00000013          	nop
+    80001bbe:	00000013          	nop
+    80001bc2:	00000013          	nop
+    80001bc6:	00000013          	nop
+    80001bca:	00000013          	nop
+    80001bce:	00000013          	nop
+    80001bd2:	00000013          	nop
+    80001bd6:	00000013          	nop
+    80001bda:	00000013          	nop
+    80001bde:	00000013          	nop
+    80001be2:	00000013          	nop
+    80001be6:	00000013          	nop
+    80001bea:	00000013          	nop
+    80001bee:	00000013          	nop
+    80001bf2:	00000013          	nop
+    80001bf6:	00000013          	nop
+    80001bfa:	00000013          	nop
+    80001bfe:	00000013          	nop
+    80001c02:	00000013          	nop
+    80001c06:	00000013          	nop
+    80001c0a:	00000013          	nop
+    80001c0e:	00000013          	nop
+    80001c12:	00000013          	nop
+    80001c16:	00000013          	nop
+    80001c1a:	00000013          	nop
+    80001c1e:	00000013          	nop
+    80001c22:	00000013          	nop
+    80001c26:	00000013          	nop
+    80001c2a:	00000013          	nop
+    80001c2e:	00000013          	nop
+    80001c32:	00000013          	nop
+    80001c36:	00000013          	nop
+    80001c3a:	00000013          	nop
+    80001c3e:	00000013          	nop
+    80001c42:	00000013          	nop
+    80001c46:	00000013          	nop
+    80001c4a:	00000013          	nop
+    80001c4e:	00000013          	nop
+    80001c52:	00000013          	nop
+    80001c56:	00000013          	nop
+    80001c5a:	00000013          	nop
+    80001c5e:	00000013          	nop
+    80001c62:	00000013          	nop
+    80001c66:	00000013          	nop
+    80001c6a:	00000013          	nop
+    80001c6e:	00000013          	nop
+    80001c72:	00000013          	nop
+    80001c76:	00000013          	nop
+    80001c7a:	00000013          	nop
+    80001c7e:	00000013          	nop
+    80001c82:	00000013          	nop
+    80001c86:	00000013          	nop
+    80001c8a:	00000013          	nop
+    80001c8e:	00000013          	nop
+    80001c92:	00000013          	nop
+    80001c96:	00000013          	nop
+    80001c9a:	00000013          	nop
+    80001c9e:	00000013          	nop
+    80001ca2:	00000013          	nop
+    80001ca6:	00000013          	nop
+    80001caa:	00000013          	nop
+    80001cae:	00000013          	nop
+    80001cb2:	00000013          	nop
+    80001cb6:	00000013          	nop
+    80001cba:	00000013          	nop
+    80001cbe:	00000013          	nop
+    80001cc2:	00000013          	nop
+    80001cc6:	00000013          	nop
+    80001cca:	00000013          	nop
+    80001cce:	00000013          	nop
+    80001cd2:	00000013          	nop
+    80001cd6:	00000013          	nop
+    80001cda:	00000013          	nop
+    80001cde:	00000013          	nop
+    80001ce2:	00000013          	nop
+    80001ce6:	00000013          	nop
+    80001cea:	00000013          	nop
+    80001cee:	00000013          	nop
+    80001cf2:	00000013          	nop
+    80001cf6:	00000013          	nop
+    80001cfa:	00000013          	nop
+    80001cfe:	00000013          	nop
+    80001d02:	00000013          	nop
+    80001d06:	00000013          	nop
+    80001d0a:	00000013          	nop
+    80001d0e:	00000013          	nop
+    80001d12:	00000013          	nop
+    80001d16:	00000013          	nop
+    80001d1a:	00000013          	nop
+    80001d1e:	00000013          	nop
+    80001d22:	00000013          	nop
+    80001d26:	00000013          	nop
+    80001d2a:	00000013          	nop
+    80001d2e:	00000013          	nop
+    80001d32:	00000013          	nop
+    80001d36:	00000013          	nop
+    80001d3a:	00000013          	nop
+    80001d3e:	00000013          	nop
+    80001d42:	00000013          	nop
+    80001d46:	00000013          	nop
+    80001d4a:	00000013          	nop
+    80001d4e:	00000013          	nop
+    80001d52:	00000013          	nop
+    80001d56:	00000013          	nop
+    80001d5a:	00000013          	nop
+    80001d5e:	00000013          	nop
+    80001d62:	00000013          	nop
+    80001d66:	00000013          	nop
+    80001d6a:	00000013          	nop
+    80001d6e:	00000013          	nop
+    80001d72:	00000013          	nop
+    80001d76:	00000013          	nop
+    80001d7a:	00000013          	nop
+    80001d7e:	00000013          	nop
+    80001d82:	00000013          	nop
+    80001d86:	00000013          	nop
+    80001d8a:	00000013          	nop
+    80001d8e:	00000013          	nop
+    80001d92:	00000013          	nop
+    80001d96:	00000013          	nop
+    80001d9a:	00000013          	nop
+    80001d9e:	00000013          	nop
+    80001da2:	00000013          	nop
+    80001da6:	00000013          	nop
+    80001daa:	00000013          	nop
+    80001dae:	00000013          	nop
+    80001db2:	00000013          	nop
+    80001db6:	00000013          	nop
+    80001dba:	00000013          	nop
+    80001dbe:	00000013          	nop
+    80001dc2:	00000013          	nop
+    80001dc6:	00000013          	nop
+    80001dca:	00000013          	nop
+    80001dce:	00000013          	nop
+    80001dd2:	00000013          	nop
+    80001dd6:	00000013          	nop
+    80001dda:	00000013          	nop
+    80001dde:	00000013          	nop
+    80001de2:	00000013          	nop
+    80001de6:	00000013          	nop
+    80001dea:	00000013          	nop
+    80001dee:	00000013          	nop
+    80001df2:	00000013          	nop
+    80001df6:	00000013          	nop
+    80001dfa:	00000013          	nop
+    80001dfe:	00000013          	nop
+    80001e02:	00000013          	nop
+    80001e06:	00000013          	nop
+    80001e0a:	00000013          	nop
+    80001e0e:	00000013          	nop
+    80001e12:	00000013          	nop
+    80001e16:	00000013          	nop
+    80001e1a:	00000013          	nop
+    80001e1e:	00000013          	nop
+    80001e22:	00000013          	nop
+    80001e26:	00000013          	nop
+    80001e2a:	00000013          	nop
+    80001e2e:	00000013          	nop
+    80001e32:	00000013          	nop
+    80001e36:	00000013          	nop
+    80001e3a:	00000013          	nop
+    80001e3e:	00000013          	nop
+    80001e42:	00000013          	nop
+    80001e46:	00000013          	nop
+    80001e4a:	00000013          	nop
+    80001e4e:	00000013          	nop
+    80001e52:	00000013          	nop
+    80001e56:	00000013          	nop
+    80001e5a:	00000013          	nop
+    80001e5e:	00000013          	nop
+    80001e62:	00000013          	nop
+    80001e66:	00000013          	nop
+    80001e6a:	00000013          	nop
+    80001e6e:	00000013          	nop
+    80001e72:	00000013          	nop
+    80001e76:	00000013          	nop
+    80001e7a:	00000013          	nop
+    80001e7e:	00000013          	nop
+    80001e82:	00000013          	nop
+    80001e86:	00000013          	nop
+    80001e8a:	00000013          	nop
+    80001e8e:	00000013          	nop
+    80001e92:	00000013          	nop
+    80001e96:	00000013          	nop
+    80001e9a:	00000013          	nop
+    80001e9e:	00000013          	nop
+    80001ea2:	00000013          	nop
+    80001ea6:	00000013          	nop
+    80001eaa:	00000013          	nop
+    80001eae:	00000013          	nop
+    80001eb2:	00000013          	nop
+    80001eb6:	00000013          	nop
+    80001eba:	00000013          	nop
+    80001ebe:	00000013          	nop
+    80001ec2:	00000013          	nop
+    80001ec6:	00000013          	nop
+    80001eca:	00000013          	nop
+    80001ece:	00000013          	nop
+    80001ed2:	00000013          	nop
+    80001ed6:	00000013          	nop
+    80001eda:	00000013          	nop
+    80001ede:	00000013          	nop
+    80001ee2:	00000013          	nop
+    80001ee6:	00000013          	nop
+    80001eea:	00000013          	nop
+    80001eee:	00000013          	nop
+    80001ef2:	00000013          	nop
+    80001ef6:	00000013          	nop
+    80001efa:	00000013          	nop
+    80001efe:	00000013          	nop
+    80001f02:	00000013          	nop
+    80001f06:	00000013          	nop
+    80001f0a:	00000013          	nop
+    80001f0e:	00000013          	nop
+    80001f12:	00000013          	nop
+    80001f16:	00000013          	nop
+    80001f1a:	00000013          	nop
+    80001f1e:	00000013          	nop
+    80001f22:	00000013          	nop
+    80001f26:	00000013          	nop
+    80001f2a:	00000013          	nop
+    80001f2e:	00000013          	nop
+    80001f32:	00000013          	nop
+    80001f36:	00000013          	nop
+    80001f3a:	00000013          	nop
+    80001f3e:	00000013          	nop
+    80001f42:	00000013          	nop
+    80001f46:	00000013          	nop
+    80001f4a:	00000013          	nop
+    80001f4e:	00000013          	nop
+    80001f52:	00000013          	nop
+    80001f56:	00000013          	nop
+    80001f5a:	00000013          	nop
+    80001f5e:	00000013          	nop
+    80001f62:	00000013          	nop
+    80001f66:	00000013          	nop
+    80001f6a:	00000013          	nop
+    80001f6e:	00000013          	nop
+    80001f72:	00000013          	nop
+    80001f76:	00000013          	nop
+    80001f7a:	00000013          	nop
+    80001f7e:	00000013          	nop
+    80001f82:	00000013          	nop
+    80001f86:	00000013          	nop
+    80001f8a:	00000013          	nop
+    80001f8e:	00000013          	nop
+    80001f92:	00000013          	nop
+    80001f96:	00000013          	nop
+    80001f9a:	00000013          	nop
+    80001f9e:	00000013          	nop
+    80001fa2:	00000013          	nop
+    80001fa6:	00000013          	nop
+    80001faa:	00000013          	nop
+    80001fae:	00000013          	nop
+    80001fb2:	00000013          	nop
+    80001fb6:	00000013          	nop
+    80001fba:	00000013          	nop
+    80001fbe:	00000013          	nop
+    80001fc2:	00000013          	nop
+    80001fc6:	00000013          	nop
+    80001fca:	00000013          	nop
+    80001fce:	00000013          	nop
+    80001fd2:	00000013          	nop
+    80001fd6:	00000013          	nop
+    80001fda:	00000013          	nop
+    80001fde:	00000013          	nop
+    80001fe2:	00000013          	nop
+    80001fe6:	00000013          	nop
+    80001fea:	00000013          	nop
+    80001fee:	00000013          	nop
+    80001ff2:	00000013          	nop
+    80001ff6:	00000013          	nop
+    80001ffa:	00000013          	nop
+    80001ffe:	0001                	nop
+
+0000000080002000 <mmode_intr_handler>:
+    80002000:	30002ff3          	csrr	t6,mstatus
+    80002004:	30402ff3          	csrr	t6,mie
+    80002008:	34402ff3          	csrr	t6,mip
+    8000200c:	344fbff3          	csrrc	t6,mip,t6
+    80002010:	0085b083          	ld	ra,8(a1)
+    80002014:	0105b103          	ld	sp,16(a1)
+    80002018:	0185b183          	ld	gp,24(a1)
+    8000201c:	0205b203          	ld	tp,32(a1)
+    80002020:	0285b283          	ld	t0,40(a1)
+    80002024:	0305b303          	ld	t1,48(a1)
+    80002028:	0385b383          	ld	t2,56(a1)
+    8000202c:	61a0                	ld	s0,64(a1)
+    8000202e:	65a4                	ld	s1,72(a1)
+    80002030:	69a8                	ld	a0,80(a1)
+    80002032:	6dac                	ld	a1,88(a1)
+    80002034:	71b0                	ld	a2,96(a1)
+    80002036:	75b4                	ld	a3,104(a1)
+    80002038:	79b8                	ld	a4,112(a1)
+    8000203a:	7dbc                	ld	a5,120(a1)
+    8000203c:	0805b803          	ld	a6,128(a1)
+    80002040:	0885b883          	ld	a7,136(a1)
+    80002044:	0905b903          	ld	s2,144(a1)
+    80002048:	0985b983          	ld	s3,152(a1)
+    8000204c:	0a05ba03          	ld	s4,160(a1)
+    80002050:	0a85ba83          	ld	s5,168(a1)
+    80002054:	0b05bb03          	ld	s6,176(a1)
+    80002058:	0b85bb83          	ld	s7,184(a1)
+    8000205c:	0c05bc03          	ld	s8,192(a1)
+    80002060:	0c85bc83          	ld	s9,200(a1)
+    80002064:	0d05bd03          	ld	s10,208(a1)
+    80002068:	0d85bd83          	ld	s11,216(a1)
+    8000206c:	0e05be03          	ld	t3,224(a1)
+    80002070:	0e85be83          	ld	t4,232(a1)
+    80002074:	0f05bf03          	ld	t5,240(a1)
+    80002078:	0f85bf83          	ld	t6,248(a1)
+    8000207c:	0f858593          	addi	a1,a1,248
+    80002080:	000587b3          	add	a5,a1,zero
+    80002084:	340595f3          	csrrw	a1,mscratch,a1
+    80002088:	30200073          	mret
+
+000000008000208c <kernel_instr_end>:
+    8000208c:	0001                	nop
+    8000208e:	00000013          	nop
+    80002092:	00000013          	nop
+    80002096:	00000013          	nop
+    8000209a:	00000013          	nop
+    8000209e:	00000013          	nop
+    800020a2:	00000013          	nop
+    800020a6:	00000013          	nop
+    800020aa:	00000013          	nop
+    800020ae:	00000013          	nop
+    800020b2:	00000013          	nop
+    800020b6:	00000013          	nop
+    800020ba:	00000013          	nop
+    800020be:	00000013          	nop
+    800020c2:	00000013          	nop
+    800020c6:	00000013          	nop
+    800020ca:	00000013          	nop
+    800020ce:	00000013          	nop
+    800020d2:	00000013          	nop
+    800020d6:	00000013          	nop
+    800020da:	00000013          	nop
+    800020de:	00000013          	nop
+    800020e2:	00000013          	nop
+    800020e6:	00000013          	nop
+    800020ea:	00000013          	nop
+    800020ee:	00000013          	nop
+    800020f2:	00000013          	nop
+    800020f6:	00000013          	nop
+    800020fa:	00000013          	nop
+    800020fe:	00000013          	nop
+    80002102:	00000013          	nop
+    80002106:	00000013          	nop
+    8000210a:	00000013          	nop
+    8000210e:	00000013          	nop
+    80002112:	00000013          	nop
+    80002116:	00000013          	nop
+    8000211a:	00000013          	nop
+    8000211e:	00000013          	nop
+    80002122:	00000013          	nop
+    80002126:	00000013          	nop
+    8000212a:	00000013          	nop
+    8000212e:	00000013          	nop
+    80002132:	00000013          	nop
+    80002136:	00000013          	nop
+    8000213a:	00000013          	nop
+    8000213e:	00000013          	nop
+    80002142:	00000013          	nop
+    80002146:	00000013          	nop
+    8000214a:	00000013          	nop
+    8000214e:	00000013          	nop
+    80002152:	00000013          	nop
+    80002156:	00000013          	nop
+    8000215a:	00000013          	nop
+    8000215e:	00000013          	nop
+    80002162:	00000013          	nop
+    80002166:	00000013          	nop
+    8000216a:	00000013          	nop
+    8000216e:	00000013          	nop
+    80002172:	00000013          	nop
+    80002176:	00000013          	nop
+    8000217a:	00000013          	nop
+    8000217e:	00000013          	nop
+    80002182:	00000013          	nop
+    80002186:	00000013          	nop
+    8000218a:	00000013          	nop
+    8000218e:	00000013          	nop
+    80002192:	00000013          	nop
+    80002196:	00000013          	nop
+    8000219a:	00000013          	nop
+    8000219e:	00000013          	nop
+    800021a2:	00000013          	nop
+    800021a6:	00000013          	nop
+    800021aa:	00000013          	nop
+    800021ae:	00000013          	nop
+    800021b2:	00000013          	nop
+    800021b6:	00000013          	nop
+    800021ba:	00000013          	nop
+    800021be:	00000013          	nop
+    800021c2:	00000013          	nop
+    800021c6:	00000013          	nop
+    800021ca:	00000013          	nop
+    800021ce:	00000013          	nop
+    800021d2:	00000013          	nop
+    800021d6:	00000013          	nop
+    800021da:	00000013          	nop
+    800021de:	00000013          	nop
+    800021e2:	00000013          	nop
+    800021e6:	00000013          	nop
+    800021ea:	00000013          	nop
+    800021ee:	00000013          	nop
+    800021f2:	00000013          	nop
+    800021f6:	00000013          	nop
+    800021fa:	00000013          	nop
+    800021fe:	00000013          	nop
+    80002202:	00000013          	nop
+    80002206:	00000013          	nop
+    8000220a:	00000013          	nop
+    8000220e:	00000013          	nop
+    80002212:	00000013          	nop
+    80002216:	00000013          	nop
+    8000221a:	00000013          	nop
+    8000221e:	00000013          	nop
+    80002222:	00000013          	nop
+    80002226:	00000013          	nop
+    8000222a:	00000013          	nop
+    8000222e:	00000013          	nop
+    80002232:	00000013          	nop
+    80002236:	00000013          	nop
+    8000223a:	00000013          	nop
+    8000223e:	00000013          	nop
+    80002242:	00000013          	nop
+    80002246:	00000013          	nop
+    8000224a:	00000013          	nop
+    8000224e:	00000013          	nop
+    80002252:	00000013          	nop
+    80002256:	00000013          	nop
+    8000225a:	00000013          	nop
+    8000225e:	00000013          	nop
+    80002262:	00000013          	nop
+    80002266:	00000013          	nop
+    8000226a:	00000013          	nop
+    8000226e:	00000013          	nop
+    80002272:	00000013          	nop
+    80002276:	00000013          	nop
+    8000227a:	00000013          	nop
+    8000227e:	00000013          	nop
+    80002282:	00000013          	nop
+    80002286:	00000013          	nop
+    8000228a:	00000013          	nop
+    8000228e:	00000013          	nop
+    80002292:	00000013          	nop
+    80002296:	00000013          	nop
+    8000229a:	00000013          	nop
+    8000229e:	00000013          	nop
+    800022a2:	00000013          	nop
+    800022a6:	00000013          	nop
+    800022aa:	00000013          	nop
+    800022ae:	00000013          	nop
+    800022b2:	00000013          	nop
+    800022b6:	00000013          	nop
+    800022ba:	00000013          	nop
+    800022be:	00000013          	nop
+    800022c2:	00000013          	nop
+    800022c6:	00000013          	nop
+    800022ca:	00000013          	nop
+    800022ce:	00000013          	nop
+    800022d2:	00000013          	nop
+    800022d6:	00000013          	nop
+    800022da:	00000013          	nop
+    800022de:	00000013          	nop
+    800022e2:	00000013          	nop
+    800022e6:	00000013          	nop
+    800022ea:	00000013          	nop
+    800022ee:	00000013          	nop
+    800022f2:	00000013          	nop
+    800022f6:	00000013          	nop
+    800022fa:	00000013          	nop
+    800022fe:	00000013          	nop
+    80002302:	00000013          	nop
+    80002306:	00000013          	nop
+    8000230a:	00000013          	nop
+    8000230e:	00000013          	nop
+    80002312:	00000013          	nop
+    80002316:	00000013          	nop
+    8000231a:	00000013          	nop
+    8000231e:	00000013          	nop
+    80002322:	00000013          	nop
+    80002326:	00000013          	nop
+    8000232a:	00000013          	nop
+    8000232e:	00000013          	nop
+    80002332:	00000013          	nop
+    80002336:	00000013          	nop
+    8000233a:	00000013          	nop
+    8000233e:	00000013          	nop
+    80002342:	00000013          	nop
+    80002346:	00000013          	nop
+    8000234a:	00000013          	nop
+    8000234e:	00000013          	nop
+    80002352:	00000013          	nop
+    80002356:	00000013          	nop
+    8000235a:	00000013          	nop
+    8000235e:	00000013          	nop
+    80002362:	00000013          	nop
+    80002366:	00000013          	nop
+    8000236a:	00000013          	nop
+    8000236e:	00000013          	nop
+    80002372:	00000013          	nop
+    80002376:	00000013          	nop
+    8000237a:	00000013          	nop
+    8000237e:	00000013          	nop
+    80002382:	00000013          	nop
+    80002386:	00000013          	nop
+    8000238a:	00000013          	nop
+    8000238e:	00000013          	nop
+    80002392:	00000013          	nop
+    80002396:	00000013          	nop
+    8000239a:	00000013          	nop
+    8000239e:	00000013          	nop
+    800023a2:	00000013          	nop
+    800023a6:	00000013          	nop
+    800023aa:	00000013          	nop
+    800023ae:	00000013          	nop
+    800023b2:	00000013          	nop
+    800023b6:	00000013          	nop
+    800023ba:	00000013          	nop
+    800023be:	00000013          	nop
+    800023c2:	00000013          	nop
+    800023c6:	00000013          	nop
+    800023ca:	00000013          	nop
+    800023ce:	00000013          	nop
+    800023d2:	00000013          	nop
+    800023d6:	00000013          	nop
+    800023da:	00000013          	nop
+    800023de:	00000013          	nop
+    800023e2:	00000013          	nop
+    800023e6:	00000013          	nop
+    800023ea:	00000013          	nop
+    800023ee:	00000013          	nop
+    800023f2:	00000013          	nop
+    800023f6:	00000013          	nop
+    800023fa:	00000013          	nop
+    800023fe:	00000013          	nop
+    80002402:	00000013          	nop
+    80002406:	00000013          	nop
+    8000240a:	00000013          	nop
+    8000240e:	00000013          	nop
+    80002412:	00000013          	nop
+    80002416:	00000013          	nop
+    8000241a:	00000013          	nop
+    8000241e:	00000013          	nop
+    80002422:	00000013          	nop
+    80002426:	00000013          	nop
+    8000242a:	00000013          	nop
+    8000242e:	00000013          	nop
+    80002432:	00000013          	nop
+    80002436:	00000013          	nop
+    8000243a:	00000013          	nop
+    8000243e:	00000013          	nop
+    80002442:	00000013          	nop
+    80002446:	00000013          	nop
+    8000244a:	00000013          	nop
+    8000244e:	00000013          	nop
+    80002452:	00000013          	nop
+    80002456:	00000013          	nop
+    8000245a:	00000013          	nop
+    8000245e:	00000013          	nop
+    80002462:	00000013          	nop
+    80002466:	00000013          	nop
+    8000246a:	00000013          	nop
+    8000246e:	00000013          	nop
+    80002472:	00000013          	nop
+    80002476:	00000013          	nop
+    8000247a:	00000013          	nop
+    8000247e:	00000013          	nop
+    80002482:	00000013          	nop
+    80002486:	00000013          	nop
+    8000248a:	00000013          	nop
+    8000248e:	00000013          	nop
+    80002492:	00000013          	nop
+    80002496:	00000013          	nop
+    8000249a:	00000013          	nop
+    8000249e:	00000013          	nop
+    800024a2:	00000013          	nop
+    800024a6:	00000013          	nop
+    800024aa:	00000013          	nop
+    800024ae:	00000013          	nop
+    800024b2:	00000013          	nop
+    800024b6:	00000013          	nop
+    800024ba:	00000013          	nop
+    800024be:	00000013          	nop
+    800024c2:	00000013          	nop
+    800024c6:	00000013          	nop
+    800024ca:	00000013          	nop
+    800024ce:	00000013          	nop
+    800024d2:	00000013          	nop
+    800024d6:	00000013          	nop
+    800024da:	00000013          	nop
+    800024de:	00000013          	nop
+    800024e2:	00000013          	nop
+    800024e6:	00000013          	nop
+    800024ea:	00000013          	nop
+    800024ee:	00000013          	nop
+    800024f2:	00000013          	nop
+    800024f6:	00000013          	nop
+    800024fa:	00000013          	nop
+    800024fe:	00000013          	nop
+    80002502:	00000013          	nop
+    80002506:	00000013          	nop
+    8000250a:	00000013          	nop
+    8000250e:	00000013          	nop
+    80002512:	00000013          	nop
+    80002516:	00000013          	nop
+    8000251a:	00000013          	nop
+    8000251e:	00000013          	nop
+    80002522:	00000013          	nop
+    80002526:	00000013          	nop
+    8000252a:	00000013          	nop
+    8000252e:	00000013          	nop
+    80002532:	00000013          	nop
+    80002536:	00000013          	nop
+    8000253a:	00000013          	nop
+    8000253e:	00000013          	nop
+    80002542:	00000013          	nop
+    80002546:	00000013          	nop
+    8000254a:	00000013          	nop
+    8000254e:	00000013          	nop
+    80002552:	00000013          	nop
+    80002556:	00000013          	nop
+    8000255a:	00000013          	nop
+    8000255e:	00000013          	nop
+    80002562:	00000013          	nop
+    80002566:	00000013          	nop
+    8000256a:	00000013          	nop
+    8000256e:	00000013          	nop
+    80002572:	00000013          	nop
+    80002576:	00000013          	nop
+    8000257a:	00000013          	nop
+    8000257e:	00000013          	nop
+    80002582:	00000013          	nop
+    80002586:	00000013          	nop
+    8000258a:	00000013          	nop
+    8000258e:	00000013          	nop
+    80002592:	00000013          	nop
+    80002596:	00000013          	nop
+    8000259a:	00000013          	nop
+    8000259e:	00000013          	nop
+    800025a2:	00000013          	nop
+    800025a6:	00000013          	nop
+    800025aa:	00000013          	nop
+    800025ae:	00000013          	nop
+    800025b2:	00000013          	nop
+    800025b6:	00000013          	nop
+    800025ba:	00000013          	nop
+    800025be:	00000013          	nop
+    800025c2:	00000013          	nop
+    800025c6:	00000013          	nop
+    800025ca:	00000013          	nop
+    800025ce:	00000013          	nop
+    800025d2:	00000013          	nop
+    800025d6:	00000013          	nop
+    800025da:	00000013          	nop
+    800025de:	00000013          	nop
+    800025e2:	00000013          	nop
+    800025e6:	00000013          	nop
+    800025ea:	00000013          	nop
+    800025ee:	00000013          	nop
+    800025f2:	00000013          	nop
+    800025f6:	00000013          	nop
+    800025fa:	00000013          	nop
+    800025fe:	00000013          	nop
+    80002602:	00000013          	nop
+    80002606:	00000013          	nop
+    8000260a:	00000013          	nop
+    8000260e:	00000013          	nop
+    80002612:	00000013          	nop
+    80002616:	00000013          	nop
+    8000261a:	00000013          	nop
+    8000261e:	00000013          	nop
+    80002622:	00000013          	nop
+    80002626:	00000013          	nop
+    8000262a:	00000013          	nop
+    8000262e:	00000013          	nop
+    80002632:	00000013          	nop
+    80002636:	00000013          	nop
+    8000263a:	00000013          	nop
+    8000263e:	00000013          	nop
+    80002642:	00000013          	nop
+    80002646:	00000013          	nop
+    8000264a:	00000013          	nop
+    8000264e:	00000013          	nop
+    80002652:	00000013          	nop
+    80002656:	00000013          	nop
+    8000265a:	00000013          	nop
+    8000265e:	00000013          	nop
+    80002662:	00000013          	nop
+    80002666:	00000013          	nop
+    8000266a:	00000013          	nop
+    8000266e:	00000013          	nop
+    80002672:	00000013          	nop
+    80002676:	00000013          	nop
+    8000267a:	00000013          	nop
+    8000267e:	00000013          	nop
+    80002682:	00000013          	nop
+    80002686:	00000013          	nop
+    8000268a:	00000013          	nop
+    8000268e:	00000013          	nop
+    80002692:	00000013          	nop
+    80002696:	00000013          	nop
+    8000269a:	00000013          	nop
+    8000269e:	00000013          	nop
+    800026a2:	00000013          	nop
+    800026a6:	00000013          	nop
+    800026aa:	00000013          	nop
+    800026ae:	00000013          	nop
+    800026b2:	00000013          	nop
+    800026b6:	00000013          	nop
+    800026ba:	00000013          	nop
+    800026be:	00000013          	nop
+    800026c2:	00000013          	nop
+    800026c6:	00000013          	nop
+    800026ca:	00000013          	nop
+    800026ce:	00000013          	nop
+    800026d2:	00000013          	nop
+    800026d6:	00000013          	nop
+    800026da:	00000013          	nop
+    800026de:	00000013          	nop
+    800026e2:	00000013          	nop
+    800026e6:	00000013          	nop
+    800026ea:	00000013          	nop
+    800026ee:	00000013          	nop
+    800026f2:	00000013          	nop
+    800026f6:	00000013          	nop
+    800026fa:	00000013          	nop
+    800026fe:	00000013          	nop
+    80002702:	00000013          	nop
+    80002706:	00000013          	nop
+    8000270a:	00000013          	nop
+    8000270e:	00000013          	nop
+    80002712:	00000013          	nop
+    80002716:	00000013          	nop
+    8000271a:	00000013          	nop
+    8000271e:	00000013          	nop
+    80002722:	00000013          	nop
+    80002726:	00000013          	nop
+    8000272a:	00000013          	nop
+    8000272e:	00000013          	nop
+    80002732:	00000013          	nop
+    80002736:	00000013          	nop
+    8000273a:	00000013          	nop
+    8000273e:	00000013          	nop
+    80002742:	00000013          	nop
+    80002746:	00000013          	nop
+    8000274a:	00000013          	nop
+    8000274e:	00000013          	nop
+    80002752:	00000013          	nop
+    80002756:	00000013          	nop
+    8000275a:	00000013          	nop
+    8000275e:	00000013          	nop
+    80002762:	00000013          	nop
+    80002766:	00000013          	nop
+    8000276a:	00000013          	nop
+    8000276e:	00000013          	nop
+    80002772:	00000013          	nop
+    80002776:	00000013          	nop
+    8000277a:	00000013          	nop
+    8000277e:	00000013          	nop
+    80002782:	00000013          	nop
+    80002786:	00000013          	nop
+    8000278a:	00000013          	nop
+    8000278e:	00000013          	nop
+    80002792:	00000013          	nop
+    80002796:	00000013          	nop
+    8000279a:	00000013          	nop
+    8000279e:	00000013          	nop
+    800027a2:	00000013          	nop
+    800027a6:	00000013          	nop
+    800027aa:	00000013          	nop
+    800027ae:	00000013          	nop
+    800027b2:	00000013          	nop
+    800027b6:	00000013          	nop
+    800027ba:	00000013          	nop
+    800027be:	00000013          	nop
+    800027c2:	00000013          	nop
+    800027c6:	00000013          	nop
+    800027ca:	00000013          	nop
+    800027ce:	00000013          	nop
+    800027d2:	00000013          	nop
+    800027d6:	00000013          	nop
+    800027da:	00000013          	nop
+    800027de:	00000013          	nop
+    800027e2:	00000013          	nop
+    800027e6:	00000013          	nop
+    800027ea:	00000013          	nop
+    800027ee:	00000013          	nop
+    800027f2:	00000013          	nop
+    800027f6:	00000013          	nop
+    800027fa:	00000013          	nop
+    800027fe:	00000013          	nop
+    80002802:	00000013          	nop
+    80002806:	00000013          	nop
+    8000280a:	00000013          	nop
+    8000280e:	00000013          	nop
+    80002812:	00000013          	nop
+    80002816:	00000013          	nop
+    8000281a:	00000013          	nop
+    8000281e:	00000013          	nop
+    80002822:	00000013          	nop
+    80002826:	00000013          	nop
+    8000282a:	00000013          	nop
+    8000282e:	00000013          	nop
+    80002832:	00000013          	nop
+    80002836:	00000013          	nop
+    8000283a:	00000013          	nop
+    8000283e:	00000013          	nop
+    80002842:	00000013          	nop
+    80002846:	00000013          	nop
+    8000284a:	00000013          	nop
+    8000284e:	00000013          	nop
+    80002852:	00000013          	nop
+    80002856:	00000013          	nop
+    8000285a:	00000013          	nop
+    8000285e:	00000013          	nop
+    80002862:	00000013          	nop
+    80002866:	00000013          	nop
+    8000286a:	00000013          	nop
+    8000286e:	00000013          	nop
+    80002872:	00000013          	nop
+    80002876:	00000013          	nop
+    8000287a:	00000013          	nop
+    8000287e:	00000013          	nop
+    80002882:	00000013          	nop
+    80002886:	00000013          	nop
+    8000288a:	00000013          	nop
+    8000288e:	00000013          	nop
+    80002892:	00000013          	nop
+    80002896:	00000013          	nop
+    8000289a:	00000013          	nop
+    8000289e:	00000013          	nop
+    800028a2:	00000013          	nop
+    800028a6:	00000013          	nop
+    800028aa:	00000013          	nop
+    800028ae:	00000013          	nop
+    800028b2:	00000013          	nop
+    800028b6:	00000013          	nop
+    800028ba:	00000013          	nop
+    800028be:	00000013          	nop
+    800028c2:	00000013          	nop
+    800028c6:	00000013          	nop
+    800028ca:	00000013          	nop
+    800028ce:	00000013          	nop
+    800028d2:	00000013          	nop
+    800028d6:	00000013          	nop
+    800028da:	00000013          	nop
+    800028de:	00000013          	nop
+    800028e2:	00000013          	nop
+    800028e6:	00000013          	nop
+    800028ea:	00000013          	nop
+    800028ee:	00000013          	nop
+    800028f2:	00000013          	nop
+    800028f6:	00000013          	nop
+    800028fa:	00000013          	nop
+    800028fe:	00000013          	nop
+    80002902:	00000013          	nop
+    80002906:	00000013          	nop
+    8000290a:	00000013          	nop
+    8000290e:	00000013          	nop
+    80002912:	00000013          	nop
+    80002916:	00000013          	nop
+    8000291a:	00000013          	nop
+    8000291e:	00000013          	nop
+    80002922:	00000013          	nop
+    80002926:	00000013          	nop
+    8000292a:	00000013          	nop
+    8000292e:	00000013          	nop
+    80002932:	00000013          	nop
+    80002936:	00000013          	nop
+    8000293a:	00000013          	nop
+    8000293e:	00000013          	nop
+    80002942:	00000013          	nop
+    80002946:	00000013          	nop
+    8000294a:	00000013          	nop
+    8000294e:	00000013          	nop
+    80002952:	00000013          	nop
+    80002956:	00000013          	nop
+    8000295a:	00000013          	nop
+    8000295e:	00000013          	nop
+    80002962:	00000013          	nop
+    80002966:	00000013          	nop
+    8000296a:	00000013          	nop
+    8000296e:	00000013          	nop
+    80002972:	00000013          	nop
+    80002976:	00000013          	nop
+    8000297a:	00000013          	nop
+    8000297e:	00000013          	nop
+    80002982:	00000013          	nop
+    80002986:	00000013          	nop
+    8000298a:	00000013          	nop
+    8000298e:	00000013          	nop
+    80002992:	00000013          	nop
+    80002996:	00000013          	nop
+    8000299a:	00000013          	nop
+    8000299e:	00000013          	nop
+    800029a2:	00000013          	nop
+    800029a6:	00000013          	nop
+    800029aa:	00000013          	nop
+    800029ae:	00000013          	nop
+    800029b2:	00000013          	nop
+    800029b6:	00000013          	nop
+    800029ba:	00000013          	nop
+    800029be:	00000013          	nop
+    800029c2:	00000013          	nop
+    800029c6:	00000013          	nop
+    800029ca:	00000013          	nop
+    800029ce:	00000013          	nop
+    800029d2:	00000013          	nop
+    800029d6:	00000013          	nop
+    800029da:	00000013          	nop
+    800029de:	00000013          	nop
+    800029e2:	00000013          	nop
+    800029e6:	00000013          	nop
+    800029ea:	00000013          	nop
+    800029ee:	00000013          	nop
+    800029f2:	00000013          	nop
+    800029f6:	00000013          	nop
+    800029fa:	00000013          	nop
+    800029fe:	00000013          	nop
+    80002a02:	00000013          	nop
+    80002a06:	00000013          	nop
+    80002a0a:	00000013          	nop
+    80002a0e:	00000013          	nop
+    80002a12:	00000013          	nop
+    80002a16:	00000013          	nop
+    80002a1a:	00000013          	nop
+    80002a1e:	00000013          	nop
+    80002a22:	00000013          	nop
+    80002a26:	00000013          	nop
+    80002a2a:	00000013          	nop
+    80002a2e:	00000013          	nop
+    80002a32:	00000013          	nop
+    80002a36:	00000013          	nop
+    80002a3a:	00000013          	nop
+    80002a3e:	00000013          	nop
+    80002a42:	00000013          	nop
+    80002a46:	00000013          	nop
+    80002a4a:	00000013          	nop
+    80002a4e:	00000013          	nop
+    80002a52:	00000013          	nop
+    80002a56:	00000013          	nop
+    80002a5a:	00000013          	nop
+    80002a5e:	00000013          	nop
+    80002a62:	00000013          	nop
+    80002a66:	00000013          	nop
+    80002a6a:	00000013          	nop
+    80002a6e:	00000013          	nop
+    80002a72:	00000013          	nop
+    80002a76:	00000013          	nop
+    80002a7a:	00000013          	nop
+    80002a7e:	00000013          	nop
+    80002a82:	00000013          	nop
+    80002a86:	00000013          	nop
+    80002a8a:	00000013          	nop
+    80002a8e:	00000013          	nop
+    80002a92:	00000013          	nop
+    80002a96:	00000013          	nop
+    80002a9a:	00000013          	nop
+    80002a9e:	00000013          	nop
+    80002aa2:	00000013          	nop
+    80002aa6:	00000013          	nop
+    80002aaa:	00000013          	nop
+    80002aae:	00000013          	nop
+    80002ab2:	00000013          	nop
+    80002ab6:	00000013          	nop
+    80002aba:	00000013          	nop
+    80002abe:	00000013          	nop
+    80002ac2:	00000013          	nop
+    80002ac6:	00000013          	nop
+    80002aca:	00000013          	nop
+    80002ace:	00000013          	nop
+    80002ad2:	00000013          	nop
+    80002ad6:	00000013          	nop
+    80002ada:	00000013          	nop
+    80002ade:	00000013          	nop
+    80002ae2:	00000013          	nop
+    80002ae6:	00000013          	nop
+    80002aea:	00000013          	nop
+    80002aee:	00000013          	nop
+    80002af2:	00000013          	nop
+    80002af6:	00000013          	nop
+    80002afa:	00000013          	nop
+    80002afe:	00000013          	nop
+    80002b02:	00000013          	nop
+    80002b06:	00000013          	nop
+    80002b0a:	00000013          	nop
+    80002b0e:	00000013          	nop
+    80002b12:	00000013          	nop
+    80002b16:	00000013          	nop
+    80002b1a:	00000013          	nop
+    80002b1e:	00000013          	nop
+    80002b22:	00000013          	nop
+    80002b26:	00000013          	nop
+    80002b2a:	00000013          	nop
+    80002b2e:	00000013          	nop
+    80002b32:	00000013          	nop
+    80002b36:	00000013          	nop
+    80002b3a:	00000013          	nop
+    80002b3e:	00000013          	nop
+    80002b42:	00000013          	nop
+    80002b46:	00000013          	nop
+    80002b4a:	00000013          	nop
+    80002b4e:	00000013          	nop
+    80002b52:	00000013          	nop
+    80002b56:	00000013          	nop
+    80002b5a:	00000013          	nop
+    80002b5e:	00000013          	nop
+    80002b62:	00000013          	nop
+    80002b66:	00000013          	nop
+    80002b6a:	00000013          	nop
+    80002b6e:	00000013          	nop
+    80002b72:	00000013          	nop
+    80002b76:	00000013          	nop
+    80002b7a:	00000013          	nop
+    80002b7e:	00000013          	nop
+    80002b82:	00000013          	nop
+    80002b86:	00000013          	nop
+    80002b8a:	00000013          	nop
+    80002b8e:	00000013          	nop
+    80002b92:	00000013          	nop
+    80002b96:	00000013          	nop
+    80002b9a:	00000013          	nop
+    80002b9e:	00000013          	nop
+    80002ba2:	00000013          	nop
+    80002ba6:	00000013          	nop
+    80002baa:	00000013          	nop
+    80002bae:	00000013          	nop
+    80002bb2:	00000013          	nop
+    80002bb6:	00000013          	nop
+    80002bba:	00000013          	nop
+    80002bbe:	00000013          	nop
+    80002bc2:	00000013          	nop
+    80002bc6:	00000013          	nop
+    80002bca:	00000013          	nop
+    80002bce:	00000013          	nop
+    80002bd2:	00000013          	nop
+    80002bd6:	00000013          	nop
+    80002bda:	00000013          	nop
+    80002bde:	00000013          	nop
+    80002be2:	00000013          	nop
+    80002be6:	00000013          	nop
+    80002bea:	00000013          	nop
+    80002bee:	00000013          	nop
+    80002bf2:	00000013          	nop
+    80002bf6:	00000013          	nop
+    80002bfa:	00000013          	nop
+    80002bfe:	00000013          	nop
+    80002c02:	00000013          	nop
+    80002c06:	00000013          	nop
+    80002c0a:	00000013          	nop
+    80002c0e:	00000013          	nop
+    80002c12:	00000013          	nop
+    80002c16:	00000013          	nop
+    80002c1a:	00000013          	nop
+    80002c1e:	00000013          	nop
+    80002c22:	00000013          	nop
+    80002c26:	00000013          	nop
+    80002c2a:	00000013          	nop
+    80002c2e:	00000013          	nop
+    80002c32:	00000013          	nop
+    80002c36:	00000013          	nop
+    80002c3a:	00000013          	nop
+    80002c3e:	00000013          	nop
+    80002c42:	00000013          	nop
+    80002c46:	00000013          	nop
+    80002c4a:	00000013          	nop
+    80002c4e:	00000013          	nop
+    80002c52:	00000013          	nop
+    80002c56:	00000013          	nop
+    80002c5a:	00000013          	nop
+    80002c5e:	00000013          	nop
+    80002c62:	00000013          	nop
+    80002c66:	00000013          	nop
+    80002c6a:	00000013          	nop
+    80002c6e:	00000013          	nop
+    80002c72:	00000013          	nop
+    80002c76:	00000013          	nop
+    80002c7a:	00000013          	nop
+    80002c7e:	00000013          	nop
+    80002c82:	00000013          	nop
+    80002c86:	00000013          	nop
+    80002c8a:	00000013          	nop
+    80002c8e:	00000013          	nop
+    80002c92:	00000013          	nop
+    80002c96:	00000013          	nop
+    80002c9a:	00000013          	nop
+    80002c9e:	00000013          	nop
+    80002ca2:	00000013          	nop
+    80002ca6:	00000013          	nop
+    80002caa:	00000013          	nop
+    80002cae:	00000013          	nop
+    80002cb2:	00000013          	nop
+    80002cb6:	00000013          	nop
+    80002cba:	00000013          	nop
+    80002cbe:	00000013          	nop
+    80002cc2:	00000013          	nop
+    80002cc6:	00000013          	nop
+    80002cca:	00000013          	nop
+    80002cce:	00000013          	nop
+    80002cd2:	00000013          	nop
+    80002cd6:	00000013          	nop
+    80002cda:	00000013          	nop
+    80002cde:	00000013          	nop
+    80002ce2:	00000013          	nop
+    80002ce6:	00000013          	nop
+    80002cea:	00000013          	nop
+    80002cee:	00000013          	nop
+    80002cf2:	00000013          	nop
+    80002cf6:	00000013          	nop
+    80002cfa:	00000013          	nop
+    80002cfe:	00000013          	nop
+    80002d02:	00000013          	nop
+    80002d06:	00000013          	nop
+    80002d0a:	00000013          	nop
+    80002d0e:	00000013          	nop
+    80002d12:	00000013          	nop
+    80002d16:	00000013          	nop
+    80002d1a:	00000013          	nop
+    80002d1e:	00000013          	nop
+    80002d22:	00000013          	nop
+    80002d26:	00000013          	nop
+    80002d2a:	00000013          	nop
+    80002d2e:	00000013          	nop
+    80002d32:	00000013          	nop
+    80002d36:	00000013          	nop
+    80002d3a:	00000013          	nop
+    80002d3e:	00000013          	nop
+    80002d42:	00000013          	nop
+    80002d46:	00000013          	nop
+    80002d4a:	00000013          	nop
+    80002d4e:	00000013          	nop
+    80002d52:	00000013          	nop
+    80002d56:	00000013          	nop
+    80002d5a:	00000013          	nop
+    80002d5e:	00000013          	nop
+    80002d62:	00000013          	nop
+    80002d66:	00000013          	nop
+    80002d6a:	00000013          	nop
+    80002d6e:	00000013          	nop
+    80002d72:	00000013          	nop
+    80002d76:	00000013          	nop
+    80002d7a:	00000013          	nop
+    80002d7e:	00000013          	nop
+    80002d82:	00000013          	nop
+    80002d86:	00000013          	nop
+    80002d8a:	00000013          	nop
+    80002d8e:	00000013          	nop
+    80002d92:	00000013          	nop
+    80002d96:	00000013          	nop
+    80002d9a:	00000013          	nop
+    80002d9e:	00000013          	nop
+    80002da2:	00000013          	nop
+    80002da6:	00000013          	nop
+    80002daa:	00000013          	nop
+    80002dae:	00000013          	nop
+    80002db2:	00000013          	nop
+    80002db6:	00000013          	nop
+    80002dba:	00000013          	nop
+    80002dbe:	00000013          	nop
+    80002dc2:	00000013          	nop
+    80002dc6:	00000013          	nop
+    80002dca:	00000013          	nop
+    80002dce:	00000013          	nop
+    80002dd2:	00000013          	nop
+    80002dd6:	00000013          	nop
+    80002dda:	00000013          	nop
+    80002dde:	00000013          	nop
+    80002de2:	00000013          	nop
+    80002de6:	00000013          	nop
+    80002dea:	00000013          	nop
+    80002dee:	00000013          	nop
+    80002df2:	00000013          	nop
+    80002df6:	00000013          	nop
+    80002dfa:	00000013          	nop
+    80002dfe:	00000013          	nop
+    80002e02:	00000013          	nop
+    80002e06:	00000013          	nop
+    80002e0a:	00000013          	nop
+    80002e0e:	00000013          	nop
+    80002e12:	00000013          	nop
+    80002e16:	00000013          	nop
+    80002e1a:	00000013          	nop
+    80002e1e:	00000013          	nop
+    80002e22:	00000013          	nop
+    80002e26:	00000013          	nop
+    80002e2a:	00000013          	nop
+    80002e2e:	00000013          	nop
+    80002e32:	00000013          	nop
+    80002e36:	00000013          	nop
+    80002e3a:	00000013          	nop
+    80002e3e:	00000013          	nop
+    80002e42:	00000013          	nop
+    80002e46:	00000013          	nop
+    80002e4a:	00000013          	nop
+    80002e4e:	00000013          	nop
+    80002e52:	00000013          	nop
+    80002e56:	00000013          	nop
+    80002e5a:	00000013          	nop
+    80002e5e:	00000013          	nop
+    80002e62:	00000013          	nop
+    80002e66:	00000013          	nop
+    80002e6a:	00000013          	nop
+    80002e6e:	00000013          	nop
+    80002e72:	00000013          	nop
+    80002e76:	00000013          	nop
+    80002e7a:	00000013          	nop
+    80002e7e:	00000013          	nop
+    80002e82:	00000013          	nop
+    80002e86:	00000013          	nop
+    80002e8a:	00000013          	nop
+    80002e8e:	00000013          	nop
+    80002e92:	00000013          	nop
+    80002e96:	00000013          	nop
+    80002e9a:	00000013          	nop
+    80002e9e:	00000013          	nop
+    80002ea2:	00000013          	nop
+    80002ea6:	00000013          	nop
+    80002eaa:	00000013          	nop
+    80002eae:	00000013          	nop
+    80002eb2:	00000013          	nop
+    80002eb6:	00000013          	nop
+    80002eba:	00000013          	nop
+    80002ebe:	00000013          	nop
+    80002ec2:	00000013          	nop
+    80002ec6:	00000013          	nop
+    80002eca:	00000013          	nop
+    80002ece:	00000013          	nop
+    80002ed2:	00000013          	nop
+    80002ed6:	00000013          	nop
+    80002eda:	00000013          	nop
+    80002ede:	00000013          	nop
+    80002ee2:	00000013          	nop
+    80002ee6:	00000013          	nop
+    80002eea:	00000013          	nop
+    80002eee:	00000013          	nop
+    80002ef2:	00000013          	nop
+    80002ef6:	00000013          	nop
+    80002efa:	00000013          	nop
+    80002efe:	00000013          	nop
+    80002f02:	00000013          	nop
+    80002f06:	00000013          	nop
+    80002f0a:	00000013          	nop
+    80002f0e:	00000013          	nop
+    80002f12:	00000013          	nop
+    80002f16:	00000013          	nop
+    80002f1a:	00000013          	nop
+    80002f1e:	00000013          	nop
+    80002f22:	00000013          	nop
+    80002f26:	00000013          	nop
+    80002f2a:	00000013          	nop
+    80002f2e:	00000013          	nop
+    80002f32:	00000013          	nop
+    80002f36:	00000013          	nop
+    80002f3a:	00000013          	nop
+    80002f3e:	00000013          	nop
+    80002f42:	00000013          	nop
+    80002f46:	00000013          	nop
+    80002f4a:	00000013          	nop
+    80002f4e:	00000013          	nop
+    80002f52:	00000013          	nop
+    80002f56:	00000013          	nop
+    80002f5a:	00000013          	nop
+    80002f5e:	00000013          	nop
+    80002f62:	00000013          	nop
+    80002f66:	00000013          	nop
+    80002f6a:	00000013          	nop
+    80002f6e:	00000013          	nop
+    80002f72:	00000013          	nop
+    80002f76:	00000013          	nop
+    80002f7a:	00000013          	nop
+    80002f7e:	00000013          	nop
+    80002f82:	00000013          	nop
+    80002f86:	00000013          	nop
+    80002f8a:	00000013          	nop
+    80002f8e:	00000013          	nop
+    80002f92:	00000013          	nop
+    80002f96:	00000013          	nop
+    80002f9a:	00000013          	nop
+    80002f9e:	00000013          	nop
+    80002fa2:	00000013          	nop
+    80002fa6:	00000013          	nop
+    80002faa:	00000013          	nop
+    80002fae:	00000013          	nop
+    80002fb2:	00000013          	nop
+    80002fb6:	00000013          	nop
+    80002fba:	00000013          	nop
+    80002fbe:	00000013          	nop
+    80002fc2:	00000013          	nop
+    80002fc6:	00000013          	nop
+    80002fca:	00000013          	nop
+    80002fce:	00000013          	nop
+    80002fd2:	00000013          	nop
+    80002fd6:	00000013          	nop
+    80002fda:	00000013          	nop
+    80002fde:	00000013          	nop
+    80002fe2:	00000013          	nop
+    80002fe6:	00000013          	nop
+    80002fea:	00000013          	nop
+    80002fee:	00000013          	nop
+    80002ff2:	00000013          	nop
+    80002ff6:	00000013          	nop
+    80002ffa:	00000013          	nop
+    80002ffe:	0001                	nop
+
+0000000080003000 <kernel_data_start>:
+	...

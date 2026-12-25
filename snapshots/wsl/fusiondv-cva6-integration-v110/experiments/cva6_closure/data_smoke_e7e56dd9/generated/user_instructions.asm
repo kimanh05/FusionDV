@@ -1,0 +1,196 @@
+li x13, 0xd0e381e20428c2cb
+li x14, 0x419936eb0a99e8b8
+li x15, 0x22622b4f47c8dc83
+li x16, 0x71f424e4c8f63be3
+li x17, 0xb4cb0cb3f34e893a
+li x18, 0xdb9a6d00f5258b87
+li x19, 0xa4e06f263cf413a2
+li x20, 0x85a1fc69aab39526
+li x8, 0x92dbf1f7d29b5bf6
+fmv.d.x f13, x8
+li x8, 0x784ce8d40a9ab0d5
+fmv.d.x f14, x8
+li x8, 0x5d0c8ef87622f7e
+fmv.d.x f15, x8
+li x8, 0xe88954ac07f817ee
+fmv.d.x f16, x8
+li x8, 0xfae98a93bd40db19
+fmv.d.x f17, x8
+li x8, 0xc323fb2e88f78c4c
+fmv.d.x f18, x8
+li x8, 0x495824ee8b47c8ad
+fmv.d.x f19, x8
+li x8, 0xa96af56fb8cfa2af
+fmv.d.x f20, x8
+li x9, 0x8fffffb8
+li x10, 0x6068a1ffa71ec3a3
+sd x10, 0(x9)
+li x10, 0x78c790d8adfa070c
+sd x10, 8(x9)
+li x10, 0x440cf21edda0567d
+sd x10, 16(x9)
+li x10, 0xd58c256ccd5f9b61
+sd x10, 24(x9)
+li x10, 0x12e9786a1f15914
+sd x10, 32(x9)
+li x10, 0xa4651768585c9aa
+sd x10, 40(x9)
+li x10, 0x75d3951fad60b087
+sd x10, 48(x9)
+li x10, 0xf65a680802be75b6
+sd x10, 56(x9)
+li x8, 0
+li x9, 0
+li x10, 0
+li x11, 0
+li x12, 0
+fmv.x.w x14, f18
+csrrs x18, fflags, x0
+fence.i
+divu x18, x16, x17
+fmin.d f13, f20, f18
+csrrs x16, fflags, x0
+li x10, 2415919038
+flw f13, 7(x10)
+csrrs x19, fflags, x0
+fli.s f16, 4.0
+csrrs x14, fflags, x0
+li x10, 2415919045
+c.sw x15, 0(x10)
+li x10, 2415919045
+fsd f13, 12(x10)
+csrrs x15, fflags, x0
+fmv.d.x f17, x20
+csrrs x20, fflags, x0
+li x11, 2415919044
+fsw f15, 2(x11)
+csrrs x14, fflags, x0
+fcvt.lu.s x13, f20, rdn
+csrrs x17, fflags, x0
+rem x18, x13, x14
+fence orw, or
+fence.i
+li x9, 2415919052
+sb x13, 10(x9)
+fcvt.d.w f16, x19
+csrrs x15, fflags, x0
+fnmsub.d f19, f15, f13, f14, dyn
+csrrs x13, fflags, x0
+c.srli x13, 63
+fence.i
+froundnx.d f14, f13, rup
+csrrs x17, fflags, x0
+fsgnjx.d f14, f14, f19
+csrrs x13, fflags, x0
+fleq.d x17, f15, f20
+csrrs x14, fflags, x0
+c.sub x14, x13
+remu x16, x14, x20
+c.addiw x18, -16
+fence.i
+fmv.x.d x16, f13
+csrrs x17, fflags, x0
+fnmadd.d f18, f13, f20, f16, rmm
+csrrs x14, fflags, x0
+slti x17, x20, 1579
+fle.s x18, f13, f19
+csrrs x17, fflags, x0
+xori x20, x14, 1684
+divw x16, x17, x16
+divw x17, x14, x15
+mulh x13, x15, x17
+fence.i
+fleq.s x19, f13, f15
+csrrs x16, fflags, x0
+remuw x20, x19, x14
+li x8, 2415919055
+fsw f18, 9(x8)
+csrrs x13, fflags, x0
+c.andi x15, 1
+c.addi16sp sp, 16
+li x20, 52
+csrrc x15, fcsr, x20
+fsgnj.d f18, f17, f14
+csrrs x15, fflags, x0
+c.xor x14, x14
+c.sub x14, x14
+fmin.s f18, f14, f20
+csrrs x17, fflags, x0
+addw x18, x15, x15
+fence.i
+fcvt.wu.d x19, f14, rne
+csrrs x14, fflags, x0
+c.li x16, -14
+and x19, x18, x17
+subw x19, x14, x17
+mul x18, x18, x16
+fdiv.s f16, f14, f20, rup
+csrrs x13, fflags, x0
+or x16, x17, x15
+froundnx.d f14, f20, dyn
+csrrs x15, fflags, x0
+li x12, 2415919064
+fld f15, 14(x12)
+csrrs x15, fflags, x0
+fence.tso
+fround.s f18, f20, rup
+csrrs x15, fflags, x0
+fence.i
+fence.i
+fsub.d f15, f20, f16, rdn
+csrrs x18, fflags, x0
+fcvt.d.lu f20, x19, dyn
+csrrs x16, fflags, x0
+li x11, 2415919039
+c.sd x14, 8(x11)
+remu x14, x16, x15
+subw x13, x18, x19
+mulhu x18, x18, x14
+fence.i
+fli.s f17, 16.0
+csrrs x17, fflags, x0
+fsqrt.d f20, f15, dyn
+csrrs x19, fflags, x0
+c.addw x14, x15
+c.li x17, 25
+li x9, 2415919056
+fsw f20, 2(x9)
+csrrs x15, fflags, x0
+c.srli x15, 10
+c.sub x13, x15
+li x11, 2415919039
+flw f18, 3(x11)
+csrrs x14, fflags, x0
+csrrsi x19, mcause, 13
+csrrci x19, mscratch, 14
+csrrci x16, cycle, 6
+fence ior, irw
+andi x18, x15, 757
+slli x13, x14, 36
+c.subw x15, x13
+sra x17, x14, x20
+fsgnjx.d f18, f19, f13
+csrrs x13, fflags, x0
+fence.i
+mulh x19, x18, x14
+fsgnjx.s f18, f20, f16
+csrrs x14, fflags, x0
+li x2, 2415919046
+c.sdsp x15, 8(sp)
+fmadd.s f15, f15, f20, f19, dyn
+csrrs x14, fflags, x0
+fsgnjn.s f19, f18, f13
+csrrs x15, fflags, x0
+divw x18, x19, x13
+fmadd.d f20, f20, f13, f20, rup
+csrrs x19, fflags, x0
+sub x13, x17, x18
+fsqrt.s f18, f17, dyn
+csrrs x16, fflags, x0
+divu x14, x13, x16
+fcvt.lu.s x18, f16, rmm
+csrrs x13, fflags, x0
+fmul.d f18, f18, f18, rup
+csrrs x13, fflags, x0
+fcvt.wu.s x16, f20, rmm
+csrrs x19, fflags, x0

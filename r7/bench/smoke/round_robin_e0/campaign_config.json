@@ -1,0 +1,65 @@
+{
+ "arm": "round_robin",
+ "checkpoint": {
+  "name": "E0",
+  "counts": [
+   1935,
+   846,
+   682
+  ],
+  "built": "2026-11-08T14:37:51Z"
+ },
+ "seed": 1,
+ "budget_seconds": 300,
+ "max_attempts": 5,
+ "max_cycles": 200000,
+ "timeout": 150,
+ "gen_timeout": 170,
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "registry_sha256": "38e1a983cf71d0c30ea1b58e9ce4eed5d3f9e76acbd4500af9b825aa94260bcf",
+ "source_sha256": {
+  "fusiondv_orchestrate.py": "0f9e47190df82cff12d06bb190cc591dc315d10211defa43bef45826829b08c3",
+  "fusiondv_backends.py": "cb7e3d7250f5760c24c45947435223cec955b2a1ed1dc39d6a793e0262b20607",
+  "cascade_cva6_handoff_v2.py": "3a5c63db9dcc505cd8fa2773d3274976b912f06589abe9212031d3a03ce6b84e",
+  "cva6_campaign_wt.py": "b1fa5c77755d2b9cca87e0c21d2fe3e8fb3d83e1aa379cc41740a194699a1e89",
+  "cva6_oracle.py": "e96936400cd817e586e05bc85192ffac88efeea9acba789b7c6f11da034b5c79",
+  "cva6_state_proxy_v120.py": "e7dbb25b73b96d51a062e6351a901d8d69f6ec11733b5ca123704a8ac2fb9204",
+  "cva6_generators_v116.py": "cb58e9abdaa62e82bf9bb8b8a886ae727ef9719e64d12da744db5e293ea13c8e"
+ },
+ "replay_sha256": {
+  "/home/kiman/fusiondv-r7-wip/riscv-tools/cva6-pulp-v1.0.0/work-ver-wt-r7/Variane_native_signature": "62842db58aaa956a2fb5a0c2033cc5a436cac9863471c765002021db83b46b8a",
+  "/home/kiman/fusiondv-r7-wip/riscv-tools/cva6-pulp-v1.0.0/work-ver-wt/spike": "0b7024c800c9b5fb14ffa0f2d40d622979c77ae548926033af8e4d49fe6a0cda"
+ },
+ "oracle_sha256": {
+  "wt_oracle_classes.json": "b2964526a8c8290030679a4a914efb7fdc5dd199c7de1d6982e9c897f156b4b9",
+  "wt_boot_baseline.json": "1c4bfe4113f90167707c3086c8ebafed04a6cc837210c2a6b3a27009db7d9ae8"
+ },
+ "verified_known_issues": {
+  "KI-042": "COV-042: MRET/SRET do not clear mstatus.MPRV when returning below M (RVH=0)",
+  "KI-071": "COV-017/COV-071: LR faults report store causes 6/7/15 instead of 4/5/13 (LR decoded as fu=STORE)",
+  "KI-060": "COV-060: LR on a PMP R=1/W=0 region is checked as a write and faults (cause 7)",
+  "KI-074": "COV-074: xtval holds the instruction encoding on ECALL/EBREAK (and, by static reading, on interrupts) instead of 0 / PC",
+  "KI-044": "COV-044: vectored trap target is {base[63:8],cause,00}; stvec base is not forced to 256B alignment (mtvec is)",
+  "KI-065": "COV-065: non-canonical Sv39 VA raises ACCESS fault (1/5/7) instead of PAGE fault (12/13/15) on fetch AND load/store",
+  "KI-PMP-TOR": "PMP: locked TOR entry i+1 does not lock pmpaddr[i] when entry i is not TOR (guard tests entry i mode)",
+  "KI-MPP2": "mstatus.MPP accepts reserved value 2 (no WARL legalization, RVU=1); Spike legalizes",
+  "KI-ZEXTH": "RV64 ZEXT.H (OP-32 funct7=0x04,funct3=4) and C.ZEXT.H decode as illegal",
+  "KI-FCVT-NV": "FCVT.W/L from FP with exact INT_MIN (-2^31 / -2^63) raises NV although the value is representable",
+  "KI-DIVSQRT-RM": "FDIV/FSQRT (PULP div_sqrt_mvp) misround RDN/RUP/RMM: encodings 2/3 swapped (PLUSINF/MINUSINF) and RMM treated as truncate",
+  "KI-DIVSQRT-BOX": "FSQRT.S with non-NaN-boxed operand returns +0 instead of canonical NaN (div/sqrt ignores is_boxed_i)",
+  "KI-083": "COV-083: dcsr.prv=2 write is kept (no WARL legalization)"
+ },
+ "bmc_targets": [
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_min_in_range",
+  "cg_pmp.cp_pmp_permission_scenario.R_allow_load",
+  "cg_pmp.cp_pmp_permission_scenario.W_allow_store"
+ ],
+ "bmc_rejected": {
+  "cg_pmp.cp_pmp_permission_scenario.LR_Ronly_allow": "diagnostic-only property (known RTL issue)",
+  "cg_rv64i_ctrl.cp_jalr_preclear_bit0.preclear_bit0_0": "already validated at this checkpoint",
+  "cg_rv64i_ctrl.cp_jalr_preclear_bit0.preclear_bit0_1": "already validated at this checkpoint",
+  "cg_rv64i_ctrl.cross_branch_opcode_taken.BEQ_x_taken": "already validated at this checkpoint"
+ },
+ "started": 1794149056.0605922
+}

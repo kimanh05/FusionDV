@@ -1,0 +1,1014 @@
+--- /dev/null
++++ /home/kiman/fusiondv-cva6-integration-v110/tools/scope_audit_20261104.py
+@@ -0,0 +1,121 @@
++#!/usr/bin/env python3
++"""Read-only source/evidence review; writes only new scope continuation reports."""
++import collections, csv, hashlib, importlib.util, json, re, subprocess
++from pathlib import Path
++R=Path.home()/'fusiondv-cva6-integration-v110';C=Path.home()/'riscv-tools/cva6-pulp-v1.0.0';O=R/'reports/scope_continue_20261104'
++def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
++def save(p,v):Path(p).write_text(json.dumps(v,indent=2,ensure_ascii=False)+'\n')
++def tsv(p,rows,keys):
++    with Path(p).open('w',newline='') as f:
++        w=csv.DictWriter(f,fieldnames=keys,delimiter='\t',extrasaction='ignore');w.writeheader();w.writerows(rows)
++def load(p):return json.loads(Path(p).read_text())
++s=importlib.util.spec_from_file_location('bridge',C/'tests/round1e/cva6_verilator_bridge.py');br=importlib.util.module_from_spec(s);s.loader.exec_module(br)
++def excerpt(file,start,end):
++    p=C/file;lines=p.read_text().splitlines()
++    return {'file':str(p),'sha256':sha(p),'lines':[[i,lines[i-1]] for i in range(start,min(end,len(lines))+1)]}
++def review():
++    notes={
++      'KNOWN_COV-042':('RTL_SUPPORTS_REPORTED_BUG','MRET clears MPRV inside RVH guard; RVH=0 retains MPRV. Preserve diagnostic ignore and bug evidence, no waiver.', [('core/csr_regfile.sv',2020,2044)]),
++      'KNOWN_COV-017_071':('RTL_SUPPORTS_REPORTED_BUG','OpcodeAmo sets fu=STORE including LR; MMU selects write permission and store fault causes by lsu_is_store. Keep correct-load-cause targets open.', [('core/decoder.sv',1260,1300),('core/mmu_sv39/mmu.sv',350,410)]),
++      'KNOWN_COV-060':('RTL_SUPPORTS_REPORTED_BUG','LR routed STORE; MMU pmp_access_type uses lsu_is_store_q. Not unreachable by architecture; implementation deviation.', [('core/decoder.sv',1260,1282),('core/mmu_sv39/mmu.sv',350,369)]),
++      'KNOWN_COV-074':('REPRODUCED_ECALL_MONITOR_DEVIATION','ECALL tval=0x73 appears in fresh native replay logs. CSR tval zeroing is conditional on ZERO_TVAL. Illegal-instruction bits alone are not sufficient bug evidence.', [('core/csr_regfile.sv',1833,1845),('core/include/ariane_pkg.sv',30,60)]),
++      'KNOWN_COV-082':('RTL_SUPPORTS_REPORTED_ENTRY_PRIORITY_GAP_NO_NEW_REPRODUCER','Exception CSR update when !debug_mode_q precedes EBREAK debug-entry decision; entry from normal mode can take both paths. Current debug0 coverage and debug-disabled replay do not reproduce debug entry; keep reported bug OPEN.', [('core/csr_regfile.sv',1709,1720),('core/csr_regfile.sv',1818,1847),('core/csr_regfile.sv',1880,1920)]),
++      'KNOWN_COV-083':('RTL_SUPPORTS_REPORTED_WARL_GAP','CSR_DCSR copies csr_wdata and forces a few fields, with no prv=2 legalization in this write branch; debug access is outside active test scope.', [('core/csr_regfile.sv',1020,1037)]),
++      'KNOWN_COV-084':('PLATFORM_CONTRACT_REQUIRED','Debug address protection is a platform/Debug/PMP contract. No blanket ISA bug/unreachable conclusion from absent memory-map enforcement.', [('core/mmu_sv39/mmu.sv',350,369),('core/mmu_sv39/mmu.sv',478,492)]),
++      'KNOWN_COV-044':('CONTRACT_REVIEW_NOT_GENERIC_ISA_BUG','STVEC preserves BASE bits above bit1 and mode bit0; 256-byte alignment is not enforced by this write path. Project requirement must be located.', [('core/csr_regfile.sv',1155,1170)]),
++      'KNOWN_COV-065':('RTL_SUPPORTS_REPORTED_GAP_REPRODUCER_PENDING','Fetch explicit canonical-address check exists; corresponding data path displayed here checks translation/PTE/PMP without the same explicit check. Absence in excerpt is not exhaustive proof.', [('core/mmu_sv39/mmu.sv',210,237),('core/mmu_sv39/mmu.sv',350,435)]),
++      'CAND_PMP_TOR_LOWER_LOCK':('RTL_CANDIDATE_WITH_PRIOR_MISMATCH','pmpaddr write guard checks next.locked but current.addr_mode==TOR; expected next.addr_mode. Prior preserved trace mismatch remains candidate, no RTL fix performed.', [('core/csr_regfile.sv',1630,1652)]),
++      'CAND_FCVT_SIGNED_MIN_NV':('RTL_FP_CANDIDATE_WITH_PRIOR_MISMATCH','Exponent >= int_width-1 marks overflow before rounding, special integer result sets NV; exact negative minimum requires directed repro and datapath review.', [('vendor/openhwgroup/cvfpu/src/fpnew_cast_multi.sv',435,452),('vendor/openhwgroup/cvfpu/src/fpnew_cast_multi.sv',700,711)]),
++      'CAND_ZEXT_H_SUPPORT':('FRESH_REPRODUCED_ENCODING_DECODE_GAP_CANDIDATE','Fresh arch ELF disassembly contains zext.h 0x080f4fbb (low opcode0x3b/Op32). ZEXTH decode exists under Op, while RV64 Op32 bitmanip table lacks funct7=0x04/funct3=4. C.ZEXT.H expands to Op32, so inspect same gap. RVB config=1. Strong source candidate, no RTL change or waveform/root-cause signoff claimed.', [('core/decoder.sv',710,760),('core/decoder.sv',785,829),('core/compressed_decoder.sv',608,635),('core/include/cv64a6_imafdc_sv39_config_pkg.sv',24,30)]),
++      'REF_PMP_OFF_READBACK':('REFERENCE_CONFIG_GAP','RTL implements G=1 OFF/TOR bit0 mask; preserve mismatch against Spike profile, do not change expected.', [('core/csr_regfile.sv',825,855)]),
++      'REF_PMP_NA4_WARL':('REFERENCE_CONFIG_GAP','PMP sequential update drops NA4 writes and R=0,W=1 entries; compare capability-specific oracle separately.', [('core/csr_regfile.sv',2568,2600)]),
++      'REF_HPM3_8_STORAGE':('REFERENCE_CAPABILITY_GAP','Review hardware event counter storage and write support separately from Spike event support; never waive missed bins.', [('core/perf_counters.sv',180,245)]),
++      'REF_COUNTER_INHIBIT':('REFERENCE_CAPABILITY_GAP','mcountinhibit/counter storage requires matching reference capabilities; timing-dependent live counts are outside trace oracle.', [('core/csr_regfile.sv',610,627),('core/csr_regfile.sv',1458,1471)]),
++      'REF_CACHE_CUSTOM_CSR':('REFERENCE_CUSTOM_CSR_GAP','Custom cache CSR read/write is implemented locally; Spike rejection cannot be promoted to DUT PASS equivalence.', [('core/csr_regfile.sv',785,810),('core/csr_regfile.sv',1575,1600)]),
++      'REF_FTRAN_CUSTOM_CSR':('REFERENCE_CUSTOM_CSR_GAP','FTRAN is custom and needs its own reviewed oracle; retain standard Spike rejection.', [('core/csr_regfile.sv',355,380),('core/csr_regfile.sv',998,1020)]),
++      'MONITOR_FENCEI_VISIBILITY':('COVERAGE_MONITOR_GAP','Prior ordered-retire functional PASS with native MISS stays MISS; inspect sampler history/patch visibility, no synthetic HIT.', [('src/cov/fence_cov.sv',1,180)])}
++    source=R/'reports/mentor_coverage_20261102/known_issues.tsv'
++    issues=list(csv.DictReader(source.open(),delimiter='\t'));out=[]
++    for item in issues:
++        k=item['issue_id'];status,note,locations=notes[k];evidence=[]
++        for x in item['evidence_files'].split('; '):
++            p=Path(x)
++            if p.is_file():evidence.append({'path':str(p),'sha256':sha(p),'comparison':load(p) if p.suffix=='.json' else None})
++        out.append({'issue_id':k,'classification':status,'review':note,'new_run_reproduction':'See per-run result.json; no automatic blanket reproduction claim','waiver':False,'source_evidence':[excerpt(*v) for v in locations],'historical_evidence':evidence,'original_register':item})
++    save(O/'mentor_issue_source_review.json',out)
++    elf=O/'excluded_arch_retry/rv64i_m-zext.h_64-01/test.elf'
++    if elf.exists():
++        cmd=['riscv64-unknown-elf-objdump','-d',str(elf)];dis=subprocess.check_output(cmd,text=True)
++        lines=dis.splitlines();matched=[]
++        for i,l in enumerate(lines):
++            if '\tzext.h\t' in l:matched+=lines[max(0,i-1):i+2]
++            if len(matched)>=12:break
++        save(O/'zext_h_disassembly_evidence.json',{'command':cmd,'elf_sha256':sha(elf),'sample_disassembly':matched,'candidate':'Op32 decode table gap; preserve failed result and inspect waveform before signoff'})
++    tsv(O/'mentor_issue_source_review.tsv',out,['issue_id','classification','review','waiver','new_run_reproduction'])
++    save(O/'mentor_source_gap.json',{'requested_directory_exists':(C/'reports/mentor_coverage_20261102').exists(),'actual_directory':str(source.parent),'register_sha256':sha(source),'original_mentor_message_or_attachment':'Not located as a distinct original artifact; register has 9 user-reported known-issue summaries, not original remarks. No fabricated quotation.'})
++def audit():
++    rows=[]
++    for p in sorted((R/'reports/scope_e0_full_20261104/replay').glob('*/result.json')):
++        x=load(p)
++        if x['coverage_eligible']:rows.append({**x,'validation':'UNKNOWN','validated_eligible':False})
++    for p in sorted((O/'runs').glob('*/checkpoint.json')):rows.append(load(p)['result'])
++    # One ELF only once in each accounting union; exact native model guard remains active.
++    distinct={x['elf_sha256']:x for x in rows if x['coverage_eligible']};rows=list(distinct.values())
++    if not rows:return
++    bins=br.merge_covergroups([br.read_covergroups(Path(x['coverage_output'])) for x in rows])
++    assert len(bins)==2219
++    policies=[]
++    for r in br.scope_rows(bins):
++        bid=r['id'];kind=None;reason=None;src=None
++        if r['native_bin_type']=='ignore':
++            kind='NATIVE_IGNORE';reason='Native bin_type=ignore; exclude accounting only; never waive checker failure or actual bug.';src=bins.metadata[bid]
++            if bid.endswith('.issue_2'):
++                reason='Native ignore: ariane_pkg ISSUE_WIDTH=1, issue_count2 unreachable in this configuration. retire2 remains active.';src=[excerpt('core/include/ariane_pkg.sv',37,44),excerpt('src/cov/superscalar_cov.sv',18,32)]
++            elif bid.endswith('.required_but_not_cleared'):
++                reason='Native ignore marks diagnostic checker FAIL, not positive coverage. Reported MRET/MPRV RVH0 bug remains OPEN; raw hits retained. This is not an unreachable-bin proof.';src=[excerpt('src/cov/privilege_cov.sv',39,47),excerpt('core/csr_regfile.sv',2020,2044)]
++            elif bid.endswith('.target_mismatch'):
++                reason='Native ignore marks trap-target checker FAIL, not positive coverage. Any mismatch remains diagnostic bug evidence; raw hits retained. Not an unreachable-bin waiver.';src=bins.metadata[bid]
++            elif bid.endswith('region_denied'):
++                reason='Native ignore from explicit NA target: model documents absent data-side PMA region checks; MMU physical path checks PMP. Region capability targets remain enabled. Not a waiver for LR/write permission bugs.';src=[excerpt('src/cov/atomic_cov.sv',78,100),excerpt('core/mmu_sv39/mmu.sv',478,492)]
++            elif bid.endswith('cause0_instruction_address_misaligned'):
++                reason='Native ignore for instruction-address-misaligned target with C/IALIGN16 configuration; source metadata retained. Does not remove load/store misalignment faults.';src=[bins.metadata[bid],excerpt('core/include/cv64a6_imafdc_sv39_config_pkg.sv',17,35)]
++        elif bid.startswith('cg_atomic.cross_aq_rl_main_ram.') and not bid.endswith('_x_main_RAM_LRSC_AMO'):
++            kind='CANDIDATE_SCOPE_EXCLUSION';reason='Model target explicitly all aq/rl on RAM; non-RAM cross excluded by ignore_bins not_ram, unsupported by Verilator COVERIGN. Scope decision, not a reachability claim.';src=excerpt('src/cov/atomic_cov.sv',68,71)
++        elif bid.startswith('cg_atomic.cross_atomic_kind_region.') and bid.endswith('_x_BootROM_no_AMO_no_LRSC'):
++            kind='CANDIDATE_SCOPE_EXCLUSION';reason='Explicit model atomic_on_bootrom ignore intent, COVERIGN; do not exclude standalone BootROM capability or claim all atomic traps impossible.';src=excerpt('src/cov/atomic_cov.sv',62,67)
++        elif bid=='cg_pmp.cp_cfg_register.pmpcfg2_entries8_15':
++            kind='KEEP_FEASIBLE';reason='CSR_PMPCFG2 decoded read/write; entries8..15 forced0, CSR access still sampled. NR_PMP=8 does not make this CSR bin unreachable.';src=[excerpt('core/csr_regfile.sv',810,819),excerpt('core/csr_regfile.sv',1608,1617),excerpt('core/csr_regfile.sv',2570,2600)]
++        if kind:policies.append({'id':bid,'disposition':kind,'reason':reason,'hits':r['hits'],'evidence':src})
++    assert sum(p['disposition']=='NATIVE_IGNORE' for p in policies)==6
++    candidate={p['id']:p['reason'] for p in policies if p['disposition']=='CANDIDATE_SCOPE_EXCLUSION'};assert len(candidate)==15
++    save(O/'exact_bin_policy.json',{'status':'NATIVE_IGNORE_ACTIVE; 15_ATOMIC_EXCLUSIONS_CANDIDATE_ONLY','model':br.model_fingerprint(bins),'entries':policies})
++    tsv(O/'exact_bin_policy.tsv',policies,['id','disposition','hits','reason'])
++    warnings=[];log=C/'logs/coverage_scope_rebuild_hpdcfg/verilator.log'
++    for m in re.finditer(r'%Warning-COVERIGN: (.*?):(\d+):(\d+): ([^\n]+)',log.read_text()):
++        f,l,c,msg=m.groups();p=Path(f);ls=p.read_text().splitlines();n=int(l)
++        warnings.append({'file':f,'line':n,'message':msg,'source':ls[n-1],'source_sha256':sha(p),'disposition':'REVIEW_EXACT_CROSS_INTENT; no automatic blanket exclusion'})
++    save(O/'coverign_review.json',{'log':str(log),'sha256':sha(log),'warnings':warnings,'note':'Atomic 15 mapped to exact-bin candidates. Other COVERIGN warnings retained for source review; absence of HIT is never sufficient exclusion evidence.'})
++    old=list(csv.DictReader((R/'reports/mentor_coverage_20261102/raw_unhit_triage.tsv').open(),delimiter='\t'));triage={x['bin']:x for x in old}
++    review_file=O/'coverign_exact_review.json'
++    broader={x['id']:x for x in load(review_file)['entries']} if review_file.exists() else {}
++    missing=[];groups=collections.defaultdict(lambda:dict(raw_total=0,raw_hit=0,applicable_total=0,applicable_hit=0,missing=0))
++    for r in br.scope_rows(bins):
++        bid=r['id'];g=bid.split('.')[0];v=groups[g];v['raw_total']+=1;v['raw_hit']+=r['hits']>0;v['applicable_total']+=r['enabled'];v['applicable_hit']+=r['enabled'] and r['hits']>0
++        if r['hits']:continue
++        v['missing']+=1;prior=triage.get(bid,{});cl=prior.get('action_class','UNREVIEWED')
++        if r['native_bin_type']=='ignore':rank=9;cat='NATIVE_IGNORE_DIAGNOSTIC'
++        elif bid in candidate or bid in broader:rank=8;cat='EXPLICIT_MODEL_IGNORE_CANDIDATE_NOT_APPLIED'
++        elif prior.get('known_issue'):rank=6;cat='KNOWN_ISSUE_REVIEW_KEEP_OPEN'
++        elif cl in ('MODEL_OR_NA','REFERENCE_GAP','DUT_OR_ISA_CONFIG'):rank=5;cat=cl+'_NOT_AUTOMATIC_WAIVER'
++        elif bid.startswith(('cg_pmp.cp_fault_combination.','cg_pmp.cp_selected_fault.')):rank=4;cat='COMPETING_FAULT_SETUP_HOOK_REQUIRES_HARNESS_REVIEW'
++        elif g in ('cg_compressed','cg_m_ext','cg_rv64i_alu','cg_f_ext_arith','cg_d_ext_arith','cg_pmp'):rank=1;cat='DIRECTED_CANDIDATE_FEASIBILITY_PENDING'
++        elif g in ('cg_trap_vector','cg_interrupt','cg_perf','cg_memory_map','cg_fence_t'):rank=4;cat='HARNESS_PLATFORM_OR_MONITOR_REVIEW'
++        else:rank=2;cat='TARGETED_SOURCE_REVIEW'
++        meta=bins.metadata[bid];missing.append({'rank':rank,'group':g,'bin':bid,'classification':cat,'native_bin_type':r['native_bin_type'],'source':meta.get('f','')+':'+meta.get('l',''),'prior_reason':prior.get('reason',''),'next_action':prior.get('next_action','Inspect exact sampler and construct selfchecking test; retain MISS until native evidence exists.')})
++    missing.sort(key=lambda x:(x['rank'],x['group'],x['bin']))
++    tsv(O/'missing_bins.tsv',missing,['rank','group','bin','classification','native_bin_type','source','prior_reason','next_action'])
++    tsv(O/'group_coverage.tsv',[dict(group=k,**v) for k,v in sorted(groups.items())],['group','raw_total','raw_hit','applicable_total','applicable_hit','missing'])
++    e0=[x for x in rows if x['index']<240];extra=[x for x in rows if x['index']>=240]
++    save(O/'live_audit.json',{'completed_unique_eligible_ELFs':len(rows),'E0_eligible':len(e0),'post_E0_eligible':len(extra),'not_full_until_240_E0_results':len(e0)<240,'native':br.accounting(br.scope_rows(bins)),'candidate_atomic15':br.accounting(br.scope_rows(bins,candidate)),'missing_total':len(missing),'warning_records':len(warnings),'group_count':len(groups)})
++    print(json.dumps(load(O/'live_audit.json')),flush=True)
++if __name__=='__main__':O.mkdir(parents=True,exist_ok=True);review();audit()
+--- /dev/null
++++ /home/kiman/fusiondv-cva6-integration-v110/tools/scope_continue_20261104.py
+@@ -0,0 +1,151 @@
++#!/usr/bin/env python3
++"""Resumable scoped replay, isolated signature harness, and directed extension."""
++import ast, collections, concurrent.futures, hashlib, importlib.util, json, os, re, shlex, subprocess, time
++from pathlib import Path
++R=Path.home()/'fusiondv-cva6-integration-v110'
++C=Path.home()/'riscv-tools/cva6-pulp-v1.0.0'
++O=R/'reports/scope_continue_20261104'
++E=R/'experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1'
++B=C/'work-ver-cov-scoped-hpdcfg'
++SPIKE=Path.home()/'riscv-tools/cva6-pulp-v2/tools/spike/bin/spike'
++def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
++def save(p,x):
++    p=Path(p); p.parent.mkdir(parents=True,exist_ok=True)
++    t=p.with_suffix(p.suffix+'.tmp');t.write_text(json.dumps(x,indent=2,ensure_ascii=False)+'\n');t.replace(p)
++def load(p): return json.loads(Path(p).read_text())
++def module(p,name):
++    s=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
++br=module(C/'tests/round1e/cva6_verilator_bridge.py','bridge')
++ENV={**os.environ,'LD_LIBRARY_PATH':str(SPIKE.parent.parent/'lib')+':'+os.environ.get('LD_LIBRARY_PATH',''),'OMP_NUM_THREADS':'1'}
++def call(cmd,d,log,env=None,timeout=180):
++    cmd=list(map(str,cmd));start=time.monotonic()
++    with (d/log).open('x') as f:
++        try: rc=subprocess.run(cmd,cwd=d,env=env or ENV,stdout=f,stderr=subprocess.STDOUT,timeout=timeout).returncode
++        except subprocess.TimeoutExpired:rc=124
++    return {'command':cmd,'returncode':rc,'seconds':round(time.monotonic()-start,3)}
++def harness():
++    d=O/'harness';d.mkdir(parents=True,exist_ok=True)
++    if (d/'pins.json').exists():
++        assert all(sha(p)==h for p,h in load(d/'pins.json').items());return d/'Variane_native_signature'
++    code=(E/'code_v1/atomic_arch_diagnostic.py').read_text(encoding='utf-8-sig')
++    ns={'root':C,'out':d};exec(code[code.index('src = '):code.index('p = out/')],ns)
++    (d/'ariane_tb_diag.cpp').write_text(ns['src'])
++    tree=ast.parse((E/'code_v1/atomic_native_signature_build.py').read_text(encoding='utf-8-sig'))
++    body=[n for n in tree.body if not isinstance(n,ast.Assign) or not any(isinstance(t,ast.Name) and t.id in ('r','o','b') for t in n.targets)]
++    exec(compile(ast.Module(body=body,type_ignores=[]),'<isolated scoped harness>','exec'),{'r':C,'o':d,'b':B})
++    save(d/'pins.json',{str(p):sha(p) for p in [d/'Variane_native_signature',d/'ariane_tb_native_signature.cpp',B/'Variane_testharness__ALL.a']})
++    return d/'Variane_native_signature'
++def symbols(elf):
++    txt=subprocess.check_output(['riscv64-unknown-elf-nm',str(elf)],text=True)
++    return {m[2]:int(m[0],16) for l in txt.splitlines() if len(m:=l.split())==3 and re.fullmatch('[0-9a-fA-F]+',m[0])}
++def commits(path,tohost):
++    result=[];ended=False
++    if not path.exists():return result,ended
++    for l in path.read_text(errors='replace').splitlines():
++        l=re.sub(r'^core\s+0:\s+','',l)
++        m=re.match(r'([0-3])\s+0x([0-9a-f]+)\s+\(0x([0-9a-f]+)\)',l)
++        if not m:continue
++        mode,pc,op=(int(x,16) for x in m.groups())
++        if pc<0x80000000:continue
++        if op&3!=3:op &= 65535
++        w={k+str(int(n)):int(v,16) for k,n,v in re.findall(r'\b([xf])\s*(\d+)\s+0x([0-9a-f]+)',l) if k!='x' or int(n)!=0}
++        result.append(dict(pc=hex(pc),opcode=hex(op),privilege=mode,writes=w))
++        st=re.search(r'\bmem\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)',l)
++        if st and int(st[1],16)==tohost and int(st[2],16)==1:ended=True;break
++    return result,ended
++def run(pair):
++    i,t=pair;parent=O/'runs'/f'{i:03d}';parent.mkdir(parents=True,exist_ok=True)
++    cp=parent/'checkpoint.json'
++    if cp.exists():
++        x=load(cp);assert all(sha(p)==v for p,v in x['evidence'].items());return x['result']
++    d=parent/('attempt-'+str(time.time_ns()));(d/'logs/round1b').mkdir(parents=True)
++    elf=Path(t['elf']);assert sha(elf)==t['elf_sha256'];sy=symbols(elf)
++    x={**t,'index':i,'directory':str(d),'validation':'UNKNOWN','coverage_eligible':False}
++    try:
++        signature=t['origin']=='E0_arch_INCLUDED' or t.get('signature_validation',False)
++        env=ENV.copy();binary=Path(t.get('simulator',B/'Variane_testharness'))
++        if signature:
++            a,b=sy['begin_signature'],sy['end_signature'];assert 0x80000000<=a<b<0x81000000 and (b-a)%4==0
++            env.update(SIG_START=hex(a),SIG_END=hex(b));binary=O/'harness/Variane_native_signature'
++            cmd=[SPIKE,'--isa=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei','+signature='+str(d/'spike.signature'),'+signature-granularity=4',elf]
++            x['spike']=call(cmd,d,'spike.log',timeout=30)
++        x['dut']=call([binary,'--seed=20261028','--max-cycles=200000','+debug_disable=1',elf,'+tohost_addr='+format(sy['tohost'],'x'),'+time_out=200000'],d,'dut.log',env)
++        txt=(d/'dut.log').read_text(errors='replace');cov=d/'logs/round1b/coverage_smoke.dat'
++        x['dut_completion']=x['dut']['returncode']==0 and '*** SUCCESS ***' in txt
++        x['deviations']=sorted(set(re.findall(r'(?m)^\[CVA6_COV\]\[DEVIATION\]\s+(DEV_\w+)',txt)))
++        x['coverage_output']=str(cov) if cov.exists() else None
++        x['coverage_eligible']=bool(x['dut_completion'] and cov.exists())
++        if signature:
++            def words(p):
++                v=p.read_text().lower().split();assert len(v)==(b-a)//4 and all(re.fullmatch('[0-9a-f]{8}',z) for z in v);return v
++            x['signature_match']=words(d/'dut.signature')==words(d/'spike.signature')
++            x['validation']='SIGNATURE_MATCH' if x['dut_completion'] and x['spike']['returncode']==0 and x['signature_match'] else 'SIGNATURE_FAIL'
++        elif t['origin']=='POST_E0_DIRECTED':
++            cmd=t['spike_command'];x['spike']=call(cmd,d,'spike.log',timeout=30)
++            u,ue=commits(d/'trace_rvfi_hart_00.dasm',sy['tohost']);v,ve=commits(d/'spike.log',sy['tohost'])
++            save(d/'normalized.json',{'rtl':u,'spike':v})
++            x['trace_commits']=[len(u),len(v)];x['first_mismatch']=next(({'index':j,'rtl':p,'spike':q} for j,(p,q) in enumerate(zip(u,v)) if p!=q),None)
++            complete=bool(u and v and ue and ve and u[0]['pc']==v[0]['pc']=='0x80000000')
++            x['validation']='MATCH_SCOPED' if complete and u==v and x['dut_completion'] and x['spike']['returncode']==0 else 'MISMATCH_OR_RUN_FAILURE'
++            x['validation_scope']='Ordered PC/opcode/privilege/GPR/FPR through tohost; no full memory/CSR/trap equivalence'
++        x['validated_eligible']=bool(x['coverage_eligible'] and x['validation'] in ('SIGNATURE_MATCH','MATCH_SCOPED') and not x['deviations'])
++    except Exception as e:
++        x['error']=repr(e);x['validated_eligible']=False
++        if x['validation']=='UNKNOWN':x['validation']='INCOMPLETE_VALIDATION'
++    save(d/'result.json',x)
++    save(cp,{'result':x,'evidence':{str(p):sha(p) for p in d.rglob('*') if p.is_file()}})
++    print(i,t.get('name',elf.name),x.get('dut_completion'),x['validation'],flush=True)
++    return x
++def merge(rows,name):
++    paths=[];seen=set()
++    for x in rows:
++        if x['elf_sha256'] in seen:continue
++        seen.add(x['elf_sha256']);paths.append(Path(x['coverage_output']))
++    if not paths:return None
++    bins=br.merge_covergroups([br.read_covergroups(p) for p in paths]);template=paths[0].read_text().splitlines();lines=[template[0]]
++    for l in template[1:]:
++        m=br.C_RE.fullmatch(l)
++        if m:
++            meta=m[1];bid=dict(s.split('\x02',1) for s in meta.split('\x01')[1:])['h'];lines.append("C '"+meta+"' "+str(bins[bid]))
++    p=O/(name+'.dat');p.write_text('\n'.join(lines)+'\n');assert br.read_covergroups(p)==bins
++    report=br.make_report(bins=bins,path=p,run_id=name,config='cv64a6_imafdc_sv39',model_id=br.model_fingerprint(bins),result='UNKNOWN')
++    report['evidence']['known_deviations']=sorted({d for x in rows for d in x.get('deviations',[])})
++    report['evidence']['test_result_semantics']='See per-run completion/signature/scoped trace gate; union is not full architectural signoff'
++    save(O/(name+'.json'),report)
++    return report['accounting']
++def main():
++    O.mkdir(parents=True,exist_ok=True)
++    inv=load(R/'reports/scope_e0_full_20261104/replay_inventory.json')
++    pins=load(R/'reports/scope_e0_full_20261104/protected_sha256.json')
++    pins.update(load(R/'reports/scope_e0_full_20261104/replay_model_pins.json'))
++    assert all(sha(p)==h for p,h in pins.items());save(O/'protected_sha256.json',pins)
++    harness()
++    # Existing completed E0 native runs are reused as DUT-only, never relabeled validated.
++    inherited=[]
++    for p in sorted((R/'reports/scope_e0_full_20261104/replay').glob('*/result.json')):
++        x=load(p)
++        if not x['coverage_eligible']:continue
++        assert sha(x['coverage_output'])==x['coverage_sha256']
++        inherited.append({**x,'validation':'UNKNOWN','validated_eligible':False,'dut_completion':True,'adopted_checkpoint':str(p)})
++    done={x['index'] for x in inherited}
++    # All existing directed ELFs with an explicit reproducible Spike recipe, deduplicated by ELF.
++    seen={x['elf_sha256'] for x in inv};directed=[]
++    for p in sorted((R/'experiments/manual_directed').rglob('comparison.json')):
++        q=load(p);elf=Path(q.get('elf',''))
++        if not elf.is_file() or not q.get('commands'):continue
++        h=sha(elf)
++        if h in seen:continue
++        sy=symbols(elf)
++        if 'tohost' not in sy:continue
++        seen.add(h);cmd=q['commands'][0]
++        assert str(SPIKE)==cmd[0] and str(elf)==cmd[-1]
++        directed.append(dict(origin='POST_E0_DIRECTED',name=elf.stem,elf=str(elf),elf_sha256=h,spike_command=cmd,recipe_source=str(p),simulator=str(O/'harness/Variane_native_signature')))
++    inventory=inv+directed;save(O/'inventory.json',inventory)
++    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
++        results=inherited+list(pool.map(run,[(i,t) for i,t in enumerate(inventory) if i not in done]))
++    results.sort(key=lambda x:x['index']);save(O/'results.json',results)
++    summary={'inventory_total':len(inventory),'E0_units':len(inv),'post_E0_units':len(directed),'statuses':dict(collections.Counter(x['validation'] for x in results)),'dut_completed':sum(x.get('dut_completion',False) for x in results),'full_inventory_attempted':len(results)==len(inventory)}
++    for label,rows in [('E0_scoped_observed',[x for x in results if x['index']<240 and x['coverage_eligible']]),('post_E0_scoped_observed',[x for x in results if x['index']>=240 and x['coverage_eligible']]),('cumulative_scoped_observed',[x for x in results if x['coverage_eligible']]),('cumulative_scoped_validated',[x for x in results if x.get('validated_eligible')])]:summary[label]=merge(rows,label)
++    summary['originals_unchanged']=all(sha(p)==h for p,h in pins.items());assert summary['originals_unchanged']
++    save(O/'summary.json',summary);print(json.dumps(summary),flush=True)
++if __name__=='__main__':main()
+--- /dev/null
++++ /home/kiman/fusiondv-cva6-integration-v110/tools/scope_coverign_review_20261104.py
+@@ -0,0 +1,96 @@
++#!/usr/bin/env python3
++"""Enumerate exact native cross bins selected by simple SV ignore expressions.
++
++Conservative parser: unsupported syntax is unresolved, never a wildcard waiver.
++The output is review-only and cannot alter coverage enabled flags.
++"""
++import csv, hashlib, importlib.util, itertools, json, re
++from pathlib import Path
++R=Path.home()/'fusiondv-cva6-integration-v110';C=Path.home()/'riscv-tools/cva6-pulp-v1.0.0';O=R/'reports/scope_continue_20261104'
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def clean(v):
++    v=v.strip()
++    m=re.fullmatch(r"(?:\d+)?'([bdh])([0-9a-fA-F]+)",v)
++    if m:return str(int(m[2],{'b':2,'d':10,'h':16}[m[1]]))
++    return v
++def values(expr):
++    out=[]
++    for v in expr.split(','):
++        m=re.fullmatch(r'\s*\[(\d+):(\d+)\]\s*',v)
++        if m:
++            a,b=map(int,m.groups())
++            if b<a or b-a>1024:raise ValueError('unsupported range')
++            out.extend(str(i) for i in range(a,b+1))
++        else:out.append(clean(v))
++    return out
++def block(text,start):
++    par=0;opening=None
++    for k in range(start,len(text)):
++        c=text[k]
++        if c=='(':par+=1
++        elif c==')':par-=1
++        elif c=='{' and par==0:opening=k;break
++        elif c==';' and par==0:return None
++    if opening is None:return None
++    depth=1
++    for k in range(opening+1,len(text)):
++        if text[k]=='{':depth+=1
++        elif text[k]=='}':depth-=1
++        if depth==0:return opening,k,text[opening+1:k]
++    raise ValueError('unclosed source block')
++def atom(expr,cpvalues,selection):
++    m=re.fullmatch(r'\s*binsof\((\w+)(?:\.(\w+))?\)\s*(?:intersect\s*\{([^}]+)\})?\s*',expr)
++    if not m:raise ValueError('unsupported ignore expression: '+expr)
++    cp,bn,vals=m.groups()
++    if cp not in selection:raise ValueError('unknown coverpoint '+cp)
++    selected=selection[cp]
++    if bn is not None:return selected==bn
++    if vals is None:return True
++    if selected not in cpvalues.get(cp,{}):raise ValueError('unknown bin value: '+cp+'.'+selected)
++    return bool(cpvalues[cp][selected] & set(values(vals)))
++def main():
++    spec=importlib.util.spec_from_file_location('br',C/'tests/round1e/cva6_verilator_bridge.py');br=importlib.util.module_from_spec(spec);spec.loader.exec_module(br)
++    cov=C/'logs/coverage_scope_smoke_retry_20261104/logs/round1b/coverage_smoke.dat';bins=br.read_covergroups(cov)
++    hitfiles=[]
++    for p in (O/'runs').glob('*/checkpoint.json'):
++        q=json.loads(p.read_text())['result']
++        if q['coverage_eligible']:hitfiles.append(Path(q['coverage_output']))
++    counts=br.merge_covergroups([br.read_covergroups(p) for p in hitfiles]) if hitfiles else bins
++    entries=[];clauses=[]
++    for file in sorted((C/'src/cov').glob('*.sv')):
++        raw=file.read_text();text=re.sub(r'//[^\n]*',lambda m:' '*len(m[0]),raw)
++        for gm in re.finditer(r'covergroup\s+(\w+)\b(.*?)endgroup',text,re.S):
++            group=gm[1];body=gm[2];base=gm.start(2);cpvalues={}
++            for pm in re.finditer(r'(\w+)\s*:\s*coverpoint\b',body):
++                blk=block(body,pm.end())
++                if not blk:continue
++                cpvalues[pm[1]]={}
++                for bm in re.finditer(r'\bbins\s+(\w+)\s*(\[\s*\])?\s*=\s*\{([^}]+)\}',blk[2]):
++                    expanded=values(bm[3])
++                    if bm[2]:
++                        for j,value in enumerate(expanded):cpvalues[pm[1]][bm[1]+'['+str(j)+']']={value}
++                    else:cpvalues[pm[1]][bm[1]]=set(expanded)
++            for xm in re.finditer(r'(\w+)\s*:\s*cross\s+([\w\s,]+)',body):
++                cross=xm[1];cps=[z.strip() for z in xm[2].strip().split(',')];blk=block(body,xm.end())
++                if not blk:continue
++                actual=[bid for bid in bins if bid.startswith(group+'.'+cross+'.')]
++                for im in re.finditer(r'ignore_bins\s+(\w+)\s*=\s*([^;]+);',blk[2]):
++                    name,expr=im.groups();line=text[:base+blk[0]+1+im.start()].count('\n')+1
++                    record={'group':group,'cross':cross,'ignore_clause':name,'expression':' '.join(expr.split()),'file':str(file),'line':line,'source_sha256':sha(file),'status':'ENUMERATED_REVIEW_ONLY','selected_count':0}
++                    selected=[]
++                    try:
++                        for bid in actual:
++                            names=bid.split('.',2)[2].split('_x_')
++                            if len(names)!=len(cps):raise ValueError('cross dimension mismatch '+bid)
++                            selection=dict(zip(cps,names))
++                            # All expressions currently reviewed are conjunctions. Reject OR/with.
++                            terms=expr.split('&&')
++                            if all(atom(term,cpvalues,selection) for term in terms):selected.append(bid)
++                    except ValueError as e:record.update(status='UNRESOLVED_NOT_EXCLUDED',error=str(e));selected=[]
++                    record['selected_count']=len(selected);clauses.append(record)
++                    for bid in selected:entries.append({'id':bid,'group':group,'cross':cross,'ignore_clause':name,'source':str(file)+':'+str(line),'source_sha256':sha(file),'expression':record['expression'],'current_hits':counts[bid],'disposition':'REVIEW_ONLY_HIT_CONFLICT' if counts[bid]>0 else 'REVIEW_ONLY_EXPLICIT_IGNORE_INTENT','reason':'Exact native bin selected by model ignore expression; validate sampler/RTL reachability and contract before applying. COVERIGN alone is not a bug waiver.'})
++    with (O/'coverign_exact_candidates.tsv').open('w',newline='') as f:
++        keys=['id','group','cross','ignore_clause','source','source_sha256','expression','current_hits','disposition','reason'];w=csv.DictWriter(f,fieldnames=keys,delimiter='\t');w.writeheader();w.writerows(entries)
++    (O/'coverign_exact_review.json').write_text(json.dumps({'status':'REVIEW_ONLY_NO_ACCOUNTING_CHANGES','model':br.model_fingerprint(bins),'clauses':clauses,'entries':entries,'unique_candidate_bins':len({x['id'] for x in entries}),'hit_conflict_bins':len({x['id'] for x in entries if x['current_hits']>0})},indent=2)+'\n')
++    print(json.dumps({'clauses':len(clauses),'unresolved':[x for x in clauses if x['status'].startswith('UNRESOLVED')],'unique_candidate_bins':len({x['id'] for x in entries}),'hit_conflicts':sum(x['current_hits']>0 for x in entries)}))
++if __name__=='__main__':main()
+--- /dev/null
++++ /home/kiman/fusiondv-cva6-integration-v110/tools/scope_extend_directed_20261104.py
+@@ -0,0 +1,68 @@
++#!/usr/bin/env python3
++"""Replay archived E1 directed inventory plus an independent pmpcfg2 reset-read test."""
++import concurrent.futures,importlib.util,json,subprocess
++from pathlib import Path
++R=Path.home()/'fusiondv-cva6-integration-v110';O=R/'reports/scope_continue_20261104';C=Path.home()/'riscv-tools/cva6-pulp-v1.0.0'
++s=importlib.util.spec_from_file_location('runner',R/'tools/scope_continue_20261104.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
++def main():
++    assert (O/'excluded_arch_retry_results.json').exists(),'Finish previous pool first'
++    seen={t['elf_sha256'] for t in m.load(O/'inventory.json')};inventory=[];audit=[]
++    for p in sorted((R/'experiments/e1_python_directed').glob('E1_*/summary.json')):
++        for t in m.load(p).get('results',[]):
++            cmd=t.get('gcc_command',[]);elf=Path(cmd[cmd.index('-o')+1]) if '-o' in cmd else p.parent/t['test']/(t['test']+'.elf')
++            record=dict(summary=str(p),test=t['test'],historical_status=t['status'],elf=str(elf))
++            if not elf.is_file():record['disposition']='NO_BUILT_ELF_REVIEW_BUILD_LOG'
++            else:
++                h=m.sha(elf);record['elf_sha256']=h
++                if h in seen:record['disposition']='DUPLICATE_ELF_NOT_COUNTED'
++                else:
++                    sy=m.symbols(elf)
++                    if 'tohost' not in sy:record['disposition']='NO_TOHOST_REQUIRES_HARNESS'
++                    else:
++                        seen.add(h);record['disposition']='INCLUDED_FRESH_REPLAY'
++                        original=t.get('spike_command',[str(m.SPIKE),'--isa=rv64gc',str(elf)])
++                        assert original[0]==str(m.SPIKE) and original[-1]==str(elf)
++                        inventory.append(dict(origin='POST_E0_DIRECTED',directed_family='ARCHIVED_E1',name=t['test'],elf=str(elf),elf_sha256=h,spike_command=[original[0],'-l','--log-commits']+original[1:],simulator=str(O/'harness/Variane_native_signature'),historical_status=t['status'],source_summary=str(p)))
++            audit.append(record)
++    for elf in sorted((C/'tests/round1').glob('*.elf')):
++        h=m.sha(elf)
++        if h in seen:continue
++        if 'tohost' not in m.symbols(elf):continue
++        seen.add(h);inventory.append(dict(origin='POST_E0_DIRECTED',directed_family='CVA6_ROUND1_SMOKE',name=elf.stem,elf=str(elf),elf_sha256=h,spike_command=[str(m.SPIKE),'-l','--log-commits','--isa=rv64gc',str(elf)],simulator=str(O/'harness/Variane_native_signature')))
++    m.save(O/'E1_directed_inventory_audit.json',audit);m.save(O/'E1_directed_inventory.json',inventory)
++    print('Additional archived directed distinct ELFs:',len(inventory),flush=True)
++    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:results=list(pool.map(m.run,enumerate(inventory,1000)))
++    m.save(O/'E1_directed_results.json',results)
++    # Preserve failing full write/readback test; independently validate reset read only.
++    d=R/'tests/manual_directed/post_e0_scope_20261104';src=d/'pmpcfg2_reset_read.S'
++    text='''.section .text.init,"ax",@progbits
++.option norvc
++.option norelax
++.globl _start
++_start:
++  la t0,fail
++  csrw mtvec,t0
++  csrr t0,pmpcfg2
++  bnez t0,fail
++  li a0,1
++  j finish
++fail: li a0,3
++finish:
++  la t0,tohost
++  sd a0,0(t0)
++  fence rw,rw
++halt: j halt
++.section .tohost,"aw",@progbits
++.balign 64
++.globl tohost
++tohost: .dword 0
++.balign 64
++.globl fromhost
++fromhost: .dword 0
++'''
++    src.write_text(text);elf=d/'pmpcfg2_reset_read.elf';cmd=['riscv64-unknown-elf-gcc','-march=rv64imafdc_zicsr_zifencei','-mabi=lp64d','-mcmodel=medany','-fno-pic','-no-pie','-nostdlib','-nostartfiles','-Wl,--no-relax','-Wl,--build-id=none','-T',str(d/'test.ld'),str(src),'-o',str(elf)]
++    subprocess.run(cmd,check=True);m.save(d/'pmpcfg2_reset_read_compile.json',cmd)
++    t=dict(origin='POST_E0_DIRECTED',name='NEW_pmpcfg2_reset_read',new_post_E0=True,elf=str(elf),elf_sha256=m.sha(elf),spike_command=[str(m.SPIKE),'-l','--log-commits','--isa=rv64gc',str(elf)],simulator=str(O/'harness/Variane_native_signature'),scope='Reset read=0 only; full write/read mismatch retained in independent test332')
++    m.save(O/'additional_new_test_result.json',m.run((800,t)))
++    subprocess.run(['python3',str(R/'tools/scope_finalize_20261104.py')],check=True)
++if __name__=='__main__':main()
+--- /dev/null
++++ /home/kiman/fusiondv-cva6-integration-v110/tools/scope_finalize_20261104.py
+@@ -0,0 +1,229 @@
++#!/usr/bin/env python3
++"""Checkpoint summaries and final reviewable delivery; no frozen E0 writes."""
++import ast,collections,csv,difflib,importlib.util,json,re,shutil,subprocess,sys
++from pathlib import Path
++R=Path.home()/'fusiondv-cva6-integration-v110';O=R/'reports/scope_continue_20261104';C=Path.home()/'riscv-tools/cva6-pulp-v1.0.0';E=R/'experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1'
++def module(p,name):
++    s=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
++m=module(R/'tools/scope_continue_20261104.py','runner');br=m.br
++def gather():
++    rows=[]
++    for p in (R/'reports/scope_e0_full_20261104/replay').glob('*/result.json'):
++        x=m.load(p)
++        if x['coverage_eligible']:rows.append({**x,'validation':'UNKNOWN','validated_eligible':False,'dut_completion':True})
++    for p in (O/'runs').glob('*/checkpoint.json'):rows.append(m.load(p)['result'])
++    rows=sorted({x['index']:x for x in rows}.values(),key=lambda x:x['index'])
++    for x in rows:
++        if x['validation']=='UNKNOWN' and x.get('error'):
++            x['checkpoint_validation']='UNKNOWN';x['validation']='INCOMPLETE_VALIDATION'
++    return rows
++def diagnostic(rows):
++    # Independently require actual retirement, signature stores, successful retired tohost.
++    src=E/'code_v1/atomic_arch_campaign.py';tree=ast.parse(src.read_text(encoding='utf-8-sig'))
++    funcs=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('elf_info','trace_info')]
++    import struct
++    ns={'subprocess':subprocess,'struct':struct,'re':re};exec(compile(ast.Module(body=funcs,type_ignores=[]),'<read-only trace audit>','exec'),ns)
++    out=[]
++    for x in rows:
++        if x['validation']!='SIGNATURE_MATCH':continue
++        sy,initial=ns['elf_info'](Path(x['elf']));d=Path(x['directory']);info,_=ns['trace_info'](d/'trace_rvfi_hart_00.dasm',initial,sy['begin_signature'],sy['end_signature'],sy['tohost'])
++        valid=info['retired']>0 and info['signature_stores']>0 and 1 in info['tohost_writes']
++        out.append(dict(index=x['index'],name=x['name'],retired=info['retired'],signature_stores=info['signature_stores'],tohost_writes=info['tohost_writes'],gate=valid,signature_source='Direct simulated SRAM; AMO memory updates do not depend on RVFI reconstruction'))
++        if not valid:x['validated_eligible']=False;x['post_gate_error']='Missing retired signature/tohost evidence'
++    m.save(O/'architectural_retirement_audit.json',out)
++    # Native current-binary vs independently linked harness pilot: exact bin-count comparison.
++    pilot=R/'reports/scope_e0_arch_pilot_20261104/replay/039/logs/round1b/coverage_smoke.dat'
++    x=next((x for x in rows if x['index']==39),None)
++    if pilot.exists() and x:
++        a=br.read_covergroups(pilot);b=br.read_covergroups(Path(x['coverage_output']));br.assert_same_model(a,b)
++        m.save(O/'harness_native_equivalence_pilot.json',{'native_coverage':str(pilot),'native_sha256':m.sha(pilot),'signature_harness_coverage':x['coverage_output'],'same_model':True,'all_bin_counts_equal':a==b,'different_counts':sum(a[k]!=b[k] for k in a),'scope':'One ELF exact coverage comparison; not full formal harness equivalence'})
++    inventory=m.load(O/'inventory.json');seen={t['elf_sha256']:'E0' for t in inventory[:240]};audit=[]
++    selected={t.get('recipe_source'):t for t in inventory[240:]}
++    for p in sorted((R/'experiments/manual_directed').rglob('comparison.json')):
++        q=m.load(p);elf=Path(q.get('elf',''));r={'comparison':str(p),'elf':str(elf)}
++        if not elf.is_file():r['disposition']='UNAVAILABLE_ELF_NOT_RUN'
++        elif not q.get('commands'):r['disposition']='MISSING_REPRODUCIBLE_COMMAND_NOT_RUN'
++        else:
++            h=m.sha(elf);r['elf_sha256']=h
++            if str(p) in selected:r['disposition']='INCLUDED_DISTINCT_ELF';seen[h]=str(p)
++            elif h in seen:r.update(disposition='DUPLICATE_ELF_NOT_DOUBLE_COUNTED',same_as=seen[h])
++            else:r['disposition']='NO_TOHOST_OR_UNSELECTED_REQUIRES_REVIEW'
++        audit.append(r)
++    m.save(O/'directed_inventory_audit.json',{'inventory_records':len(audit),'dispositions':dict(collections.Counter(x['disposition'] for x in audit)),'records':audit})
++def summary(rows,final=False):
++    subsets={'E0_scoped_observed':[x for x in rows if x['index']<240 and x['coverage_eligible']],
++      'E0_scoped_validated':[x for x in rows if x['index']<240 and x.get('validated_eligible')],
++      'existing_directed_observed':[x for x in rows if x['index']>=240 and not x.get('new_post_E0') and x['origin']=='POST_E0_DIRECTED' and x['coverage_eligible']],
++      'pre_new_observed':[x for x in rows if not x.get('new_post_E0') and x['coverage_eligible']],
++      'pre_new_validated':[x for x in rows if not x.get('new_post_E0') and x.get('validated_eligible')],
++      'cumulative_scoped_observed':[x for x in rows if x['coverage_eligible']],
++      'cumulative_scoped_validated':[x for x in rows if x.get('validated_eligible')]}
++    result={'final':final,'E0_attempted':sum(x['index']<240 for x in rows),'E0_completed':sum(x['index']<240 and x.get('dut_completion',False) for x in rows),'E0_signature_matches':sum(x['index']<240 and x['validation']=='SIGNATURE_MATCH' for x in rows),'post_E0_attempted':sum(x['index']>=240 for x in rows),'validation_counts':dict(collections.Counter(x['validation'] for x in rows)),'deviations_runs_not_event_counts':dict(collections.Counter(d for x in rows for d in set(x.get('deviations',[]))))}
++    for name,rr in subsets.items():result[name]=m.merge(rr,name)
++    frozen=br.read_covergroups(E/'e0_observed_plus_validated_arch.dat');fresh=br.read_covergroups(O/'E0_scoped_observed.dat')
++    removed=sorted(set(frozen)-set(fresh));common=set(frozen)&set(fresh)
++    modeldiff={'purpose':'Compare names only across different models; never merge counts/universes','removed_bins':[{'id':k,'frozen_hits':frozen[k]} for k in removed],'added_bin_ids':sorted(set(fresh)-set(frozen)),'removed_total':len(removed),'removed_frozen_hit':sum(frozen[k]>0 for k in removed),'common_frozen_hit_fresh_miss':[k for k in sorted(common) if frozen[k]>0 and fresh[k]==0],'common_fresh_hit_frozen_miss':[k for k in sorted(common) if fresh[k]>0 and frozen[k]==0]}
++    m.save(O/'old_vs_scoped_universe_review.json',modeldiff);result['model_difference']=dict(removed_total=modeldiff['removed_total'],removed_frozen_hit=modeldiff['removed_frozen_hit'],common_lost_hit=len(modeldiff['common_frozen_hit_fresh_miss']),common_new_hit=len(modeldiff['common_fresh_hit_frozen_miss']))
++    before=br.read_covergroups(O/'pre_new_observed.dat');new=[x for x in rows if x.get('new_post_E0')]
++    delta=[]
++    for x in new:
++        if not x['coverage_eligible']:continue
++        bins=br.read_covergroups(Path(x['coverage_output']));br.assert_same_model(before,bins)
++        hits=[k for k,v in bins.items() if v and not before[k]]
++        vb=br.read_covergroups(O/'pre_new_validated.dat');vhits=[k for k,v in bins.items() if v and not vb[k]] if x.get('validated_eligible') else []
++        delta.append({'name':x['name'],'validation':x['validation'],'validated_eligible':x.get('validated_eligible',False),'new_raw_bins_vs_pre_new':hits,'new_raw_count':len(hits),'new_validated_bins_vs_pre_new':vhits,'new_validated_count':len(vhits),'note':'Each test compared with same pre-new union. Shared new bins are counted once in cumulative union; denominator unchanged.'})
++    m.save(O/'new_test_coverage_delta.json',delta);result['new_test_delta']=delta
++    result['new_test_union_delta']={'raw':result['cumulative_scoped_observed']['raw_hit']-result['pre_new_observed']['raw_hit'],'validated':result['cumulative_scoped_validated']['raw_hit']-result['pre_new_validated']['raw_hit']}
++    retries=m.load(O/'excluded_arch_retry_results.json') if (O/'excluded_arch_retry_results.json').exists() else []
++    result['excluded_arch_retry_compile_attempts']=len(retries);result['excluded_arch_retry_build_errors']=sum(x['validation']=='BUILD_ERROR' for x in retries)
++    result['total_unique_units_attempted_including_build_errors']=len(rows)+result['excluded_arch_retry_build_errors']
++    result['total_DUT_completion']=sum(x.get('dut_completion',False) for x in rows)
++    pins=m.load(O/'protected_sha256.json');result['originals_unchanged']=all(m.sha(p)==h for p,h in pins.items());assert result['originals_unchanged']
++    result['tested_ELFs_unchanged']=all(m.sha(x['elf'])==x['elf_sha256'] for x in rows);assert result['tested_ELFs_unchanged']
++    result['checkpoint_evidence_unchanged']=all(m.sha(p)==h for cp in (O/'runs').glob('*/checkpoint.json') for p,h in m.load(cp)['evidence'].items());assert result['checkpoint_evidence_unchanged']
++    hp=m.load(O/'harness/pins.json');result['harness_archive_unchanged']=all(m.sha(p)==h for p,h in hp.items());assert result['harness_archive_unchanged']
++    m.save(O/'final_summary.json' if final else O/'E0_checkpoint_summary.json',result);return result
++def report(rows,s):
++    def score(label):
++        a=s[label];return f"{a['raw_hit']}/{a['raw_total']} raw ({a['raw_hit']/a['raw_total']*100:.2f}%), {a['applicable_hit']}/{a['applicable_total']} native applicable ({a['applicable_hit']/a['applicable_total']*100:.2f}%)" if a else 'Không có eligible coverage'
++    failures=[x for x in rows if x['validation'] in ('MISMATCH_OR_RUN_FAILURE','SIGNATURE_FAIL') or not x.get('dut_completion',False)]
++    candidates=m.load(O/'coverign_exact_review.json');live=m.load(O/'live_audit.json')
++    retry=m.load(O/'excluded_arch_retry_results.json') if (O/'excluded_arch_retry_results.json').exists() else []
++    text=f'''# Coverage E0 scoped — 04/11/2026
++
++## Kết quả thực thi
++
++E0 frozen giữ nguyên SHA256 `0689c9d26cdb4b234ee468c03f4b45881ba3530c3badafc4d0217c27c7057836`: 856/2275 raw; 856/2269 native applicable. Candidate 3 BootROM lịch sử vẫn chỉ là candidate. Không merge universe cũ 2275 vào universe scoped 2219.
++
++**Replay đủ {s['E0_attempted']}/240 đầu vào E0, {s['E0_completed']} DUT completion; {s['E0_signature_matches']}/201 architectural signature khớp Spike.** 39 đầu vào observational không được tự nâng thành ISA-validated. Binary scoped và RTL objects được pin trước/sau; harness SRAM được build riêng từ cùng archive, không rebuild RTL. `harness_native_equivalence_pilot.json` kiểm pilot LR/SC với native scoped.
++
++Đối chiếu tên bin giữa hai universe (không merge): bỏ56 bin, trong đó9 bin từng HIT ở frozen E0; thêm0 bin. Một bin còn tồn tại nhưng fresh MISS là `cg_memory_map.cp_special_region_scenario.Debug_mode_debug_region_access_allowed`, phù hợp lượt replay dùng `+debug_disable=1`; vẫn giữ bin enabled, không waiver. Đây là chênh lệch cả scope và điều kiện chạy, không gọi coverage count tương đương frozen E0.
++
++| Union | Coverage |
++|---|---|
++| E0 replay scoped observed | {score('E0_scoped_observed')} |
++| E0 scoped validated (signature, không có deviation) | {score('E0_scoped_validated')} |
++| Existing directed observed | {score('existing_directed_observed')} |
++| Cumulative post-E0 observed | {score('cumulative_scoped_observed')} |
++| Cumulative scoped validated | {score('cumulative_scoped_validated')} |
++
++Attempted post-E0 có ELF: {s['post_E0_attempted']}. Validation counts toàn bộ run: `{json.dumps(s['validation_counts'])}`. DUT completion, signature match và ordered-trace match được lưu riêng. MATCH_SCOPED chỉ kiểm PC/opcode/privilege/GPR/FPR đến retired successful tohost, chưa phải full CSR/PTE/memory/trap equivalence. Signature lấy trực tiếp SRAM và có kiểm chiều dài/retired signature stores/tohost, không suy từ coverage HIT. Failed DUT/native partial không được merge vào observed; completed nhưng mismatch chỉ vào observed, không vào validated. Mỗi union deduplicate bằng ELF SHA256.
++
++Tổng {s['total_unique_units_attempted_including_build_errors']} unit được thử, gồm một compile failure; {s['total_DUT_completion']} DUT completion. Post-E0 gồm92 manual distinct ELFs,38 archived E1/round1 distinct ELFs,3 tests mới,3 arch-retry ELF chạy được và1 arch retry build failure. `E1_directed_inventory_audit.json` lưu toàn bộ inventory/disposition; không chỉ chọn các historical PASS. Source/ELF cũ không bị sửa. Những attempt đã drain khi đổi harness nhưng chưa có checkpoint được giữ riêng trong `superseded_attempts.json`; không tự giả nhận return code.
++
++## Tests mới và gain
++
++Ba test mới trong `tests/manual_directed/post_e0_scope_20261104/`, thuộc POST_E0, không thêm vào frozen E0:
++'''
++    for x in s['new_test_delta']:text+=f"\n- `{x['name']}`: {x['validation']}; native gain so với union trước test mới **+{x['new_raw_count']}**: "+', '.join('`'+k+'`' for k in x['new_raw_bins_vs_pre_new'])+'\n'
++    text+='''
++`new_test_coverage_delta.json` chứa từng exact-bin và gate. Gain không đến từ giảm mẫu số. Test compressed trùng coverage từ architectural suite nên delta0. Full pmpcfg2 write/read test giữ nguyên mismatch Spike (sau write -1, RTL đọc0 trong khi Spike đọc các byte PMP legalized khác0). Test reset-read riêng chỉ kiểm reset read0 và MATCH_SCOPED; không dùng kết quả này để tuyên bố write/read đã đúng. Cumulative union của test mới chỉ tăng1 raw bin và1 validated bin, không cộng trùng gain của hai test cùng chạm bin pmpcfg2.
++
++## Scope và ignore policy
++
++6 native ignore giữ raw counts/metadata: `issue_2` (single issue=1), atomic region-denied (thiếu data PMA), instruction-address-misaligned (IALIGN=16), và hai checker-failure bins. Hai checker-failure bins vẫn là diagnostic/bug evidence, không waiver bug. `retire_2` không bị loại.
++
++15 atomic cross candidates (12 aq/rl non-RAM + 3 atomic×BootROM) có exact IDs, source hash, source lines và reason trong `exact_bin_policy.tsv/json`. Không áp vào main accounting; standalone BootROM capability vẫn enabled. Candidate-only accounting trong `live_audit.json`. Đặc biệt `pmpcfg2_entries8_15` **không ignore**: RTL decode CSR hợp lệ dù entries8..15 hardwired0; test mới kiểm read/write-zero trên RTL và Spike profile 8 PMP.
++'''
++    text+=f"\nReview toàn bộ {live['warning_records']} COVERIGN warnings: {len(candidates['clauses'])} explicit ignore clauses ánh xạ thành {candidates['unique_candidate_bins']} exact candidates, {candidates['hit_conflict_bins']} bin đã HIT cần review. `coverign_exact_candidates.tsv` là review-only, không blanket waiver hay khẳng định mọi bin unreachable. C.NOP/HINT classifier hiện gọi mọi rd=x0/ADDI-immediate là C_NOP nên có thể có nonzero immediate; `c_nop_x_non_corner_legal` là xung đột model-intent cần giữ bằng chứng.\n"
++    text+='''
++## Mentor/source review
++
++Đường dẫn được yêu cầu dưới CVA6 không tồn tại. Tìm thấy đúng `known_issues.tsv` và report tại FusionDV `reports/mentor_coverage_20261102/`. Đã review 19 mục và lưu các đoạn source có số dòng + SHA trong `mentor_issue_source_review.json/tsv`.
++
++- MRET/MPRV: clear nằm trong RVH guard; RVH=0 hỗ trợ nghi vấn mentor, không waive.
++- LR cause/PMP: decoder route LR vào STORE; MMU dùng write permission/store causes. Giữ target đúng ISA và bug OPEN.
++- ECALL tval: fresh replay vẫn có DEV_074; instruction bits ở illegal instruction không tự đủ để gọi bug.
++- DCSR.prv: write path thiếu legalization prv2; Debug monitor ngoài scope hiện hành, không giả tái hiện debug bugs. Debug region và stvec256B cần contract nền tảng, không tự kết luận generic ISA bug.
++- Noncanonical data: đối chiếu fetch check và data MMU; cần reproducer riêng để chốt.
++- Locked TOR lower bound: source guard dùng current.addr_mode thay vì next.addr_mode; prior trace mismatch được giữ, không sửa RTL.
++- FCVT signed minimum: nguồn đánh overflow theo exponent trước rounding rồi NV; prior mismatch giữ riêng.
++- ZEXT.H: fresh arch ELF có opcode0x080f4fbb (Op32). Source có ZEXTH trong nhánh Op nhưng bảng RV64 Op32 thiếu tổ hợp đó; C.ZEXT.H cũng expand sang Op32. Đây là candidate decode gap cụ thể để review, không gọi toàn extension unreachable và chưa sửa RTL.
++- PMP WARL/HPM/custom CSR: phân loại reference capability/config gaps; không làm yếu oracle.
++- FENCE.I: functional trace có thể PASS nhưng native MISS; không cộng HIT nhân tạo.
++
++Chưa tìm thấy một file nguyên bản riêng chứa đầy đủ lời mentor; register là các tóm tắt đã lưu. Khoảng trống này được ghi trong `mentor_source_gap.json`, không bịa trích dẫn.
++
++## Rerun bốn arch failures lịch sử
++'''
++    for x in retry:text+=f"\n- `{x['name']}`: historical={x['historical_status']}; fresh={x['validation']}; DUT completion={x.get('dut_completion',False)}.\n"
++    text+='''
++Các retry này là POST_E0_ARCH_RETRY; không thay inventory frozen. Compile failure và reference timeout giữ log riêng.
++
++## Missing bins và next testlist
++
++`missing_bins.tsv` chứa **mọi** raw MISS theo exact ID/group, priority, source và next action. `group_coverage.tsv` chứa raw/native applicable theo từng group; candidate scope không tự giảm denominator. Classification có chữ pending/review không phải bằng chứng feasibility.
++
++1. PMP: pmpcfg2 read/write-zero mới; tiếp theo isolate LR R-only, load-vs-store fault cause và locked-TOR lower bound; kiểm CSR/cause/tval, giữ failure ngoài validated.
++2. FENCE.I visibility: debug sampler/history bằng retired patch bytes; functional PASS/native MISS phải giữ tách biệt.
++3. Atomic region capability: test trap BootROM và MMIO chỉ với platform contract rõ; không access thiết bị ngẫu nhiên để ép HIT. Aq/rl non-RAM là scope candidates, không test để đánh tráo waiver.
++4. Trap vector/interrupt: cần harness inject IRQ và check cause/vector/return, không chỉ ELF tự tạo pending. Kiểm priority/delegation trước khi chọn exact missing bins.
++5. HPM/custom CSR: pin capability-matched reference hoặc oracle riêng có review; đừng sửa expected để ép Spike MATCH.
++6. Compressed: tách C.NOP hints khỏi true NOP và legal C.EBREAK trong debug-disabled environment; review exact encoding trước khi loại cross có HIT.
++7. FP boundaries: isolate signed-min conversion và các remaining reachable rounding/boundary crosses; numeric result và fflags đều bắt buộc kiểm.
++
++PMP fault-combination/selected-fault bins cần review `tb_fault_setup_pc` và competing-fault setup hooks trước; ELF phát một fault đơn lẻ không đủ chứng minh ưu tiên hai fault. Không xếp nhóm này thành chỉ cần thêm vài opcode để HIT.
++
++## Reproduce và files
++
++```bash
++python3 ~/fusiondv-cva6-integration-v110/tools/scope_continue_20261104.py
++python3 ~/fusiondv-cva6-integration-v110/tools/scope_followup_20261104.py
++python3 ~/fusiondv-cva6-integration-v110/tools/scope_extend_directed_20261104.py
++python3 ~/fusiondv-cva6-integration-v110/tools/scope_finalize_20261104.py
++```
++
++Main runner resumable theo hashed per-run checkpoint; chạy lại không ghi đè evidence. Full exact commands/return codes/ELF hash nằm trong `runs/*/checkpoint.json`, compile commands và harness build log. Chạy retry bốn arch failures qua `scope_followup_20261104.py` sau khi main summary tồn tại. Tối đa 2 simulator đồng thời, test mới/retry tuần tự.
++
++Files thêm: bảy helper scripts `tools/scope_*_20261104.py`, ba `.S`, link script và ELF/compile metadata của tests mới; reports/runs mới. `files_modified.json` và `added_files.patch` liệt kê chính xác. Không sửa RTL core, coverage SV, parser đã pin, binary scoped/native cũ hoặc frozen E0. Phiên trước parser patch vẫn trong report lịch sử; unit tests6/6 PASS lần này.
++'''
++    text+=f"\nProtected hash checks trước/sau: **{s['originals_unchanged']}**. {len(failures)} run cần review mismatch/timeout: `run_status.tsv`. Không khẳng định full architectural signoff.\n"
++    (O/'REPORT_VI.md').write_text(text)
++def next_testlist():
++    missing=list(csv.DictReader((O/'missing_bins.tsv').open(),delimiter='\t'))
++    plans=[
++      ('P0','lr_read_permission_and_cause','LR_Ronly_allow','Isolate LR on R-only PMP and aligned/page/access-fault variants; assert correct load cause/tval.','Known bug reproducer, keep failure OPEN; no waiver.'),
++      ('P0','locked_tor_lower_bound','locked_TOR_protects_lower_bound','Keep entry5 OFF, entry6 locked TOR; attempt write PMPADDR5 and compare exact readback.','Fresh RTL mismatch; investigate next-entry addr_mode guard.'),
++      ('P0','rv64_zext_h_op32','ZEXT_H','Isolate raw Op32 zext.h and C.ZEXT.H expansion, pin RVB1 and compare Spike retire/trap.','Fresh encoding-specific decode candidate; no RTL edits authorized by this test plan.'),
++      ('P1','mret_mprv_clear','cg_privilege.cross_xret_mprv_clear.','MRET to S/U with MPRV1; capture mstatus before/after; isolate trap-return semantics.','Known MPRV/RVH0 bug; diagnostic ignore never waives failure.'),
++      ('P1','trap_vector_irq_matrix','cg_trap_vector.','Hardware IRQ injection with priority/delegation and mtvec/stvec mode checks.','Requires explicit IRQ harness and cause/target oracle; scoped ELF alone insufficient.'),
++      ('P2','pmp_competing_faults','cg_pmp.cp_fault_combination.','Audit tb_fault_setup_pc/mask, independently establish both fault predicates, then verify selected cause/tval.','Harness/setup proof required; do not synthesize a coverage HIT from one fault.'),
++      ('P2','atomic_region_capability','cg_atomic.cp_region_capability.','Platform-reviewed BootROM/MMIO atomic trap scenarios, retaining standalone region capability.','Requires platform map/reference contract; aq/rl non-RAM cross exclusions remain candidates.'),
++      ('P2','fencei_observation_optional','cg_fence.cp_fencei_visibility.','Separate pre-fence old-code observation from post-fence execution correctness.','Old code before fence is not required; monitor/goal review, no forced stale instruction.'),
++      ('P2','hpm_capability_matched_reference','cg_perf.','Pin implemented HPM3..8 versus WARL9..31 and use reference with matching storage/event support.','Keep custom capability mismatch outside validated union.'),
++      ('P3','memory_map_platform_matrix','cg_memory_map.','Review exact RAM/cache/MMIO/debug address map and supported access type before each case.','Unreviewed map target is not automatically unreachable; avoid arbitrary peripheral side effects.')]
++    out=[]
++    for rank,name,token,stimulus,gate in plans:
++        targets=[x['bin'] for x in missing if token.upper() in x['bin'].upper() and x['native_bin_type']!='ignore' and x['classification']!='EXPLICIT_MODEL_IGNORE_CANDIDATE_NOT_APPLIED']
++        out.append(dict(priority=rank,test=name,missing_target_count=len(targets),exact_missing_bins=';'.join(targets),stimulus=stimulus,acceptance_gate=gate))
++    with (O/'next_testlist.tsv').open('w',newline='') as f:
++        w=csv.DictWriter(f,fieldnames=list(out[0]),delimiter='\t');w.writeheader();w.writerows(out)
++def main():
++    rows=gather()
++    if '--diagnostic' in sys.argv:
++        diagnostic(rows);print(json.dumps(m.load(O/'harness_native_equivalence_pilot.json')));return
++    if '--snapshot' in sys.argv:
++        e0=[x for x in rows if x['index']<240];s=summary(e0);print(json.dumps(s));return
++    assert (O/'summary.json').exists() and (O/'new_test_results.json').exists() and (O/'excluded_arch_retry_results.json').exists()
++    diagnostic(rows);m.save(O/'final_results.json',rows);s=summary(rows,True)
++    subprocess.run(['python3',str(R/'tools/scope_coverign_review_20261104.py')],check=True)
++    subprocess.run(['python3',str(R/'tools/scope_audit_20261104.py')],check=True)
++    next_testlist()
++    rr=[dict(index=x['index'],name=x.get('name') if x.get('name')!='run' else Path(x['elf']).stem,origin=x['origin'],dut_completion=x.get('dut_completion',False),validation=x['validation'],validated_eligible=x.get('validated_eligible',False),deviations=','.join(x.get('deviations',[])),coverage_output=x.get('coverage_output','')) for x in rows]
++    with (O/'run_status.tsv').open('w',newline='') as f:
++        w=csv.DictWriter(f,fieldnames=list(rr[0]),delimiter='\t');w.writeheader();w.writerows(rr)
++    files=sorted((R/'tools').glob('scope_*_20261104.py'))+sorted((R/'tests/manual_directed/post_e0_scope_20261104').glob('*'))
++    superseded=[]
++    for p in (O/'runs').glob('*/attempt-*'):
++        if not (p/'result.json').exists():superseded.append({'directory':str(p),'status':'SUPERSEDED_WITHOUT_RETURN_CODE_CHECKPOINT','log_sha256':m.sha(p/'dut.log') if (p/'dut.log').exists() else None,'native_coverage_sha256':m.sha(p/'logs/round1b/coverage_smoke.dat') if (p/'logs/round1b/coverage_smoke.dat').exists() else None,'merged':False})
++    m.save(O/'superseded_attempts.json',superseded)
++    m.save(O/'files_modified.json',{'WSL_files':[{'path':str(p),'sha256':m.sha(p),'action':'ADDED_THIS_SESSION'} for p in files if p.is_file()],'workspace_helper_copies':[{'path':str(p),'sha256':m.sha(p)} for p in Path.cwd().glob('scope_*_20261104.py')]})
++    patch=''
++    for p in files:
++        if p.suffix in ('.py','.S','.ld'):patch+=''.join(difflib.unified_diff([],p.read_text().splitlines(True),fromfile='/dev/null',tofile=str(p)))
++    (O/'added_files.patch').write_text(patch);report(rows,s)
++    deliver=Path.cwd()/'coverage_E0_20261104';deliver.mkdir(exist_ok=True)
++    for p in O.iterdir():
++        if p.is_file() and p.suffix in ('.md','.tsv','.json','.patch'):shutil.copy2(p,deliver/p.name)
++    print(json.dumps(s),flush=True)
++if __name__=='__main__':main()
+--- /dev/null
++++ /home/kiman/fusiondv-cva6-integration-v110/tools/scope_followup_20261104.py
+@@ -0,0 +1,28 @@
++#!/usr/bin/env python3
++"""Wait for current two-worker queue, then retry excluded arch and new tests."""
++import importlib.util,json,os,shlex,subprocess,time
++from pathlib import Path
++R=Path.home()/'fusiondv-cva6-integration-v110';O=R/'reports/scope_continue_20261104';E=R/'experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1';C=Path.home()/'riscv-tools/cva6-pulp-v1.0.0'
++def module(p,name):
++    s=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
++if __name__=='__main__':
++    while not (O/'summary.json').exists():
++        time.sleep(5)
++    m=module(R/'tools/scope_continue_20261104.py','runner')
++    assert json.loads((O/'summary.json').read_text())['full_inventory_attempted']
++    subprocess.run(['python3',str(R/'tools/scope_new_tests_20261104.py'),'--run'],check=True)
++    start=len(json.loads((O/'inventory.json').read_text()))+len(json.loads((O/'new_test_inventory.json').read_text()));results=[]
++    for j,t in enumerate(x for x in json.loads((E/'results.json').read_text()) if x['coverage_merge']!='INCLUDED'):
++        d=O/'excluded_arch_retry'/t['name'];d.mkdir(parents=True,exist_ok=True);elf=d/'test.elf'
++        assert m.sha(t['source'])==t['source_sha256']
++        cmd=['riscv64-unknown-elf-gcc','-march=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei','-mabi=lp64d',*shlex.split(t['gcc_opts']),'-T',str(C/'verif/tests/riscv-arch-test/riscv-target/spike/link.ld'),t['source'],'-o',str(elf)]
++        cp=d/'compile_result.json'
++        if cp.exists():compile=json.loads(cp.read_text())
++        else:compile=m.call(cmd,d,'compile.log');m.save(cp,compile)
++        if compile['returncode']:
++            x=dict(name=t['name'],index=start+j,origin='POST_E0_ARCH_RETRY',historical_status=t['status'],compile=compile,validation='BUILD_ERROR',dut_completion=False,coverage_eligible=False,validated_eligible=False)
++        else:
++            row=dict(name=t['name'],origin='POST_E0_ARCH_RETRY',signature_validation=True,elf=str(elf),elf_sha256=m.sha(elf),historical_status=t['status'],compile=compile)
++            x=m.run((start+j,row))
++        results.append(x);m.save(O/'excluded_arch_retry_results.json',results)
++    subprocess.run(['python3',str(R/'tools/scope_finalize_20261104.py')],check=True)
+--- /dev/null
++++ /home/kiman/fusiondv-cva6-integration-v110/tools/scope_new_tests_20261104.py
+@@ -0,0 +1,129 @@
++#!/usr/bin/env python3
++"""Compile post-E0 tests; run only after main pool finishes (two-process cap)."""
++import hashlib, importlib.util, json, shutil, subprocess
++from pathlib import Path
++R=Path.home()/'fusiondv-cva6-integration-v110';O=R/'reports/scope_continue_20261104';D=R/'tests/manual_directed/post_e0_scope_20261104'
++D.mkdir(parents=True,exist_ok=True)
++tests={
++'pmpcfg2_zero_readback':r'''/* Post-E0: NR_PMP=8 still exposes pmpcfg2; absent entries read zero. */
++.section .text.init,"ax",@progbits
++.option norvc
++.option norelax
++.globl _start
++_start:
++  la t0,fail
++  csrw mtvec,t0
++  csrr t0,pmpcfg2
++  bnez t0,fail
++  li t1,-1
++  csrw pmpcfg2,t1
++  csrr t0,pmpcfg2
++  bnez t0,fail
++  csrs pmpcfg2,t1
++  csrr t0,pmpcfg2
++  bnez t0,fail
++  csrc pmpcfg2,t1
++  csrr t0,pmpcfg2
++  bnez t0,fail
++  li a0,1
++  j finish
++fail:
++  li a0,3
++finish:
++  la t0,tohost
++  sd a0,0(t0)
++  fence rw,rw
++halt: j halt
++.section .tohost,"aw",@progbits
++.balign 64
++.globl tohost
++tohost: .dword 0
++.balign 64
++.globl fromhost
++fromhost: .dword 0
++''',
++'compressed_legal_corners':r'''/* Post-E0 legal C immediate/register crosses, independent of E0 frozen inputs. */
++.section .text.init,"ax",@progbits
++.option norelax
++.option norvc
++.globl _start
++_start:
++  la t0,fail
++  csrw mtvec,t0
++  la sp,scratch
++  mv s1,sp
++.option rvc
++  c.addi16sp sp,-512
++  c.addi16sp sp,496
++  c.addi16sp sp,16
++.option norvc
++  bne sp,s1,fail
++.option rvc
++  c.addi4spn s0,sp,4
++  c.addi4spn s0,sp,1020
++  c.li s0,-32
++  c.li s0,31
++  c.addi s0,-32
++  c.addiw s0,-32
++  c.andi s0,-32
++  c.lui s0,0xfffe0
++  c.slli s0,63
++  c.srli s0,63
++  c.srai s0,63
++.option norvc
++  la t0,scratch
++  mv sp,t0
++  mv s0,t0
++  li s1,0x1234
++.option rvc
++  c.sd s1,0(s0)
++  c.ld a0,0(s0)
++  c.sw s1,8(s0)
++  c.lw a1,8(s0)
++  c.sdsp s1,16(sp)
++  c.ldsp a2,16(sp)
++  c.swsp s1,24(sp)
++  c.lwsp a3,24(sp)
++.option norvc
++  bne a0,s1,fail
++  bne a1,s1,fail
++  bne a2,s1,fail
++  bne a3,s1,fail
++  li a0,1
++  j finish
++fail: li a0,3
++finish:
++  la t0,tohost
++  sd a0,0(t0)
++  fence rw,rw
++halt: j halt
++.section .data,"aw",@progbits
++.balign 1024
++.zero 512
++scratch: .zero 2048
++.section .tohost,"aw",@progbits
++.balign 64
++.globl tohost
++tohost: .dword 0
++.balign 64
++.globl fromhost
++fromhost: .dword 0
++'''}
++ld=R/'tests/manual_directed/pmp_directed/test.ld';shutil.copy2(ld,D/'test.ld');inventory=[]
++spike=Path.home()/'riscv-tools/cva6-pulp-v2/tools/spike/bin/spike'
++for name,src in tests.items():
++    p=D/(name+'.S')
++    p.write_text(src)
++    elf=D/(name+'.elf');cmd=['riscv64-unknown-elf-gcc','-march=rv64imafdc_zicsr_zifencei','-mabi=lp64d','-mcmodel=medany','-fno-pic','-no-pie','-nostdlib','-nostartfiles','-Wl,--no-relax','-Wl,--build-id=none','-T',str(D/'test.ld'),str(p),'-o',str(elf)]
++    subprocess.run(cmd,check=True);(D/(name+'_compile.json')).write_text(json.dumps(cmd,indent=2))
++    opts=['--isa=rv64gc']
++    if name.startswith('pmp'):opts+=['--param','/top/core/0/pmpregions_max:uint64_t=8','--param','/top/core/0/pmpregions_writable:uint64_t=8','--param','/top/core/0/pmp_granularity:uint64_t=8']
++    inventory.append(dict(origin='POST_E0_DIRECTED',name='NEW_'+name,elf=str(elf),elf_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),spike_command=[str(spike),'-l','--log-commits']+opts+[str(elf)],new_post_E0=True))
++(O/'new_test_inventory.json').write_text(json.dumps(inventory,indent=2))
++print('Compiled',len(inventory),'new post-E0 tests')
++if __name__=='__main__':
++    import sys
++    if '--run' in sys.argv:
++        s=importlib.util.spec_from_file_location('runner',R/'tools/scope_continue_20261104.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
++        base=len(json.loads((O/'inventory.json').read_text()))
++        results=[m.run((base+i,t)) for i,t in enumerate(inventory)];m.save(O/'new_test_results.json',results)
+--- /dev/null
++++ /home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/post_e0_scope_20261104/compressed_legal_corners.S
+@@ -0,0 +1,66 @@
++/* Post-E0 legal C immediate/register crosses, independent of E0 frozen inputs. */
++.section .text.init,"ax",@progbits
++.option norelax
++.option norvc
++.globl _start
++_start:
++  la t0,fail
++  csrw mtvec,t0
++  la sp,scratch
++  mv s1,sp
++.option rvc
++  c.addi16sp sp,-512
++  c.addi16sp sp,496
++  c.addi16sp sp,16
++.option norvc
++  bne sp,s1,fail
++.option rvc
++  c.addi4spn s0,sp,4
++  c.addi4spn s0,sp,1020
++  c.li s0,-32
++  c.li s0,31
++  c.addi s0,-32
++  c.addiw s0,-32
++  c.andi s0,-32
++  c.lui s0,0xfffe0
++  c.slli s0,63
++  c.srli s0,63
++  c.srai s0,63
++.option norvc
++  la t0,scratch
++  mv sp,t0
++  mv s0,t0
++  li s1,0x1234
++.option rvc
++  c.sd s1,0(s0)
++  c.ld a0,0(s0)
++  c.sw s1,8(s0)
++  c.lw a1,8(s0)
++  c.sdsp s1,16(sp)
++  c.ldsp a2,16(sp)
++  c.swsp s1,24(sp)
++  c.lwsp a3,24(sp)
++.option norvc
++  bne a0,s1,fail
++  bne a1,s1,fail
++  bne a2,s1,fail
++  bne a3,s1,fail
++  li a0,1
++  j finish
++fail: li a0,3
++finish:
++  la t0,tohost
++  sd a0,0(t0)
++  fence rw,rw
++halt: j halt
++.section .data,"aw",@progbits
++.balign 1024
++.zero 512
++scratch: .zero 2048
++.section .tohost,"aw",@progbits
++.balign 64
++.globl tohost
++tohost: .dword 0
++.balign 64
++.globl fromhost
++fromhost: .dword 0
+--- /dev/null
++++ /home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/post_e0_scope_20261104/pmpcfg2_reset_read.S
+@@ -0,0 +1,24 @@
++.section .text.init,"ax",@progbits
++.option norvc
++.option norelax
++.globl _start
++_start:
++  la t0,fail
++  csrw mtvec,t0
++  csrr t0,pmpcfg2
++  bnez t0,fail
++  li a0,1
++  j finish
++fail: li a0,3
++finish:
++  la t0,tohost
++  sd a0,0(t0)
++  fence rw,rw
++halt: j halt
++.section .tohost,"aw",@progbits
++.balign 64
++.globl tohost
++tohost: .dword 0
++.balign 64
++.globl fromhost
++fromhost: .dword 0
+--- /dev/null
++++ /home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/post_e0_scope_20261104/pmpcfg2_zero_readback.S
+@@ -0,0 +1,36 @@
++/* Post-E0: NR_PMP=8 still exposes pmpcfg2; absent entries read zero. */
++.section .text.init,"ax",@progbits
++.option norvc
++.option norelax
++.globl _start
++_start:
++  la t0,fail
++  csrw mtvec,t0
++  csrr t0,pmpcfg2
++  bnez t0,fail
++  li t1,-1
++  csrw pmpcfg2,t1
++  csrr t0,pmpcfg2
++  bnez t0,fail
++  csrs pmpcfg2,t1
++  csrr t0,pmpcfg2
++  bnez t0,fail
++  csrc pmpcfg2,t1
++  csrr t0,pmpcfg2
++  bnez t0,fail
++  li a0,1
++  j finish
++fail:
++  li a0,3
++finish:
++  la t0,tohost
++  sd a0,0(t0)
++  fence rw,rw
++halt: j halt
++.section .tohost,"aw",@progbits
++.balign 64
++.globl tohost
++tohost: .dword 0
++.balign 64
++.globl fromhost
++fromhost: .dword 0
+--- /dev/null
++++ /home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/post_e0_scope_20261104/test.ld
+@@ -0,0 +1,33 @@
++OUTPUT_ARCH(riscv)
++ENTRY(_start)
++
++SECTIONS
++{
++    . = 0x80000000;
++
++    .text : {
++        KEEP(*(.text.init))
++        *(.text .text.*)
++    }
++
++    .rodata : {
++        *(.rodata .rodata.*)
++    }
++
++    .data : {
++        *(.data .data.*)
++        *(.sdata .sdata.*)
++    }
++
++    .bss (NOLOAD) : {
++        *(.bss .bss.*)
++        *(.sbss .sbss.*)
++        *(COMMON)
++    }
++
++    . = 0x80004000;
++
++    .tohost : {
++        KEEP(*(.tohost))
++    }
++}

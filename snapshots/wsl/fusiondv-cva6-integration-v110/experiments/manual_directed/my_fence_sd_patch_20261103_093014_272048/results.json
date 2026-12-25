@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "case": "fence_sd_patch",
+      "pass_scoped": true,
+      "quarantined": false,
+      "comparison": {
+        "status": "MATCH_SCOPED",
+        "rtl_commits": 33,
+        "spike_commits": 33,
+        "first_mismatch": null,
+        "return_codes": [
+          0,
+          0
+        ],
+        "complete_through_tohost": true,
+        "commands": [
+          [
+            "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+            "-l",
+            "--log-commits",
+            "--isa=rv64gc",
+            "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/my_fence_sd_patch_20261103_093014_272048/fence_sd_patch/fence_sd_patch.elf"
+          ],
+          [
+            "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+            "--max-cycles=200000",
+            "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/my_fence_sd_patch_20261103_093014_272048/fence_sd_patch/fence_sd_patch.elf",
+            "+tohost_addr=80004000"
+          ]
+        ],
+        "elf": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/my_fence_sd_patch_20261103_093014_272048/fence_sd_patch/fence_sd_patch.elf",
+        "elf_sha256": "2bef6e25b45db0b8db2aa566b3597b90d6a0f24e40d4cb095ca5bcd943d0dfc5",
+        "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+      },
+      "elf_sha256": "2bef6e25b45db0b8db2aa566b3597b90d6a0f24e40d4cb095ca5bcd943d0dfc5"
+    }
+  ],
+  "protected_E1": {
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/per_group.tsv": "714c80bf4aaae54264033c71ee93466423ae64c2baa0b24acf852983e46ff431",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/remaining_bins.tsv": "2f34aa3dc57c12ae83e7aae2f1aafd95e3ce8df944978b8b68a9465bde30e610",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/merged_bins.tsv": "cdf8ad8cbe82d0709d5f3db9e79af8242978429251d00074f96e1a7243428d07",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/summary.json": "f612e8f33f27df1099816abdf0d95afd6a80f42ec61594ff31d69aaaad9e7853"
+  },
+  "accepted_promotion": "NOT_PERFORMED"
+}

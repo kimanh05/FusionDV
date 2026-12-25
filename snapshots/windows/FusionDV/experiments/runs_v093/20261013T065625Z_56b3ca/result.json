@@ -1,0 +1,31 @@
+{
+  "schema_version": "fusiondv.v093.iss.1",
+  "run_id": "20261013T065625Z_56b3ca",
+  "goal_id": "LW_ADD_ADJACENT_RAW",
+  "strategy": "SEQUENCE",
+  "router": "DETERMINISTIC_GOAL_REGISTRY",
+  "policy": "fixed",
+  "status": "ERROR",
+  "attempts_used": 1,
+  "budget": 1,
+  "total_seconds": 38.358,
+  "execution_scope": "ISS_ONLY",
+  "dut_functional_coverage_measured": false,
+  "simfuzz_integrated": false,
+  "bmc_integrated": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "ERROR",
+      "seconds": 38.358,
+      "plan": {
+        "goal_id": "LW_ADD_ADJACENT_RAW",
+        "strategy": "SEQUENCE",
+        "backend": "RISCV-DV_PyFlow",
+        "profile": "combined",
+        "note": "hazard profiles do not guarantee LW->ADD RAW"
+      },
+      "error": "RuntimeError: SEQUENCE failed rc=1; stdout=eed 52 --output /home/kiman/fusiondv-iss-v093/runs/20261013T065625Z_56b3ca_a01/pyflow --gen_timeout 240\nGenerator exit code: 0\nGenerated Assembly files: 1; elapsed 8.0s\n  /home/kiman/fusiondv-iss-v093/runs/20261013T065625Z_56b3ca_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.S (66738 bytes)\nGENERATION_ONLY; no Spike execution, no goal HIT, no DUT coverage.\n$ /usr/bin/riscv64-unknown-elf-gcc -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -march=rv64imc_zicsr_zifencei -mabi=lp64 -Wl,--no-relax -I /home/kiman/riscv-tools/riscv-dv/user_extension -T /home/kiman/riscv-tools/riscv-dv/scripts/link.ld /home/kiman/fusiondv-iss-v093/runs/20261013T065625Z_56b3ca_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.S -o /home/kiman/fusiondv-iss-v093/runs/20261013T065625Z_56b3ca_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.elf\n  exit=0; elapsed=0.3s; log=/home/kiman/fusiondv-iss-v093/runs/20261013T065625Z_56b3ca_a01/feedback/gcc.log\n$ /home/kiman/riscv-tools/install/bin/spike --isa=rv64imc_zicsr_zifencei -l --log-commits --log=/home/kiman/fusiondv-iss-v093/runs/20261013T065625Z_56b3ca_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.spike.trace /home/kiman/fusiondv-iss-v093/runs/20261013T065625Z_56b3ca_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.elf\n; stderr=INFO     Found matched tests: fusiondv_sequence_hazard_test, iterations:1\nTue, 13 Oct 2026 06:56:26 INFO     Processing simulator setup file : /home/kiman/riscv-tools/riscv-dv/yaml/simulator.yaml\nTue, 13 Oct 2026 06:56:26 INFO     Found matching simulator: pyflow\nTue, 13 Oct 2026 06:56:26 INFO     Building RISC-V instruction generator\nTue, 13 Oct 2026 06:56:26 INFO     Running RISC-V instruction generator\nTue, 13 Oct 2026 06:56:26 INFO     Generating 1 fusiondv_sequence_hazard_test\nTue, 13 Oct 2026 06:56:26 INFO     Running fusiondv_sequence_hazard_test with 1 batches\nTue, 13 Oct 2026 06:56:26 INFO     Running fusiondv_sequence_hazard_test, batch 1/1, test_cnt:1\nPIPELINE_ERROR: TIMEOUT after 30s; see /home/kiman/fusiondv-iss-v093/runs/20261013T065625Z_56b3ca_a01/feedback/spike.console.log\n"
+    }
+  ]
+}

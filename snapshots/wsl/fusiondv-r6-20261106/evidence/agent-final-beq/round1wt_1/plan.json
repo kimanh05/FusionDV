@@ -1,0 +1,41 @@
+{
+  "decision": {
+    "action_id": "EXPLORE_STATE_BMC",
+    "reason": "Selected the highest-ranked available coverage candidate.",
+    "first_check": "Generate one new ELF testcase.",
+    "execution_ready": false
+  },
+  "planner": "deterministic",
+  "requested_goal": "STATE",
+  "resume_binding": {
+    "round": "round1wt_1"
+  },
+  "candidates": [
+    {
+      "id": "EXPLORE_STATE_BMC",
+      "target": "cg_rv64i_ctrl.cross_branch_opcode_taken.BEQ_x_taken",
+      "backend": "CVA6 branch_unit RTL proxy BMC",
+      "strategy": "STATE",
+      "profile": "CVA6_JALR_PROXY_BMC_V120",
+      "capability": "BOUNDED_PROXY_FORMAL_WITNESS_TO_NATIVE_DUT",
+      "execution_ready": false,
+      "missing_bin_count": 1,
+      "example_bin_ids": [
+        "cg_rv64i_ctrl.cross_branch_opcode_taken.BEQ_x_taken"
+      ],
+      "exact_bin_to_cov": {
+        "cg_rv64i_ctrl.cross_branch_opcode_taken.BEQ_x_taken": null
+      },
+      "mapping_status": "PINNED_NATIVE_SAMPLER_REQUIRES_REPLAY",
+      "sampling_predicate": "BEQ taken with equal nonzero operands; verify RVFI and native cross",
+      "preflight": "Fresh solver witness -> synthesized ELF -> isolated full DUT -> RVFI and native target HIT required. RTL_BRANCH_UNIT_PROXY_ONLY; full-core temporal/internal FSM equivalence NOT_CHECKED; not a CVA6 BMCFuzz port"
+    }
+  ],
+  "state_binding": {
+    "profile": "CVA6_JALR_PROXY_BMC_V120",
+    "target": "cg_rv64i_ctrl.cross_branch_opcode_taken.BEQ_x_taken",
+    "profile_sha256": "f5198d5f9067b3ca970b8e11c4658257e1f71d130aa55795c6a9b70a27f771f6",
+    "scope": "RTL_BRANCH_UNIT_PROXY_ONLY; full-core temporal/internal FSM equivalence NOT_CHECKED; not a CVA6 BMCFuzz port",
+    "coverage_universe": "WT_NATIVE"
+  }
+}

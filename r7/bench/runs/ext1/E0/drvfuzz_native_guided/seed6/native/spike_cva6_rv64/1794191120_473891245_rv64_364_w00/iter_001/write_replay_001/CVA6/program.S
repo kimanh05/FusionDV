@@ -1,0 +1,339 @@
+    .section .text
+    .globl   _start
+
+_start:
+    la       t0, trap_handler
+    csrw     mtvec, t0
+
+    csrr     t0, mstatus
+    li       t1, 0x00003000         # enable FPU (FS = 0b11)
+    or       t0, t0, t1
+    csrw     mstatus, t0
+    csrw     fcsr, x0               # clear floating-point status
+
+    j        user_code
+
+user_code:
+li x13, 0x69af8509992ab
+li x14, 0x31e38724a922a1a9
+li x15, 0xcabe63189d07f81
+li x16, 0x2763627e9275afef
+li x17, 0xbe61693ca8d8f249
+li x18, 0x734141f413d18db8
+li x19, 0x38f93862e8bcc576
+li x20, 0xf85dbfe2fc39cb22
+li x8, 0x4005278904aa403f
+fmv.d.x f13, x8
+li x8, 0xde7556de07826e04
+fmv.d.x f14, x8
+li x8, 0x8837fb96487b7b02
+fmv.d.x f15, x8
+li x8, 0x46a2c3a02f1a2bec
+fmv.d.x f16, x8
+li x8, 0x4c21a20f9341d10b
+fmv.d.x f17, x8
+li x8, 0x779791fcdbdbc962
+fmv.d.x f18, x8
+li x8, 0x9d1209c3786a1c19
+fmv.d.x f19, x8
+li x8, 0x59d0aced486d3c4f
+fmv.d.x f20, x8
+li x9, 0x8fffffb8
+li x10, 0x5d65ee0a245d9830
+sd x10, 0(x9)
+li x10, 0xf1658326aa8d3370
+sd x10, 8(x9)
+li x10, 0xd3296488b1cb66e8
+sd x10, 16(x9)
+li x10, 0x7baf22e9e9f4e822
+sd x10, 24(x9)
+li x10, 0x6f15db887b0d9a7e
+sd x10, 32(x9)
+li x10, 0x452ddb04d2d21303
+sd x10, 40(x9)
+li x10, 0x54ff125543081303
+sd x10, 48(x9)
+li x10, 0x1e53d70a82fff191
+sd x10, 56(x9)
+li x8, 0
+li x9, 0
+li x10, 0
+li x11, 0
+li x12, 0
+li x8, 0x8fffffb8
+li x9, 0x3
+sb x9, 0(x8)
+li x8, 0x8fffffb9
+li x9, 0x0
+sb x9, 0(x8)
+li x8, 0x8fffffba
+li x9, 0x0
+sb x9, 0(x8)
+li x8, 0x8fffffbb
+li x9, 0x0
+sb x9, 0(x8)
+li x8, 0x8fffffbc
+li x9, 0xa
+sb x9, 0(x8)
+li x8, 0x8fffffbd
+li x9, 0xffffffffffffffee
+sb x9, 0(x8)
+li x8, 0x8fffffbe
+li x9, 0x65
+sb x9, 0(x8)
+li x8, 0x8fffffbf
+li x9, 0x5d
+sb x9, 0(x8)
+li x8, 0x8fffffc0
+li x9, 0x1
+sb x9, 0(x8)
+li x8, 0x8fffffc1
+li x9, 0x0
+sb x9, 0(x8)
+li x8, 0x8fffffc2
+li x9, 0x0
+sb x9, 0(x8)
+li x8, 0x8fffffc3
+li x9, 0x0
+sb x9, 0(x8)
+li x8, 0x8fffffc4
+li x9, 0x26
+sb x9, 0(x8)
+li x8, 0x8fffffc5
+li x9, 0xffffffffffffff83
+sb x9, 0(x8)
+li x8, 0x8fffffc6
+li x9, 0x65
+sb x9, 0(x8)
+li x8, 0x8fffffc7
+li x9, 0xfffffffffffffff1
+sb x9, 0(x8)
+li x8, 0x8fffffc8
+li x9, 0xffffffffffffffe8
+sb x9, 0(x8)
+li x8, 0x8fffffc9
+li x9, 0x66
+sb x9, 0(x8)
+li x8, 0x8fffffca
+li x9, 0xffffffffffffffcb
+sb x9, 0(x8)
+li x8, 0x8fffffcb
+li x9, 0xffffffffffffffb1
+sb x9, 0(x8)
+li x8, 0x8fffffcc
+li x9, 0xffffffffffffff88
+sb x9, 0(x8)
+li x8, 0x8fffffcd
+li x9, 0x64
+sb x9, 0(x8)
+li x8, 0x8fffffce
+li x9, 0x29
+sb x9, 0(x8)
+li x8, 0x8fffffcf
+li x9, 0xffffffffffffffd3
+sb x9, 0(x8)
+li x8, 0x8fffffd0
+li x9, 0x22
+sb x9, 0(x8)
+li x8, 0x8fffffd1
+li x9, 0xffffffffffffffe8
+sb x9, 0(x8)
+li x8, 0x8fffffd2
+li x9, 0xfffffffffffffff4
+sb x9, 0(x8)
+li x8, 0x8fffffd3
+li x9, 0xffffffffffffffe9
+sb x9, 0(x8)
+li x8, 0x8fffffd4
+li x9, 0xffffffffffffffe9
+sb x9, 0(x8)
+li x8, 0x8fffffd5
+li x9, 0x22
+sb x9, 0(x8)
+li x8, 0x8fffffd6
+li x9, 0xffffffffffffffaf
+sb x9, 0(x8)
+li x8, 0x8fffffd7
+li x9, 0x7b
+sb x9, 0(x8)
+li x8, 0x8fffffd8
+li x9, 0x7e
+sb x9, 0(x8)
+li x8, 0x8fffffd9
+li x9, 0xffffffffffffff9a
+sb x9, 0(x8)
+li x8, 0x8fffffda
+li x9, 0xd
+sb x9, 0(x8)
+li x8, 0x8fffffdb
+li x9, 0x7b
+sb x9, 0(x8)
+li x8, 0x8fffffdc
+li x9, 0xffffffffffffff88
+sb x9, 0(x8)
+li x8, 0x8fffffdd
+li x9, 0xffffffffffffffdb
+sb x9, 0(x8)
+li x8, 0x8fffffde
+li x9, 0x15
+sb x9, 0(x8)
+li x8, 0x8fffffdf
+li x9, 0x6f
+sb x9, 0(x8)
+li x8, 0x8fffffe0
+li x9, 0x3
+sb x9, 0(x8)
+li x8, 0x8fffffe1
+li x9, 0x13
+sb x9, 0(x8)
+li x8, 0x8fffffe2
+li x9, 0xffffffffffffffd2
+sb x9, 0(x8)
+li x8, 0x8fffffe3
+li x9, 0xffffffffffffffd2
+sb x9, 0(x8)
+li x8, 0x8fffffe4
+li x9, 0x4
+sb x9, 0(x8)
+li x8, 0x8fffffe5
+li x9, 0xffffffffffffffdb
+sb x9, 0(x8)
+li x8, 0x8fffffe6
+li x9, 0x2d
+sb x9, 0(x8)
+li x8, 0x8fffffe7
+li x9, 0x45
+sb x9, 0(x8)
+li x8, 0x8fffffe8
+li x9, 0x3
+sb x9, 0(x8)
+li x8, 0x8fffffe9
+li x9, 0x13
+sb x9, 0(x8)
+li x8, 0x8fffffea
+li x9, 0x8
+sb x9, 0(x8)
+li x8, 0x8fffffeb
+li x9, 0x43
+sb x9, 0(x8)
+li x8, 0x8fffffec
+li x9, 0x55
+sb x9, 0(x8)
+li x8, 0x8fffffed
+li x9, 0x12
+sb x9, 0(x8)
+li x8, 0x8fffffee
+li x9, 0xffffffffffffffff
+sb x9, 0(x8)
+li x8, 0x8fffffef
+li x9, 0x54
+sb x9, 0(x8)
+li x8, 0x8ffffff0
+li x9, 0xffffffffffffff91
+sb x9, 0(x8)
+li x8, 0x8ffffff1
+li x9, 0xfffffffffffffff1
+sb x9, 0(x8)
+li x8, 0x8ffffff2
+li x9, 0xffffffffffffffff
+sb x9, 0(x8)
+li x8, 0x8ffffff3
+li x9, 0xffffffffffffff82
+sb x9, 0(x8)
+li x8, 0x8ffffff4
+li x9, 0xa
+sb x9, 0(x8)
+li x8, 0x8ffffff5
+li x9, 0xffffffffffffffd7
+sb x9, 0(x8)
+li x8, 0x8ffffff6
+li x9, 0x53
+sb x9, 0(x8)
+li x8, 0x8ffffff7
+li x9, 0x1e
+sb x9, 0(x8)
+li x8, 0xffffffff7fc00000
+fmv.d.x f13, x8
+li x8, 0x8c69254863657e97
+fmv.d.x f14, x8
+li x8, 0x1
+fmv.d.x f15, x8
+li x8, 0xa77ebb696fc9b0d5
+fmv.d.x f16, x8
+li x8, 0xbb0edae15d2930e
+fmv.d.x f17, x8
+li x8, 0x2266324e1d729e23
+fmv.d.x f18, x8
+li x8, 0x9d1209c3786a1c19
+fmv.d.x f19, x8
+li x8, 0x56a4faa8f445da7c
+fmv.d.x f20, x8
+li x8, 0xa77ebb696fc9b0d5
+li x9, 0x8fffffbe
+li x10, 0x8fffffb0
+li x11, 0x0
+li x12, 0x0
+li x13, 0xffffffffffffffff
+li x14, 0x3
+li x15, 0x0
+li x16, 0x8000000000000000
+li x17, 0x100000
+li x18, 0x3
+li x19, 0x1
+li x20, 0xffffffffffffffff
+fdiv.d f18, f14, f16, rdn # Post data-sensitive cleanup
+
+exit:
+    li       t0, 1                  # always report success (exit code 0)
+    la       t1, tohost
+    sd       t0, 0(t1)
+1:
+    j        1b
+
+    .align   2
+trap_handler:
+    csrr     t0, mepc               # offending PC
+    csrr     t1, mcause             # trap cause
+    slli     t5, t1, 1              # clear interrupt bit -> synchronous cause only
+    srli     t1, t5, 1
+
+    li       t2, 2                  # default length (compressed)
+    li       t3, 2                  # illegal instruction -> mtval holds encoding
+    beq      t1, t3, use_mtval
+    li       t3, 1                  # instruction access fault
+    beq      t1, t3, update_mepc
+    li       t3, 12                 # instruction page fault
+    beq      t1, t3, update_mepc
+
+    lhu      t4, 0(t0)              # fetch lower half-word of instruction
+    j        decode_length
+
+use_mtval:
+    csrr     t4, mtval              # mtval contains the faulting instruction
+
+decode_length:
+    andi     t4, t4, 3
+    li       t3, 3
+    bne      t4, t3, compressed_len
+    li       t2, 4                  # standard 32-bit instruction
+    j        update_mepc
+
+compressed_len:
+    li       t2, 2                  # compressed instruction
+
+update_mepc:
+    add      t0, t0, t2             # skip offending instruction
+    csrw     mepc, t0
+    csrw     mcause, x0
+    csrw     mtval, x0
+    csrw     mip, x0
+    mret
+
+    .section .tohost,"aw",@progbits
+    .align   6
+    .globl   tohost
+    .globl   fromhost
+tohost:
+    .dword  0
+fromhost:
+    .dword  0

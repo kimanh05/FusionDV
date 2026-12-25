@@ -1,0 +1,656 @@
+{
+  "scope": "WT_STAGE_F",
+  "denominator": 2020,
+  "post_r2": true,
+  "baseline": [
+    1664,
+    1619
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "status": "MEASURED",
+      "action": "EXPLORE_STATE_BMC",
+      "reason": "It has the fewest missing bins and no unobserved holes, indicating minimal coverage gap.",
+      "selected_by": "windows-ollama",
+      "state_target": "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_min_in_range",
+      "dut_returncode": 0,
+      "dut_status": "EXITED",
+      "dut_completed": true,
+      "cycles": 368,
+      "gate": "PASS_SCOPED",
+      "state_replay": {
+        "rvfi": {
+          "status": "RVFI_FP_CAST_OPERAND_AND_RESULT_MATCH",
+          "target": "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_min_in_range",
+          "scope": "RTL_FPNEW_CAST_MODULE_ONLY; combinational signed W to D; CPU replay checks actual FP pipeline",
+          "operand": 18446744071562067968,
+          "result": 13970166044103278592,
+          "fflags": 0
+        },
+        "target": "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_min_in_range",
+        "native_target_hit": true
+      },
+      "spike_returncode": 0,
+      "spike_status": "EXITED",
+      "commits": [
+        16,
+        16
+      ],
+      "first_tohost": [
+        1,
+        1
+      ],
+      "traps_reported": false,
+      "deviation": {
+        "deviation_lines": [
+          "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+        ],
+        "deviation_ids": [],
+        "deviation_event_count": 0,
+        "deviation_summary_counts": [
+          0
+        ],
+        "deviation_parse_issues": [],
+        "deviation_log_sha256": "36e8674847fc6c4ac1a55108415f146f4901deba55a9740f3a4df48ca1981b41",
+        "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+      },
+      "native_sha256": "e244ef64e05a7eeb6cea41357861010f81c9048aea750e574189193098aaa377",
+      "elf_sha256": "ae982ae69b20be158c1dda660f7baf42df8fc4acfb71c6762cc592b0d021782a",
+      "observed_delta": [],
+      "validated_delta": [
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_min_in_range"
+      ],
+      "cumulative": [
+        1664,
+        1620
+      ],
+      "seconds": 63.097,
+      "evidence_sha256": {
+        "backend_status.json": "b8ce2bda45d4adc379d9658b4179b80038bd22c0ce7682dd684e30a0ea278f00",
+        "decision_0.json": "b9e3252812dc4bddc924acff18cd326a165ef7323344754117ff14f2f2fe2f02",
+        "decision_0_bridge_metrics.json": "1e74621725c5c87c8b113eafa36313218b1a6a129aa518ee7d63c448debe2258",
+        "decision_0_bridge_ollama.json": "357eb20886865672006daeb3ac39899ce257446f16499e8ff086110ebc624ff0",
+        "decision_0_bridge_request.json": "c69a8d7cd8fd25bc92163820e4c0acc1d2af92b4b92688241628beaee080a974",
+        "decision_0_metrics.json": "e813e8bd9974d024bc8235676e8cc7c4685904337dd5bb461c94c8fb706d4271",
+        "dut.log": "36e8674847fc6c4ac1a55108415f146f4901deba55a9740f3a4df48ca1981b41",
+        "escalation.json": "06e5f4d4d9e8380e0a4fcc32737d4835e1ad0d076f9653d1b77055521acf95af",
+        "generator/build.ys": "1dac79bf7d576e7d106516f0f8a54f3e6f325de37d52446fafcc0f9dfe747c68",
+        "generator/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "generator/cover.log": "e626a337b8500857c9fdebc6391e753ca9e3eaab03f6ce27b5b979c26a84b05f",
+        "generator/elaborate.log": "957a15e56026b7de1708e67a229d9ad656d9b1298f2565679f7e49132fdde07a",
+        "generator/elf_validation.json": "2089f9528bdce8890c6a45a73f21ddddd89fcc427a6af5f872856de19434389a",
+        "generator/generated/link.ld": "830d5ed5705ce6fe9c43ff49373328462d5f9ce07e4d2f22add1e12c2294b4a2",
+        "generator/generated/program.S": "e4b02385be0a2e5fcc56939930182968d7f3b1afed9df5f396bdf574fca32a4a",
+        "generator/generated/program.elf": "ae982ae69b20be158c1dda660f7baf42df8fc4acfb71c6762cc592b0d021782a",
+        "generator/generated/testcase.json": "b4f78ae97537a1daadbc3d7c9ca8718f41eca3e9aa3d43dda0430a7df6ab3a01",
+        "generator/harness.sv": "6dcf13c29ee570f5e27c772ca19997804528227e0dbbf39cd1b3beeb4e0d193e",
+        "generator/model.smt2": "98e84660635f1382ff03d3e669f68b266e004fbeffb7ea872d52ef4769d4fbb9",
+        "generator/result.json": "644898f61e5e2f5ce205f7f80a40577a794c5e5d394f6cce3d17357e7d9f22fe",
+        "generator/witness.vcd": "493d73ee7e9b611c61946e24000179f6e488c315787a5b9fee7b5ae5aedc54fb",
+        "generator/witness.yw": "bf8d0045c7efc4468f748c4307b42a5e7b2a86955aad4c788595aa3c508c92d8",
+        "logs/round1b/coverage_smoke.dat": "e244ef64e05a7eeb6cea41357861010f81c9048aea750e574189193098aaa377",
+        "native_bins.json": "7e69aecd77f65295ef9b9082df20d0bf8ee3f7ff3f459cf63e936e03102558ca",
+        "normalized.json": "a955935c763a7a755744375eae0bb5b3b04e6dbc1bf8faf8cfdf2b8574cb56be",
+        "plan.json": "fd3205fd9d45ae58c6aa517958a974e1b51f64db105794223e245e32bfeb0087",
+        "replay_inputs.json": "12a3288f8b5a60b4e84315c4a8e594294c708240299838e4fd7fee47348ee3a3",
+        "selector_context.json": "dc9ead4e243860496ab565e804bd6e0f416632afef97898de27849bcbc3b9863",
+        "spike.log": "0b501212bde43718a4d1cfc56820d759b741e27df37e8e9be8750213be504798",
+        "trace_hart_0.dasm": "50ece8f6bad5cfdffb6fcf2bc4086ef45f58d000f2eb86065c26c869c6dcf8f8",
+        "trace_rvfi_hart_00.dasm": "dab5b5f2292c60eeec648edd5d5d56a69a70f9adc3b1ea71c8e44ce5c7ff9f64"
+      }
+    },
+    {
+      "round": 2,
+      "status": "MEASURED",
+      "action": "EXPLORE_M_GENERATOR",
+      "reason": "It has the most missing bins and new holes to explore.",
+      "selected_by": "windows-ollama",
+      "state_target": null,
+      "dut_returncode": 0,
+      "dut_status": "EXITED",
+      "dut_completed": true,
+      "cycles": 846,
+      "gate": "PASS_SCOPED",
+      "spike_returncode": 0,
+      "spike_status": "EXITED",
+      "commits": [
+        278,
+        278
+      ],
+      "first_tohost": [
+        1,
+        1
+      ],
+      "traps_reported": false,
+      "deviation": {
+        "deviation_lines": [
+          "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+        ],
+        "deviation_ids": [],
+        "deviation_event_count": 0,
+        "deviation_summary_counts": [
+          0
+        ],
+        "deviation_parse_issues": [],
+        "deviation_log_sha256": "3ffa1dc7881fa98caa90a89066c1d8920548127af640bc601089d7c089fb5884",
+        "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+      },
+      "native_sha256": "99c4e3161eae477e59a63abd1afe9877cc929203df18534444c7f9f10b3f983f",
+      "elf_sha256": "6ac094795f5eed069ccfa9be7d708fec8f8df7e2c0c3a46a13680a50d629556f",
+      "observed_delta": [],
+      "validated_delta": [],
+      "cumulative": [
+        1664,
+        1620
+      ],
+      "seconds": 21.311,
+      "evidence_sha256": {
+        "backend_status.json": "1252095f2f62f48d687d9f91dbd960157c1017403b533dff3198bd120a036119",
+        "decision_0.json": "45ee49328b45a1c184a282da6e0d98dee953e53e6f7a6955d9c48ad9f6c57119",
+        "decision_0_bridge_metrics.json": "418830c543c7d64598a8756a69890c54ab64e22e8bfe7794cce82e5f39a6088e",
+        "decision_0_bridge_ollama.json": "8e8f67c6bbdd199826e8d7c153bb10850d5e929d6b859b18ca51ec6e3d3da207",
+        "decision_0_bridge_request.json": "c467113494a6432ed88c70d011779a89a20795484fb755fedc119348d24e5d48",
+        "decision_0_metrics.json": "4ea81a333051b14b6236f95e9c7446d2a9e060cb6eb074da74508e67128a78e8",
+        "dut.log": "3ffa1dc7881fa98caa90a89066c1d8920548127af640bc601089d7c089fb5884",
+        "escalation.json": "06e5f4d4d9e8380e0a4fcc32737d4835e1ad0d076f9653d1b77055521acf95af",
+        "generator/elf_validation.json": "ff096cdc55507d35528b5ffd9bc984871744d05872d352f184313cc4ee5c99c3",
+        "generator/generate.log": "80734cefbc80c8c20973de647bd58d6e48fd04fc14b42272cc2fe424ca461142",
+        "generator/generated/program.S": "cf724ac23ff0a3c6794e064dac454857c636ebff769de61f04c462e0237dc6a7",
+        "generator/generated/program.dump": "440104dc42b5ae996003434ede6fe0522bf9d6fea1729dd54308680ec89696f8",
+        "generator/generated/program.elf": "6ac094795f5eed069ccfa9be7d708fec8f8df7e2c0c3a46a13680a50d629556f",
+        "generator/generated/program.ld": "6ed18fa0c16df6405694ac55899249c48c2994e328eca40b7b5ac8a0c10d62ec",
+        "generator/generated/program.o": "4f71115f22e630ccb532969956045d37b7652eef7bba38e9b8e5fc8802c4c403",
+        "generator/generated/program.s": "75248f159db399b832e53cba0041ddab7bd5ec604b110fb2ed48304f73223f68",
+        "generator/generated/testcase.json": "30cdf30f0fd2058758983b6426c748b79c90d49d78139cd2740095a03b31753c",
+        "generator/generated/user_instructions.asm": "5eb403b3eae1e11a7c2baf8390e2fcd0c9db863d9c414927da9df1bb8a5ced1e",
+        "generator/result.json": "dcf25c1d24d62df0948e0776d635667c86197cc4b6b3da4fd99a9140b508c089",
+        "logs/round1b/coverage_smoke.dat": "99c4e3161eae477e59a63abd1afe9877cc929203df18534444c7f9f10b3f983f",
+        "native_bins.json": "2becab0dcaf45e698afda515867adc99d268dd8895503554a4d7dcd8ee3f8ad8",
+        "normalized.json": "f4aa4b06687651d45f46b81aec700e0921e5db4ecdcb001e25cc7616c47cfcda",
+        "plan.json": "3d330531fb5da5a7ad13b4a94231e64cb9378b1a08c8b779a341f34401a220e2",
+        "replay_inputs.json": "d939ef916034d599c066910158b913e999d031ad611ca008076624eb8989a5bd",
+        "selector_context.json": "a745a5af4c12c2877b5d9f26aae41278f9bc5a4aa040dbbac41d71aed91316fa",
+        "spike.log": "95f3d3b4ec2ad4af4e93fe540ba20c33196e271214741a9971868397348e384d",
+        "trace_hart_0.dasm": "97496e38ce2c377a4e0722af2258e82b20b539dc9ce72ddef986ad60a6edb841",
+        "trace_rvfi_hart_00.dasm": "d993d59cbebe33d32d9110db842971bb7a243bc3b07efdf92b3f5d8ca900fdfe"
+      }
+    },
+    {
+      "round": 3,
+      "status": "MEASURED",
+      "action": "EXPLORE_SEQUENCE_CASCADE",
+      "reason": "It has more unobserved holes and is prioritized for new hole exploration.",
+      "selected_by": "windows-ollama",
+      "state_target": null,
+      "dut_returncode": 0,
+      "dut_status": "EXITED",
+      "dut_completed": true,
+      "cycles": 1508,
+      "gate": "PASS_SCOPED",
+      "spike_returncode": 0,
+      "spike_status": "EXITED",
+      "commits": [
+        256,
+        256
+      ],
+      "first_tohost": [
+        1,
+        1
+      ],
+      "traps_reported": false,
+      "deviation": {
+        "deviation_lines": [
+          "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+        ],
+        "deviation_ids": [],
+        "deviation_event_count": 0,
+        "deviation_summary_counts": [
+          0
+        ],
+        "deviation_parse_issues": [],
+        "deviation_log_sha256": "cb6831b0eb2a5662849f4a2c9f45382aa634fab78addbacb4e60c4752daff970",
+        "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+      },
+      "native_sha256": "e141f1952f2d4b65433233e17fb91d97403f91a659e8993616762369c356aca3",
+      "elf_sha256": "a28e8c4e872c4950e585ed0b99a8ffcf9a98737a1cd0e4ccd0fa61dc759e198c",
+      "observed_delta": [],
+      "validated_delta": [],
+      "cumulative": [
+        1664,
+        1620
+      ],
+      "seconds": 36.051,
+      "evidence_sha256": {
+        "backend_status.json": "c81c7f0b186ca4bc65ec0e8e2968484a65ad308486f4a70e6c619d5b97371c4d",
+        "decision_0.json": "6b1a7593021090c772e1718179389fcc70fb086a162fa761f201fdcebc4a2a48",
+        "decision_0_bridge_metrics.json": "16aa69af011609a4b23c844a33777b2c6cbf0f6b0a04797cedb77878a67ce4eb",
+        "decision_0_bridge_ollama.json": "2f96195a7e56ff75e23551be0a34eaec6283a95722a1f47c0d8530b4e212c640",
+        "decision_0_bridge_request.json": "0f268e14908df064fbb20bb988eb4989006c71ad0bc88438a2171bf4a28d0768",
+        "decision_0_metrics.json": "cffaecfd2b1b18140aeeed64286b9589a383a23d3727735719236e5627713df1",
+        "dut.log": "cb6831b0eb2a5662849f4a2c9f45382aa634fab78addbacb4e60c4752daff970",
+        "escalation.json": "06e5f4d4d9e8380e0a4fcc32737d4835e1ad0d076f9653d1b77055521acf95af",
+        "generator/cascade/cascade_cva6_seed337903827_handoff_v1.elf": "a28e8c4e872c4950e585ed0b99a8ffcf9a98737a1cd0e4ccd0fa61dc759e198c",
+        "generator/cascade/cascade_cva6_seed337903827_handoff_v1.json": "03d3288be0bff472e51ed25d50d7c2fca27b1fd3475838c6fcb56d3391bf5da3",
+        "generator/cascade/rtl65536_cva6_337903827_8.elf": "708d5d80eb4d398d6ef09c3e29bdfecea4b6a01a3b691a91b06d584fae5641d6",
+        "generator/elf_validation.json": "aa385b4b6dc6edc56033c148a0b9d8586c2f575b71c2a59f75f1eb963917eb40",
+        "generator/generate.log": "99b5a8b1f4bccf26cd4f772a571c7de9ddd4b885d39bcd8453f402aea819190d",
+        "generator/generated/program.S": "9871625815cf02f1ad780cd1e8f29d428f605bb830a0168490782e7ef119fe93",
+        "generator/generated/program.elf": "a28e8c4e872c4950e585ed0b99a8ffcf9a98737a1cd0e4ccd0fa61dc759e198c",
+        "generator/generated/testcase.json": "c057fba6f54f23ee394dff69deafb14b1068c1d5a2016b5a0c0c91d14678c999",
+        "generator/result.json": "be2f5ffa140bc8779b180dc1154a686f90f3399f71c6a97c5e944fa3576cf4cc",
+        "generator/spike.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "generator/spike_validation.json": "47208150dabf5ff1a59adf11edfd15a5396f9ceb19a91c31189544117298f926",
+        "logs/round1b/coverage_smoke.dat": "e141f1952f2d4b65433233e17fb91d97403f91a659e8993616762369c356aca3",
+        "native_bins.json": "07955c1f10eb5ee5129c0dd65ad60b785a5906365eefcf60526c556b13265e7a",
+        "normalized.json": "804e61d72e658ab489f4d326613d96b632278892120c3c482dcef4d1e4169790",
+        "plan.json": "c71e7600921142be7a7e955ec8706a7bcd7d852db55c246434d96453c63d97a8",
+        "replay_inputs.json": "53b39208fda41b80c981a811be82ecba23a086ce30f56791854a9c934cc5d81d",
+        "selector_context.json": "8d2fd5cc59137aa70c9c964c8f6b3f104da6ad6150411eecde947d349506e1d9",
+        "spike.log": "3f8da343da764baea6f00c125e8decb4bdbb4c952715eade6dba07ae533824f9",
+        "trace_hart_0.dasm": "33ead8ebe742dd8d074139daeab240173186bf4d2face41e08aa164146d25cce",
+        "trace_rvfi_hart_00.dasm": "3f4bfc70cd24f4ac05eb6927d95504535b299626b38de94dc895c61d57024d3d"
+      }
+    },
+    {
+      "round": 4,
+      "status": "MEASURED",
+      "action": "EXPLORE_M_GENERATOR",
+      "reason": "It has the most missing bins and is data-driven, addressing exact holes directly.",
+      "selected_by": "windows-ollama",
+      "state_target": null,
+      "dut_returncode": 0,
+      "dut_status": "EXITED",
+      "dut_completed": true,
+      "cycles": 819,
+      "gate": "PASS_SCOPED",
+      "spike_returncode": 0,
+      "spike_status": "EXITED",
+      "commits": [
+        260,
+        260
+      ],
+      "first_tohost": [
+        1,
+        1
+      ],
+      "traps_reported": false,
+      "deviation": {
+        "deviation_lines": [
+          "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+        ],
+        "deviation_ids": [],
+        "deviation_event_count": 0,
+        "deviation_summary_counts": [
+          0
+        ],
+        "deviation_parse_issues": [],
+        "deviation_log_sha256": "5f7f6301cdba6292b46965be55d90c88d26ece51b8462328d177a582425ae936",
+        "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+      },
+      "native_sha256": "a646cba9a21a7c23a06b4d59b95fd91c0c3169206b0bfcf044496cabb7237c0e",
+      "elf_sha256": "f080769c0e46f7afe832b6e2108af83bac648b2bbdc25511179107895fc24e6a",
+      "observed_delta": [],
+      "validated_delta": [],
+      "cumulative": [
+        1664,
+        1620
+      ],
+      "seconds": 22.401,
+      "evidence_sha256": {
+        "backend_status.json": "1252095f2f62f48d687d9f91dbd960157c1017403b533dff3198bd120a036119",
+        "decision_0.json": "2c41598c3cf327b236acb5acd49c7bfab3a0ec73c8570bab59a7d1bf2070647e",
+        "decision_0_bridge_metrics.json": "b6775e5d9a30b6e90895e9abfa47987a297e2e2fc21dbc3f60e0970ccef5821e",
+        "decision_0_bridge_ollama.json": "5b8f69bdf4d56015c5d892c5284e0aa7ba431f1820c58f3aa2da86c4b8ff7658",
+        "decision_0_bridge_request.json": "8d0ef9b6bebe7837f25ea09eac3adbfe221dfa8d9983b2109143ced1210a124f",
+        "decision_0_metrics.json": "059fbc04c1bd1f9a371e6a392ea922276ac9079474f1d6968387f72adba2bbf8",
+        "dut.log": "5f7f6301cdba6292b46965be55d90c88d26ece51b8462328d177a582425ae936",
+        "escalation.json": "06e5f4d4d9e8380e0a4fcc32737d4835e1ad0d076f9653d1b77055521acf95af",
+        "generator/elf_validation.json": "60817cab7e23d547ad212fa2798bcee0b5f1ce0004b63d6c5ecedac32b449fe9",
+        "generator/generate.log": "40b9e686d0091f9109d73a0905f64037cc42ff30ab2506ee47f70c1f3ddff0ca",
+        "generator/generated/program.S": "a974aa6f34e25775a50b623470f1a08f1279d33d3206e8d8c801c46b5382338f",
+        "generator/generated/program.dump": "32d76dfa744c3e5d7be5548a37ba77e9fbed7037b9844df747847115422505dd",
+        "generator/generated/program.elf": "f080769c0e46f7afe832b6e2108af83bac648b2bbdc25511179107895fc24e6a",
+        "generator/generated/program.ld": "6ed18fa0c16df6405694ac55899249c48c2994e328eca40b7b5ac8a0c10d62ec",
+        "generator/generated/program.o": "2bdcf5e5410f8f3bc70e1fa48f7f201d97e37b15d58b0343ccd492c7427e140d",
+        "generator/generated/program.s": "fbc0804c77173e146dd3be182f87b6f833476d3f76cdc23b141462a560991042",
+        "generator/generated/testcase.json": "96629930983b8450b990eb156a707105b927a77f7a229a13c72118d4fb0f1e40",
+        "generator/generated/user_instructions.asm": "9066c8b4afdd893f2e9657f714a0c50e4056e6f6192453cc865c49f91016c2a4",
+        "generator/result.json": "ceab1442e0825e53eed0daedbf4a3427cd7ae1535a6c5ff7949d20c58ce562c0",
+        "logs/round1b/coverage_smoke.dat": "a646cba9a21a7c23a06b4d59b95fd91c0c3169206b0bfcf044496cabb7237c0e",
+        "native_bins.json": "7a2c085906578fffada67408699471b7dcd6dee6c37f65aee2bfb98a39199312",
+        "normalized.json": "e7c1367b4c8cd3fe86903aaedb2a8ac55f7089611f94483a255568162a398eca",
+        "plan.json": "48fbe2676ae7484f7fe1873a05ec59eccdec32f42d021bc83a78eb07adb1372e",
+        "replay_inputs.json": "29a967d4d46e5a87a404d1a2d7703d467df3e0b7dc1e187cce53842c67f64cea",
+        "selector_context.json": "94d39f8aed52e9f916723013edbbee4ad880d7c20f20f2e85ebd2da29a229a79",
+        "spike.log": "f665fad5af4fb7b0389a438137ab50fd39bc87ee7ffbda5680af74300608a57a",
+        "trace_hart_0.dasm": "ee2f08fc5880151eda90e91f9e82777de9525407df7224a3f063597e2ae0814f",
+        "trace_rvfi_hart_00.dasm": "b019bf9efaf50056be4f535e16012fee8a1d3bf3c0e5ca2b137cf710f68c6b26"
+      }
+    },
+    {
+      "round": 5,
+      "status": "MEASURED",
+      "action": "EXPLORE_SEQUENCE_CASCADE",
+      "reason": "It has unobserved holes and recent pass outcome, indicating potential for new coverage.",
+      "selected_by": "windows-ollama",
+      "state_target": null,
+      "dut_returncode": 0,
+      "dut_status": "EXITED",
+      "dut_completed": true,
+      "cycles": 1736,
+      "gate": "PASS_SCOPED",
+      "spike_returncode": 0,
+      "spike_status": "EXITED",
+      "commits": [
+        339,
+        339
+      ],
+      "first_tohost": [
+        1,
+        1
+      ],
+      "traps_reported": false,
+      "deviation": {
+        "deviation_lines": [
+          "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+        ],
+        "deviation_ids": [],
+        "deviation_event_count": 0,
+        "deviation_summary_counts": [
+          0
+        ],
+        "deviation_parse_issues": [],
+        "deviation_log_sha256": "6ee7356a46f744030e5d8085dd330b6cff054bd74070c97630919d97b84a0a4e",
+        "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+      },
+      "native_sha256": "ecdbe33a52fdbfecc58de518a148e6caff5141516af0a8a8970fa77bf7e67e5c",
+      "elf_sha256": "947c50e05d6c1687aa86ae04b7fa42ae6f386f39952b2837951f5521bac0bbf6",
+      "observed_delta": [],
+      "validated_delta": [],
+      "cumulative": [
+        1664,
+        1620
+      ],
+      "seconds": 25.245,
+      "evidence_sha256": {
+        "backend_status.json": "c81c7f0b186ca4bc65ec0e8e2968484a65ad308486f4a70e6c619d5b97371c4d",
+        "decision_0.json": "bb0881ab2dc6a16ef6d615fac38937b9614ce3bf91499b17bceaa9add78392db",
+        "decision_0_bridge_metrics.json": "a3add3d744a6a5304b58c2abc129793886498b3a4698252ff7f41fc32fa5d525",
+        "decision_0_bridge_ollama.json": "48b3ebbc02dd0cd204b80cd7d1e47860fb4993bd69f0dfbd5a7a68b21ad9def2",
+        "decision_0_bridge_request.json": "6ecb382058df97e2683c99f9e61a021c2fd42e784929027570efa7788f294580",
+        "decision_0_metrics.json": "4151e18513a84cb33a5d2f2206c2bcec043e6f659d221942298a32dbcb55257b",
+        "dut.log": "6ee7356a46f744030e5d8085dd330b6cff054bd74070c97630919d97b84a0a4e",
+        "escalation.json": "7d3e37cd39fdd9cc9a459ff898f330bdd3657e76c77f80616f377c8ecf14f114",
+        "generator/cascade/cascade_cva6_seed644353130_handoff_v1.elf": "947c50e05d6c1687aa86ae04b7fa42ae6f386f39952b2837951f5521bac0bbf6",
+        "generator/cascade/cascade_cva6_seed644353130_handoff_v1.json": "6618ef089154fb78b4b039f2a4a316e14992fe725ddfc58cf8d83fc6f381bba6",
+        "generator/cascade/rtl65536_cva6_644353130_8.elf": "ddbb8d755f168e1e4e0b12ba79e80740362a291477d946659e62cdffa552d775",
+        "generator/elf_validation.json": "aa385b4b6dc6edc56033c148a0b9d8586c2f575b71c2a59f75f1eb963917eb40",
+        "generator/generate.log": "6238b0d1906644a5e07228e68e8adac5aa624981b337ec3258d8e878ee6dfc00",
+        "generator/generated/program.S": "ab82c4a38c1ce95de47f4f1efa94968c19f90fba62bbadf59e39ee51ad0f5203",
+        "generator/generated/program.elf": "947c50e05d6c1687aa86ae04b7fa42ae6f386f39952b2837951f5521bac0bbf6",
+        "generator/generated/testcase.json": "8ea69539f8eadc1e679069cff1cab53151c1fd946e7aa2e6bcb26661667351ac",
+        "generator/result.json": "7ad50a83447d423823c12a73ca7f2b84cf4eecc96654e333ce77f3b751a57d87",
+        "generator/spike.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "generator/spike_validation.json": "e2675f64143e5125808cc8a814583db303b2cbd3f47b1c9d2003394b064503c0",
+        "logs/round1b/coverage_smoke.dat": "ecdbe33a52fdbfecc58de518a148e6caff5141516af0a8a8970fa77bf7e67e5c",
+        "native_bins.json": "5f36621a9beefcc4cfbabb93c18757f8f0c3028f2dc713f2ff27ddcd8cfc0941",
+        "normalized.json": "a1f44c44951d7f8a118980785d3b5b92919b23565fad7ad1ece6d3192fb301e0",
+        "plan.json": "6014cbe0fc45a9fc0115411992898428f3de375bf5dfa0c194495941cd374255",
+        "replay_inputs.json": "bb556f42ebc8dda66d91a73287d81189ca9a0fee0cf1c62313ced4b41ac11ea4",
+        "selector_context.json": "a2efa056435b676fb6e6da1b415d29eee7c89f0e1d7cd77dce062e5a4cb75662",
+        "spike.log": "b784ccdfad6be73ed90ab88c7e987e853b9976ea37311547349f1c889f8235da",
+        "trace_hart_0.dasm": "8df80734dc1c0d95c43a910a31d38651cbb7096346d7b2511a5064427737d5c2",
+        "trace_rvfi_hart_00.dasm": "cc375488f846dfd956c2a6d801dd7b41ed5585e060cdb33d763d0d7422206880"
+      }
+    },
+    {
+      "round": 6,
+      "status": "MEASURED",
+      "action": "EXPLORE_M_GENERATOR",
+      "reason": "It has missing bins and unobserved holes, indicating coverage gaps that can be addressed with data-driven exploration.",
+      "selected_by": "windows-ollama",
+      "state_target": null,
+      "dut_returncode": 0,
+      "dut_status": "EXITED",
+      "dut_completed": true,
+      "cycles": 811,
+      "gate": "PASS_SCOPED",
+      "spike_returncode": 0,
+      "spike_status": "EXITED",
+      "commits": [
+        258,
+        258
+      ],
+      "first_tohost": [
+        1,
+        1
+      ],
+      "traps_reported": false,
+      "deviation": {
+        "deviation_lines": [
+          "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+        ],
+        "deviation_ids": [],
+        "deviation_event_count": 0,
+        "deviation_summary_counts": [
+          0
+        ],
+        "deviation_parse_issues": [],
+        "deviation_log_sha256": "3ac6d8584515831181ebd569ef0dd635bbb294fc17bb7fa9d4b8c15d6d8dc72b",
+        "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+      },
+      "native_sha256": "9923078d011a829365848647e6dcb0daf052608718309f20d2d15be6e4d50b8c",
+      "elf_sha256": "391a0af08dc18c1cf8270e99299554e8d440840c56ecaa495ba2756734466a16",
+      "observed_delta": [],
+      "validated_delta": [],
+      "cumulative": [
+        1664,
+        1620
+      ],
+      "seconds": 25.222,
+      "evidence_sha256": {
+        "backend_status.json": "1252095f2f62f48d687d9f91dbd960157c1017403b533dff3198bd120a036119",
+        "decision_0.json": "e89146c709ca958af11b2f7427d01a2956505fcad04bfaf592765c673a28a90b",
+        "decision_0_bridge_metrics.json": "1574a78ec2c6ec660cc8a43dcaf4bc75bdec5f5944e614f8dcd4a58f31d16319",
+        "decision_0_bridge_ollama.json": "9b13d23b64b22f8d4af7789390a7281c46c14c941829fc327ab8e74a7b7e9d49",
+        "decision_0_bridge_request.json": "7308d6ddd59e4a1b86c133766982ef0a7e8df822b689469b1491dd31d07ab8d6",
+        "decision_0_metrics.json": "37ab9709e4a8e12ae1eeb4c2838592c1aa57b6da0eda217974987b61471f8b36",
+        "dut.log": "3ac6d8584515831181ebd569ef0dd635bbb294fc17bb7fa9d4b8c15d6d8dc72b",
+        "escalation.json": "06e5f4d4d9e8380e0a4fcc32737d4835e1ad0d076f9653d1b77055521acf95af",
+        "generator/elf_validation.json": "102693e618882e229fba5ae01446c12bd5fb1bd7b98bfd2508dbcfc232acd66e",
+        "generator/generate.log": "56d638adb546f30fb697da415d05ccaa66074558569ebe307be87398265a3238",
+        "generator/generated/program.S": "e8838057b1df88a75d4e6886fc8ae9ceb2df77bb5d0a1c0718d0c4be0513b1f3",
+        "generator/generated/program.dump": "71bfb8e5caa9f2bb5e43d046a015760ff34ca5a262095bdeb0579399a1b2efc7",
+        "generator/generated/program.elf": "391a0af08dc18c1cf8270e99299554e8d440840c56ecaa495ba2756734466a16",
+        "generator/generated/program.ld": "6ed18fa0c16df6405694ac55899249c48c2994e328eca40b7b5ac8a0c10d62ec",
+        "generator/generated/program.o": "6724053b70e37ab41e15e745315c663b5866eee1a6772ac909de4ef39a7ea9ff",
+        "generator/generated/program.s": "359aebf007b1ed27aec4ba456871e42ef27fe3a35781b7d243da9b45f61a9429",
+        "generator/generated/testcase.json": "6e7ae33684688fa7048803c599f605ed951b72b0cc2dce87bcdea466bbd9f93a",
+        "generator/generated/user_instructions.asm": "767d05461e33492dac27c845197c8092372bdc3243d56c226bf5b8687579721e",
+        "generator/result.json": "9f411d26400a4a00aaa04494bf502146c1f4eeb9a680e5030c88cea61aad9a96",
+        "logs/round1b/coverage_smoke.dat": "9923078d011a829365848647e6dcb0daf052608718309f20d2d15be6e4d50b8c",
+        "native_bins.json": "6d54c97a3f76d1779964a7eb6198c5922820479c253886b0d2b05b2d4271437b",
+        "normalized.json": "cc9bfa38d5afba28c81839744888e2e0ca61a8904cbda080ff48182c4500faba",
+        "plan.json": "b14136d1bcef500b329defd7f094f0e04e92e0baf5216b9adad5b6f8036e6fc9",
+        "replay_inputs.json": "2aa19295bf604730b393bd6740d40e6677609e77941cbee8d1906a988051837c",
+        "selector_context.json": "7efc5616db21f81486b1141bc17f5fc9e08bdf9aace0f221ae60fe8dc29fc1c2",
+        "spike.log": "4656dc36922b74f0ac20905593875d02a21eb9bb6f674d94f91d1e96472d6714",
+        "trace_hart_0.dasm": "f7dc3f0c09772c1f36883d95efb98a2dc96c516ac4cbb0da0a8a9cf0c4e0b8e7",
+        "trace_rvfi_hart_00.dasm": "41934a4c30fa2e1d1da309bb3cb8a722e0ddea612159ccc3ecf2897d2f4e8d2b"
+      }
+    },
+    {
+      "round": 7,
+      "status": "MEASURED",
+      "action": "EXPLORE_SEQUENCE_CASCADE",
+      "reason": "It has more unobserved holes and is part of a sequence strategy that explores generated programs.",
+      "selected_by": "windows-ollama",
+      "state_target": null,
+      "dut_returncode": 0,
+      "dut_status": "EXITED",
+      "dut_completed": true,
+      "cycles": 1439,
+      "gate": "PASS_SCOPED",
+      "spike_returncode": 0,
+      "spike_status": "EXITED",
+      "commits": [
+        216,
+        216
+      ],
+      "first_tohost": [
+        1,
+        1
+      ],
+      "traps_reported": false,
+      "deviation": {
+        "deviation_lines": [
+          "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+        ],
+        "deviation_ids": [],
+        "deviation_event_count": 0,
+        "deviation_summary_counts": [
+          0
+        ],
+        "deviation_parse_issues": [],
+        "deviation_log_sha256": "2f225990ceb367fa03e5b7c7a37bc372f362fe73e0ce3334f9ee4c44cf7bb42e",
+        "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+      },
+      "native_sha256": "c13c587ac6ef6db4800fb9976971a9a858af45619ed04e1ea18b0db1b0a3fdc0",
+      "elf_sha256": "1eb498dd0b3e9843cfd096bef500d9068a8391199d050ecc1968cfb07c05c9f8",
+      "observed_delta": [],
+      "validated_delta": [],
+      "cumulative": [
+        1664,
+        1620
+      ],
+      "seconds": 29.488,
+      "evidence_sha256": {
+        "backend_status.json": "c81c7f0b186ca4bc65ec0e8e2968484a65ad308486f4a70e6c619d5b97371c4d",
+        "decision_0.json": "013b2754b1a85f0ddc204b4a2172ab5f02cf43e9155419b74f8c7b06bb22b765",
+        "decision_0_bridge_metrics.json": "13ef058fc2e945b3128f1069ed4e94d0123ec7cbf303f6ae3c8d63806d4795fc",
+        "decision_0_bridge_ollama.json": "2f44a71f6135b02af594a45090f1df78984876cdb9bddbf34a47eaebba5bf9e2",
+        "decision_0_bridge_request.json": "6236d36a4595381af3739ae263bc984bb99b9fe715badf978ee93e269b33cf0c",
+        "decision_0_metrics.json": "44a38e0f1750bf1714b2c30d1693c035420923e9c3029357489db8d0fadf7c40",
+        "dut.log": "2f225990ceb367fa03e5b7c7a37bc372f362fe73e0ce3334f9ee4c44cf7bb42e",
+        "escalation.json": "06e5f4d4d9e8380e0a4fcc32737d4835e1ad0d076f9653d1b77055521acf95af",
+        "generator/cascade/cascade_cva6_seed1057087971_handoff_v1.elf": "1eb498dd0b3e9843cfd096bef500d9068a8391199d050ecc1968cfb07c05c9f8",
+        "generator/cascade/cascade_cva6_seed1057087971_handoff_v1.json": "beadc8361db561e59e7852930035889b43d98cf2dedd435bd089bdb7cba31414",
+        "generator/cascade/rtl65536_cva6_1057087971_8.elf": "f72fb92fd61b3e247141cf86b630265945f9874ae3e53f8bc655ce4f8425c6aa",
+        "generator/elf_validation.json": "aa385b4b6dc6edc56033c148a0b9d8586c2f575b71c2a59f75f1eb963917eb40",
+        "generator/generate.log": "2afb6c0d1d6015bf06ed6051338defd5ff28a8745be55fe14d22f11a9e75db81",
+        "generator/generated/program.S": "68c73471e44cf1ba75460bb88a173adc12c134e9281ceca8f2442208bb40b486",
+        "generator/generated/program.elf": "1eb498dd0b3e9843cfd096bef500d9068a8391199d050ecc1968cfb07c05c9f8",
+        "generator/generated/testcase.json": "76964ee8e6f996871b39c0a517232e32f4a3e167f4023005fd82494b248aecbd",
+        "generator/result.json": "0f1ddf24e5dd780c6ed45fe94112b93edaed1ebaed7461bcc1e43b7211749cb9",
+        "generator/spike.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "generator/spike_validation.json": "b87ac24b84e535ef49955304da746b517aaddfc5f7d5a7ee5cc03a9bebdbdc7b",
+        "logs/round1b/coverage_smoke.dat": "c13c587ac6ef6db4800fb9976971a9a858af45619ed04e1ea18b0db1b0a3fdc0",
+        "native_bins.json": "2ca2d63c58e1afbbd3764e40806feac58e61b56bd21896302397c9d5492d6583",
+        "normalized.json": "cf7f3cffee472feae65c1fbd09fb3b0afb4324d434bc507b5824e6d16f5cc579",
+        "plan.json": "d299c3ae367ca32cab7885f043c996219924e8965707d4cd19ead489c0c75a30",
+        "replay_inputs.json": "6be840b49c825c84783b733bff622776e19480c860004c5f6a816ab76210c6bb",
+        "selector_context.json": "0d5ff415e4d1fee5b3229cf4efa7b670c7f7f0ed463e6ad0d3fed8b16c582798",
+        "spike.log": "008a0a406512b174bafb71253f3048637817a68f4ed846ffafef93093816a409",
+        "trace_hart_0.dasm": "f7ce9addc9e193610fc004ade5e380f588b53b25b689ac2052286ab9492c9aee",
+        "trace_rvfi_hart_00.dasm": "36eaaf48842c6a2741c6b4491997cb4c26ac159718aa3765df62977175e5521c"
+      }
+    },
+    {
+      "round": 8,
+      "status": "MEASURED",
+      "action": "EXPLORE_M_GENERATOR",
+      "reason": "It has missing bins and unobserved holes, indicating coverage gaps that DATA strategy can address.",
+      "selected_by": "windows-ollama",
+      "state_target": null,
+      "dut_returncode": 0,
+      "dut_status": "EXITED",
+      "dut_completed": true,
+      "cycles": 817,
+      "gate": "PASS_SCOPED",
+      "spike_returncode": 0,
+      "spike_status": "EXITED",
+      "commits": [
+        261,
+        261
+      ],
+      "first_tohost": [
+        1,
+        1
+      ],
+      "traps_reported": false,
+      "deviation": {
+        "deviation_lines": [
+          "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+        ],
+        "deviation_ids": [],
+        "deviation_event_count": 0,
+        "deviation_summary_counts": [
+          0
+        ],
+        "deviation_parse_issues": [],
+        "deviation_log_sha256": "86acd63cf7a86e3ebe1f483f8b447a13e877b5350c990e1088e5fe1b41229648",
+        "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+      },
+      "native_sha256": "15ecc2c5ad34e05b2399b04173c9e9360b2b5cae84eb17900b6b4a0c5c5e433f",
+      "elf_sha256": "8784dbe397fb2736db9e71076c08d84c3707056c7d26d48c4de48f20d69afdeb",
+      "observed_delta": [],
+      "validated_delta": [
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_WU_D_x_min_in_range"
+      ],
+      "cumulative": [
+        1664,
+        1621
+      ],
+      "seconds": 23.658,
+      "evidence_sha256": {
+        "backend_status.json": "1252095f2f62f48d687d9f91dbd960157c1017403b533dff3198bd120a036119",
+        "decision_0.json": "6bc7d8e3b0e3e0b886cac28ad404fcc6c22742fb39decb4f381ed46c203faa94",
+        "decision_0_bridge_metrics.json": "caa3f47a1b990f0e77f362340e9e154420228115b0c505b106b93ea58573b8b3",
+        "decision_0_bridge_ollama.json": "d46dad11eeddfbdcf5180024714006a0aa4daf3129770705e1a3b51084e7ec84",
+        "decision_0_bridge_request.json": "61d449d1ab1e0d6362437ad4173d5259eb6c364f4ffeef9fb53e9f3b6c7a9328",
+        "decision_0_metrics.json": "021a9b7dba2a2a0220392c0dcf2055666733776e011387d164230e62f8fd02b8",
+        "dut.log": "86acd63cf7a86e3ebe1f483f8b447a13e877b5350c990e1088e5fe1b41229648",
+        "escalation.json": "06e5f4d4d9e8380e0a4fcc32737d4835e1ad0d076f9653d1b77055521acf95af",
+        "generator/elf_validation.json": "dd1086e79cadc7e3c2d9e72cb0bea9a6a8c5bd1ded45c7e13b06df2e50ae1d25",
+        "generator/generate.log": "f11c7bf0a7bfe47835f04e63f67b5e4298cfa73c3af90e3317434052e2f218f5",
+        "generator/generated/program.S": "2168aa8400ca1394de3ffefef6f8b748cff8472e9409ee6943f6ab5ef1731214",
+        "generator/generated/program.dump": "86e6c926d20932f4af5be4aa061f0661c208d3a06444613abeec7c3a6923d195",
+        "generator/generated/program.elf": "8784dbe397fb2736db9e71076c08d84c3707056c7d26d48c4de48f20d69afdeb",
+        "generator/generated/program.ld": "6ed18fa0c16df6405694ac55899249c48c2994e328eca40b7b5ac8a0c10d62ec",
+        "generator/generated/program.o": "7ff44b5da161b14d3b293358a831bf9dd8df9fdf7d3b54d299a506e09313927e",
+        "generator/generated/program.s": "66f36b82059f1a4ad87eb8682e1cdf4412362ba48e1413499400a4f0b3211796",
+        "generator/generated/testcase.json": "b0a5e1a907be684903b8558dda95e1d9b5dbc002f8e412f44d6a4be27475b952",
+        "generator/generated/user_instructions.asm": "427f6e923acb324f14913735082f0ddedd4e0bbeb56977e56828a73fe7921e28",
+        "generator/result.json": "c70fe590bfdaab836d04cc9b07f82e4c0290c37fe05be991c14f1c232cf68ca9",
+        "logs/round1b/coverage_smoke.dat": "15ecc2c5ad34e05b2399b04173c9e9360b2b5cae84eb17900b6b4a0c5c5e433f",
+        "native_bins.json": "982e939ba2241b3e55b2dafd7a14e468cc011b3f6047403aa8a082b99432096f",
+        "normalized.json": "04707b44f16a6ea9493956af1d58c18a6cf7c81ee9e525d87903cc2db8790025",
+        "plan.json": "f69ef552de36524a77144a844aad106bcb2906c9b5b19ebcbb18bb269a69fe19",
+        "replay_inputs.json": "e9957e6d70543c13483fb916372bc4251757c6d7ede15851679f265139cae997",
+        "selector_context.json": "74405e2bf4ce28941877529f870f3a60e215427fe044c1b6b2a87cc59d8c51bf",
+        "spike.log": "551ba8132e1f6b65cd6e5472e72769a55be282baa53e3345c6a5c2ab3aafc798",
+        "trace_hart_0.dasm": "41dc09f31c913dc45132e5271c9095dbcebd3ed43fd7db948c22eec1d1b3e954",
+        "trace_rvfi_hart_00.dasm": "4d0b4af0156ee7df792db424c53041f1df59d7985ae6f7c477fde9b3cc841130"
+      }
+    }
+  ],
+  "stop": "ROUND_BUDGET",
+  "checkpoint_sha256": {
+    "observed.dat": "c9d466e51513e5623bfcadd423e1f3998966022c112b99f9c7dbd4418da48e2f",
+    "validated.dat": "bed5bd076579704b9cbe132540042a03910c6a668ecb00ee1fb272931b8ff6b8",
+    "frozen_policy.tsv": "92ed2f40c3865ed18d35af10201a431e203fe22771148c9b23c6c235128df00d"
+  },
+  "provider": "windows-ollama",
+  "model": "qwen3:4b-instruct",
+  "max_cycles_per_attempt": 30000,
+  "final": [
+    1664,
+    1621
+  ],
+  "seconds": 246.548,
+  "observed_delta_total": 0,
+  "validated_delta_total": 2,
+  "reported_dut_cycles": 8344,
+  "cycle_budget_upper_bound": 240000
+}

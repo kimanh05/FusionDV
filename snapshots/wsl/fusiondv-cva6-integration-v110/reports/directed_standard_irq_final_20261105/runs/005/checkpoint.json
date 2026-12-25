@@ -1,0 +1,97 @@
+{
+  "result": {
+    "name": "ssip_vectored",
+    "target": [
+      "cg_interrupt.cp_irq_gating_delegation_scenario.eligible_delegated_take_S",
+      "cg_interrupt.cp_selected_irq.SSIP",
+      "cg_interrupt.cross_irq_source_scenario.SSIP_x_eligible_delegated_take_S",
+      "cg_trap_vector.cp_cause.SSIP_1",
+      "cg_trap_vector.cp_target_check.PC_equals_BASE_plus_4xcause",
+      "cg_trap_vector.cp_trap_kind.interrupt",
+      "cg_trap_vector.cross_mode_target_check.Vectored_x_PC_equals_BASE_plus_4xcause",
+      "cg_trap_vector.cross_vector_mode_csr_kind.Vectored_x_stvec_x_interrupt",
+      "cg_trap_vector.cross_vectored_csr_cause.stvec_x_SSIP_1"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_final_20261105/tests/ssip_vectored/test.elf",
+    "elf_sha256": "e2c66008d2e9019c5edf4c4ea3ac3368165d7021db0b2211f615fa124df2ae38",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_final_20261105/tests/ssip_vectored/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": [],
+    "gate": "IRQ_ROUTING_ONLY",
+    "index": 5,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_final_20261105/runs/005/attempt-1793864827271558742",
+    "validation": "MISMATCH_OR_RUN_FAILURE",
+    "coverage_eligible": true,
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_final_20261105/tests/ssip_vectored/test.elf",
+        "+tohost_addr=80004000",
+        "+time_out=200000"
+      ],
+      "returncode": 0,
+      "seconds": 0.418
+    },
+    "dut_completion": true,
+    "deviations": [
+      "DEV_074_IRQ_TVAL"
+    ],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_final_20261105/runs/005/attempt-1793864827271558742/logs/round1b/coverage_smoke.dat",
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "-l",
+        "--log-commits",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_final_20261105/tests/ssip_vectored/test.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.066
+    },
+    "trace_commits": [
+      63,
+      63
+    ],
+    "first_mismatch": {
+      "index": 44,
+      "rtl": {
+        "pc": "0x80000144",
+        "opcode": "0x14302973",
+        "privilege": 1,
+        "writes": {
+          "x18": 268436371
+        }
+      },
+      "spike": {
+        "pc": "0x80000144",
+        "opcode": "0x14302973",
+        "privilege": 1,
+        "writes": {
+          "x18": 0
+        }
+      }
+    },
+    "validation_scope": "Ordered PC/opcode/privilege/GPR/FPR through tohost; no full memory/CSR/trap equivalence",
+    "validated_eligible": false
+  },
+  "evidence": {
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_final_20261105/runs/005/attempt-1793864827271558742/dut.log": "59b47269d6e9a461dbc6ab43f2f1e0c00f3e65348cd96a2f9871b385137d9a84",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_final_20261105/runs/005/attempt-1793864827271558742/spike.log": "f650c4ad44d87a98648e78c3ff681ef164d1cb85ebcbb7584a6289f2b969e92e",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_final_20261105/runs/005/attempt-1793864827271558742/trace_rvfi_hart_00.dasm": "dc5be20ff3e8afaea300cb6b1d16cadd0f0e156099df754d54540ccacbbd0ecd",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_final_20261105/runs/005/attempt-1793864827271558742/result.json": "92ab06ac331c74e2f913416880a79b975f2437fee634e1f835d48b6417f3f251",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_final_20261105/runs/005/attempt-1793864827271558742/trace_hart_0.dasm": "01f3c289a89a933f2bac46fbf9b6fb6f89b412408881005a33e1117184788fdc",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_final_20261105/runs/005/attempt-1793864827271558742/normalized.json": "c2fc4b96ffc8c03983525278abe34a6f9e0fff1379b117edbd72e27a547b27a2",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_irq_final_20261105/runs/005/attempt-1793864827271558742/logs/round1b/coverage_smoke.dat": "704f0512ef7d6225b587bf8a1dc2d1aca6260b6764d77e51cc57e2f78b5fcc75"
+  }
+}

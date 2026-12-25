@@ -1,0 +1,131 @@
+{
+  "decision": {
+    "action_id": "EXPLORE_SEQUENCE_CASCADE",
+    "first_check": "Generate one new ELF testcase.",
+    "reason": "It has the highest priority and covers multiple unobserved holes in the profile.",
+    "execution_ready": false
+  },
+  "planner": "windows-ollama",
+  "requested_goal": "AUTO",
+  "resume_binding": {
+    "round": "round1wt_1"
+  },
+  "candidates": [
+    {
+      "id": "EXPLORE_SEQUENCE_CASCADE",
+      "profile": "CASCADE_CVA6_HANDOFF_V117",
+      "strategy": "SEQUENCE",
+      "missing_bin_count": 17,
+      "unobserved_count": 10,
+      "attempts": 0,
+      "validated_gain": 0,
+      "stalled": false,
+      "last_gate": null,
+      "relative_cost": 1,
+      "priority": 24.0,
+      "ranked_holes": [
+        "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+        "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D",
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_max_in_range",
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_min_in_range",
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_zero",
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_max_in_range",
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_min_in_range"
+      ],
+      "target_mode": "PROFILE_EXPLORATION",
+      "target_evidence": [
+        {
+          "id": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+          "source": "src/cov/d_ext_cov.sv:97@5848b6e950cc",
+          "axes": [
+            "data",
+            "architectural_state"
+          ],
+          "oracle": "OBSERVED_UNVALIDATED"
+        },
+        {
+          "id": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D",
+          "source": "src/cov/d_ext_cov.sv:97@5848b6e950cc",
+          "axes": [
+            "data",
+            "architectural_state"
+          ],
+          "oracle": "OBSERVED_UNVALIDATED"
+        },
+        {
+          "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_max_in_range",
+          "source": "src/cov/f_ext_cov.sv:129@91ebe3488126",
+          "axes": [
+            "data",
+            "architectural_state"
+          ],
+          "oracle": "OBSERVED_UNVALIDATED"
+        },
+        {
+          "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_min_in_range",
+          "source": "src/cov/f_ext_cov.sv:129@91ebe3488126",
+          "axes": [
+            "data",
+            "architectural_state"
+          ],
+          "oracle": "OBSERVED_UNVALIDATED"
+        },
+        {
+          "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_zero",
+          "source": "src/cov/f_ext_cov.sv:129@91ebe3488126",
+          "axes": [
+            "data",
+            "architectural_state"
+          ],
+          "oracle": "OBSERVED_UNVALIDATED"
+        },
+        {
+          "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_max_in_range",
+          "source": "src/cov/f_ext_cov.sv:129@91ebe3488126",
+          "axes": [
+            "data",
+            "architectural_state"
+          ],
+          "oracle": "OBSERVED_UNVALIDATED"
+        },
+        {
+          "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_min_in_range",
+          "source": "src/cov/f_ext_cov.sv:129@91ebe3488126",
+          "axes": [
+            "data",
+            "architectural_state"
+          ],
+          "oracle": "OBSERVED_UNVALIDATED"
+        }
+      ]
+    },
+    {
+      "id": "EXPLORE_M_GENERATOR",
+      "profile": "DRVFUZZ_CVA6_RV64_PROVEN",
+      "strategy": "DATA",
+      "missing_bin_count": 15,
+      "unobserved_count": 10,
+      "attempts": 0,
+      "validated_gain": 0,
+      "stalled": false,
+      "last_gate": null,
+      "relative_cost": 1,
+      "priority": 20.0,
+      "ranked_holes": [
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_max_in_range"
+      ],
+      "target_mode": "PROFILE_EXPLORATION",
+      "target_evidence": [
+        {
+          "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_max_in_range",
+          "source": "src/cov/f_ext_cov.sv:129@91ebe3488126",
+          "axes": [
+            "data",
+            "architectural_state"
+          ],
+          "oracle": "OBSERVED_UNVALIDATED"
+        }
+      ]
+    }
+  ]
+}

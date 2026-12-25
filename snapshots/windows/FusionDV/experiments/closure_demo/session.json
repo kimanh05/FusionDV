@@ -1,0 +1,135 @@
+{
+  "schema": "fusiondv.coverage.campaign.v2",
+  "created_at": "2026-10-22T02:50:53.671696+00:00",
+  "policy": "registry",
+  "model": "qwen3:4b-instruct",
+  "ollama_url": "http://localhost:11434/api/chat",
+  "llm_timeout": 60,
+  "budget": 3,
+  "max_per_goal": 1,
+  "initial_snapshot": {
+    "schema_version": 1,
+    "run_id": "synthetic_baseline_001",
+    "dut": "CVA6",
+    "dut_config": "example_rv64imc_not_real",
+    "model_id": "synthetic_covmodel_v1",
+    "origin": "synthetic",
+    "aggregation": "cumulative",
+    "test_result": "PASS",
+    "evidence": {},
+    "bins": [
+      {
+        "id": "DIV_NORMAL",
+        "hits": 5,
+        "enabled": true
+      },
+      {
+        "id": "DIV_BY_ZERO",
+        "hits": 2,
+        "enabled": true
+      },
+      {
+        "id": "DIV_OVERFLOW",
+        "hits": 0,
+        "enabled": true
+      },
+      {
+        "id": "REM_OVERFLOW",
+        "hits": 0,
+        "enabled": true
+      },
+      {
+        "id": "LW_ADD_ADJACENT_RAW",
+        "hits": 0,
+        "enabled": true
+      },
+      {
+        "id": "CSR_ACCESS",
+        "hits": 0,
+        "enabled": true
+      }
+    ]
+  },
+  "current_snapshot": {
+    "schema_version": 1,
+    "run_id": "synthetic_after_001",
+    "dut": "CVA6",
+    "dut_config": "example_rv64imc_not_real",
+    "model_id": "synthetic_covmodel_v1",
+    "origin": "synthetic",
+    "aggregation": "cumulative",
+    "test_result": "PASS",
+    "evidence": {},
+    "bins": [
+      {
+        "id": "DIV_NORMAL",
+        "hits": 5,
+        "enabled": true
+      },
+      {
+        "id": "DIV_BY_ZERO",
+        "hits": 2,
+        "enabled": true
+      },
+      {
+        "id": "DIV_OVERFLOW",
+        "hits": 1,
+        "enabled": true
+      },
+      {
+        "id": "REM_OVERFLOW",
+        "hits": 0,
+        "enabled": true
+      },
+      {
+        "id": "LW_ADD_ADJACENT_RAW",
+        "hits": 0,
+        "enabled": true
+      },
+      {
+        "id": "CSR_ACCESS",
+        "hits": 0,
+        "enabled": true
+      }
+    ]
+  },
+  "attempts_by_goal": {
+    "DIV_OVERFLOW": 1
+  },
+  "events": [
+    {
+      "round": 1,
+      "selected_goal": "DIV_OVERFLOW",
+      "strategy": "DATA",
+      "baseline_run_id": "synthetic_baseline_001",
+      "new_run_id": "synthetic_after_001",
+      "goal_observed": true,
+      "newly_covered_bins": [
+        "DIV_OVERFLOW"
+      ],
+      "delta_bins": 1,
+      "delta_percentage_points": 16.6667,
+      "report_origin": "synthetic",
+      "backend_execution_verified": false,
+      "causal_attribution_to_plan": "NOT_ESTABLISHED",
+      "coverage_closure_claim": "NOT_ESTABLISHED"
+    }
+  ],
+  "pending_plan": {
+    "round": 2,
+    "goal_id": "REM_OVERFLOW",
+    "strategy": "DATA",
+    "backend_candidate": "RISCV-DV / DRVFuzz",
+    "recommended_action": "Generate signed REM INT_MIN/-1 candidates; execute on RTL DUT and check retired operands.",
+    "policy": "registry",
+    "planning_seconds": 0.0,
+    "execution": "NOT_RUN",
+    "native_backend_executed": false,
+    "dut_coverage_measured_by_agent": false,
+    "note": "Action proposal only. RISCV-DV/DRVFuzz/RTL runner not invoked by this campaign manager.",
+    "origin": "synthetic"
+  },
+  "state": "AWAITING_REPORT",
+  "measurement_claim": "SYNTHETIC_PLANNING_ONLY",
+  "backend_runs_performed_by_campaign": 0
+}

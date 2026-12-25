@@ -1,0 +1,821 @@
+diff --git a/pygen/pygen_src/isa/riscv_instr.py b/pygen/pygen_src/isa/riscv_instr.py
+index e67fd54..4fad402 100644
+--- a/pygen/pygen_src/isa/riscv_instr.py
++++ b/pygen/pygen_src/isa/riscv_instr.py
+@@ -15,7 +15,7 @@ import copy
+ import sys
+ import random
+ import vsc
+-from imp import reload
++from importlib import reload
+ from collections import defaultdict
+ from bitstring import BitArray
+ from importlib import import_module
+@@ -225,57 +225,34 @@ class riscv_instr:
+     def get_rand_instr(cls, include_instr=[], exclude_instr=[],
+                        include_category=[], exclude_category=[],
+                        include_group=[], exclude_group=[]):
+-        idx = BitArray(uint = 0, length = 32)
+-        name = ""
+-        allowed_instr = []
+-        disallowed_instr = []
+-        # allowed_categories = []
+-        for items in include_category:
+-            allowed_instr.extend(cls.instr_category[items])
+-        for items in exclude_category:
+-            if items in cls.instr_category:
+-                disallowed_instr.extend(cls.instr_category[items])
+-        for items in include_group:
+-            allowed_instr.extend(cls.instr_group[items])
+-        for items in exclude_group:
+-            if items in cls.instr_group:
+-                disallowed_instr.extend(cls.instr_group[items])
+-
+-        disallowed_instr.extend(exclude_instr)
+-
+-        # TODO Randomization logic needs to be frame with PyVSC library
+-        if len(disallowed_instr) == 0:
+-            try:
+-                if len(include_instr) > 0:
+-                    if len(include_instr) == 1:
+-                        idx = 0
+-                    else:
+-                        idx = random.randrange(0, len(include_instr) - 1)
+-                    name = include_instr[idx]
+-                elif len(allowed_instr) > 0:
+-                    idx = random.randrange(0, len(allowed_instr) - 1)
+-                    name = allowed_instr[idx]
++        def names(values):
++            result = set()
++            for value in values:
++                if isinstance(value, (list, tuple)):
++                    result.update(names(value))
+                 else:
+-                    idx = random.randrange(0, len(cls.instr_names) - 1)
+-                    name = cls.instr_names[idx]
+-            except Exception:
+-                logging.critical("[%s] Cannot generate random instruction", riscv_instr.__name__)
+-                sys.exit(1)
+-        else:
+-            try:
+-                name = random.choice(cls.instr_names)
+-                if len(include_instr) > 0:
+-                    name = random.choice(include_instr)
+-                if len(allowed_instr) > 0:
+-                    name = random.choice(allowed_instr)
+-            except Exception:
+-                logging.critical("[%s] Cannot generate random instruction", riscv_instr.__name__)
+-                sys.exit(1)
+-        # rs1 rs2 values are overwriting and the last generated values are
+-        # getting assigned for a particular instruction hence creating different
+-        # object address and id to ratain the randomly generated values.
+-        instr_h = copy.deepcopy(cls.instr_template[name])
+-        return instr_h
++                    result.add(value.name if hasattr(value, "name") else value)
++            return result
++        candidates = list(cls.instr_names)
++        if include_instr:
++            allowed = names(include_instr)
++            candidates = [n for n in candidates if n.name in allowed]
++        if include_category:
++            allowed = names(include_category)
++            candidates = [n for n in candidates if cls.instr_template[n].category.name in allowed]
++        if include_group:
++            allowed = names(include_group)
++            candidates = [n for n in candidates if cls.instr_template[n].group.name in allowed]
++        excluded = names(exclude_instr)
++        categories = names(exclude_category)
++        groups = names(exclude_group)
++        candidates = [n for n in candidates if n.name not in excluded
++                      and cls.instr_template[n].category.name not in categories
++                      and cls.instr_template[n].group.name not in groups]
++        if not candidates:
++            raise ValueError("No legal instruction matches include/exclude filters")
++        name = random.choice(candidates)
++        return cls.create_instr(name, cls.instr_registry[name])
+ 
+     @classmethod
+     def get_load_store_instr(cls, load_store_instr):
+@@ -369,7 +346,7 @@ class riscv_instr:
+                     asm_str = '{} {}, {} ({})'.format(
+                         asm_str, self.rd.name, self.get_imm(), self.rs1.name)
+                 elif self.category == riscv_instr_category_t.CSR:
+-                    asm_str = '{} {}, 0x{}, {}'.format(
++                    asm_str = '{} {}, 0x{:x}, {}'.format(
+                         asm_str, self.rd.name, self.csr, self.get_imm())
+                 else:
+                     asm_str = '{} {}, {}, {}'.format(
+@@ -392,7 +369,7 @@ class riscv_instr:
+ 
+             elif self.format == riscv_instr_format_t.R_FORMAT:
+                 if self.category == riscv_instr_category_t.CSR:
+-                    asm_str = '{} {}, 0x{}, {}'.format(
++                    asm_str = '{} {}, 0x{:x}, {}'.format(
+                         asm_str, self.rd.name, self.csr, self.rs1.name)
+                 elif self.instr_name == riscv_instr_name_t.SFENCE_VMA:
+                     asm_str = "sfence.vma x0, x0"
+diff --git a/pygen/pygen_src/riscv_amo_instr_lib.py b/pygen/pygen_src/riscv_amo_instr_lib.py
+index 46f8a21..fdda81b 100644
+--- a/pygen/pygen_src/riscv_amo_instr_lib.py
++++ b/pygen/pygen_src/riscv_amo_instr_lib.py
+@@ -38,7 +38,6 @@ class riscv_amo_base_instr_stream(riscv_mem_access_stream):
+         self.max_offset = vsc.uint32_t()
+         self.XLEN = vsc.uint32_t(rcs.XLEN)
+         # User can specify a small group of available registers to generate various hazard condition
+-        self.avail_regs = vsc.randsz_list_t(vsc.enum_t(riscv_reg_t))
+ 
+     @vsc.constraint
+     def num_of_rs1_reg_c(self):
+@@ -71,7 +70,7 @@ class riscv_amo_base_instr_stream(riscv_mem_access_stream):
+     def pre_randomize(self):
+         self.data_page = cfg.amo_region
+         max_data_page_id = len(self.data_page)
+-        self.data_page_id = random.randrange(0, max_data_page_id - 1)
++        self.data_page_id = random.randrange(max_data_page_id)
+         self.max_offset = self.data_page[self.data_page_id].size_in_bytes
+ 
+     # Use "la" instruction to initialize the offset regiseter
+@@ -86,7 +85,7 @@ class riscv_amo_base_instr_stream(riscv_mem_access_stream):
+ 
+     def post_randomize(self):
+         self.gen_amo_instr()
+-        self.reserved_rd.append(self.rs1_reg)
++        self.reserved_rd.extend(self.rs1_reg)
+         self.add_mixed_instr(self.num_mixed_instr)
+         self.init_offset_reg()
+         super().post_randomize()
+@@ -119,21 +118,22 @@ class riscv_lr_sc_instr_stream (riscv_amo_base_instr_stream):
+             allowed_lr_instr.append(riscv_instr_name_t.LR_D)
+             allowed_sc_instr.append(riscv_instr_name_t.SC_D)
+         self.lr_instr = riscv_instr.get_rand_instr(include_instr = allowed_lr_instr)
+-        self.sc_instr = riscv_instr.get_rand_instr(include_instr = allowed_sc_instr)
++        self.sc_instr = riscv_instr.get_rand_instr(include_instr = [riscv_instr_name_t.SC_D if self.lr_instr.instr_name == riscv_instr_name_t.LR_D else riscv_instr_name_t.SC_W])
++        base_reg = self.rs1_reg[0]
+         with self.lr_instr.randomize_with():
+-            # self.lr_instr.rs1 == self.rs1_reg[0]  # TODO Getting error
++            self.lr_instr.rs1 == base_reg
+             with vsc.if_then(self.reserved_rd.size > 0):
+                 self.lr_instr.rd.not_inside(vsc.rangelist(self.reserved_rd))
+             with vsc.if_then(cfg.reserved_regs.size > 0):
+                 self.lr_instr.rd.not_inside(vsc.rangelist(cfg.reserved_regs))
+-            # self.lr_instr.rd != self.rs1_reg[0]  # TODO
++            self.lr_instr.rd != base_reg
+         with self.sc_instr.randomize_with():
+-            # self.sc_instr.rs1 == self.rs1_reg[0]  # TODO
++            self.sc_instr.rs1 == base_reg
+             with vsc.if_then(self.reserved_rd.size > 0):
+                 self.sc_instr.rd.not_inside(vsc.rangelist(self.reserved_rd))
+             with vsc.if_then(cfg.reserved_regs.size > 0):
+                 self.sc_instr.rd.not_inside(vsc.rangelist(cfg.reserved_regs))
+-            # self.sc_instr.rd != self.rs1_reg[0]  # TODO
++            self.sc_instr.rd != base_reg
+         self.instr_list.extend((self.lr_instr, self.sc_instr))
+ 
+     '''
+@@ -174,16 +174,17 @@ class riscv_amo_instr_stream (riscv_amo_base_instr_stream):
+         self.num_of_rs1_reg < 5
+ 
+     def gen_amo_instr(self):
++        base_regs = list(self.rs1_reg)
+         for i in range(self.num_amo):
+             self.amo_instr.append(riscv_instr.get_rand_instr(
+                                   include_category=[riscv_instr_category_t.AMO]))
+-            with self.amo_instr[i].randomize_with():
++            with self.amo_instr[i].randomize_with(solve_fail_debug=1):
+                 with vsc.if_then(self.reserved_rd.size > 0):
+                     self.amo_instr[i].rd.not_inside(vsc.rangelist(self.reserved_rd))
+                 with vsc.if_then(cfg.reserved_regs.size > 0):
+                     self.amo_instr[i].rd.not_inside(vsc.rangelist(cfg.reserved_regs))
+-                self.amo_instr[i].rs1.inside(vsc.rangelist(self.rs1_reg))
+-                self.amo_instr[i].rd.inside(vsc.rangelist(self.rs1_reg))
++                self.amo_instr[i].rs1.inside(vsc.rangelist(base_regs))
++                self.amo_instr[i].rd.not_inside(vsc.rangelist(base_regs))
+             self.instr_list.insert(0, self.amo_instr[i])
+ 
+ 
+diff --git a/pygen/pygen_src/riscv_asm_program_gen.py b/pygen/pygen_src/riscv_asm_program_gen.py
+index aac39ca..7d367f5 100644
+--- a/pygen/pygen_src/riscv_asm_program_gen.py
++++ b/pygen/pygen_src/riscv_asm_program_gen.py
+@@ -63,6 +63,9 @@ class riscv_asm_program_gen:
+     # This is the main function to generate all sections of the program.
+     def gen_program(self):
+         self.instr_stream.clear()
++        # Honor the explicit zero-subprogram generator setting.
++        if int(cfg.argv.num_of_sub_program) == 0:
++            cfg.num_of_sub_program = 0
+         # Generate program header
+         self.gen_program_header()
+         for hart in range(cfg.num_of_harts):
+@@ -229,7 +232,7 @@ class riscv_asm_program_gen:
+                       sub_program_name, num_sub_program):
+         if num_sub_program != 0:
+             callstack_gen = riscv_callstack_gen()
+-            self.callstack_gen.init(num_sub_program + 1)
++            callstack_gen.init(num_sub_program + 1)
+             if callstack_gen.randomize():
+                 idx = 0
+                 # Insert the jump instruction based on the call stack
+@@ -1167,7 +1170,7 @@ class riscv_asm_program_gen:
+                 if not object_h:
+                     logging.critical("Cannot create instr stream %0s", name)
+                     sys.exit(1)
+-                new_instr_stream = copy.deepcopy(object_h)
++                new_instr_stream = object_h
+                 if new_instr_stream:
+                     new_instr_stream.hart = hart
+                     new_instr_stream.label = "{}_{}".format(label, idx)
+diff --git a/pygen/pygen_src/riscv_callstack_gen.py b/pygen/pygen_src/riscv_callstack_gen.py
+index 05d8ff8..a2f6ff3 100644
+--- a/pygen/pygen_src/riscv_callstack_gen.py
++++ b/pygen/pygen_src/riscv_callstack_gen.py
+@@ -82,7 +82,7 @@ class riscv_callstack_gen:
+         self.program_cnt = program_cnt
+         self.program_h = [0] * program_cnt
+         for i in range(len(self.program_h)):
+-            self.program_h[i] = riscv_program("program_{}".format(i))
++            self.program_h[i] = riscv_program()
+ 
+ # In the randomization stage, only the stack level of each program is specified. The call stack
+ # generation process is to build the call relationship between different programs. This is
+diff --git a/pygen/pygen_src/riscv_instr_stream.py b/pygen/pygen_src/riscv_instr_stream.py
+index ac2fbdb..2171d68 100644
+--- a/pygen/pygen_src/riscv_instr_stream.py
++++ b/pygen/pygen_src/riscv_instr_stream.py
+@@ -1,270 +1,270 @@
+-"""
+-Copyright 2020 Google LLC
+-Copyright 2020 PerfectVIPs Inc.
+-Licensed under the Apache License, Version 2.0 (the "License");
+-you may not use this file except in compliance with the License.
+-You may obtain a copy of the License at
+-http://www.apache.org/licenses/LICENSE-2.0
+-Unless required by applicable law or agreed to in writing, software
+-distributed under the License is distributed on an "AS IS" BASIS,
+-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-"""
+-
+-import random
+-import logging
+-import sys
+-import vsc
+-from pygen_src.riscv_instr_pkg import riscv_instr_name_t,\
+-    riscv_instr_category_t, riscv_instr_format_t, riscv_reg_t
+-from pygen_src.isa.riscv_instr import riscv_instr
+-from pygen_src.riscv_instr_gen_config import cfg
+-
+-
+-# Base class for RISC-V instruction stream
+-# A instruction stream here is a queue of RISC-V basic instructions.
+-# This class also provides some functions to manipulate the instruction stream, like insert a new
+-# instruction, mix two instruction streams etc.
+-@vsc.randobj
+-class riscv_instr_stream:
+-    def __init__(self):
+-        self.instr_list = []
+-        self.instr_cnt = 0
+-        self.label = ""
+-        # User can specify a small group of available registers to generate various hazard condition
+-        self.avail_regs = vsc.randsz_list_t(vsc.enum_t(riscv_reg_t))
+-        # Some additional reserved registers that should not be used as rd register
+-        # by this instruction stream
+-        self.reserved_rd = vsc.list_t(vsc.enum_t(riscv_reg_t))
+-        self.hart = 0
+-
+-    # Initialize the instruction stream, create each instruction instance
+-    def initialize_instr_list(self, instr_cnt):
+-        self.instr_list.clear()
+-        self.instr_cnt = instr_cnt
+-        self.create_instr_instance()
+-
+-    def create_instr_instance(self):
+-        for i in range(self.instr_cnt):
+-            instr = riscv_instr()
+-            self.instr_list.append(instr)
+-
+-    # Insert an instruction to the existing instruction stream at the given index
+-    # When index is -1, the instruction is injected at a random location
+-    def insert_instr(self, instr, idx = -1):
+-        current_instr_cnt = len(self.instr_list)
+-        # TODO
+-        if idx == -1:
+-            idx = random.randint(0, current_instr_cnt - 1)
+-            while self.instr_list[idx].atomic:
+-                idx = idx + 1
+-                if idx == (current_instr_cnt - 1):
+-                    self.instr_list.append(instr)
+-                    return
+-        elif idx > current_instr_cnt or idx < 0:
+-            logging.error("Cannot insert instr:{} at idx {}".format(instr.convert2asm(), idx))
+-            sys.exit(1)
+-        self.instr_list.insert(idx, instr)
+-
+-    # Insert an instruction to the existing instruction stream at the given index
+-    # When index is -1, the instruction is injected at a random location
+-    # When replace is 1, the original instruction at the inserted position will be replaced
+-    def insert_instr_stream(self, new_instr, idx = -1, replace = 0):
+-        current_instr_cnt = len(self.instr_list)
+-
+-        if current_instr_cnt == 0:
+-            self.instr_list = new_instr
+-            return
+-
+-        if idx == -1:
+-            idx = random.randint(0, current_instr_cnt - 1)
+-            # cares must be taken to avoid targeting
+-            # an atomic instruction (while atomic, find a new idx)
+-            for i in range(10):
+-                if self.instr_list[idx].atomic:
+-                    break
+-                idx = random.randint(0, current_instr_cnt - 1)
+-            if self.instr_list[idx].atomic:
+-                for i in range(len(self.instr_list)):
+-                    if not self.instr_list[i].atomic:
+-                        idx = i
+-                        break
+-                if self.instr_list[idx].atomic:
+-                    logging.critical("Cannot inject the instruction")
+-                    sys.exit(1)
+-        elif idx > current_instr_cnt or idx < 0:
+-            logging.error("Cannot insert instr stream at idx {}".format(idx))
+-            sys.exit(1)
+-        # When replace is 1, the original instruction at this index will be removed.
+-        # The label of the original instruction will be copied to the head
+-        # of inserted instruction stream.
+-        if replace:
+-            new_instr[0].label = self.instr_list[idx].label
+-            new_instr[0].has_label = self.instr_list[idx].has_label
+-            if idx == 0:
+-                self.instr_list = new_instr + self.instr_list[idx + 1:current_instr_cnt]
+-            else:
+-                self.instr_list = self.instr_list[0:idx] + new_instr + \
+-                    self.instr_list[idx + 1:current_instr_cnt]
+-        else:
+-            if idx == 0:
+-                self.instr_list = new_instr + self.instr_list[idx:current_instr_cnt]
+-            else:
+-                self.instr_list = self.instr_list[0:idx] + new_instr + \
+-                    self.instr_list[idx:current_instr_cnt]
+-
+-    # Mix the input instruction stream with the original instruction, the instruction order is
+-    # preserved. When 'contained' is set, the original instruction stream will be inside the
+-    # new instruction stream with the first and last instruction from the input instruction stream.
+-    # new_instr is a list of riscv_instr
+-    def mix_instr_stream(self, new_instr, contained = 0):
+-        current_instr_cnt = len(self.instr_list)
+-        new_instr_cnt = len(new_instr)
+-        insert_instr_position = [0] * new_instr_cnt
+-        # TODO
+-        if len(insert_instr_position) > 0:
+-            insert_instr_position.sort()
+-        for i in range(new_instr_cnt):
+-            insert_instr_position[i] = random.randint(0, current_instr_cnt)
+-        if len(insert_instr_position) > 0:
+-            insert_instr_position.sort()
+-        if contained:
+-            insert_instr_position[0] = 0
+-            if new_instr_cnt > 1:
+-                insert_instr_position[new_instr_cnt - 1] = current_instr_cnt - 1
+-        for i in range(len(new_instr)):
+-            self.insert_instr(new_instr[i], insert_instr_position[i] + i)
+-
+-    def convert2string(self):
+-        s = ""
+-        for i in range(len(self.instr_list)):
+-            s = s + self.instr_list[i].convert2asm() + "\n"
+-        return s
+-
+-
+-# Generate a random instruction stream based on the configuration
+-# There are two ways to use this class to generate instruction stream
+-# 1. For short instruction stream, you can call randomize() directly.
+-# 2. For long instruction stream (>1K), randomize() all instructions together might take a
+-# long time for the constraint solver. In this case, you can call gen_instr to generate
+-# instructions one by one. The time only grows linearly with the instruction count
+-class riscv_rand_instr_stream(riscv_instr_stream):
+-    def __init__(self):
+-        # calling super constructor
+-        super().__init__()
+-        self.kernel_mode = 0
+-        self.allowed_instr = []
+-        self.category_dist = []
+-
+-    @vsc.constraint
+-    def avail_reg_c(self):
+-        self.avail_regs.size == 10
+-
+-    def create_instr_instance(self):
+-        for i in range(self.instr_cnt):
+-            self.instr_list.append(None)
+-
+-    def setup_allowed_instr(self, no_branch = 0, no_load_store = 1):
+-        self.allowed_instr = riscv_instr.basic_instr
+-        if no_branch == 0:
+-            self.allowed_instr.extend(
+-                riscv_instr.instr_category[riscv_instr_category_t.BRANCH.name])
+-        if no_load_store == 0:
+-            self.allowed_instr.extend(
+-                riscv_instr.instr_category[riscv_instr_category_t.LOAD.name])
+-            self.allowed_instr.extend(
+-                riscv_instr.instr_category[riscv_instr_category_t.STORE.name])
+-        self.setup_instruction_dist(no_branch, no_load_store)
+-
+-    def randomize_avail_regs(self):
+-        pass
+-        # TODO
+-        '''if self.avail_regs.size > 0:
+-            try:
+-                with vsc.randomize_with(self.avail_regs):
+-                    vsc.unique(self.avail_regs)
+-                    self.avail_regs[0].inside(vsc.rangelist(vsc.rng(riscv_reg_t.S0,
+-                                                                    riscv_reg_t.A5)))
+-                    with vsc.foreach(self.avail_regs, idx = True) as i:
+-                        self.avail_regs[i].not_inside(vsc.rangelist(cfg.reserved_regs,
+-                                                                    self.reserved_rd))
+-            except Exception:
+-                logging.critical("Cannot randomize avail_regs")
+-                sys.exit(1)'''
+-
+-    def setup_instruction_dist(self, no_branch = 0, no_load_store = 1):
+-        if cfg.dist_control_mode:
+-            self.category_dist = cfg.category_dist
+-            if no_branch:
+-                self.category_dist[riscv_instr_category_t.BRANCH.name] = 0
+-            if no_load_store:
+-                self.category_dist[riscv_instr_category_t.LOAD.name] = 0
+-                self.category_dist[riscv_instr_category_t.STORE.name] = 0
+-            logging.info("setup_instruction_dist: {}".format(len(self.category_dist)))
+-
+-    def gen_instr(self, no_branch = 0, no_load_store = 1, is_debug_program = 0):
+-        self.setup_allowed_instr(no_branch, no_load_store)
+-        for i in range(len(self.instr_list)):
+-            self.instr_list[i] = self.randomize_instr(self.instr_list[i], is_debug_program)
+-        # Do not allow branch instruction as the last instruction because there's no
+-        # forward branch target
+-        while self.instr_list[-1].category == riscv_instr_category_t.BRANCH:
+-            self.instr_list.pop()
+-            if len(self.instr_list) == 0:
+-                break
+-
+-    def randomize_instr(self, instr, is_in_debug = 0, disable_dist = 0, include_group = []):
+-        exclude_instr = []
+-        is_SP_in_reserved_rd = riscv_reg_t.SP in self.reserved_rd
+-        is_SP_in_reserved_regs = riscv_reg_t.SP in cfg.reserved_regs
+-        is_SP_in_avail_regs = riscv_reg_t.SP in self.avail_regs
+-        if ((is_SP_in_reserved_rd or is_SP_in_reserved_regs) or
+-                (len(self.avail_regs) > 0 and not is_SP_in_avail_regs)):
+-            exclude_instr.append(riscv_instr_name_t.C_ADDI4SPN.name)
+-            exclude_instr.append(riscv_instr_name_t.C_ADDI16SP.name)
+-            exclude_instr.append(riscv_instr_name_t.C_LWSP.name)
+-            exclude_instr.append(riscv_instr_name_t.C_LDSP.name)
+-        # Post-process the allowed_instr and exclude_instr lists to handle
+-        # adding ebreak instructions into the debug ROM.
+-        if is_in_debug:
+-            if (cfg.no_ebreak and cfg.enable_ebreak_in_debug_rom):
+-                self.allowed_instr.extend([riscv_instr_name_t.EBREAK.name,
+-                                           riscv_instr_name_t.C_EBREAK.name])
+-            elif (not cfg.no_ebreak and not cfg.enable_ebreak_in_debug_rom):
+-                exclude_instr.extend([riscv_instr_name_t.EBREAK.name,
+-                                      riscv_instr_name_t.C_EBREAK.name])
+-        instr = riscv_instr.get_rand_instr(
+-            include_instr = self.allowed_instr, exclude_instr = exclude_instr,
+-            include_group = include_group)
+-        instr = self.randomize_gpr(instr)
+-        return instr
+-
+-    def randomize_gpr(self, instr):
+-        with instr.randomize_with() as it:
+-            with vsc.if_then(self.avail_regs.size > 0):
+-                with vsc.if_then(instr.has_rs1):
+-                    instr.rs1.inside(vsc.rangelist(self.avail_regs))
+-                with vsc.if_then(instr.has_rs2):
+-                    instr.rs2.inside(vsc.rangelist(self.avail_regs))
+-                with vsc.if_then(instr.has_rd):
+-                    instr.rd.inside(vsc.rangelist(self.avail_regs))
+-            with vsc.foreach(self.reserved_rd, idx = True) as i:
+-                with vsc.if_then(instr.has_rd):
+-                    instr.rd != self.reserved_rd[i]
+-                with vsc.if_then(instr.format == riscv_instr_format_t.CB_FORMAT):
+-                    instr.rs1 != self.reserved_rd[i]
+-
+-            with vsc.foreach(cfg.reserved_regs, idx = True) as i:
+-                with vsc.if_then(instr.has_rd):
+-                    instr.rd != cfg.reserved_regs[i]
+-                with vsc.if_then(instr.format == riscv_instr_format_t.CB_FORMAT):
+-                    instr.rs1 != cfg.reserved_regs[i]
+-        # TODO: Add constraint for CSR, floating point register
+-        return instr
+-
+-    def get_init_gpr_instr(self, gpr, val):
+-        # TODO
+-        pass
+-
+-    def add_init_vector_gpr_instr(self, gpr, val):
+-        # TODO
+-        pass
++"""
++Copyright 2020 Google LLC
++Copyright 2020 PerfectVIPs Inc.
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++http://www.apache.org/licenses/LICENSE-2.0
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++"""
++
++import random
++import logging
++import sys
++import vsc
++from pygen_src.riscv_instr_pkg import riscv_instr_name_t,\
++    riscv_instr_category_t, riscv_instr_format_t, riscv_reg_t
++from pygen_src.isa.riscv_instr import riscv_instr
++from pygen_src.riscv_instr_gen_config import cfg
++
++
++# Base class for RISC-V instruction stream
++# A instruction stream here is a queue of RISC-V basic instructions.
++# This class also provides some functions to manipulate the instruction stream, like insert a new
++# instruction, mix two instruction streams etc.
++@vsc.randobj
++class riscv_instr_stream:
++    def __init__(self):
++        self.instr_list = []
++        self.instr_cnt = 0
++        self.label = ""
++        # User can specify a small group of available registers to generate various hazard condition
++        self.avail_regs = vsc.randsz_list_t(vsc.enum_t(riscv_reg_t))
++        # Some additional reserved registers that should not be used as rd register
++        # by this instruction stream
++        self.reserved_rd = vsc.list_t(vsc.enum_t(riscv_reg_t))
++        self.hart = 0
++
++    # Initialize the instruction stream, create each instruction instance
++    def initialize_instr_list(self, instr_cnt):
++        self.instr_list.clear()
++        self.instr_cnt = instr_cnt
++        self.create_instr_instance()
++
++    def create_instr_instance(self):
++        for i in range(self.instr_cnt):
++            instr = riscv_instr()
++            self.instr_list.append(instr)
++
++    # Insert an instruction to the existing instruction stream at the given index
++    # When index is -1, the instruction is injected at a random location
++    def insert_instr(self, instr, idx = -1):
++        current_instr_cnt = len(self.instr_list)
++        # TODO
++        if idx == -1:
++            idx = random.randint(0, current_instr_cnt - 1)
++            while self.instr_list[idx].atomic:
++                idx = idx + 1
++                if idx == (current_instr_cnt - 1):
++                    self.instr_list.append(instr)
++                    return
++        elif idx > current_instr_cnt or idx < 0:
++            logging.error("Cannot insert instr:{} at idx {}".format(instr.convert2asm(), idx))
++            sys.exit(1)
++        self.instr_list.insert(idx, instr)
++
++    # Insert an instruction to the existing instruction stream at the given index
++    # When index is -1, the instruction is injected at a random location
++    # When replace is 1, the original instruction at the inserted position will be replaced
++    def insert_instr_stream(self, new_instr, idx = -1, replace = 0):
++        current_instr_cnt = len(self.instr_list)
++
++        if current_instr_cnt == 0:
++            self.instr_list = new_instr
++            return
++
++        if idx == -1:
++            idx = random.randint(0, current_instr_cnt - 1)
++            # cares must be taken to avoid targeting
++            # an atomic instruction (while atomic, find a new idx)
++            for i in range(10):
++                if self.instr_list[idx].atomic:
++                    break
++                idx = random.randint(0, current_instr_cnt - 1)
++            if self.instr_list[idx].atomic:
++                for i in range(len(self.instr_list)):
++                    if not self.instr_list[i].atomic:
++                        idx = i
++                        break
++                if self.instr_list[idx].atomic:
++                    logging.critical("Cannot inject the instruction")
++                    sys.exit(1)
++        elif idx > current_instr_cnt or idx < 0:
++            logging.error("Cannot insert instr stream at idx {}".format(idx))
++            sys.exit(1)
++        # When replace is 1, the original instruction at this index will be removed.
++        # The label of the original instruction will be copied to the head
++        # of inserted instruction stream.
++        if replace:
++            new_instr[0].label = self.instr_list[idx].label
++            new_instr[0].has_label = self.instr_list[idx].has_label
++            if idx == 0:
++                self.instr_list = new_instr + self.instr_list[idx + 1:current_instr_cnt]
++            else:
++                self.instr_list = self.instr_list[0:idx] + new_instr + \
++                    self.instr_list[idx + 1:current_instr_cnt]
++        else:
++            if idx == 0:
++                self.instr_list = new_instr + self.instr_list[idx:current_instr_cnt]
++            else:
++                self.instr_list = self.instr_list[0:idx] + new_instr + \
++                    self.instr_list[idx:current_instr_cnt]
++
++    # Mix the input instruction stream with the original instruction, the instruction order is
++    # preserved. When 'contained' is set, the original instruction stream will be inside the
++    # new instruction stream with the first and last instruction from the input instruction stream.
++    # new_instr is a list of riscv_instr
++    def mix_instr_stream(self, new_instr, contained = 0):
++        current_instr_cnt = len(self.instr_list)
++        new_instr_cnt = len(new_instr)
++        insert_instr_position = [0] * new_instr_cnt
++        # TODO
++        if len(insert_instr_position) > 0:
++            insert_instr_position.sort()
++        for i in range(new_instr_cnt):
++            insert_instr_position[i] = random.randint(0, current_instr_cnt)
++        if len(insert_instr_position) > 0:
++            insert_instr_position.sort()
++        if contained:
++            insert_instr_position[0] = 0
++            if new_instr_cnt > 1:
++                insert_instr_position[new_instr_cnt - 1] = current_instr_cnt - 1
++        for i in range(len(new_instr)):
++            self.insert_instr(new_instr[i], insert_instr_position[i] + i)
++
++    def convert2string(self):
++        s = ""
++        for i in range(len(self.instr_list)):
++            s = s + self.instr_list[i].convert2asm() + "\n"
++        return s
++
++
++# Generate a random instruction stream based on the configuration
++# There are two ways to use this class to generate instruction stream
++# 1. For short instruction stream, you can call randomize() directly.
++# 2. For long instruction stream (>1K), randomize() all instructions together might take a
++# long time for the constraint solver. In this case, you can call gen_instr to generate
++# instructions one by one. The time only grows linearly with the instruction count
++class riscv_rand_instr_stream(riscv_instr_stream):
++    def __init__(self):
++        # calling super constructor
++        super().__init__()
++        self.kernel_mode = 0
++        self.allowed_instr = []
++        self.category_dist = []
++
++    @vsc.constraint
++    def avail_reg_c(self):
++        self.avail_regs.size == 10
++
++    def create_instr_instance(self):
++        for i in range(self.instr_cnt):
++            self.instr_list.append(None)
++
++    def setup_allowed_instr(self, no_branch = 0, no_load_store = 1):
++        self.allowed_instr = list(riscv_instr.basic_instr)
++        if no_branch == 0:
++            self.allowed_instr.extend(
++                riscv_instr.instr_category[riscv_instr_category_t.BRANCH.name])
++        if no_load_store == 0:
++            self.allowed_instr.extend(
++                riscv_instr.instr_category[riscv_instr_category_t.LOAD.name])
++            self.allowed_instr.extend(
++                riscv_instr.instr_category[riscv_instr_category_t.STORE.name])
++        self.setup_instruction_dist(no_branch, no_load_store)
++
++    def randomize_avail_regs(self):
++        pass
++        # TODO
++        '''if self.avail_regs.size > 0:
++            try:
++                with vsc.randomize_with(self.avail_regs):
++                    vsc.unique(self.avail_regs)
++                    self.avail_regs[0].inside(vsc.rangelist(vsc.rng(riscv_reg_t.S0,
++                                                                    riscv_reg_t.A5)))
++                    with vsc.foreach(self.avail_regs, idx = True) as i:
++                        self.avail_regs[i].not_inside(vsc.rangelist(cfg.reserved_regs,
++                                                                    self.reserved_rd))
++            except Exception:
++                logging.critical("Cannot randomize avail_regs")
++                sys.exit(1)'''
++
++    def setup_instruction_dist(self, no_branch = 0, no_load_store = 1):
++        if cfg.dist_control_mode:
++            self.category_dist = cfg.category_dist
++            if no_branch:
++                self.category_dist[riscv_instr_category_t.BRANCH.name] = 0
++            if no_load_store:
++                self.category_dist[riscv_instr_category_t.LOAD.name] = 0
++                self.category_dist[riscv_instr_category_t.STORE.name] = 0
++            logging.info("setup_instruction_dist: {}".format(len(self.category_dist)))
++
++    def gen_instr(self, no_branch = 0, no_load_store = 1, is_debug_program = 0):
++        self.setup_allowed_instr(no_branch, no_load_store)
++        for i in range(len(self.instr_list)):
++            self.instr_list[i] = self.randomize_instr(self.instr_list[i], is_debug_program)
++        # Do not allow branch instruction as the last instruction because there's no
++        # forward branch target
++        while self.instr_list[-1].category == riscv_instr_category_t.BRANCH:
++            self.instr_list.pop()
++            if len(self.instr_list) == 0:
++                break
++
++    def randomize_instr(self, instr, is_in_debug = 0, disable_dist = 0, include_group = []):
++        exclude_instr = []
++        is_SP_in_reserved_rd = riscv_reg_t.SP in self.reserved_rd
++        is_SP_in_reserved_regs = riscv_reg_t.SP in cfg.reserved_regs
++        is_SP_in_avail_regs = riscv_reg_t.SP in self.avail_regs
++        if ((is_SP_in_reserved_rd or is_SP_in_reserved_regs) or
++                (len(self.avail_regs) > 0 and not is_SP_in_avail_regs)):
++            exclude_instr.append(riscv_instr_name_t.C_ADDI4SPN.name)
++            exclude_instr.append(riscv_instr_name_t.C_ADDI16SP.name)
++            exclude_instr.append(riscv_instr_name_t.C_LWSP.name)
++            exclude_instr.append(riscv_instr_name_t.C_LDSP.name)
++        # Post-process the allowed_instr and exclude_instr lists to handle
++        # adding ebreak instructions into the debug ROM.
++        if is_in_debug:
++            if (cfg.no_ebreak and cfg.enable_ebreak_in_debug_rom):
++                self.allowed_instr.extend([riscv_instr_name_t.EBREAK.name,
++                                           riscv_instr_name_t.C_EBREAK.name])
++            elif (not cfg.no_ebreak and not cfg.enable_ebreak_in_debug_rom):
++                exclude_instr.extend([riscv_instr_name_t.EBREAK.name,
++                                      riscv_instr_name_t.C_EBREAK.name])
++        instr = riscv_instr.get_rand_instr(
++            include_instr = self.allowed_instr, exclude_instr = exclude_instr,
++            include_group = include_group)
++        instr = self.randomize_gpr(instr)
++        return instr
++
++    def randomize_gpr(self, instr):
++        with instr.randomize_with() as it:
++            with vsc.if_then(self.avail_regs.size > 0):
++                with vsc.if_then(instr.has_rs1):
++                    instr.rs1.inside(vsc.rangelist(self.avail_regs))
++                with vsc.if_then(instr.has_rs2):
++                    instr.rs2.inside(vsc.rangelist(self.avail_regs))
++                with vsc.if_then(instr.has_rd):
++                    instr.rd.inside(vsc.rangelist(self.avail_regs))
++            with vsc.foreach(self.reserved_rd, idx = True) as i:
++                with vsc.if_then(instr.has_rd):
++                    instr.rd != self.reserved_rd[i]
++                with vsc.if_then(instr.format == riscv_instr_format_t.CB_FORMAT):
++                    instr.rs1 != self.reserved_rd[i]
++
++            with vsc.foreach(cfg.reserved_regs, idx = True) as i:
++                with vsc.if_then(instr.has_rd):
++                    instr.rd != cfg.reserved_regs[i]
++                with vsc.if_then(instr.format == riscv_instr_format_t.CB_FORMAT):
++                    instr.rs1 != cfg.reserved_regs[i]
++        # TODO: Add constraint for CSR, floating point register
++        return instr
++
++    def get_init_gpr_instr(self, gpr, val):
++        # TODO
++        pass
++
++    def add_init_vector_gpr_instr(self, gpr, val):
++        # TODO
++        pass
+diff --git a/pygen/pygen_src/riscv_load_store_instr_lib.py b/pygen/pygen_src/riscv_load_store_instr_lib.py
+index bf0160e..79fc7a6 100644
+--- a/pygen/pygen_src/riscv_load_store_instr_lib.py
++++ b/pygen/pygen_src/riscv_load_store_instr_lib.py
+@@ -53,6 +53,10 @@ class riscv_load_store_base_instr_stream(riscv_mem_access_stream):
+     def sp_rnd_order_c(self):
+         vsc.solve_order(self.use_sp_as_rs1, self.rs1_reg)
+ 
++    @vsc.constraint
++    def rs1_nonzero_c(self):
++        self.rs1_reg != riscv_reg_t.ZERO
++
+     @vsc.constraint
+     def sp_c(self):
+         vsc.dist(self.use_sp_as_rs1, [vsc.weight(1, 1), vsc.weight(0, 2)])
+@@ -128,6 +132,7 @@ class riscv_load_store_base_instr_stream(riscv_mem_access_stream):
+                               riscv_reg_t.SP]) and not(cfg.disable_compressed_instr)):
+             enable_compressed_load_store = 1
+         for i in range(len(self.addr)):
++            allowed_instr.clear()
+             # Assign the allowed load/store instructions based on address alignment
+             # This is done separately rather than a constraint to improve the randomization
+             # performance
+diff --git a/pygen/pygen_src/test/riscv_instr_base_test.py b/pygen/pygen_src/test/riscv_instr_base_test.py
+index 48a530a..de28049 100644
+--- a/pygen/pygen_src/test/riscv_instr_base_test.py
++++ b/pygen/pygen_src/test/riscv_instr_base_test.py
+@@ -57,6 +57,8 @@ class riscv_instr_base_test:
+             rand_seed = random.getrandbits(31)
+         # Assign the global seed value for a particular iteration
+         random.seed(rand_seed)
++        from vsc.model.rand_state import RandState
++        cfg.set_randstate(RandState.mkFromSeed(rand_seed))
+         self.randomize_cfg()
+         self.asm = riscv_asm_program_gen()
+         riscv_instr.create_instr_list(cfg)

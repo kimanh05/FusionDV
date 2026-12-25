@@ -1,0 +1,91 @@
+{
+  "tests": "43 PASS; syntax PASS; full mock dry-run PASS",
+  "integration_checks": [
+    {
+      "name": "mock_plan_resume_without_model",
+      "expected_returncode": 0,
+      "result": {
+        "status": "PLAN_ONLY_PASS",
+        "mode": "PLAN_ONLY",
+        "output": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/orchestrator_v116/20261024T102226Z-7b24b618c6",
+        "official_cumulative": "506/2275",
+        "architectural_equivalence": "NOT_CHECKED",
+        "known_issues": "REPORT_ONLY",
+        "waiver": "NONE",
+        "denominator_adjustment": "NONE",
+        "coverage_merge": "NOT_RUN",
+        "sequence_connector": "NOT_INTEGRATED",
+        "stages": [
+          "BASELINE_VERIFIED",
+          "MEMORY_LOADED",
+          "PLAN_VALIDATED",
+          "PROFILE_VERIFIED"
+        ],
+        "resumed_from": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/orchestrator_v116/20261024T102154Z-f5cea6c4ae/plan.json",
+        "plan": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/orchestrator_v116/20261024T102226Z-7b24b618c6/plan.json"
+      }
+    },
+    {
+      "name": "wrong_round_rejected",
+      "expected_returncode": 2,
+      "result": {
+        "status": "FAILED",
+        "mode": "PLAN_ONLY",
+        "output": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/orchestrator_v116/20261024T102227Z-be7eb825ac",
+        "official_cumulative": "506/2275",
+        "architectural_equivalence": "NOT_CHECKED",
+        "known_issues": "REPORT_ONLY",
+        "waiver": "NONE",
+        "denominator_adjustment": "NONE",
+        "coverage_merge": "NOT_RUN",
+        "sequence_connector": "NOT_INTEGRATED",
+        "stages": [
+          "BASELINE_VERIFIED",
+          "MEMORY_LOADED"
+        ],
+        "error": "Stale plan: round/baseline/model/latest feedback binding mismatch"
+      }
+    },
+    {
+      "name": "reviewed_live_plan_rejected",
+      "expected_returncode": 2,
+      "result": {
+        "status": "FAILED",
+        "mode": "PLAN_ONLY",
+        "output": "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/orchestrator_v116/20261024T102229Z-0ec9603f84",
+        "official_cumulative": "506/2275",
+        "architectural_equivalence": "NOT_CHECKED",
+        "known_issues": "REPORT_ONLY",
+        "waiver": "NONE",
+        "denominator_adjustment": "NONE",
+        "coverage_merge": "NOT_RUN",
+        "sequence_connector": "NOT_INTEGRATED",
+        "stages": [
+          "BASELINE_VERIFIED",
+          "MEMORY_LOADED"
+        ],
+        "error": "Stale/tampered evidence: /home/kiman/fusiondv-cva6-integration-v110/tools/cva6_orchestrator_v116.py"
+      }
+    }
+  ],
+  "real_qwen": {
+    "calls": 1,
+    "transport": "PASS",
+    "wall_seconds": 44.26,
+    "prompt_bytes": 3090,
+    "prompt_tokens": 827,
+    "output_tokens": 64,
+    "plan": "REJECTED: first_check=round1h",
+    "limitation": "Final stricter prompt/validator tested offline; not called live a second time."
+  },
+  "dut": "NOT_RUN",
+  "coverage_merge": "NOT_RUN",
+  "official_coverage": "506/2275",
+  "unmerged_round1h_bins": 44,
+  "architecture_equivalence": "NOT_CHECKED",
+  "legacy_memory_tests": {
+    "passed": 1,
+    "failed": 1,
+    "failure": "test_real_collection hardcodes len(planner_decisions)==3; actual 4. Legacy file left unchanged."
+  }
+}

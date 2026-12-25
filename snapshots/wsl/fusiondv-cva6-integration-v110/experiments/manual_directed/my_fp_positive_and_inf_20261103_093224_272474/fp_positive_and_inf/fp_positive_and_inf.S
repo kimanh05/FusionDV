@@ -1,0 +1,112 @@
+/* COV-024/029 FL-023 TP-014; COV-026 FL-020 TP-013. Failed negative FP-to-int boundaries are preserved separately. */
+.section .text.init,"ax",@progbits
+.option norvc
+.option norelax
+.globl _start
+_start:
+  li t0,0x6000
+  csrs mstatus,t0
+  li s0,1
+  csrw fcsr,zero
+  li t0,0x41dfffffffc00000
+  fmv.d.x f0,t0
+  fcvt.w.d t1,f0,rtz
+  li t2,0x7fffffff
+  bne t1,t2,fail
+  csrr t1,fflags
+  bnez t1,fail
+  li s0,2
+  csrw fcsr,zero
+  li t0,0x41efffffffe00000
+  fmv.d.x f0,t0
+  fcvt.wu.d t1,f0,rtz
+  li t2,0xffffffffffffffff
+  bne t1,t2,fail
+  csrr t1,fflags
+  bnez t1,fail
+  li s0,3
+  csrw fcsr,zero
+  li t0,0x8000000000000000
+  fcvt.s.l f0,t0,rne
+  fmv.x.w t1,f0
+  li t2,0xffffffffdf000000
+  bne t1,t2,fail
+  csrr t1,fflags
+  bnez t1,fail
+  li s0,4
+  csrw fcsr,zero
+  li t0,0x8000000000000000
+  fcvt.d.l f0,t0,rne
+  fmv.x.d t1,f0
+  li t2,0xc3e0000000000000
+  bne t1,t2,fail
+  csrr t1,fflags
+  bnez t1,fail
+  li s0,5
+  csrw fcsr,zero
+  li t0,0xffffffff80000000
+  fcvt.s.w f0,t0,rne
+  fmv.x.w t1,f0
+  li t2,0xffffffffcf000000
+  bne t1,t2,fail
+  csrr t1,fflags
+  bnez t1,fail
+  li s0,6
+  csrw fcsr,zero
+  li t0,0x7fffffff
+  fcvt.d.w f0,t0
+  fmv.x.d t1,f0
+  li t2,0x41dfffffffc00000
+  bne t1,t2,fail
+  csrr t1,fflags
+  bnez t1,fail
+  li s0,7
+  csrw fcsr,zero
+  li t0,0xffffffff
+  fcvt.d.wu f0,t0
+  fmv.x.d t1,f0
+  li t2,0x41efffffffe00000
+  bne t1,t2,fail
+  csrr t1,fflags
+  bnez t1,fail
+  li s0,8
+  csrw fcsr,zero
+  li t0,0x7ff0000000000000
+  fmv.d.x f0,t0
+  li t0,0x3ff0000000000000
+  fmv.d.x f1,t0
+  fadd.d f2,f0,f1,rne
+  fmv.x.d t1,f2
+  li t2,0x7ff0000000000000
+  bne t1,t2,fail
+  csrr t1,fflags
+  bnez t1,fail
+  li s0,9
+  csrw fcsr,zero
+  li t0,0xfff0000000000000
+  fmv.d.x f0,t0
+  li t0,0x3ff0000000000000
+  fmv.d.x f1,t0
+  fadd.d f2,f0,f1,rne
+  fmv.x.d t1,f2
+  li t2,0xfff0000000000000
+  bne t1,t2,fail
+  csrr t1,fflags
+  bnez t1,fail
+  li a0,1
+  j finish
+fail:
+  slli a0,s0,1
+  ori a0,a0,1
+finish:
+  la t0,tohost
+  sd a0,0(t0)
+  fence rw,rw
+halt: j halt
+.section .tohost,"aw",@progbits
+.align 6
+.globl tohost
+tohost: .dword 0
+.align 6
+.globl fromhost
+fromhost: .dword 0

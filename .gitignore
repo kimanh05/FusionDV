@@ -1,0 +1,23 @@
+# Proposed ignore/archival policy for the FusionDV R7 workspace (the workspace is not a git repo yet).
+# Large or regenerable artifacts: keep on disk, archive (tar + sha256) before any cleanup, never delete without the user.
+.venv/
+r7/bench/.venv-plot/
+**/__pycache__/
+# Benchmark campaigns (GBs): keep summaries/events/triage/analysis in git, archive raw traces.
+r7/bench/runs/**/attempt_*/generator/
+r7/bench/runs/**/attempt_*/*.gz
+r7/bench/runs/**/attempt_*/logs/
+r7/bench/smoke*/
+r7/bench/modeb_probe/**/work/
+# Toolchains and simulator builds (pinned by sha in configs/checks)
+riscv-tools/
+r7/build/out-*/
+r7/build/src-*/
+r7/audit/*/*.gz
+# Keep: CLAUDE.md, BAO_CAO_*.md, fusiondv-cva6-integration-v110/{tools,configs,src,tests,docs},
+#       r7/{knowledge,bench/*.py,bench/checkpoint_e0.json,bench/analysis,triage,review,audit_result,provenance}
+r7/build/*.log
+**/.env
+**/.env.*
+**/auth.json
+**/credentials.json

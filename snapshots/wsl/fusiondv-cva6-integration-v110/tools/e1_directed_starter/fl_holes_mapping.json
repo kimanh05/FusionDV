@@ -1,0 +1,300 @@
+{
+  "sources": [
+    {
+      "path": "/mnt/c/Users/kiman/Downloads/CVA6_FeatureList_v2.1 (1)=.xlsx",
+      "sha256": "f9e566ab55e608092f283e7b6fc0abf80127d452334bde064a05065a58e5e1f4",
+      "mtime": 1789724846.5690167
+    },
+    {
+      "path": "/mnt/c/Users/kiman/Downloads/CVA6_Testplan_v2.1_KimAnh.xlsx",
+      "sha256": "b272cc9f5298646297522668d9a1b4f428b2f9ce8552abfdbaf1a55071862723",
+      "mtime": 1791008354.9141212
+    },
+    {
+      "path": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "sha256": "e9501f655f5d3ccd5dc9722713bee2c7ab16596b69c5eb75ba0f7bd43c2764a7",
+      "mtime": 1793153398.5805533
+    }
+  ],
+  "requirements": [
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_FeatureList_v2.1 (1)=.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "5",
+      "cells": {
+        "A5": "FL-004",
+        "B5": "A. Core configuration",
+        "C5": "Physical-address width",
+        "D5": "56-bit physical address; PMP pmpaddr lưu PA[55:2]",
+        "E5": "Core hỗ trợ physical address rộng 56 bit. PMP biểu diễn physical address thông qua PA[55:2]; các bit nằm ngoài độ rộng physical address được hỗ trợ không có storage kiến trúc.",
+        "F5": "Functional Spec §1, §4.1, §10"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_FeatureList_v2.1 (1)=.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "20",
+      "cells": {
+        "A20": "FL-019",
+        "B20": "D. Floating-point F/D",
+        "C20": "FP load/store",
+        "D20": "FLW/FSW, FLD/FSD; 32-bit/64-bit transfer; NaN-boxing",
+        "E20": "FLW/FSW và FLD/FSD truyền floating-point bit pattern giữa memory và FP register theo độ rộng 32 hoặc 64 bit. Khi FLEN = 64, giá trị single-precision trong FP register sử dụng NaN-boxing; load/store bảo toàn payload dữ liệu theo ISA.",
+        "F20": "Functional Spec §7; RISC-V Unprivileged F/D"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_FeatureList_v2.1 (1)=.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "51",
+      "cells": {
+        "A51": "FL-050",
+        "B51": "H. PMP",
+        "C51": "PMP register bank / entry boundary",
+        "D51": "16 entries; pmpcfg0 entries 0-7; pmpcfg2 entries 8-15; pmpaddr0-pmpaddr15",
+        "E51": "PMP của configuration có 16 entries. Trên RV64, pmpcfg0 chứa configuration entries 0-7, pmpcfg2 chứa entries 8-15 và pmpaddr0-pmpaddr15 chứa address state tương ứng.",
+        "F51": "Functional Spec §0, §4.1; CSR Spec 0x3A0, 0x3A2, 0x3B0-0x3BF"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_FeatureList_v2.1 (1)=.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "53",
+      "cells": {
+        "A53": "FL-052",
+        "B53": "H. PMP",
+        "C53": "pmpaddr WARL/read-back",
+        "D53": "PA[55:2] storage; bit0 read=1 ở NAPOT, =0 ở OFF/TOR; high bits discarded",
+        "E53": "pmpaddr lưu physical address bits PA[55:2]. Read-back bit 0 phụ thuộc address-match mode: bằng 1 ở NAPOT và 0 ở OFF/TOR; các bit cao ngoài storage width bị loại bỏ.",
+        "F53": "Functional Spec §4.1"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Testplan_v2.1_KimAnh.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "4",
+      "cells": {
+        "A4": "TP-003",
+        "B4": "FL-004",
+        "C4": "Physical-address width",
+        "D4": "56-bit PA; pmpaddr stores PA[55:2]",
+        "E4": "Core hỗ trợ physical address rộng 56 bit và pmpaddr lưu architectural state tương ứng PA[55:2].",
+        "F4": "Ghi/đọc các pattern đại diện vào pmpaddr, bao gồm bit thấp, bit cao được hỗ trợ và bit ngoài PA width để xác nhận độ rộng lưu trữ.",
+        "G4": "PASS khi các PA bit được hỗ trợ readback đúng và các bit ngoài độ rộng physical address không tạo architectural state; FAIL nếu khác.",
+        "H4": "Directed / self-check",
+        "I4": "CSR readback self-check + address observation",
+        "J4": "Directed pmpaddr walking-one/zero/one patterns",
+        "K4": "Supported PA bit x unsupported high bit x readback pattern",
+        "L4": "Medium",
+        "N4": "Planned",
+        "O4": "Functional Spec §1, §4.1, §10",
+        "P4": "Đây là behavior phụ thuộc implementation của CSR/address width; dùng DUT self-check thay vì phụ thuộc Spike."
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Testplan_v2.1_KimAnh.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "13",
+      "cells": {
+        "A13": "TP-012",
+        "B13": "FL-019",
+        "C13": "FP load / store",
+        "D13": "FLW/FSW, FLD/FSD; 32/64-bit transfer; NaN-boxing",
+        "E13": "FP load/store truyền raw floating-point bit pattern; FP32 trong FLEN=64 sử dụng NaN-boxing.",
+        "F13": "Xác nhận FP memory transfer và NaN-boxing với random pattern và special-value pattern.",
+        "G13": "PASS khi architectural state/memory của DUT khớp ISA reference và FLW tạo NaN-box hợp lệ; FAIL nếu khác.",
+        "H13": "Constrained-random + directed",
+        "I13": "DUT/Spike architectural trace comparison + FPR/memory bit-pattern checker",
+        "J13": "riscv-dv FP memory streams + directed FP bit patterns",
+        "K13": "Instruction x width x value class x NaN-box state",
+        "L13": "High",
+        "N13": "Planned",
+        "O13": "Functional Spec §7; RISC-V Unprivileged F/D",
+        "P13": "Directed bổ sung NaN, infinity, zero và payload-preservation cases."
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Testplan_v2.1_KimAnh.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "30",
+      "cells": {
+        "A30": "TP-029",
+        "B30": "FL-050; FL-051; FL-052",
+        "C30": "PMP register / match-mode behavior",
+        "D30": "16 entries; pmpcfg0/pmpcfg2; pmpaddr0-15; OFF/TOR/NAPOT; NA4 unsupported; pmpaddr WARL/readback",
+        "E30": "PMP implement 16 entry với RV64 register mapping, supported matching mode và WARL address behavior theo project spec.",
+        "F30": "Cấu hình representative PMP entry/mode/address pattern, bao gồm entry boundary 0/7/8/15, OFF/TOR/NAPOT, minimum NAPOT, unsupported NA4 và các pmpaddr readback pattern.",
+        "G30": "PASS khi entry mapping và OFF/TOR/NAPOT matching đúng, minimum NAPOT=8B, NA4 write giữ A field cũ và không trap; pmpaddr chỉ lưu PA[55:2], high bits bị discard và bit0 readback=1 ở NAPOT, =0 ở OFF/TOR. FAIL nếu khác.",
+        "H30": "Constrained-random + directed / self-check",
+        "I30": "CSR self-check + PMP access-result checker",
+        "J30": "Random PMP configurations khi hỗ trợ + directed entry/mode/address/readback patterns",
+        "K30": "Entry index x mode x in/out region x NA4 x pmpaddr bit0 x high-bit pattern",
+        "L30": "High",
+        "N30": "Planned",
+        "O30": "Functional Spec §0, §4.1; CSR Spec 0x3A0, 0x3A2, 0x3B0-0x3BF",
+        "P30": "Directed dùng cho exact entry-boundary, unsupported NA4 và mode-dependent pmpaddr readback behavior; reference PMP tests phải được adapt theo project PMP configuration."
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet2.xml",
+      "row": "4",
+      "cells": {
+        "A4": "COV-003",
+        "B4": "FL-004",
+        "C4": "TP-003",
+        "D4": "VtCPU_csr_regfile [CORE.csr_regfile_i]",
+        "E4": "[CORE] Physical-address width",
+        "F4": "Bao phủ các bit địa chỉ vật lý được hỗ trợ và hành vi loại bỏ các bit cao ngoài PA width.",
+        "G4": "Functional",
+        "H4": "P1 - Should have",
+        "I4": "Directed",
+        "J4": "cg_pa_width",
+        "K4": "cp_pmpaddr_write_class; cp_pmpaddr_readback_class",
+        "L4": "MANDATORY write/readback scenarios: low_supported_bit={PA[2] or lowest storable bit}; high_supported_bit={PA[55]}; unsupported_high_bit={any written bit above PA[55]}; readback={supported_bit_kept,unsupported_bit_discarded}. HIT: after committed pmpaddr write followed by readback. CLOSE: all 5 scenario bins hit; walking pattern is optional stress, not required for closure.",
+        "M4": "WHEN=CSR retire on port0: CORE.commit_stage_i.commit_ack_o[0] && !CORE.commit_stage_i.commit_drop_i[0] && CORE.commit_stage_i.commit_instr_i[0].fu==CSR; SAMPLE=CORE.commit_stage_i.csr_op_o, CORE.csr_regfile_i.csr_addr_i, CORE.commit_stage_i.csr_wdata_o/csr_rdata_i; CSR readback/snapshots at CORE.csr_regfile_i.*_q / CORE.rvfi_csr. Apply controlled pmpaddr CSR writes followed by architectural readback; compare to CORE.csr_regfile_i.pmpaddr_q[k] (stored PA[55:2]).",
+        "N4": "src/cov/core_config_cov.sv : TBD",
+        "O4": "Directed pmpaddr/address patterns",
+        "P4": "Not Started",
+        "Q4": "5",
+        "R4": "0",
+        "S4": "0",
+        "T4": "46323",
+        "U4": "Open",
+        "W4": "anhntk50",
+        "X4": "MAP=TRACE (Design CPU-TRACE-SIGNALS-v2.2.4, hart0; CORE relative). LIMITATION: pmpaddr_q width=[53:0]; do not treat it as raw PA[55:0].",
+        "Y4": "KHỚP TÊN COVERPOINT",
+        "Z4": "Bin Details 2275: cg_pa_width | cp_pmpaddr_write_class; cp_pmpaddr_readback_class"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet2.xml",
+      "row": "21",
+      "cells": {
+        "A21": "COV-020",
+        "B21": "FL-019",
+        "C21": "TP-012",
+        "D21": "VtCPU_load_unit [CORE.ex_stage_i.lsu_i.i_load_unit]; VtCPU_store_unit [CORE.ex_stage_i.lsu_i.i_store_unit]; VtCPU_commit_stage [CORE.commit_stage_i]",
+        "E21": "[F] F extension load/store (.S)",
+        "F21": "Bao phủ FLW/FSW theo raw FP32 bit-pattern và NaN-boxing khi FLEN=64.",
+        "G21": "Functional",
+        "H21": "P0 - Must have",
+        "I21": "Constrained Random",
+        "J21": "cg_f_ext_mem",
+        "K21": "cp_f_mem_opcode; cp_f32_value_class; cp_flw_nanbox",
+        "L21": "MANDATORY opcode bins={FLW,FSW}; FP32 bit-pattern bins={+0:0x00000000,-0:0x80000000,+1:0x3F800000,-1:0xBF800000,+Inf:0x7F800000,-Inf:0xFF800000,qNaN:0x7FC00001,sNaN:0x7F800001}; FLW_nanbox={upper32_all_ones}. HIT: FLW/FSW retires with matching raw bit pattern; nanbox bin hit on FLW readback. CLOSE: both opcodes + all listed FP32 pattern bins + nanbox bin hit.",
+        "M21": "WHERE=load_unit.lsu_ctrl_i.operation/.vaddr/.be / valid_o.result_o, store_unit.lsu_ctrl_i.operation/.data, commit_stage_i.we_fpr_o[i]/wdata_o[i]; WHEN=load/store request captured by tag, WHEN=RETIRE(i)=CORE.commit_stage_i.commit_ack_o[i] && !CORE.commit_stage_i.commit_drop_i[i] (i=0,1; port 0 older); SAMPLE=FP32 payload and FPR result.",
+        "N21": "src/cov/f_ext_cov.sv : TBD",
+        "O21": "riscv-dv FP memory + directed bit patterns",
+        "P21": "Not Started",
+        "Q21": "11",
+        "R21": "0",
+        "S21": "0",
+        "T21": "46323",
+        "U21": "Open",
+        "W21": "anhntk50",
+        "X21": "MAP=PARTIAL (Design CPU-TRACE-SIGNALS-v2.2.4, hart0; CORE relative). LIMITATION: FLW NaN-box in FPR needs FPR architectural writeback/readback semantics checked; store data captures before write.",
+        "Y21": "KHỚP TÊN COVERPOINT",
+        "Z21": "Bin Details 2275: cg_f_ext_mem | cp_f_mem_opcode; cp_f32_value_class; cp_flw_nanbox"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet2.xml",
+      "row": "26",
+      "cells": {
+        "A26": "COV-025",
+        "B26": "FL-019",
+        "C26": "TP-012",
+        "D26": "VtCPU_load_unit [CORE.ex_stage_i.lsu_i.i_load_unit]; VtCPU_store_unit [CORE.ex_stage_i.lsu_i.i_store_unit]; VtCPU_commit_stage [CORE.commit_stage_i]",
+        "E26": "[D] D extension load/store (.D)",
+        "F26": "Bao phủ FLD/FSD theo raw FP64 bit-pattern; load/store phải bảo toàn payload 64 bit.",
+        "G26": "Functional",
+        "H26": "P0 - Must have",
+        "I26": "Constrained Random",
+        "J26": "cg_d_ext_mem",
+        "K26": "cp_d_mem_opcode; cp_f64_value_class",
+        "L26": "MANDATORY opcode bins={FLD,FSD}; FP64 bit-pattern bins={+0:0x0000000000000000,-0:0x8000000000000000,+1:0x3FF0000000000000,-1:0xBFF0000000000000,+Inf:0x7FF0000000000000,-Inf:0xFFF0000000000000,qNaN:0x7FF8000000000001,sNaN:0x7FF0000000000001}. HIT: FLD/FSD retires with matching raw bit pattern. CLOSE: both opcodes + all listed FP64 pattern bins hit.",
+        "M26": "WHERE=FP load/store at LSU + commit; WHEN=load_unit.valid_i/valid_o and store_unit.valid_i then RETIRE(i)=CORE.commit_stage_i.commit_ack_o[i] && !CORE.commit_stage_i.commit_drop_i[i] (i=0,1; port 0 older); SAMPLE=FLD/FSD using operation, LSU data and commit_stage_i.we_fpr_o[i]/wdata_o[i], tag correlation.",
+        "N26": "src/cov/d_ext_cov.sv : TBD",
+        "O26": "riscv-dv FP memory + directed bit patterns",
+        "P26": "Not Started",
+        "Q26": "10",
+        "R26": "10",
+        "S26": "1",
+        "T26": "46323",
+        "U26": "Partial",
+        "W26": "anhntk50",
+        "X26": "MAP=PARTIAL (Design CPU-TRACE-SIGNALS-v2.2.4, hart0; CORE relative). LIMITATION: Confirm store data at LSU vs memory pattern through memory oracle.",
+        "Y26": "KHỚP TÊN COVERPOINT",
+        "Z26": "Bin Details 2275: cg_d_ext_mem | cp_d_mem_opcode; cp_f64_value_class"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet2.xml",
+      "row": "58",
+      "cells": {
+        "A58": "COV-057",
+        "B58": "FL-050",
+        "C58": "TP-029",
+        "D58": "VtCPU_csr_regfile [CORE.csr_regfile_i]",
+        "E58": "[PMP] PMP register bank",
+        "F58": "Bao phủ mapping 16 PMP entries qua pmpcfg0/pmpcfg2 và pmpaddr0..15, đặc biệt entry boundary.",
+        "G58": "Functional",
+        "H58": "P0 - Must have",
+        "I58": "Constrained Random",
+        "J58": "cg_pmp",
+        "K58": "cp_pmp_entry; cp_cfg_register; cp_addr_register",
+        "L58": "MANDATORY entry bins={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}; cfg_register={pmpcfg0(entries0_7),pmpcfg2(entries8_15)}; addr_register={pmpaddr0..pmpaddr15 one bin each}. HIT: corresponding PMP CSR access commits. CLOSE: all 16 entry bins + both cfg-register bins + all 16 pmpaddr bins hit.",
+        "M58": "WHEN=CSR retire on port0: CORE.commit_stage_i.commit_ack_o[0] && !CORE.commit_stage_i.commit_drop_i[0] && CORE.commit_stage_i.commit_instr_i[0].fu==CSR; SAMPLE=CORE.commit_stage_i.csr_op_o, CORE.csr_regfile_i.csr_addr_i, CORE.commit_stage_i.csr_wdata_o/csr_rdata_i; CSR readback/snapshots at CORE.csr_regfile_i.*_q / CORE.rvfi_csr. SAMPLE=CORE.csr_regfile_i.pmpcfg_q[15:0], pmpaddr_q[k] on CSR reads/writes; entry 0..15 split pmpcfg0/pmpcfg2.",
+        "N58": "src/cov/pmp_cov.sv : TBD",
+        "O58": "Random PMP configs + directed entry boundaries",
+        "P58": "Not Started",
+        "Q58": "34",
+        "R58": "0",
+        "S58": "0",
+        "T58": "46323",
+        "U58": "Open",
+        "W58": "anhntk50",
+        "X58": "MAP=TRACE (Design CPU-TRACE-SIGNALS-v2.2.4, hart0; CORE relative). LIMITATION: Do not treat pmpcfg1/3 as implemented writable RV64 CSR entries.",
+        "Y58": "KHỚP TÊN COVERPOINT",
+        "Z58": "Bin Details 2275: cg_pmp | cp_pmp_entry; cp_cfg_register; cp_addr_register"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet2.xml",
+      "row": "60",
+      "cells": {
+        "A60": "COV-059",
+        "B60": "FL-052",
+        "C60": "TP-029",
+        "D60": "VtCPU_csr_regfile [CORE.csr_regfile_i]",
+        "E60": "[PMP] pmpaddr WARL / readback",
+        "F60": "Bao phủ pmpaddr storage/readback gồm high-bit discard và bit0 phụ thuộc match mode.",
+        "G60": "Functional",
+        "H60": "P0 - Must have",
+        "I60": "Constrained Random",
+        "J60": "cg_pmp",
+        "K60": "cp_pmp_mode; cp_bit0_readback; cp_highbit_discard",
+        "L60": "MANDATORY mode/readback scenarios={OFF_bit0_0,TOR_bit0_0,NAPOT_bit0_1}; highbit_discard={write_any_bit_above_PA55_then_read0}; supported_highbit={write_PA55_then_readback_kept}. HIT: pmpaddr write/readback commits. CLOSE: all 5 explicit scenarios hit.",
+        "M60": "WHEN=CSR retire on port0: CORE.commit_stage_i.commit_ack_o[0] && !CORE.commit_stage_i.commit_drop_i[0] && CORE.commit_stage_i.commit_instr_i[0].fu==CSR; SAMPLE=CORE.commit_stage_i.csr_op_o, CORE.csr_regfile_i.csr_addr_i, CORE.commit_stage_i.csr_wdata_o/csr_rdata_i; CSR readback/snapshots at CORE.csr_regfile_i.*_q / CORE.rvfi_csr. SAMPLE=pre/post CORE.csr_regfile_i.pmpcfg_q[k]/pmpaddr_q[k] readback; interpret stored pmpaddr bits as PA[55:2].",
+        "N60": "src/cov/pmp_cov.sv : TBD",
+        "O60": "Directed pmpaddr patterns",
+        "P60": "Not Started",
+        "Q60": "8",
+        "R60": "0",
+        "S60": "0",
+        "T60": "46323",
+        "U60": "Open",
+        "W60": "anhntk50",
+        "X60": "MAP=TRACE (Design CPU-TRACE-SIGNALS-v2.2.4, hart0; CORE relative). LIMITATION: Mode-specific readback constraints via oracle.",
+        "Y60": "KHỚP TÊN COVERPOINT",
+        "Z60": "Bin Details 2275: cg_pmp | cp_pmp_mode; cp_bit0_readback; cp_highbit_discard"
+      }
+    }
+  ],
+  "selection": "FL-004/019/050/052; exact original source rows; config mismatch explicitly retained"
+}

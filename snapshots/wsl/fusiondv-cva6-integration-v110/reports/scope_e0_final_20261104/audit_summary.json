@@ -1,0 +1,60 @@
+{
+  "baseline": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1/e0_observed_plus_validated_arch.dat",
+  "baseline_sha256": "0689c9d26cdb4b234ee468c03f4b45881ba3530c3badafc4d0217c27c7057836",
+  "reconstructed_exact_counts": true,
+  "filelist_inputs": 39,
+  "arch_inventory": 205,
+  "arch_statuses": {
+    "PASS": 201,
+    "VALIDATION_FAILED": 2,
+    "INFRA_ERROR": 1,
+    "BUILD_ERROR": 1
+  },
+  "replay_units": 240,
+  "reports": {
+    "frozen_e0": {
+      "native": {
+        "raw_total": 2275,
+        "raw_hit": 856,
+        "applicable_total": 2269,
+        "applicable_hit": 856,
+        "excluded_total": 6
+      },
+      "candidate_bootrom": {
+        "raw_total": 2275,
+        "raw_hit": 856,
+        "applicable_total": 2266,
+        "applicable_hit": 856,
+        "excluded_total": 9
+      },
+      "universe": "cva6_cov_8006298144a3ce6c",
+      "model": "cva6_model_8903233b76c6c63b3bbc616f17e3eab1c3b3ef55673a69337a0203586e08d49c"
+    },
+    "scoped_smoke": {
+      "native": {
+        "raw_total": 2219,
+        "raw_hit": 123,
+        "applicable_total": 2213,
+        "applicable_hit": 123,
+        "excluded_total": 6
+      },
+      "candidate_bootrom": {
+        "raw_total": 2219,
+        "raw_hit": 123,
+        "applicable_total": 2210,
+        "applicable_hit": 123,
+        "excluded_total": 9
+      },
+      "universe": "cva6_cov_fce4735c392d3d91",
+      "model": "cva6_model_a2f345f1524c6a540bd6f63787ca6c12c7093c0f163f12d0267a58b7adcc4939"
+    }
+  },
+  "caveats": [
+    "E0 652 component observational; not Spike validated",
+    "Arch 201 PASS, four failures excluded historically; no failures waived",
+    "Native ignore automatically disabled; checker-failure bins remain diagnostic evidence, never a bug waiver; BootROM cross exclusion candidate reported separately",
+    "aq/rl non-RAM crosses remain enabled pending scope review",
+    "No known issue or MODEL_OR_NA blanket exclusion",
+    "Old and scoped models cannot be merged; smoke is not E0 regression"
+  ]
+}

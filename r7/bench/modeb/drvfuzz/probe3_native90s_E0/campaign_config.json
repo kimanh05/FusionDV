@@ -1,0 +1,57 @@
+{
+ "mode": "NATIVE_END_TO_END",
+ "backend": "DRVFUZZ",
+ "status": "NATIVE_WITH_TRACE_ADAPTER",
+ "checkpoint": "E0",
+ "seed": 1,
+ "seed_use": "UNSUPPORTED: DRVFuzz uses rand::rng(); the seed only labels the campaign",
+ "budget_seconds": 90,
+ "argv": [
+  "/home/kiman/fusiondv-r7-wip/riscv-tools/DRVFuzz-cva6-rv64imafdc/DRVFuzz/target/release/DRVFuzz",
+  "diff-spike",
+  "--testcase-config",
+  "/home/kiman/fusiondv-r7-wip/riscv-tools/DRVFuzz-cva6-rv64imafdc/DRVFuzz/configs/rv64_fusiondv.toml",
+  "--run-dir",
+  "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native",
+  "--riscv-impl",
+  "cva6",
+  "--impl-timeout",
+  "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/impl_timeout.toml",
+  "--run-options",
+  "/home/kiman/fusiondv-r7-wip/riscv-tools/DRVFuzz-cva6-rv64imafdc/DRVFuzz/configs/rv64_fusiondv.toml",
+  "--sdmodel",
+  "--sdmodel-probability",
+  "0.5"
+ ],
+ "cwd": "/home/kiman/fusiondv-r7-wip/riscv-tools/DRVFuzz-cva6-rv64imafdc/DRVFuzz",
+ "guided": false,
+ "env": {
+  "RISCV": "/usr",
+  "RISCV_WRAPPER_CVA6_RV64_BIN": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/fusiondv_modeb_cva6_shim",
+  "RISCV_WRAPPER_SPIKE_BIN": "/home/kiman/fusiondv-r7-wip/riscv-tools/cva6-pulp-v1.0.0/work-ver-wt/spike",
+  "FUSIONDV_MODEB_ARCHIVE": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive"
+ },
+ "harness_args": {
+  "pre": [
+   "--seed=20261028",
+   "--max-cycles=200000"
+  ],
+  "post": [
+   "+time_out=200000",
+   "+cov_log"
+  ]
+ },
+ "pins": {
+  "/home/kiman/fusiondv-r7-wip/riscv-tools/DRVFuzz-cva6-rv64imafdc/DRVFuzz/target/release/DRVFuzz": "7da754602925e1ef70f3ea7cf440ff252e006c9b8743685611f761d90c0a5cdd",
+  "/home/kiman/fusiondv-r7-wip/riscv-tools/DRVFuzz-cva6-rv64imafdc/DRVFuzz/configs/rv64_fusiondv.toml": "2d8d653869f2f97091c8c30f171103e36761abdcd38f1a8447c36e0d831dfc0c",
+  "/home/kiman/fusiondv-r7-wip/riscv-tools/cva6-pulp-v1.0.0/work-ver-wt-r7/Variane_native_signature": "62842db58aaa956a2fb5a0c2033cc5a436cac9863471c765002021db83b46b8a",
+  "/home/kiman/fusiondv-r7-wip/riscv-tools/cva6-pulp-v1.0.0/work-ver-wt/spike": "0b7024c800c9b5fb14ffa0f2d40d622979c77ae548926033af8e4d49fe6a0cda"
+ },
+ "shim_sha256": "3f1c7d2e332c9c348ae77d413628fe5776c0d0b6500a349835ea7f7ba4b011d2",
+ "modeb_sha256": "5b0806731d48ac2dd302dd8f8896eb417563df96ba76c80ec1f08d6597403fc6",
+ "cpu_affinity": [
+  0,
+  1
+ ],
+ "started": 1794165611.065396
+}

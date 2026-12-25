@@ -1,0 +1,1023 @@
+{
+  "scope": "WT_R7_AUDITED",
+  "denominator": 2020,
+  "post_r2": false,
+  "baseline": [
+    1664,
+    1539
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "status": "MEASURED",
+      "agent_plan": {
+        "stimulus_plan": {
+          "instruction": "fcvt.s.w",
+          "cases": [
+            {
+              "operand": "0x000000007FFFFFFF",
+              "boxed": false,
+              "rm": "RNE",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0x000000007FFFFFFF",
+              "boxed": false,
+              "rm": "RTZ",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0x000000007FFFFFFF",
+              "boxed": false,
+              "rm": "RDN",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0x000000007FFFFFFF",
+              "boxed": false,
+              "rm": "RUP",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0x000000007FFFFFFF",
+              "boxed": false,
+              "rm": "RMM",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0x000000007FFFFFFF",
+              "boxed": false,
+              "rm": "DYN",
+              "frm": "RTZ"
+            },
+            {
+              "operand": "0xFFFFFFFF7FFFFFFF",
+              "boxed": false,
+              "rm": "RNE",
+              "frm": "RNE"
+            }
+          ]
+        },
+        "constraints": [],
+        "target_id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_max_in_range",
+        "status": "EXECUTABLE",
+        "backend": "DirectedFP",
+        "oracle": "WT_SPIKE_STRICT",
+        "interpretation": "m[2] is set when fcvt.s.w commits with rs1[31:0]==0x7FFFFFFF.",
+        "stimulus": "fcvt.s.w with rs1=0x7FFFFFFF, all rounding modes plus DYN.",
+        "expected_hit": "Every case should hit FCVT_S_W x_max_in_range at commit.",
+        "strategy": "Directed exact operand; both profile runs gained zero bins.",
+        "tradeoff": "Few cases, but they cover inexact rounding (NX) on all modes.",
+        "citations": [
+          "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_max_in_range",
+          "src/cov/f_ext_cov.sv:129@91ebe3488126",
+          "COV-024",
+          "FL-023",
+          "TP-014",
+          "RUN-d989b6c323b43678",
+          "RUN-c177c405285037e5"
+        ]
+      },
+      "selected_by": "claude-code",
+      "action": "DIRECTED_WT_FP",
+      "reason": "m[2] is set when fcvt.s.w commits with rs1[31:0]==0x7FFFFFFF.",
+      "state_target": null,
+      "dut_returncode": 0,
+      "dut_status": "EXITED",
+      "dut_completed": true,
+      "cycles": 656,
+      "gate": "PASS_SCOPED",
+      "directed_replay": {
+        "target": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_max_in_range",
+        "native_target_hit": true
+      },
+      "spike_returncode": 0,
+      "spike_status": "EXITED",
+      "gate_blockers": [],
+      "oracle": {
+        "COMMIT_FLOW": {
+          "status": "PASS",
+          "compared": 103,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "GPR_RESULT": {
+          "status": "PASS",
+          "compared": 64,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null,
+          "excluded_reads": 0
+        },
+        "FPR_RESULT": {
+          "status": "PASS",
+          "compared": 7,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null,
+          "excluded_reads": 0
+        },
+        "STORE_MEM": {
+          "status": "PASS",
+          "compared": 1,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "LOAD_MEM": {
+          "status": "VACUOUS",
+          "compared": 0,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "FFLAGS": {
+          "status": "PASS",
+          "compared": 7,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "CSR_STATE": {
+          "status": "PASS",
+          "compared": 16,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "TRAP": {
+          "status": "VACUOUS",
+          "compared": 0,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "TRAP_TVAL": {
+          "status": "VACUOUS",
+          "compared": 0,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "INTERRUPT": {
+          "status": "VACUOUS",
+          "compared": 0,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "MIP_READ": {
+          "status": "UNAVAILABLE",
+          "compared": 0,
+          "uncompared": 1,
+          "mismatches": 0,
+          "first_mismatch": null,
+          "bits": 0
+        }
+      },
+      "commits": [
+        103,
+        103
+      ],
+      "first_tohost": [
+        1,
+        1
+      ],
+      "deviation": {
+        "deviation_lines": [
+          "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+        ],
+        "deviation_ids": [],
+        "deviation_event_count": 0,
+        "deviation_summary_counts": [
+          0
+        ],
+        "deviation_parse_issues": [],
+        "deviation_log_sha256": "b489221abe2296d97919bb1761e57c5427ce42391d8265fe7e98b5e972bc10d3",
+        "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+      },
+      "native_sha256": "1c3ca5b0e074c08bc31b5aa2a64667d9121a5e378db081bd5a528fbd41f2abfe",
+      "tohost": 2147487744,
+      "elf_sha256": "6b1d35551e7f0d1eae8a51587324eb1c9eeab5e693ad7a40822c48db484f3396",
+      "observed_delta": [],
+      "validated_delta": [
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_max_in_range"
+      ],
+      "withheld": {
+        "cg_fence_t.cp_ceil_trigger.MTIP_edge": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_interrupt.cp_irq_source.MEIP": [
+          "MIP_READ",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_interrupt.cross_irq_source_scenario.MEIP_x_pending0_no_take": [
+          "MIP_READ",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_interrupt.cross_irq_source_scenario.SEIP_x_pending0_no_take": [
+          "MIP_READ",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_memory_map.cross_boundary_access.BOOTROM_start_x_X": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_reset_boot.cp_first_pc.boot_addr": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_reset_boot.cp_reset_mtvec.boot_addr_plus_0x40": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_reset_boot.cp_reset_priv.M": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_reset_boot.cp_reset_satp.Bare": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_superscalar.cp_branch_outcome.not_taken": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_issue_count.issue_0": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_issue_count.issue_1": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_mispredict.mispredict_0": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_mispredict.mispredict_1": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_superscalar.cp_retire_count.retire_0": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_retire_count.retire_1": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_retire_count.retire_2": [
+          "MICROARCH"
+        ]
+      },
+      "cumulative": [
+        1664,
+        1540
+      ],
+      "seconds": 19.192,
+      "evidence_sha256": {
+        "cov_commit_hart_0.log": "510a040f520c59466b2fea7fb4c7c8ca0e70d7d9280c0af38db9786513b41151",
+        "decision_0.json": "6f6b102d3f532d05a796ef708cf0b3d4f93ece332a1d9af080127fe65e023d30",
+        "decision_0_metrics.json": "1f68aad4eeaeaf93d1b9a20bb27653fbe80f065b049adb6e2388573bcc639abe",
+        "decision_0_request.json": "23bb88c17d51caf6c98354437b8bbcc14177ff65f0c1487f2e9e60ad05fa4e11",
+        "decision_0_response.json": "0fae7f90b12284bf9bf5d6887525b77177e2e23f5a0b607528213877ea87792e",
+        "decision_0_unvalidated.json": "78267c262230f03d2c3bd826e00ef134ee9afe1dd44316e13503d1d764bf3294",
+        "dut.log": "3509c7ed2ff8b3e15fa3c967b4821309ee3dc784423eda7ecd92a31cdb9f4dc4",
+        "generator/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "generator/elf_validation.json": "b68c36defb368759f9c897e29a0ad7421dc6beb35ade02cf3d853f36ee893d75",
+        "generator/generated/link.ld": "eef2abbc5ee3341a4c16fadad765ac9a62f6c16451ecb43ce3562184c6ba05d4",
+        "generator/generated/program.S": "a6e633d56b8ab6868ccef77d834232c92ed9817f19bdfc8adc86dfb38d1b91ed",
+        "generator/generated/program.elf": "6b1d35551e7f0d1eae8a51587324eb1c9eeab5e693ad7a40822c48db484f3396",
+        "generator/generated/testcase.json": "ef180b9552c86732f9b9fcd04e8e7bdd290d57202614b6e5cc6a6a879aea59cf",
+        "logs/round1b/coverage_smoke.dat": "1c3ca5b0e074c08bc31b5aa2a64667d9121a5e378db081bd5a528fbd41f2abfe",
+        "native_bins.json": "21814e03d0c66711965071c34a4f264a853b63fe400400d88cc9e7e21063fe32",
+        "plan.json": "c8b6aed71f26be233255e5f8443fd64dff6b8317be02a3625a1ededdeeea2f23",
+        "replay_inputs.json": "4ef7846c5a6a8a3fca27cbc13a57490d06a08da8bd8c20d49c0df5964ab63697",
+        "selector_context.json": "aa06a8ac0ca620bd1627263e5e9bd34d981632f94a06c73aa39aa0a32ab68488",
+        "spike.log": "1e5b6da1d3e7da1d0f5c54da6ca48bff250d5c97fd39d3872603bd4332391e5c",
+        "trace_hart_0.dasm": "bb1588f6f1e25b8c65a0d59878fb5c7b80b73544b6e93ff783cf3fe9d8fd8094",
+        "trace_rvfi_hart_00.dasm": "c968e0a6e5a8037461dc5b6fb55c0a91143da6729352819c6ed4f14e41444afa"
+      }
+    },
+    {
+      "round": 2,
+      "status": "MEASURED",
+      "agent_plan": {
+        "stimulus_plan": {
+          "instruction": "fcvt.wu.s",
+          "cases": [
+            {
+              "operand": "0x3E800000",
+              "boxed": true,
+              "rm": "RTZ",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0x3F000000",
+              "boxed": true,
+              "rm": "RNE",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0xBE800000",
+              "boxed": true,
+              "rm": "RTZ",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0xBF000000",
+              "boxed": true,
+              "rm": "RUP",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0x00000001",
+              "boxed": true,
+              "rm": "RNE",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0x3F7FFFFF",
+              "boxed": true,
+              "rm": "RTZ",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0x3E800000",
+              "boxed": true,
+              "rm": "DYN",
+              "frm": "RDN"
+            },
+            {
+              "operand": "0xBE800000",
+              "boxed": true,
+              "rm": "RMM",
+              "frm": "RNE"
+            }
+          ]
+        },
+        "constraints": [],
+        "target_id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_min_in_range",
+        "status": "EXECUTABLE",
+        "backend": "DirectedFP",
+        "oracle": "WT_SPIKE_STRICT",
+        "citations": [
+          "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_min_in_range",
+          "src/cov/f_ext_cov.sv:129@91ebe3488126",
+          "COV-024",
+          "FL-023",
+          "TP-014",
+          "RUN-d989b6c323b43678",
+          "RUN-c177c405285037e5"
+        ],
+        "interpretation": "Bin needs a nonzero operand that gives rd==0 without setting NV.",
+        "stimulus": "Boxed small fractions with magnitude under one, rounded toward zero.",
+        "expected_hit": "Every case commits rd=0 with NX only, so min_in_range is hit.",
+        "strategy": "Directed binding; both exploration runs gained zero bins, so neither steered operands.",
+        "tradeoff": "Few directed cases; no random coverage of other boundary classes."
+      },
+      "selected_by": "claude-code",
+      "action": "DIRECTED_WT_FP",
+      "reason": "Bin needs a nonzero operand that gives rd==0 without setting NV.",
+      "state_target": null,
+      "dut_returncode": 0,
+      "dut_status": "EXITED",
+      "dut_completed": true,
+      "cycles": 663,
+      "gate": "PASS_SCOPED",
+      "directed_replay": {
+        "target": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_min_in_range",
+        "native_target_hit": true
+      },
+      "spike_returncode": 0,
+      "spike_status": "EXITED",
+      "gate_blockers": [],
+      "oracle": {
+        "COMMIT_FLOW": {
+          "status": "PASS",
+          "compared": 100,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "GPR_RESULT": {
+          "status": "PASS",
+          "compared": 56,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null,
+          "excluded_reads": 0
+        },
+        "FPR_RESULT": {
+          "status": "PASS",
+          "compared": 8,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null,
+          "excluded_reads": 0
+        },
+        "STORE_MEM": {
+          "status": "PASS",
+          "compared": 1,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "LOAD_MEM": {
+          "status": "VACUOUS",
+          "compared": 0,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "FFLAGS": {
+          "status": "PASS",
+          "compared": 8,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "CSR_STATE": {
+          "status": "PASS",
+          "compared": 18,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "TRAP": {
+          "status": "VACUOUS",
+          "compared": 0,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "TRAP_TVAL": {
+          "status": "VACUOUS",
+          "compared": 0,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "INTERRUPT": {
+          "status": "VACUOUS",
+          "compared": 0,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "MIP_READ": {
+          "status": "UNAVAILABLE",
+          "compared": 0,
+          "uncompared": 1,
+          "mismatches": 0,
+          "first_mismatch": null,
+          "bits": 0
+        }
+      },
+      "commits": [
+        100,
+        100
+      ],
+      "first_tohost": [
+        1,
+        1
+      ],
+      "deviation": {
+        "deviation_lines": [
+          "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+        ],
+        "deviation_ids": [],
+        "deviation_event_count": 0,
+        "deviation_summary_counts": [
+          0
+        ],
+        "deviation_parse_issues": [],
+        "deviation_log_sha256": "c9c69e76ef8a439a1ad8952c3b1220227aff4cad1ad13ca34099d18cea66db16",
+        "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+      },
+      "native_sha256": "20093863c44bb56f84f620c834203dcc45a8abbc650fb1203ddce1042ee78709",
+      "tohost": 2147487744,
+      "elf_sha256": "1c98b4f511136947ba5eff8f29f9d122516af639ba95a5aa1e6dca9fc4b91e2e",
+      "observed_delta": [],
+      "validated_delta": [
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_min_in_range"
+      ],
+      "withheld": {
+        "cg_fence_t.cp_ceil_trigger.MTIP_edge": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_interrupt.cp_irq_source.MEIP": [
+          "MIP_READ",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_interrupt.cross_irq_source_scenario.MEIP_x_pending0_no_take": [
+          "MIP_READ",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_interrupt.cross_irq_source_scenario.SEIP_x_pending0_no_take": [
+          "MIP_READ",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_memory_map.cross_boundary_access.BOOTROM_start_x_X": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_reset_boot.cp_first_pc.boot_addr": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_reset_boot.cp_reset_mtvec.boot_addr_plus_0x40": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_reset_boot.cp_reset_priv.M": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_reset_boot.cp_reset_satp.Bare": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_superscalar.cp_branch_outcome.not_taken": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_issue_count.issue_0": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_issue_count.issue_1": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_mispredict.mispredict_0": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_mispredict.mispredict_1": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_superscalar.cp_retire_count.retire_0": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_retire_count.retire_1": [
+          "MICROARCH"
+        ]
+      },
+      "cumulative": [
+        1664,
+        1541
+      ],
+      "seconds": 20.89,
+      "evidence_sha256": {
+        "cov_commit_hart_0.log": "dc370f0fdd293ed6e523774e4cbe2857e26bc01c3799d3db1f8927aaabd0a142",
+        "decision_0.json": "484b2d243fc696d9a368388ef4d4c8add300206fa015aba3f0f40221e8598de2",
+        "decision_0_metrics.json": "03ba3782f4ec401bb42bfde70b70366256ebe9264b64a050958deb76b8fb7877",
+        "decision_0_request.json": "972375df5a01b7809a908a25b6bd187a31377577e740a442dfa2661704d6107d",
+        "decision_0_response.json": "c31080e631d364c46a0028c97fb6bb7a7b66f7f3279836397b1b7242b537e372",
+        "decision_0_unvalidated.json": "3bca69b87584b766c815aa853b609ade988cc5fddf7f19627fd2f392dd51e542",
+        "dut.log": "982c205ea3518540a9fbfb6e6b717db42c58506eac9fe31f3fc4a20ae21fc94b",
+        "generator/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "generator/elf_validation.json": "afe21a27161c617d4c6b3d1fc3c72403a71b831a89fe270f0254b86f7a6b54a3",
+        "generator/generated/link.ld": "eef2abbc5ee3341a4c16fadad765ac9a62f6c16451ecb43ce3562184c6ba05d4",
+        "generator/generated/program.S": "359a44491f6276b1bed318c1c86f3392522e4a59fec1965fafca6f12b310a3ad",
+        "generator/generated/program.elf": "1c98b4f511136947ba5eff8f29f9d122516af639ba95a5aa1e6dca9fc4b91e2e",
+        "generator/generated/testcase.json": "6955643201d55fffd49d44a9c8cc37dd5a271ec42d718404217da228259529db",
+        "logs/round1b/coverage_smoke.dat": "20093863c44bb56f84f620c834203dcc45a8abbc650fb1203ddce1042ee78709",
+        "native_bins.json": "8cd8dd45aa11a71d7f254487289f70153d4bf5cc1730b28a769429d529cc669d",
+        "plan.json": "5834ef3e009aa11842b57fd49512b9bcb869665e60695773bd82b533f0da1f99",
+        "replay_inputs.json": "ceb5c47f2485ba93fc2a107abcc2f169af0fc3882af3109116fa3eb33973453f",
+        "selector_context.json": "694cb3bc5fa49f2b3e5ec1e5565c47ac3618d1699c1a20457337ff9a77395a6a",
+        "spike.log": "16156aa61dd144c9e1ac0a744b5ed83f2f811c5f4473a6c8915d397c28e31851",
+        "trace_hart_0.dasm": "883938d5aa8d3a762621e65e56dc49bac8d943c100df61a3e263311fa7f34f76",
+        "trace_rvfi_hart_00.dasm": "e521c6a20abcb57c72fb39eb082c7c68218aab9b429be9bd8dc7a53b76c5d9b4"
+      }
+    },
+    {
+      "round": 3,
+      "status": "MEASURED",
+      "agent_plan": {
+        "stimulus_plan": {
+          "instruction": "fcvt.s.wu",
+          "cases": [
+            {
+              "operand": "0x0000000000000000",
+              "boxed": false,
+              "rm": "RNE",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0x0000000000000000",
+              "boxed": false,
+              "rm": "RTZ",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0xFFFFFFFF00000000",
+              "boxed": false,
+              "rm": "RDN",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0x1234567800000000",
+              "boxed": false,
+              "rm": "RUP",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0x0000000100000000",
+              "boxed": false,
+              "rm": "RMM",
+              "frm": "RNE"
+            },
+            {
+              "operand": "0x0000000000000000",
+              "boxed": false,
+              "rm": "DYN",
+              "frm": "RDN"
+            }
+          ]
+        },
+        "constraints": [],
+        "target_id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_min_in_range",
+        "status": "EXECUTABLE",
+        "backend": "DirectedFP",
+        "oracle": "WT_SPIKE_STRICT",
+        "interpretation": "FCVT.S.WU sets min_in_range when rs1[31:0] equals zero.",
+        "stimulus": "fcvt.s.wu with rs1 low word zero, varied upper bits, rounding modes.",
+        "expected_hit": "Each case commits +0.0f boxed, fflags zero, min_in_range bin hit.",
+        "strategy": "Directed operands replace unsteered DRVFuzz/Cascade runs, which gained zero bins.",
+        "tradeoff": "Low cost; also hits x_zero, little coverage beyond boundary.",
+        "citations": [
+          "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_min_in_range",
+          "src/cov/f_ext_cov.sv:129@91ebe3488126",
+          "COV-024",
+          "FL-023",
+          "TP-014",
+          "RUN-d989b6c323b43678",
+          "RUN-c177c405285037e5"
+        ]
+      },
+      "selected_by": "claude-code",
+      "action": "DIRECTED_WT_FP",
+      "reason": "FCVT.S.WU sets min_in_range when rs1[31:0] equals zero.",
+      "state_target": null,
+      "dut_returncode": 0,
+      "dut_status": "EXITED",
+      "dut_completed": true,
+      "cycles": 599,
+      "gate": "PASS_SCOPED",
+      "directed_replay": {
+        "target": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_min_in_range",
+        "native_target_hit": true
+      },
+      "spike_returncode": 0,
+      "spike_status": "EXITED",
+      "gate_blockers": [],
+      "oracle": {
+        "COMMIT_FLOW": {
+          "status": "PASS",
+          "compared": 84,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "GPR_RESULT": {
+          "status": "PASS",
+          "compared": 50,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null,
+          "excluded_reads": 0
+        },
+        "FPR_RESULT": {
+          "status": "PASS",
+          "compared": 6,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null,
+          "excluded_reads": 0
+        },
+        "STORE_MEM": {
+          "status": "PASS",
+          "compared": 1,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "LOAD_MEM": {
+          "status": "VACUOUS",
+          "compared": 0,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "FFLAGS": {
+          "status": "PASS",
+          "compared": 6,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "CSR_STATE": {
+          "status": "PASS",
+          "compared": 14,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "TRAP": {
+          "status": "VACUOUS",
+          "compared": 0,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "TRAP_TVAL": {
+          "status": "VACUOUS",
+          "compared": 0,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "INTERRUPT": {
+          "status": "VACUOUS",
+          "compared": 0,
+          "uncompared": 0,
+          "mismatches": 0,
+          "first_mismatch": null
+        },
+        "MIP_READ": {
+          "status": "UNAVAILABLE",
+          "compared": 0,
+          "uncompared": 1,
+          "mismatches": 0,
+          "first_mismatch": null,
+          "bits": 0
+        }
+      },
+      "commits": [
+        84,
+        84
+      ],
+      "first_tohost": [
+        1,
+        1
+      ],
+      "deviation": {
+        "deviation_lines": [
+          "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+        ],
+        "deviation_ids": [],
+        "deviation_event_count": 0,
+        "deviation_summary_counts": [
+          0
+        ],
+        "deviation_parse_issues": [],
+        "deviation_log_sha256": "987fdcf54986977ef5fab4a983b93440ca85b6472066174468708a9ce1c0504d",
+        "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+      },
+      "native_sha256": "e88b412afa38995bd6642f0bb6c10310ba091f6b2531490d4aa68c13431f978f",
+      "tohost": 2147487744,
+      "elf_sha256": "36507ad6960d7c5b363a1d577ec108820a47cff1cb440d9299d4670b8af0749d",
+      "observed_delta": [],
+      "validated_delta": [
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_min_in_range",
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_zero"
+      ],
+      "withheld": {
+        "cg_fence_t.cp_ceil_trigger.MTIP_edge": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_interrupt.cp_irq_source.MEIP": [
+          "MIP_READ",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_interrupt.cross_irq_source_scenario.MEIP_x_pending0_no_take": [
+          "MIP_READ",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_interrupt.cross_irq_source_scenario.SEIP_x_pending0_no_take": [
+          "MIP_READ",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_memory_map.cross_boundary_access.BOOTROM_start_x_X": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_reset_boot.cp_first_pc.boot_addr": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_reset_boot.cp_reset_mtvec.boot_addr_plus_0x40": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_reset_boot.cp_reset_priv.M": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_reset_boot.cp_reset_satp.Bare": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_superscalar.cp_branch_outcome.not_taken": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_issue_count.issue_0": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_issue_count.issue_1": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_mispredict.mispredict_0": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_mispredict.mispredict_1": [
+          "MICROARCH",
+          "OUTSIDE_COMPARE_WINDOW"
+        ],
+        "cg_superscalar.cp_retire_count.retire_0": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_retire_count.retire_1": [
+          "MICROARCH"
+        ],
+        "cg_superscalar.cp_retire_count.retire_2": [
+          "MICROARCH"
+        ]
+      },
+      "cumulative": [
+        1664,
+        1543
+      ],
+      "seconds": 15.92,
+      "evidence_sha256": {
+        "cov_commit_hart_0.log": "7ad072e13f97a727a83b147a3e197d4c8a958ce3e3bcd8f46d6ddcab7f52791c",
+        "decision_0.json": "08079fa2c92ceebb6bbf5a3520773ec5340e05319b634ad8ddfaf249c657ed27",
+        "decision_0_metrics.json": "275afed68807a59e241a0af2e5af1c204d58367789fde5a0fa4de290d1442ebd",
+        "decision_0_request.json": "4d8c831455592cc98d31c6f106c0727e79864aee736815624228ca80841d0cce",
+        "decision_0_response.json": "cafcd19fde0d74b56cb3d4e8c818220bfcf2cf27338b7b9e0d7809c943ba8c88",
+        "decision_0_unvalidated.json": "7d8d0317079c66c95576a3ac46f8296fbf471224729cff0b96b21e688969dbe2",
+        "dut.log": "81aebbee2e0e42bf66c7cb30720dac6ba4c3e3f23f04adefbad70c28ede3bd27",
+        "generator/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "generator/elf_validation.json": "303dd578005cb446f7feac8044929844e74221857229508ae76fca52938ff2c2",
+        "generator/generated/link.ld": "eef2abbc5ee3341a4c16fadad765ac9a62f6c16451ecb43ce3562184c6ba05d4",
+        "generator/generated/program.S": "2afdf7632991a6522a2af3dd4cded9ab892f499e7868e46cce629001f5af37bb",
+        "generator/generated/program.elf": "36507ad6960d7c5b363a1d577ec108820a47cff1cb440d9299d4670b8af0749d",
+        "generator/generated/testcase.json": "111c224d0bdcf7f657b1e8b25161e2bff6149836e80b15efe82750476b94d963",
+        "logs/round1b/coverage_smoke.dat": "e88b412afa38995bd6642f0bb6c10310ba091f6b2531490d4aa68c13431f978f",
+        "native_bins.json": "815905e418a6b916820ca0c247b8997840e686a4df3082cd6eee404ce972b734",
+        "plan.json": "977b5ffbe759cb22de99cd92f078abea5f0821353fa3e088ce5493bc803d4cde",
+        "replay_inputs.json": "50fcb179201cbd8bc8c81be47323bcd4f9a60ea545da11a4d8d1519f21ceccea",
+        "selector_context.json": "81f8f960e6b8473ff34047462ff39d21514945cfd0b8ba492162b3338c1aaa9f",
+        "spike.log": "36c5f3034f79f210d33588d2f2801978480454db0596f6d60b63a1294857827d",
+        "trace_hart_0.dasm": "df20bf463d2fd51849802face75e18dec9147cac4567627350796d0939a3e7e8",
+        "trace_rvfi_hart_00.dasm": "776f794f09bc5a251ec12a147ede5ebe550a7226c10d744e21d944ebe37bc0bb"
+      }
+    },
+    {
+      "round": 4,
+      "status": "ENHANCEMENT_PLAN",
+      "agent_plan": {
+        "stimulus_plan": null,
+        "constraints": [],
+        "target_id": "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_LU_x_just_below_min_or_above_max",
+        "status": "BLOCKED_NEEDS_EXTENSION",
+        "backend": "DirectedFP",
+        "oracle": "WT_SPIKE_STRICT",
+        "citations": [
+          "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_LU_x_just_below_min_or_above_max",
+          "src/cov/d_ext_cov.sv:114@5848b6e950cc",
+          "COV-029",
+          "FL-023",
+          "TP-014"
+        ],
+        "interpretation": "I->F LU mask never sets m[3]; line 116 ignores bin.",
+        "stimulus": "None; no 64-bit rs1 can be out of range.",
+        "expected_hit": "No hit possible; can_emit=false, UNREACHABLE_PROVEN.",
+        "strategy": "Waive bin to match i2f_oor ignore_bins; keep native ID in scope.",
+        "tradeoff": "Waiver shrinks denominator but adds no new functional checking."
+      },
+      "selected_by": "claude-code",
+      "cumulative": [
+        1664,
+        1543
+      ],
+      "seconds": 10.919,
+      "evidence_sha256": {
+        "decision_0.json": "6e176af1e54f99b12faa0738e4cd163d1613e2b8a00c87adbc454950d5d6fff0",
+        "decision_0_metrics.json": "f254c8d79c7370aacf7483d7345908580885a588fdafaf971cfed7805bb3f777",
+        "decision_0_request.json": "70b93c7e8e92a9ebd4578f54f495bd9b666eea2f66ab1ddcbef9df1e11df279e",
+        "decision_0_response.json": "aa9fd05d88b5b52ad5134b34b6a6eaeab1f0f8344ff41e1f4a2c61fb93eb026f",
+        "decision_0_unvalidated.json": "be823ae6432e414a0cdac805c5b8b99cf60a8aff8b09f95fce31321b6d6c57ac",
+        "plan.json": "4cdc3aa4e5c97076abc3969a71e90c2efa1c2bf98ce414da131db243e8c7b283",
+        "selector_context.json": "a9bb0f464cc71279a237c780c7d525e443930c8242b5d16412cf268c182a971d"
+      }
+    },
+    {
+      "round": 5,
+      "status": "ENHANCEMENT_PLAN",
+      "agent_plan": {
+        "stimulus_plan": null,
+        "constraints": [],
+        "target_id": "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_just_below_min_or_above_max",
+        "status": "BLOCKED_NEEDS_EXTENSION",
+        "backend": "DirectedFP",
+        "oracle": "WT_SPIKE_STRICT",
+        "citations": [
+          "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_just_below_min_or_above_max",
+          "src/cov/d_ext_cov.sv:114@5848b6e950cc",
+          "COV-029",
+          "FL-023",
+          "TP-014"
+        ],
+        "interpretation": "I->F sampler never sets m[3]; line 116 ignore_bins excludes it.",
+        "stimulus": "None; every int32 converts exactly to double, never out-of-range.",
+        "expected_hit": "No hit possible; can_emit=false, UNREACHABLE_PROVEN status.",
+        "strategy": "Waive the bin, or remove it from the coverage denominator via i2f_oor.",
+        "tradeoff": "Waiver costs nothing; directed runs on this bin waste cycles."
+      },
+      "selected_by": "claude-code",
+      "cumulative": [
+        1664,
+        1543
+      ],
+      "seconds": 11.011,
+      "evidence_sha256": {
+        "decision_0.json": "bd6834c303f64f0cb3ba440e257d6a7803524369cf9a6396591b8cc8d5e5f285",
+        "decision_0_metrics.json": "b00a2f9cb8d851a17b8adf7a8008930aaa3dc7dec5c1fb033971a054422ba35a",
+        "decision_0_request.json": "5bc5e45f06a24638b2cdb588979c5dbcd7a5ac3988956c533d37f5d990bcad85",
+        "decision_0_response.json": "67fe9135eba1d857138d67d39efeb595838ae1cf3613696f5a46e52b752618da",
+        "decision_0_unvalidated.json": "9cf725ee68a5fe147722abcb972a11732a25b36eecaca7228dc2c1ae9398e01d",
+        "plan.json": "65558fee54eb68c163d37601cf68c25c2f8f140bbb59c10e9ba9a7d42c65f619",
+        "selector_context.json": "2ab7cb8b08b1e15638bd9d41ef38c8bf81950f65dd4a5d681836939f2d9cd5c9"
+      }
+    },
+    {
+      "round": 6,
+      "status": "ENHANCEMENT_PLAN",
+      "agent_plan": {
+        "stimulus_plan": null,
+        "constraints": [],
+        "target_id": "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_LU_D_x_max_in_range",
+        "status": "BLOCKED_NEEDS_EXTENSION",
+        "backend": "DirectedFP binding, not run",
+        "interpretation": "Needs rd all-ones with NV clear. Largest double below 2^64 converts to 0xFFFFFFFFFFFFF800.",
+        "stimulus": "None authored. Every input at or above 2^64 raises NV, giving m[3].",
+        "strategy": "Change the sampler so m[2] tests 2^64-2048, or add an ignore_bin.",
+        "expected_hit": "No conforming DUT hits this; two zero-gain explore runs agree.",
+        "oracle": "WT_SPIKE_STRICT once the predicate is fixed; Python IEEE check now.",
+        "tradeoff": "Fixing the sampler changes the coverage model; marking unreachable could hide bugs.",
+        "citations": [
+          "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_LU_D_x_max_in_range",
+          "src/cov/d_ext_cov.sv:114@5848b6e950cc",
+          "COV-029",
+          "FL-023",
+          "TP-014",
+          "RUN-d989b6c323b43678",
+          "RUN-c177c405285037e5"
+        ]
+      },
+      "selected_by": "claude-code",
+      "cumulative": [
+        1664,
+        1543
+      ],
+      "seconds": 23.142,
+      "evidence_sha256": {
+        "decision_0.json": "f05ea4a11e0a01b2c6b8721ba9f1f36d9db8232c2071bdba435b96080fc51c31",
+        "decision_0_metrics.json": "019765e32c81d14961824a6a954e269e08e6cef19c3292dd4fb7c102f5b8c95e",
+        "decision_0_request.json": "7311ea0ff300fffa5b73e57534cfffa58f1e8167723c22cdfe2ae0288daa9efe",
+        "decision_0_response.json": "887cd610fc8f085c9ee14fb2966572f5fdc1e9c9f22698743e083785a405ba4d",
+        "decision_0_unvalidated.json": "353e85eecb748bb8ffedeaaa747296a44e3c1574dc6e56473ffcf4e488ede36b",
+        "plan.json": "2fa8e12feef2c072d6ae937d9fbabdabc6ead7e7d33c16efa22451003e2656a8",
+        "selector_context.json": "fb2b770e48dfa96ddbd7aba34db9b88d4b2a886daa9c61d58bb2b4a444a756ec"
+      }
+    }
+  ],
+  "stop": "ROUND_BUDGET",
+  "checkpoint_sha256": {
+    "observed.dat": "c9d466e51513e5623bfcadd423e1f3998966022c112b99f9c7dbd4418da48e2f",
+    "validated.dat": "bed5bd076579704b9cbe132540042a03910c6a668ecb00ee1fb272931b8ff6b8",
+    "frozen_policy.tsv": "92ed2f40c3865ed18d35af10201a431e203fe22771148c9b23c6c235128df00d"
+  },
+  "provider": "claude-code",
+  "model": "claude-opus-5-5",
+  "max_cycles_per_attempt": 30000,
+  "final": [
+    1664,
+    1543
+  ],
+  "seconds": 101.112,
+  "observed_delta_total": 0,
+  "validated_delta_total": 4,
+  "reported_dut_cycles": 1918,
+  "cycle_budget_upper_bound": 180000,
+  "performance": {
+    "attempts": 6,
+    "replay_attempts": 3,
+    "validated_target_seconds": {
+      "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_max_in_range": 19.192,
+      "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_min_in_range": 40.082,
+      "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_min_in_range": 56.002
+    },
+    "validated_bins_per_hour": 142.42
+  }
+}

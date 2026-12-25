@@ -1,0 +1,157 @@
+/* COV-065/067 FL-057/060 TP-033/034: successful translations only, no known noncanonical fault scenario. */
+.section .text.init,"ax",@progbits
+.option norvc
+.option norelax
+.globl _start
+_start:
+  csrw mie,zero
+  csrw medeleg,zero
+  li t0,0xe1800
+  csrc mstatus,t0
+  csrw satp,zero
+  la t0,unexpected_trap
+  csrw mtvec,t0
+  csrw pmpcfg0,zero
+  li t0,0x24000000
+  csrw pmpaddr0,t0
+  li t0,15
+  csrw pmpcfg0,t0
+  la s1,vm_root
+  la s2,vm_l1
+  la s3,vm_l0
+  la s4,vm_data
+  li s5,0x123456789abcdef
+  sd s5,0(s4)
+  li s6,0x40000000
+  la t0,vm_l1
+  srli t0,t0,12
+  slli t0,t0,10
+  ori t0,t0,1
+  sd t0,8(s1)
+  la t0,vm_l0
+  srli t0,t0,12
+  slli t0,t0,10
+  ori t0,t0,1
+  sd t0,0(s2)
+  srli t0,s1,12
+  li t1,0x8000000000000000
+  or t0,t0,t1
+  csrw satp,t0
+  li s0,1
+  srli t0,s4,12
+  slli t0,t0,10
+  ori t0,t0,215
+  sd t0,0(s3)
+  fence rw,rw
+  sfence.vma x0,x0
+  li t0,0xe1800
+  csrc mstatus,t0
+  li t0,395264
+  csrs mstatus,t0
+  ld t2,0(s6)
+  li t0,0x20000
+  csrc mstatus,t0
+  bne t2,s5,fail
+  li s0,2
+  srli t0,s4,12
+  slli t0,t0,10
+  ori t0,t0,201
+  sd t0,0(s3)
+  fence rw,rw
+  sfence.vma x0,x0
+  li t0,0xe1800
+  csrc mstatus,t0
+  li t0,657408
+  csrs mstatus,t0
+  ld t2,0(s6)
+  li t0,0x20000
+  csrc mstatus,t0
+  bne t2,s5,fail
+  li s0,3
+  srli t0,s4,12
+  slli t0,t0,10
+  ori t0,t0,215
+  sd t0,0(s3)
+  fence rw,rw
+  sfence.vma x0,x0
+  li t0,0xe1800
+  csrc mstatus,t0
+  li t0,131072
+  csrs mstatus,t0
+  ld t2,0(s6)
+  li t0,0x20000
+  csrc mstatus,t0
+  bne t2,s5,fail
+  li s0,4
+  li s7,0x33445566778899
+  li t0,0xe1800
+  csrc mstatus,t0
+  li t0,131072
+  csrs mstatus,t0
+  sd s7,8(s6)
+  li t0,0x20000
+  csrc mstatus,t0
+  ld t2,8(s4)
+  bne t2,s7,fail
+  li s0,5
+  li t0,0x200000c7
+  sd t0,0(s2)
+  fence rw,rw
+  sfence.vma x0,x0
+  li t0,0x80000000
+  sub s6,s4,t0
+  li t0,0x40000000
+  add s6,s6,t0
+  li t0,0xe1800
+  csrc mstatus,t0
+  li t0,133120
+  csrs mstatus,t0
+  ld t2,0(s6)
+  li t0,0x20000
+  csrc mstatus,t0
+  bne t2,s5,fail
+  li s0,6
+  li t0,0x200000c7
+  sd t0,8(s1)
+  fence rw,rw
+  sfence.vma x0,x0
+  li t0,0x80000000
+  sub s6,s4,t0
+  li t0,0x40000000
+  add s6,s6,t0
+  li t0,0xe1800
+  csrc mstatus,t0
+  li t0,133120
+  csrs mstatus,t0
+  ld t2,0(s6)
+  li t0,0x20000
+  csrc mstatus,t0
+  bne t2,s5,fail
+  csrw satp,zero
+  sfence.vma x0,x0
+  li a0,1
+  j finish
+unexpected_trap:
+  li t0,0x20000
+  csrc mstatus,t0
+fail:
+  slli a0,s0,1
+  ori a0,a0,1
+finish:
+  la t0,tohost
+  sd a0,0(t0)
+  fence rw,rw
+halt: j halt
+.section .tohost,"aw",@progbits
+.align 6
+.globl tohost
+tohost: .dword 0
+.align 6
+.globl fromhost
+fromhost: .dword 0
+.section .vmdata,"aw",@progbits
+.balign 4096
+vm_root: .zero 4096
+vm_l1: .zero 4096
+vm_l0: .zero 4096
+vm_data: .zero 4096

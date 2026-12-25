@@ -1,0 +1,2284 @@
+{
+ "items": [
+  {
+   "topic": "Core configuration identity",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md row FL-001 (line 3) and evidence/r6/inputs/Pasted markdown (3).md TP-001 (line 3): cv64a6_sc_imafdc_sv39_wb; RV64; M/S/U; Bare/Sv39",
+   "dut_has": "TARGET_CFG=cv64a6_imafdc_sv39 (r7/build/build_dut.sh:23) -> r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv; DcacheType=WT (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:74). The in-tree upstream cv64a6_imafdc_sv39_wb_config_pkg.sv differs from the DUT config only in DcacheType=WB (its line 74) and a comment move of HExtEn (diff). No file named cv64a6_sc_imafdc_sv39_wb exists in core/include (ls).",
+   "spike_reference": "rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei --pmpregions=8 (fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:390-391)",
+   "status": "DIFFERENT",
+   "planning_note": "The content of the Viettel \"sc\" variant is UNVERIFIED (not in the tree). The upstream _wb sibling differs only in cache type, but the Viettel docs also say 16 PMP entries (FL-050), and upstream _wb has 8 (cv64a6_imafdc_sv39_wb_config_pkg.sv:70). So \"sc_..._wb\" is not the upstream _wb config either."
+  },
+  {
+   "topic": "XLEN",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-001/FL-003 (lines 3,5): RV64",
+   "dut_has": "CVA6ConfigXlen=64 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:13)",
+   "spike_reference": "rv64 (ISA string)",
+   "status": "SAME",
+   "planning_note": ""
+  },
+  {
+   "topic": "Physical address width",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-004 (line 6): 56-bit PA, pmpaddr holds PA[55:2]",
+   "dut_has": "PLEN=56 for XLEN=64 (r7/build/src-r7/core/include/riscv_pkg.sv:41); pmpaddr read returns pmpaddr_q[PLEN-3:0] (r7/build/src-r7/core/csr_regfile.sv:843-844)",
+   "spike_reference": "Spike PA width UNVERIFIED",
+   "status": "SAME",
+   "planning_note": "The Coverage Matrix itself (COV-003 comment) warns that pmpaddr_q is [53:0]. Do not treat it as raw PA[55:0]."
+  },
+  {
+   "topic": "ISA: M",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-014/FL-015 (lines 16-17)",
+   "dut_has": "misa bit 12 hard-set (r7/build/src-r7/core/csr_regfile.sv:285)",
+   "spike_reference": "g includes M",
+   "status": "SAME",
+   "planning_note": ""
+  },
+  {
+   "topic": "ISA: A",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-016..FL-018 (lines 18-20)",
+   "dut_has": "CVA6ConfigAExtEn=1 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:25); misa bit0 (r7/build/src-r7/core/csr_regfile.sv:278)",
+   "spike_reference": "g includes A",
+   "status": "SAME",
+   "planning_note": "Doc region rules for AMO/LRSC (FL-044..048) depend on a data-side PMA that the DUT does not appear to have (see memory-map items)."
+  },
+  {
+   "topic": "ISA: F and D",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-019..FL-024 (lines 21-26)",
+   "dut_has": "CVA6ConfigFpuEn=1 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:15) -> RVF/RVD derived (r7/build/src-r7/core/cva6.sv:159-160); F16/F8/FVec=0 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:16-20)",
+   "spike_reference": "g includes F,D",
+   "status": "SAME",
+   "planning_note": ""
+  },
+  {
+   "topic": "ISA: C",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-025..FL-027 (lines 27-29)",
+   "dut_has": "CVA6ConfigCExtEn=1 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:23)",
+   "spike_reference": "c in ISA string",
+   "status": "SAME",
+   "planning_note": ""
+  },
+  {
+   "topic": "ISA: Zba/Zbb/Zbs/Zbc",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-028..FL-030 (lines 30-32): Zba, Zbb, Zbs, Zbc CLMUL/CLMULH/CLMULR",
+   "dut_has": "CVA6ConfigBExtEn=1 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:27); bitmanip decode r7/build/src-r7/core/decoder.sv:724-758, CLMUL family r7/build/src-r7/core/decoder.sv:747-749; misa B bit set (r7/build/src-r7/core/csr_regfile.sv:279)",
+   "spike_reference": "zba_zbb_zbs_zbc in ISA string",
+   "status": "SAME",
+   "planning_note": "Whether Spike sets misa.B for this ISA string is UNVERIFIED. Mask misa in DUT-vs-Spike CSR compare until it is checked."
+  },
+  {
+   "topic": "ISA: ZEXT.H (Zbb) and C.ZEXT.H (Zcb)",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-029 (line 31) Zbb supported; FL-031 (line 33) Zcb supported",
+   "dut_has": "DUT decodes ZEXTH only in the OP (0x33) table, funct7=0000100 funct3=100 (r7/build/src-r7/core/decoder.sv:754). The OP-32 (0x3B) bitmanip table has no ZEXT.H entry (r7/build/src-r7/core/decoder.sv:809-823). c.zext.h expands to the OP-32 form (r7/build/src-r7/core/compressed_decoder.sv:612-622). The sampler classifies ZEXT_H only as opcode 0x3B, f7=0000100, f3=4, rs2=0 (r7/build/src-r7/src/cov/cva6_cov_pkg.sv:462-465). Observed hits: cg_extra_isa.cp_zbb_opcode.ZEXT_H=0 and cp_exact_opcode.C_ZEXT_H=0 (evidence/wt_stage_f/observed.dat). Both are \"include\" in evidence/wt_stage_f/frozen_policy.tsv.",
+   "spike_reference": "zbb in ISA string: Spike should decode the 0x3B zext.h (UNVERIFIED, not run). 0x33/f7=4/f3=4 is PACK (Zbkb), which is not in the string.",
+   "status": "DIFFERENT",
+   "planning_note": "From reading the decode tables, the ratified RV64 zext.h and c.zext.h encodings do not decode as ZEXTH in this DUT. Whether they trap as illegal at runtime is UNVERIFIED (CVXIF offload path, decoder.sv:1393-1401). These 2 bins may not be reachable by a legal retire. Get evidence with a directed test before deciding include/exclude."
+  },
+  {
+   "topic": "ISA: Zicond",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-031 (line 33)",
+   "dut_has": "CVA6ConfigZiCondExtEn=1 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:29); czero.eqz/nez decode (r7/build/src-r7/core/decoder.sv:760-766)",
+   "spike_reference": "zicond NOT in ISA string, although the binary contains the token \"zicond\" (strings)",
+   "status": "SAME",
+   "planning_note": "DUT and doc agree, but the Spike reference lacks zicond. Lockstep on czero.* should diverge (UNVERIFIED, not run). The oracle must treat these as DUT-only or the ISA string must change."
+  },
+  {
+   "topic": "ISA: Zcb",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-031 (line 33)",
+   "dut_has": "CVA6ConfigZcbExtEn=1 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:24); decode gated by RVZCB (r7/build/src-r7/core/compressed_decoder.sv:148,556,577)",
+   "spike_reference": "zcb NOT in ISA string",
+   "status": "SAME",
+   "planning_note": "Same Spike gap as Zicond. Observed C_ZEXT_B=4 and C_ZEXT_W=4 hits ({OBS}), so the DUT retires Zcb ops that the reference ISA string does not enable."
+  },
+  {
+   "topic": "Custom fence.t",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-078/FL-079 (lines 80-81): custom-0 0x0B field-blind; drain + L1 D-cache flush + pad",
+   "dut_has": "OpcodeCustom0 -> FENCE_T with rs1/rs2/rd forced 0 (r7/build/src-r7/core/decoder.sv:1381-1387); controller FSM IDLE->FLUSH_DCACHE->DRAIN_REQS->PAD->RST_UARCH (r7/build/src-r7/core/controller.sv:312-363); flush_dcache asserted on fence_t_i regardless of cache type (r7/build/src-r7/core/controller.sv:257-259)",
+   "spike_reference": "custom-0 not in any standard extension: Spike expected to raise illegal instruction (UNVERIFIED)",
+   "status": "SAME",
+   "planning_note": "In WT, the D-cache \"flush\" is an invalidate of a write-through cache. The WB write-back-and-invalidate behaviour implied by the doc config name is not exercised."
+  },
+  {
+   "topic": "fence.t CSRs 0x7C3/0x7C4",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-080 (line 82)",
+   "dut_has": "CSR_FENCE_T_PAD=0x7C3, CSR_FENCE_T_CEIL=0x7C4 (r7/build/src-r7/core/include/riscv_pkg.sv:648-649); writes r7/build/src-r7/core/csr_regfile.sv:1588-1589; running max r7/build/src-r7/core/csr_regfile.sv:939-941; outputs r7/build/src-r7/core/csr_regfile.sv:2400-2401",
+   "spike_reference": "not implemented in Spike (UNVERIFIED)",
+   "status": "SAME",
+   "planning_note": "fence_t_ceil[31:0] is timing-dependent. Mask it in compare (the doc says the same, COV-087 comment)."
+  },
+  {
+   "topic": "Custom cache CSRs 0x7C0/0x7C1",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-039 (line 41): icache(0x7C0)=1, dcache(0x7C1)=1, bit0 enable",
+   "dut_has": "r7/build/src-r7/core/include/riscv_pkg.sv:644-645; read r7/build/src-r7/core/csr_regfile.sv:799-800; write bit0 only r7/build/src-r7/core/csr_regfile.sv:1586-1587; reset 1 r7/build/src-r7/core/csr_regfile.sv:2441-2442",
+   "spike_reference": "not implemented in Spike (UNVERIFIED)",
+   "status": "SAME",
+   "planning_note": "11 cache-CSR-related bins are pending in R7 (r7/audit_result/pending_bins.tsv, reason ONLY_IN_VOID_RUNS). That is consistent with Spike being unable to cross-check them."
+  },
+  {
+   "topic": "Custom CSR 0x7C2 (ACC_CONS)",
+   "viettel_doc_says": "not mentioned in Feature List/Testplan (grep)",
+   "dut_has": "CSR_ACC_CONS=0x7C2 (r7/build/src-r7/core/include/riscv_pkg.sv:647); read/write cases r7/build/src-r7/core/csr_regfile.sv:804,1590; reset to EnableAccelerator (r7/build/src-r7/core/csr_regfile.sv:2444)",
+   "spike_reference": "n/a",
+   "status": "DUT_ONLY",
+   "planning_note": "Its access behaviour when EnableAccelerator=0 is UNVERIFIED (not read in detail)."
+  },
+  {
+   "topic": "ftran CSR 0x800",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-024 (line 26): custom 7-bit FP div/sqrt precision CSR, illegal when FS=Off",
+   "dut_has": "CSR_FTRAN=0x800 (r7/build/src-r7/core/include/riscv_pkg.sv:453); read gated by FS (r7/build/src-r7/core/csr_regfile.sv:365-370); write fcsr_d.fprec=wdata[6:0] + flush (r7/build/src-r7/core/csr_regfile.sv:1010-1018)",
+   "spike_reference": "non-standard; Spike behaviour UNVERIFIED (expected illegal)",
+   "status": "SAME",
+   "planning_note": "Observed cg_fp_ctrl.cp_fp_csr.ftran=40 hits. Any lockstep compare on 0x800 accesses needs a DUT-only rule."
+  },
+  {
+   "topic": "misa",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-039 (line 41): 0x800000000014112F",
+   "dut_has": "IsaCode r7/build/src-r7/core/csr_regfile.sv:278-291 with A,B,C,D,F,I,M,S,U=1, H,V,X(NSX)=0, MXL=2. Computed 0x800000000014112F",
+   "spike_reference": "Spike misa UNVERIFIED",
+   "status": "SAME",
+   "planning_note": ""
+  },
+  {
+   "topic": "mvendorid/marchid/mimpid/mhartid/mconfigptr",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-039 (line 41): 0x602, 0x3, 0, tie-off, 0",
+   "dut_has": "OPENHWGROUP_MVENDORID=0x602, ARIANE_MARCHID=3 (r7/build/src-r7/core/include/ariane_pkg.sv:71-72); mimpid 0, mhartid=hart_id_i, mconfigptr 0 (r7/build/src-r7/core/csr_regfile.sv:613-617); hart_id=0 (r7/build/src-r7/corev_apu/tb/ariane_testharness.sv:37)",
+   "spike_reference": "Spike values UNVERIFIED",
+   "status": "SAME",
+   "planning_note": "Mask these in Spike compare until Spike values are confirmed."
+  },
+  {
+   "topic": "Privilege modes",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-001/FL-005 (lines 3,7): M/S/U",
+   "dut_has": "RVS=1, RVU=1 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:118-119); HExtEn=0 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:26)",
+   "spike_reference": "no --priv flag: Spike default (help text \"[default %s]\", value UNVERIFIED)",
+   "status": "SAME",
+   "planning_note": ""
+  },
+  {
+   "topic": "MMU / Sv39 / satp",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-056..FL-062 (lines 58-64): Bare+Sv39, PPN[43:0], ASID[15:0], unsupported MODE drops write",
+   "dut_has": "MmuPresent=1 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:76); satp write accepted only for ModeOff or MODE_SV (r7/build/src-r7/core/csr_regfile.sv:1210-1212); MODE_SV=Sv39 (r7/build/src-r7/core/include/riscv_pkg.sv:51); ASID_WIDTH=16 (r7/build/src-r7/core/include/ariane_pkg.sv:37); PPNW=44 (r7/build/src-r7/core/include/riscv_pkg.sv:49); satp reset 0 (r7/build/src-r7/core/csr_regfile.sv:2457); ITLB/DTLB 16 entries (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:61-62)",
+   "spike_reference": "Spike Sv39 per ISA (no --mmu option passed)",
+   "status": "SAME",
+   "planning_note": "TLB sizes are DUT-only microarchitecture."
+  },
+  {
+   "topic": "PMP entry count",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-050 (line 52) and evidence/r6/inputs/Pasted markdown (3).md TP-029 (line 31): 16 entries, pmpcfg0+pmpcfg2, pmpaddr0-15",
+   "dut_has": "CVA6ConfigNrPMPEntries=8 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:70); entries >=NrPMPEntries forced to 0 (r7/build/src-r7/core/csr_regfile.sv:2576,2589-2591). Sampler bins sized NR_PMP (r7/build/src-r7/src/cov/cva6_cov_pkg.sv:44; r7 pmp_cov.sv:42,49). A 16-entry config exists (src/cov/config/cv64a6_imafdc_sv39_pmp16_config_pkg.sv:72) but is NOT the built target (build_dut.sh:23).",
+   "spike_reference": "--pmpregions=8 (matches DUT)",
+   "status": "DIFFERENT",
+   "planning_note": "Doc entries 8-15 cannot be verified on this DUT. Observed cg_pmp.cp_cfg_register.pmpcfg2_entries8_15=11 hits ({OBS}) count CSR accesses to a pmpcfg2 that reads 0 ({CSR}:816). They are not evidence of entries 8-15."
+  },
+  {
+   "topic": "PMP granularity / NA4",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-051/FL-052 (lines 53-54): OFF/TOR/NAPOT, NA4 unsupported, 8-byte granularity, bit0 readback by mode",
+   "dut_has": "NA4 and R=0/W=1 writes dropped (r7/build/src-r7/core/csr_regfile.sv:2577-2578); readback bit0 by addr_mode[1] (r7/build/src-r7/core/csr_regfile.sv:839-844)",
+   "spike_reference": "Spike has no --pmpgranularity CLI option (help text in strings); the binary has an FDT property \"riscv,pmpgranularity\". Effective granularity UNVERIFIED (Spike default may be 4 B).",
+   "status": "SAME",
+   "planning_note": "If Spike runs with 4-byte granularity, NA4 writes and pmpaddr bit0 readback can mismatch. Classify these as reference deviations, not DUT bugs."
+  },
+  {
+   "topic": "CSR set: counters",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-081 (line 83): mcycle/minstret R/W, cycle/instret RO, mcountinhibit",
+   "dut_has": "r7/build/src-r7/core/csr_regfile.sv:619-635 (reads), mcountinhibit r7/build/src-r7/core/csr_regfile.sv:1464, inhibit used r7/build/src-r7/core/csr_regfile.sv:876,881",
+   "spike_reference": "Spike UNVERIFIED",
+   "status": "SAME",
+   "planning_note": "Cycle values are timing-dependent. Mask them in compare."
+  },
+  {
+   "topic": "HPM counters 3..8 and 9..31",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-082 (line 84): mhpmevent3..8, mhpmcounter3..8, mcounteren/scounteren; evidence/r6/inputs/Pasted markdown (3).md TP-046 (line 48): HPM 9..31 WARL no-op",
+   "dut_has": "MHPMCounterNum=6 (r7/build/src-r7/core/include/ariane_pkg.sv:761); counters 3..8 decoded (r7/build/src-r7/core/perf_counters.sv:150-157); others read 0 (r7/build/src-r7/core/perf_counters.sv:195); csr_regfile forwards writes to 9..31 (r7/build/src-r7/core/csr_regfile.sv:1514-1515,1547-1548); perf_counters write exception is local-only, no output port (r7/build/src-r7/core/perf_counters.sv:61,229)",
+   "spike_reference": "Spike HPM behaviour UNVERIFIED",
+   "status": "SAME",
+   "planning_note": "127 cg_perf.cp_hpm_scenario cross bins are excluded in evidence/wt_stage_f/frozen_policy.tsv, consistent with 3..8 vs 9..31 semantics."
+  },
+  {
+   "topic": "HPM event encodings",
+   "viettel_doc_says": "Feature List/Testplan list no event codes (FL-082 line 84)",
+   "dut_has": "22 event selectors 1..22 (L1 I/D miss, ITLB/DTLB miss, load, store, exception, eret, branch, mispredict, ..., pipeline bubbles) (r7/build/src-r7/core/perf_counters.sv:98-127); 5-bit mhpmevent (r7/build/src-r7/core/perf_counters.sv:65-66)",
+   "spike_reference": "UNVERIFIED",
+   "status": "DUT_ONLY",
+   "planning_note": "There is no doc oracle for event counts. Use event bins only as access/selection coverage, not as value checks."
+  },
+  {
+   "topic": "Interrupt sources (core level)",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-069..FL-071 (lines 71-73): MSIP/MTIP via CLINT, MEIP/SEIP via PLIC",
+   "dut_has": "mip MEIP=irq_i[0], MSIP=ipi_i, MTIP=time_irq_i (r7/build/src-r7/core/csr_regfile.sv:1699-1703); SEIP from irq_i[1] visible in mip/sip (r7/build/src-r7/core/csr_regfile.sv:2340,2345); TB: CLINT drives ipi/timer_irq (r7/build/src-r7/corev_apu/tb/ariane_testharness.sv:580-595), PLIC irq_o -> irq_i (r7/build/src-r7/corev_apu/tb/ariane_testharness.sv:627,668-670)",
+   "spike_reference": "Spike CLINT/PLIC models exist (ns16550/clint symbols in strings); timing model UNVERIFIED",
+   "status": "SAME",
+   "planning_note": "Interrupt timing is DUT-rtc-based and should not be lockstep-comparable with Spike. Use self-checking tests."
+  },
+  {
+   "topic": "PLIC sources/targets (SoC level)",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-046/FL-071 (lines 48,73): PLIC integration; claim/complete deferred to integration spec",
+   "dut_has": "NumTargets=2, NumSources=30 (r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:15,17); only apb_timer drives sources [6:3] (r7/build/src-r7/corev_apu/tb/ariane_peripherals.sv:616); UART src0 tied 0 under Verilator (r7/build/src-r7/corev_apu/tb/ariane_peripherals.sv:287); SPI src1 and Ethernet src2 tied 0 (r7/build/src-r7/corev_apu/tb/ariane_peripherals.sv:482,507); [29:7]=0 (r7/build/src-r7/corev_apu/tb/ariane_peripherals.sv:63)",
+   "spike_reference": "n/a",
+   "status": "UNVERIFIED",
+   "planning_note": "The VtCPU PLIC source list is not in the docs. External interrupts in this TB can only come from the apb_timer at 0x1800_0000 ({SOC}:58)."
+  },
+  {
+   "topic": "Interrupt delegation",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-072 (line 74)",
+   "dut_has": "mideleg writable mask SSIP|STIP|SEIP (r7/build/src-r7/core/csr_regfile.sv:1388)",
+   "spike_reference": "per priv spec",
+   "status": "SAME",
+   "planning_note": ""
+  },
+  {
+   "topic": "CLIC",
+   "viettel_doc_says": "not mentioned (grep)",
+   "dut_has": "CVA6ConfigSclicExtEn=0 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:30)",
+   "spike_reference": "n/a",
+   "status": "SAME",
+   "planning_note": "Neither side has CLIC."
+  },
+  {
+   "topic": "Superscalar issue / commit ports",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-006 (line 8) and evidence/r6/inputs/Pasted markdown (3).md TP-004 (line 6): issue <=2/cycle, retire <=2/cycle",
+   "dut_has": "ISSUE_WIDTH=1 (r7/build/src-r7/core/include/ariane_pkg.sv:41); single issue_instr_valid (r7/build/src-r7/core/issue_stage.sv:147); NrCommitPorts=2 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:52); scoreboard 8 entries (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:53)",
+   "spike_reference": "Spike is single-hart in-order (n/a)",
+   "status": "DIFFERENT",
+   "planning_note": "Dual-issue cannot be covered. cg_superscalar.cp_issue_count.issue_2 has 0 hits and is excluded (evidence/wt_stage_f/frozen_policy.tsv). retire_2 has 39686 hits (evidence/wt_stage_f/observed.dat)."
+  },
+  {
+   "topic": "Data cache type",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-001 (line 3) config name suffix _wb; FL-079 (line 81) L1 D-cache flush",
+   "dut_has": "DcacheType=WT (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:74); gen_cache_wt selected (r7/build/src-r7/core/cva6.sv:1126); WT write buffer depth 8 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:50); FENCE/FENCE.I flush the D-cache only when DCACHE_TYPE==WB (r7/build/src-r7/core/controller.sv:179-181,197-199)",
+   "spike_reference": "n/a (no cache model)",
+   "status": "DIFFERENT",
+   "planning_note": "WB-only behaviour (dirty eviction, FENCE-triggered flush, cache-line writeback ordering) is not in this DUT. That VtCPU uses std WB nbdcache is UNVERIFIED (the docs give only the config name)."
+  },
+  {
+   "topic": "HPDcache",
+   "viettel_doc_says": "not mentioned in Feature List/Testplan/Matrix (grep -i hpdcache: no hits)",
+   "dut_has": "HPDcache sources compiled (core/Flist.cva6:159-171; HPDCACHE_* env build_dut.sh:24-25) but the HPDCACHE branch (r7/build/src-r7/core/cva6.sv:1170) is not elaborated because DcacheType=WT",
+   "spike_reference": "n/a",
+   "status": "DUT_ONLY",
+   "planning_note": "Compiled but inactive. Ignore HPDcache code coverage."
+  },
+  {
+   "topic": "Cache geometry",
+   "viettel_doc_says": "not specified in docs",
+   "dut_has": "I$ 16 KiB 4-way 128-bit lines; D$ 32 KiB 8-way 128-bit lines (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:40-45)",
+   "spike_reference": "n/a",
+   "status": "UNVERIFIED",
+   "planning_note": "The target geometry is unknown."
+  },
+  {
+   "topic": "Debug",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-074..FL-077 (lines 76-79): halt request, ebreak via dcsr, step, xdebugver=4, Debug-only region 0x0-0xFFF, DRET",
+   "dut_has": "DebugEn=1 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:155); DmBaseAddress=0, HaltAddress=0x800, ExceptionAddress=0x808 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:120-121,125); debug CSRs only in Debug Mode (r7/build/src-r7/core/csr_regfile.sv:2210-2211); xdebugver=4 (r7/build/src-r7/core/csr_regfile.sv:1025,2420). Campaign passes +debug_disable (fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:388), which gates debug_req to 0 (r7/build/src-r7/corev_apu/tb/ariane_testharness.sv:161,249-250)",
+   "spike_reference": "Spike debug module present; not used in replay",
+   "status": "SAME",
+   "planning_note": "RTL matches the doc, but the campaign cannot raise an external halt, and dcsr.ebreak* is writable only in Debug Mode. Debug bins need a different harness mode."
+  },
+  {
+   "topic": "CVXIF coprocessor",
+   "viettel_doc_says": "not mentioned in docs",
+   "dut_has": "CvxifEn=1 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:22); illegal instructions offloaded to CVXIF (r7/build/src-r7/core/decoder.sv:1393-1401); example coprocessor accepts custom-1 0x2B and custom-2 0x5B (r7/build/src-r7/core/cvxif_example/include/cvxif_instr_pkg.sv:22,34)",
+   "spike_reference": "not modelled (UNVERIFIED)",
+   "status": "DUT_ONLY",
+   "planning_note": "custom-1/custom-2 words may not trap in the DUT, unlike the doc illegal-instruction contract (FL-040/FL-063). Avoid them in random streams or classify them separately."
+  },
+  {
+   "topic": "Reset / boot",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-002 (line 4): PC=boot address, M, satp=0, mtvec=boot+0x40",
+   "dut_has": "boot_addr_i=ROMBase 0x10000 (r7/build/src-r7/corev_apu/tb/ariane_testharness.sv:666; r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:54); mtvec reset boot+0x40 (r7/build/src-r7/core/csr_regfile.sv:915); satp reset 0 (r7/build/src-r7/core/csr_regfile.sv:2457)",
+   "spike_reference": "Spike reset vector and boot flow UNVERIFIED (no --pc in replay)",
+   "status": "SAME",
+   "planning_note": "The bootrom jump target with PRELOAD=1 is UNVERIFIED."
+  },
+  {
+   "topic": "Memory map: main RAM",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-043 (line 45): 0x8000_0000-0x9000_0000 R/W/X/AMO/LRSC cacheable",
+   "dut_has": "xbar DRAM 0x8000_0000 + 0x4000_0000 (r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:47,62; r7/build/src-r7/corev_apu/tb/ariane_testharness.sv:538); SRAM NUM_WORDS=2^25 x 64-bit = 256 MiB storage (r7/build/src-r7/corev_apu/tb/ariane_testharness.sv:27,508); index uses low address bits only (r7/build/src-r7/corev_apu/tb/ariane_testharness.sv:514). Execute and cached regions 0x8000_0000 + 1 GiB (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:144-146,152-153). Sampler RAM size 0x1000_0000 (r7/build/src-r7/src/cov/cva6_cov_pkg.sv:175)",
+   "spike_reference": "Spike -m default 2048 MiB (help string); base UNVERIFIED",
+   "status": "DIFFERENT",
+   "planning_note": "Storage size matches the doc, but 0x9000_0000-0xBFFF_FFFF is decoded in the DUT. From the index slicing it probably aliases, which is UNVERIFIED."
+  },
+  {
+   "topic": "Memory map: cache-controlled 0x0800_0000",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-044 (line 46)",
+   "dut_has": "No such slave in addr_map (r7/build/src-r7/corev_apu/tb/ariane_testharness.sv:529-538); no default port (r7/build/src-r7/corev_apu/tb/ariane_testharness.sv:567) -> axi_xbar error slave DECERR (r7/build/src-r7/vendor/pulp-platform/axi/src/axi_xbar.sv:163-172). Sampler region R_CC 0x0800_0000 (r7/build/src-r7/src/cov/cva6_cov_pkg.sv:171,174)",
+   "spike_reference": "Spike map UNVERIFIED",
+   "status": "DOC_ONLY",
+   "planning_note": "cp_boundary_address.CC_* = 0 hits (evidence/wt_stage_f/observed.dat) but \"include\" in evidence/wt_stage_f/frozen_policy.tsv. Doc semantics cannot be observed here."
+  },
+  {
+   "topic": "Memory map: UART",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-045 (line 47): 0x1002_0000-0x1002_1000",
+   "dut_has": "UARTBase 0x1000_0000 len 0x1000 (r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:42,57); under Verilator InclUART=0 (r7/build/src-r7/corev_apu/tb/ariane_testharness.sv:615) -> mock_uart (r7/build/src-r7/corev_apu/tb/ariane_peripherals.sv:289). Sampler default map uses 0x1002_0000 (r7/build/src-r7/src/cov/cva6_cov_pkg.sv:171), which is unmapped in the DUT TB",
+   "spike_reference": "Spike ns16550 present; address UNVERIFIED",
+   "status": "DIFFERENT",
+   "planning_note": "UART_* boundary bins have 0 hits (evidence/wt_stage_f/observed.dat). Stimulus at 0x1002_0000 reaches DECERR space, not the UART."
+  },
+  {
+   "topic": "Memory map: PLIC",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-046 (line 48): 0x0C00_0000-0x1000_0000",
+   "dut_has": "PLICBase 0x0C00_0000, PLICLength 0x3FF_FFFF (r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:41,56) -> end_addr 0x0FFF_FFFF (r7/build/src-r7/corev_apu/tb/ariane_testharness.sv:532); sampler size 0x0400_0000 (r7/build/src-r7/src/cov/cva6_cov_pkg.sv:174)",
+   "spike_reference": "UNVERIFIED",
+   "status": "DIFFERENT",
+   "planning_note": "Off-by-one: the sampler PLIC_end_minus_1 address 0x0FFF_FFFF falls outside the DUT PLIC decode (0 hits)."
+  },
+  {
+   "topic": "Memory map: CLINT",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-046 (line 48): 0x0200_0000-0x0201_0000",
+   "dut_has": "CLINTBase 0x0200_0000, CLINTLength 0xC0000 (r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:40,55)",
+   "spike_reference": "Spike CLINT address UNVERIFIED",
+   "status": "DIFFERENT",
+   "planning_note": "The DUT CLINT decode also covers the doc control window 0x0201_0000 (FL-047). control_0x02010000 hits (12) land on the CLINT slave."
+  },
+  {
+   "topic": "Memory map: control/reset/clock/peripheral windows",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-047 (line 49): 0x0201_0000, 0x0011_0000, 0x0010_0000, 0x0000_1000",
+   "dut_has": "Only 0x0201_0000 is decoded (inside CLINT); the other three are unmapped (r7/build/src-r7/corev_apu/tb/ariane_testharness.sv:529-538,567)",
+   "spike_reference": "UNVERIFIED",
+   "status": "DOC_ONLY",
+   "planning_note": "reset/clock/peripheral window bins have 0 hits (evidence/wt_stage_f/observed.dat) but are \"include\" in evidence/wt_stage_f/frozen_policy.tsv."
+  },
+  {
+   "topic": "Memory map: Boot ROM",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-048 (line 50): 0x0001_0000-0x0002_0000 R/X, W/AMO/LRSC=0",
+   "dut_has": "ROMBase 0x10000 len 0x10000 (r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:39,54); execute region (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:144-146)",
+   "spike_reference": "UNVERIFIED",
+   "status": "SAME",
+   "planning_note": "Address SAME. Write/AMO denial: see the data-side PMA item."
+  },
+  {
+   "topic": "Memory map: Debug region",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-049/FL-077 (lines 51,79): 0x0-0x1000 Debug-Mode only",
+   "dut_has": "DebugBase 0x0 len 0x1000 (r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:38,53); DmBaseAddress 0 (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:125); execute region includes it (r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:144-146)",
+   "spike_reference": "UNVERIFIED",
+   "status": "UNVERIFIED",
+   "planning_note": "No normal-mode data protection was found in mmu.sv. The sampler anticipates DEV_084_DEBUG_REGION_UNPROTECTED (r7/build/src-r7/src/cov/cva6_cov_pkg.sv:326). DUT behaviour is UNVERIFIED."
+  },
+  {
+   "topic": "Memory map: DUT-only peripherals",
+   "viettel_doc_says": "not in docs",
+   "dut_has": "Timer 0x1800_0000, SPI 0x2000_0000, Ethernet 0x3000_0000, GPIO 0x4000_0000 (r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:58-61); InclSPI=0, InclEthernet=0 (r7/build/src-r7/corev_apu/tb/ariane_testharness.sv:617-618)",
+   "spike_reference": "n/a",
+   "status": "DUT_ONLY",
+   "planning_note": "The apb_timer is the only PLIC source."
+  },
+  {
+   "topic": "Data-side PMA and bus-error reporting",
+   "viettel_doc_says": "evidence/r6/inputs/Pasted markdown (2)(2).md FL-044..FL-049 (lines 46-51): X/LRSC/AMO/W attributes per region; unmapped data access -> access fault",
+   "dut_has": "Fetch checks execute regions (r7/build/src-r7/core/mmu_sv39/mmu.sv:291,302); data path checks only PMP (r7/build/src-r7/core/mmu_sv39/mmu.sv:405-487); wt_axi_adapter.sv never reads r.resp/b.resp (grep: only axi_adapter.sv:368 reads b.resp, for EXOKAY)",
+   "spike_reference": "Spike PMA UNVERIFIED",
+   "status": "DIFFERENT",
+   "planning_note": "From code reading, DECERR on loads/stores is not turned into an exception in WT. Runtime behaviour is UNVERIFIED. Bins requiring doc PMA faults (e.g. LR/SC on UART, write to ROM) are probably unreachable as spec outcomes."
+  },
+  {
+   "topic": "Sampler's own memory map",
+   "viettel_doc_says": "Matrix COV-050..056 (evidence/r6/inputs/Pasted text(20261106-012445).txt)",
+   "dut_has": "CVA6_COV_ARIANE_SOC_MAP not defined (empty \"+define+\" in r7/build/verilator_args.json:82), so the VtCPU matrix map is compiled (r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-182). The alternate ARIANE map (r7/build/src-r7/src/cov/cva6_cov_pkg.sv:157-166) does not match ariane_soc_pkg either (CLINT size 0x10000 vs 0xC0000; keeps CC/RESET/CLOCK/PERIPH).",
+   "spike_reference": "n/a",
+   "status": "DIFFERENT",
+   "planning_note": "memory_map bins measure accesses to doc addresses, not to DUT devices. 93 UART/CC/window/PLIC-end/bus-error/debug-region bins are all \"include\" in the policy."
+  },
+  {
+   "topic": "Spike reference ISA string",
+   "viettel_doc_says": "n/a",
+   "dut_has": "DUT extensions beyond the string: Zicond, Zcb, fence.t, ftran, 0x7C0-0x7C4, CVXIF (see items above)",
+   "spike_reference": "rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei --pmpregions=8 (fusiondv-cva6-integration-v110/tools/cva6_campaign_wt.py:390-391); spike binary /home/kiman/fusiondv-r7-wip/riscv-tools/cva6-pulp-v1.0.0/work-ver-wt/spike (version string \"Spike RISC-V ISA Simulator 1.1.1-dev\" from strings(1); Spike was not run). Other tools use rv64gc (e.g. fusiondv-cva6-integration-v110/tools/cva6_e2_e3_benchmark_v2.py:81)",
+   "status": "DIFFERENT",
+   "planning_note": "Lockstep classes must whitelist DUT-only encodings and CSRs. Otherwise their bins are only creditable through self-check."
+  },
+  {
+   "topic": "Crosswalk provenance",
+   "viettel_doc_says": "wt_evidence.json crosswalk.comparison: \"VtCPU cv64a6_sc_imafdc_sv39_wb vs CVA6 PULP WT R3-final\"; crosswalk.verified=[]",
+   "dut_has": "crosswalk native[].sampler_sha256 for atomic_cov.sv, f_ext_cov.sv and pmp_cov.sv match the stale riscv-tools copy, not r7/build/src-r7/src/cov (sha256 compared in this session). The other 13 referenced files match both.",
+   "spike_reference": "n/a",
+   "status": "DIFFERENT",
+   "planning_note": "Re-derive crosswalk rtl line refs for those 3 files from src-r7 (e.g. pmp_cov.sv:42 now uses NR_PMP; atomic_cov.sv:62-67 adds an ignore_bins)."
+  }
+ ],
+ "unverified_mappings": {
+  "source": "wt_evidence.json crosswalk.by_cov (version wt-evidence/1)",
+  "statement": "No row below is a verified equivalence. crosswalk.verified is empty. Every partial link carries the reason \"Shared group and point names; cross-DUT predicate equivalence unverified.\" Partial rows name native bins with matching group/point names only. Unmapped rows have no native bin.",
+  "partial": {
+   "COV-017": {
+    "feature_ids": [
+     "FL-016"
+    ],
+    "feature": "[A] LR/SC permission / ordering",
+    "covergroup": "cg_atomic_permission",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_atomic_permission.cp_lrsc_permission_scenario.LR_R_denied"
+    ],
+    "n_native": 1
+   },
+   "COV-019": {
+    "feature_ids": [
+     "FL-018"
+    ],
+    "feature": "[A] Atomic ordering / region permission",
+    "covergroup": "cg_atomic",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_atomic.cp_region_capability.BootROM_no_AMO_no_LRSC",
+     "cg_atomic.cp_region_capability.MMIO_AMO_no_LRSC",
+     "cg_atomic.cp_region_capability.cache_controlled_LRSC_AMO",
+     "cg_atomic.cross_aq_rl_main_ram.aqrl_00_x_BootROM_no_AMO_no_LRSC",
+     "cg_atomic.cross_aq_rl_main_ram.aqrl_00_x_MMIO_AMO_no_LRSC",
+     "cg_atomic.cross_aq_rl_main_ram.aqrl_00_x_cache_controlled_LRSC_AMO",
+     "cg_atomic.cross_aq_rl_main_ram.aqrl_01_x_BootROM_no_AMO_no_LRSC",
+     "cg_atomic.cross_aq_rl_main_ram.aqrl_01_x_MMIO_AMO_no_LRSC",
+     "cg_atomic.cross_aq_rl_main_ram.aqrl_01_x_cache_controlled_LRSC_AMO",
+     "cg_atomic.cross_aq_rl_main_ram.aqrl_10_x_BootROM_no_AMO_no_LRSC",
+     "cg_atomic.cross_aq_rl_main_ram.aqrl_10_x_MMIO_AMO_no_LRSC",
+     "cg_atomic.cross_aq_rl_main_ram.aqrl_10_x_cache_controlled_LRSC_AMO",
+     "cg_atomic.cross_aq_rl_main_ram.aqrl_11_x_BootROM_no_AMO_no_LRSC",
+     "cg_atomic.cross_aq_rl_main_ram.aqrl_11_x_MMIO_AMO_no_LRSC",
+     "cg_atomic.cross_aq_rl_main_ram.aqrl_11_x_cache_controlled_LRSC_AMO",
+     "cg_atomic.cross_atomic_kind_region.AMO_x_BootROM_no_AMO_no_LRSC",
+     "cg_atomic.cross_atomic_kind_region.AMO_x_MMIO_AMO_no_LRSC",
+     "cg_atomic.cross_atomic_kind_region.AMO_x_cache_controlled_LRSC_AMO",
+     "cg_atomic.cross_atomic_kind_region.LR_x_BootROM_no_AMO_no_LRSC",
+     "cg_atomic.cross_atomic_kind_region.LR_x_MMIO_AMO_no_LRSC",
+     "cg_atomic.cross_atomic_kind_region.LR_x_cache_controlled_LRSC_AMO",
+     "cg_atomic.cross_atomic_kind_region.SC_x_BootROM_no_AMO_no_LRSC",
+     "cg_atomic.cross_atomic_kind_region.SC_x_MMIO_AMO_no_LRSC",
+     "cg_atomic.cross_atomic_kind_region.SC_x_cache_controlled_LRSC_AMO"
+    ],
+    "n_native": 24
+   },
+   "COV-024": {
+    "feature_ids": [
+     "FL-023"
+    ],
+    "feature": "[F] F extension conversion / move",
+    "covergroup": "cg_f_ext_conv",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_LU_S_x_max_in_range",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_max_in_range",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_min_in_range",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_LU_x_just_below_min_or_above_max",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_L_x_just_below_min_or_above_max",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_just_below_min_or_above_max",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_max_in_range",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_min_in_range",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_zero",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_just_below_min_or_above_max",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_max_in_range",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_max_in_range",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_min_in_range",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_max_in_range",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_min_in_range",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_W_X_x_just_below_min_or_above_max",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_W_X_x_max_in_range",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_W_X_x_min_in_range",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_W_X_x_zero",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_X_W_x_just_below_min_or_above_max",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_X_W_x_max_in_range",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_X_W_x_min_in_range",
+     "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_X_W_x_zero"
+    ],
+    "n_native": 23
+   },
+   "COV-029": {
+    "feature_ids": [
+     "FL-023"
+    ],
+    "feature": "[D] D extension conversion / move",
+    "covergroup": "cg_d_ext_conv",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+     "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_LU_x_just_below_min_or_above_max",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_L_x_just_below_min_or_above_max",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_just_below_min_or_above_max",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_max_in_range",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_min_in_range",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_zero",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_WU_x_just_below_min_or_above_max",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_just_below_min_or_above_max",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_LU_D_x_max_in_range",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_L_D_x_max_in_range",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_L_D_x_min_in_range",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_just_below_min_or_above_max",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_max_in_range",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_min_in_range",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_zero",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_W_D_x_min_in_range",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_D_X_x_just_below_min_or_above_max",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_D_X_x_max_in_range",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_D_X_x_min_in_range",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_D_X_x_zero",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_X_D_x_just_below_min_or_above_max",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_X_D_x_max_in_range",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_X_D_x_min_in_range",
+     "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_X_D_x_zero"
+    ],
+    "n_native": 26
+   },
+   "COV-030": {
+    "feature_ids": [
+     "FL-024"
+    ],
+    "feature": "[F/D shared] FP control / status",
+    "covergroup": "cg_fp_ctrl",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_fp_ctrl.cp_fp_csr.ftran",
+     "cg_fp_ctrl.cp_ftran_pattern.pattern_0x00",
+     "cg_fp_ctrl.cp_ftran_pattern.pattern_0x7F",
+     "cg_fp_ctrl.cp_ftran_pattern.walking_1_over_bits0_to6[0]",
+     "cg_fp_ctrl.cp_ftran_pattern.walking_1_over_bits0_to6[1]",
+     "cg_fp_ctrl.cp_ftran_pattern.walking_1_over_bits0_to6[2]",
+     "cg_fp_ctrl.cp_ftran_pattern.walking_1_over_bits0_to6[3]",
+     "cg_fp_ctrl.cp_ftran_pattern.walking_1_over_bits0_to6[4]",
+     "cg_fp_ctrl.cp_ftran_pattern.walking_1_over_bits0_to6[5]",
+     "cg_fp_ctrl.cp_ftran_pattern.walking_1_over_bits0_to6[6]"
+    ],
+    "n_native": 10
+   },
+   "COV-032": {
+    "feature_ids": [
+     "FL-026"
+    ],
+    "feature": "[C] C arithmetic / immediate",
+    "covergroup": "cg_compressed",
+    "matrix_map": "TRACE",
+    "native_bins": [
+     "cg_compressed.cross_c_alu_imm.c_addi16sp_x_zero",
+     "cg_compressed.cross_c_alu_imm.c_addi4spn_x_zero",
+     "cg_compressed.cross_c_alu_imm.c_lui_x_zero",
+     "cg_compressed.cross_c_alu_imm.c_nop_x_max_legal",
+     "cg_compressed.cross_c_alu_imm.c_nop_x_min_legal",
+     "cg_compressed.cross_c_alu_reg.c_addi16sp_x_compact_x8_to_x15",
+     "cg_compressed.cross_c_alu_reg.c_addi16sp_x_other_legal_GPR",
+     "cg_compressed.cross_c_alu_reg.c_addi4spn_x_SP_x2",
+     "cg_compressed.cross_c_alu_reg.c_addi4spn_x_other_legal_GPR",
+     "cg_compressed.cross_c_alu_reg.c_addw_x_SP_x2",
+     "cg_compressed.cross_c_alu_reg.c_addw_x_other_legal_GPR",
+     "cg_compressed.cross_c_alu_reg.c_and_x_SP_x2",
+     "cg_compressed.cross_c_alu_reg.c_and_x_other_legal_GPR",
+     "cg_compressed.cross_c_alu_reg.c_andi_x_SP_x2",
+     "cg_compressed.cross_c_alu_reg.c_andi_x_other_legal_GPR",
+     "cg_compressed.cross_c_alu_reg.c_lui_x_SP_x2",
+     "cg_compressed.cross_c_alu_reg.c_nop_x_SP_x2",
+     "cg_compressed.cross_c_alu_reg.c_nop_x_compact_x8_to_x15",
+     "cg_compressed.cross_c_alu_reg.c_or_x_SP_x2",
+     "cg_compressed.cross_c_alu_reg.c_or_x_other_legal_GPR",
+     "cg_compressed.cross_c_alu_reg.c_srai_x_SP_x2",
+     "cg_compressed.cross_c_alu_reg.c_srai_x_other_legal_GPR",
+     "cg_compressed.cross_c_alu_reg.c_srli_x_SP_x2",
+     "cg_compressed.cross_c_alu_reg.c_srli_x_other_legal_GPR",
+     "cg_compressed.cross_c_alu_reg.c_sub_x_SP_x2",
+     "cg_compressed.cross_c_alu_reg.c_sub_x_other_legal_GPR",
+     "cg_compressed.cross_c_alu_reg.c_subw_x_SP_x2",
+     "cg_compressed.cross_c_alu_reg.c_subw_x_other_legal_GPR",
+     "cg_compressed.cross_c_alu_reg.c_xor_x_SP_x2",
+     "cg_compressed.cross_c_alu_reg.c_xor_x_other_legal_GPR"
+    ],
+    "n_native": 30
+   },
+   "COV-033": {
+    "feature_ids": [
+     "FL-027"
+    ],
+    "feature": "[C] C control flow / alignment",
+    "covergroup": "cg_compressed",
+    "matrix_map": "TRACE",
+    "native_bins": [
+     "cg_compressed.cp_c_ctrl_opcode.c_ebreak"
+    ],
+    "n_native": 1
+   },
+   "COV-035": {
+    "feature_ids": [
+     "FL-029"
+    ],
+    "feature": "[EXTRA] Zbb",
+    "covergroup": "cg_extra_isa",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_extra_isa.cp_zbb_opcode.ZEXT_H"
+    ],
+    "n_native": 1
+   },
+   "COV-037": {
+    "feature_ids": [
+     "FL-031"
+    ],
+    "feature": "[EXTRA] Zicond / Zcb",
+    "covergroup": "cg_extra_isa",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_extra_isa.cp_exact_opcode.C_ZEXT_H"
+    ],
+    "n_native": 1
+   },
+   "COV-039": {
+    "feature_ids": [
+     "FL-040"
+    ],
+    "feature": "[PRIV/CSR] CSR-space access legality",
+    "covergroup": "cg_csr",
+    "matrix_map": "TRACE",
+    "native_bins": [
+     "cg_csr.cross_csr_legality.WARL_noop_x_M_x_Illegal_Instruction",
+     "cg_csr.cross_csr_legality.WARL_noop_x_S_x_commit",
+     "cg_csr.cross_csr_legality.WARL_noop_x_U_x_commit",
+     "cg_csr.cross_csr_legality.unimplemented_x_M_x_commit",
+     "cg_csr.cross_csr_legality.unimplemented_x_S_x_commit",
+     "cg_csr.cross_csr_legality.unimplemented_x_U_x_commit"
+    ],
+    "n_native": 6
+   },
+   "COV-040": {
+    "feature_ids": [
+     "FL-033"
+    ],
+    "feature": "[PRIV/CSR] mstatus / sstatus fields",
+    "covergroup": "cg_csr",
+    "matrix_map": "TRACE",
+    "native_bins": [
+     "cg_csr.cross_status_field_value.MPP_x_value_2"
+    ],
+    "n_native": 1
+   },
+   "COV-042": {
+    "feature_ids": [
+     "FL-034"
+    ],
+    "feature": "[PRIV/CSR] Trap return",
+    "covergroup": "cg_privilege",
+    "matrix_map": "TRACE",
+    "native_bins": [
+     "cg_privilege.cp_mprv_clear.required_and_observed",
+     "cg_privilege.cross_xret_mprv_clear.MRET_to_M_x_required_and_observed",
+     "cg_privilege.cross_xret_mprv_clear.MRET_to_S_x_required_and_observed",
+     "cg_privilege.cross_xret_mprv_clear.MRET_to_U_x_required_and_observed",
+     "cg_privilege.cross_xret_mprv_clear.SRET_to_S_x_required_and_observed",
+     "cg_privilege.cross_xret_mprv_clear.SRET_to_U_x_required_and_observed"
+    ],
+    "n_native": 6
+   },
+   "COV-043": {
+    "feature_ids": [
+     "FL-035"
+    ],
+    "feature": "[PRIV/CSR] Trap vector Direct mode",
+    "covergroup": "cg_trap_vector",
+    "matrix_map": "TRACE",
+    "native_bins": [
+     "cg_trap_vector.cross_mode_target_check.Direct_x_PC_equals_BASE_plus_4xcause",
+     "cg_trap_vector.cross_vectored_csr_cause.mtvec_x_MEIP_11",
+     "cg_trap_vector.cross_vectored_csr_cause.mtvec_x_SEIP_9",
+     "cg_trap_vector.cross_vectored_csr_cause.mtvec_x_SSIP_1",
+     "cg_trap_vector.cross_vectored_csr_cause.mtvec_x_STIP_5",
+     "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MEIP_11",
+     "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MSIP_3",
+     "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MTIP_7"
+    ],
+    "n_native": 8
+   },
+   "COV-044": {
+    "feature_ids": [
+     "FL-036"
+    ],
+    "feature": "[PRIV/CSR] Trap vector Vectored mode",
+    "covergroup": "cg_trap_vector",
+    "matrix_map": "TRACE",
+    "native_bins": [
+     "cg_trap_vector.cp_cause.MEIP_11",
+     "cg_trap_vector.cross_mode_target_check.Direct_x_PC_equals_BASE_plus_4xcause",
+     "cg_trap_vector.cross_vectored_csr_cause.mtvec_x_MEIP_11",
+     "cg_trap_vector.cross_vectored_csr_cause.mtvec_x_SEIP_9",
+     "cg_trap_vector.cross_vectored_csr_cause.mtvec_x_SSIP_1",
+     "cg_trap_vector.cross_vectored_csr_cause.mtvec_x_STIP_5",
+     "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MEIP_11",
+     "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MSIP_3",
+     "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MTIP_7"
+    ],
+    "n_native": 9
+   },
+   "COV-045": {
+    "feature_ids": [
+     "FL-037"
+    ],
+    "feature": "[PRIV/CSR] Trap context registers",
+    "covergroup": "cg_trap_context",
+    "matrix_map": "TRACE",
+    "native_bins": [
+     "cg_trap_context.cp_tval_payload_class.PC",
+     "cg_trap_context.cp_tval_payload_class.zero"
+    ],
+    "n_native": 2
+   },
+   "COV-047": {
+    "feature_ids": [
+     "FL-039"
+    ],
+    "feature": "[PRIV/CSR] Identification / custom cache CSR",
+    "covergroup": "cg_csr",
+    "matrix_map": "TRACE",
+    "native_bins": [
+     "cg_csr.cross_cache_csr_access_kind.dcache_0x7C1_x_reset_read",
+     "cg_csr.cross_cache_csr_access_kind.icache_0x7C0_x_reset_read"
+    ],
+    "n_native": 2
+   },
+   "COV-050": {
+    "feature_ids": [
+     "FL-043"
+    ],
+    "feature": "[MEMMAP] Main RAM",
+    "covergroup": "cg_memory_map",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_memory_map.cp_access_type.AMO",
+     "cg_memory_map.cp_access_type.LRSC",
+     "cg_memory_map.cp_boundary_address.CC_end_minus_1",
+     "cg_memory_map.cp_boundary_address.CC_middle",
+     "cg_memory_map.cp_boundary_address.CC_start",
+     "cg_memory_map.cp_boundary_address.PLIC_end_minus_1",
+     "cg_memory_map.cp_boundary_address.PLIC_middle",
+     "cg_memory_map.cp_boundary_address.UART_end_minus_1",
+     "cg_memory_map.cp_boundary_address.UART_middle",
+     "cg_memory_map.cp_boundary_address.UART_start",
+     "cg_memory_map.cp_outcome.access_fault",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_W",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_X",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_W",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_R",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_W",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_X",
+     "cg_memory_map.cross_boundary_access.CC_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_start_x_R",
+     "cg_memory_map.cross_boundary_access.CC_start_x_W",
+     "cg_memory_map.cross_boundary_access.CC_start_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_R",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_W",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_X",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_R",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_W",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_X",
+     "cg_memory_map.cross_boundary_access.UART_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_start_x_R",
+     "cg_memory_map.cross_boundary_access.UART_start_x_W",
+     "cg_memory_map.cross_boundary_access.UART_start_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_X"
+    ],
+    "n_native": 128
+   },
+   "COV-051": {
+    "feature_ids": [
+     "FL-044"
+    ],
+    "feature": "[MEMMAP] Cache-controlled memory",
+    "covergroup": "cg_memory_map",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_memory_map.cp_access_type.AMO",
+     "cg_memory_map.cp_access_type.LRSC",
+     "cg_memory_map.cp_boundary_address.CC_end_minus_1",
+     "cg_memory_map.cp_boundary_address.CC_middle",
+     "cg_memory_map.cp_boundary_address.CC_start",
+     "cg_memory_map.cp_boundary_address.PLIC_end_minus_1",
+     "cg_memory_map.cp_boundary_address.PLIC_middle",
+     "cg_memory_map.cp_boundary_address.UART_end_minus_1",
+     "cg_memory_map.cp_boundary_address.UART_middle",
+     "cg_memory_map.cp_boundary_address.UART_start",
+     "cg_memory_map.cp_outcome.access_fault",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_W",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_X",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_W",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_R",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_W",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_X",
+     "cg_memory_map.cross_boundary_access.CC_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_start_x_R",
+     "cg_memory_map.cross_boundary_access.CC_start_x_W",
+     "cg_memory_map.cross_boundary_access.CC_start_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_R",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_W",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_X",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_R",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_W",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_X",
+     "cg_memory_map.cross_boundary_access.UART_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_start_x_R",
+     "cg_memory_map.cross_boundary_access.UART_start_x_W",
+     "cg_memory_map.cross_boundary_access.UART_start_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_X"
+    ],
+    "n_native": 128
+   },
+   "COV-052": {
+    "feature_ids": [
+     "FL-045"
+    ],
+    "feature": "[MEMMAP] UART region",
+    "covergroup": "cg_memory_map",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_memory_map.cp_access_type.AMO",
+     "cg_memory_map.cp_access_type.LRSC",
+     "cg_memory_map.cp_boundary_address.CC_end_minus_1",
+     "cg_memory_map.cp_boundary_address.CC_middle",
+     "cg_memory_map.cp_boundary_address.CC_start",
+     "cg_memory_map.cp_boundary_address.PLIC_end_minus_1",
+     "cg_memory_map.cp_boundary_address.PLIC_middle",
+     "cg_memory_map.cp_boundary_address.UART_end_minus_1",
+     "cg_memory_map.cp_boundary_address.UART_middle",
+     "cg_memory_map.cp_boundary_address.UART_start",
+     "cg_memory_map.cp_outcome.access_fault",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_W",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_X",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_W",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_R",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_W",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_X",
+     "cg_memory_map.cross_boundary_access.CC_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_start_x_R",
+     "cg_memory_map.cross_boundary_access.CC_start_x_W",
+     "cg_memory_map.cross_boundary_access.CC_start_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_R",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_W",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_X",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_R",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_W",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_X",
+     "cg_memory_map.cross_boundary_access.UART_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_start_x_R",
+     "cg_memory_map.cross_boundary_access.UART_start_x_W",
+     "cg_memory_map.cross_boundary_access.UART_start_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_X"
+    ],
+    "n_native": 128
+   },
+   "COV-053": {
+    "feature_ids": [
+     "FL-046"
+    ],
+    "feature": "[MEMMAP] PLIC / CLINT regions",
+    "covergroup": "cg_memory_map",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_memory_map.cp_access_type.AMO",
+     "cg_memory_map.cp_access_type.LRSC",
+     "cg_memory_map.cp_boundary_address.CC_end_minus_1",
+     "cg_memory_map.cp_boundary_address.CC_middle",
+     "cg_memory_map.cp_boundary_address.CC_start",
+     "cg_memory_map.cp_boundary_address.PLIC_end_minus_1",
+     "cg_memory_map.cp_boundary_address.PLIC_middle",
+     "cg_memory_map.cp_boundary_address.UART_end_minus_1",
+     "cg_memory_map.cp_boundary_address.UART_middle",
+     "cg_memory_map.cp_boundary_address.UART_start",
+     "cg_memory_map.cp_outcome.access_fault",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_W",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_X",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_W",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_R",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_W",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_X",
+     "cg_memory_map.cross_boundary_access.CC_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_start_x_R",
+     "cg_memory_map.cross_boundary_access.CC_start_x_W",
+     "cg_memory_map.cross_boundary_access.CC_start_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_R",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_W",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_X",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_R",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_W",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_X",
+     "cg_memory_map.cross_boundary_access.UART_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_start_x_R",
+     "cg_memory_map.cross_boundary_access.UART_start_x_W",
+     "cg_memory_map.cross_boundary_access.UART_start_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_X"
+    ],
+    "n_native": 128
+   },
+   "COV-054": {
+    "feature_ids": [
+     "FL-047"
+    ],
+    "feature": "[MEMMAP] Control / reset / clock / peripheral regions",
+    "covergroup": "cg_memory_map",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_memory_map.cp_access_type.AMO",
+     "cg_memory_map.cp_access_type.LRSC",
+     "cg_memory_map.cp_outcome.access_fault",
+     "cg_memory_map.cp_region_window.clock_0x00100000",
+     "cg_memory_map.cp_region_window.peripheral_0x00001000",
+     "cg_memory_map.cp_region_window.reset_0x00110000",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_W",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_X",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_W",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_R",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_W",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_X",
+     "cg_memory_map.cross_boundary_access.CC_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_start_x_R",
+     "cg_memory_map.cross_boundary_access.CC_start_x_W",
+     "cg_memory_map.cross_boundary_access.CC_start_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_R",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_W",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_X",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_R",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_W",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_X",
+     "cg_memory_map.cross_boundary_access.UART_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_start_x_R",
+     "cg_memory_map.cross_boundary_access.UART_start_x_W",
+     "cg_memory_map.cross_boundary_access.UART_start_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_X"
+    ],
+    "n_native": 123
+   },
+   "COV-055": {
+    "feature_ids": [
+     "FL-048"
+    ],
+    "feature": "[MEMMAP] Boot ROM",
+    "covergroup": "cg_memory_map",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_memory_map.cp_access_type.AMO",
+     "cg_memory_map.cp_access_type.LRSC",
+     "cg_memory_map.cp_boundary_address.CC_end_minus_1",
+     "cg_memory_map.cp_boundary_address.CC_middle",
+     "cg_memory_map.cp_boundary_address.CC_start",
+     "cg_memory_map.cp_boundary_address.PLIC_end_minus_1",
+     "cg_memory_map.cp_boundary_address.PLIC_middle",
+     "cg_memory_map.cp_boundary_address.UART_end_minus_1",
+     "cg_memory_map.cp_boundary_address.UART_middle",
+     "cg_memory_map.cp_boundary_address.UART_start",
+     "cg_memory_map.cp_outcome.access_fault",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_W",
+     "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_X",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.BOOTROM_start_x_W",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.CC_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_R",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_W",
+     "cg_memory_map.cross_boundary_access.CC_middle_x_X",
+     "cg_memory_map.cross_boundary_access.CC_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.CC_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CC_start_x_R",
+     "cg_memory_map.cross_boundary_access.CC_start_x_W",
+     "cg_memory_map.cross_boundary_access.CC_start_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_middle_x_X",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.CLINT_start_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.PLIC_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_R",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_W",
+     "cg_memory_map.cross_boundary_access.PLIC_middle_x_X",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.PLIC_start_x_X",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_R",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_W",
+     "cg_memory_map.cross_boundary_access.UART_end_minus_1_x_X",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_R",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_W",
+     "cg_memory_map.cross_boundary_access.UART_middle_x_X",
+     "cg_memory_map.cross_boundary_access.UART_start_x_AMO",
+     "cg_memory_map.cross_boundary_access.UART_start_x_LRSC",
+     "cg_memory_map.cross_boundary_access.UART_start_x_R",
+     "cg_memory_map.cross_boundary_access.UART_start_x_W",
+     "cg_memory_map.cross_boundary_access.UART_start_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.clock_0x00100000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.peripheral_0x00001000_x_start_base_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_end_minus_1_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_middle_x_X",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_AMO",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_LRSC",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_R",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_W",
+     "cg_memory_map.cross_window_boundary_access.reset_0x00110000_x_start_base_x_X"
+    ],
+    "n_native": 128
+   },
+   "COV-056": {
+    "feature_ids": [
+     "FL-049"
+    ],
+    "feature": "[MEMMAP] Debug / unmapped / beyond-RAM",
+    "covergroup": "cg_memory_map",
+    "matrix_map": "GAP",
+    "native_bins": [
+     "cg_memory_map.cp_bus_response.error",
+     "cg_memory_map.cp_special_region_scenario.Debug_mode_debug_region_access_allowed",
+     "cg_memory_map.cp_special_region_scenario.beyond_RAM_fetch_bus_error_case",
+     "cg_memory_map.cp_special_region_scenario.normal_mode_debug_region_access_fault",
+     "cg_memory_map.cp_special_region_scenario.unmapped_data_access_fault"
+    ],
+    "n_native": 5
+   },
+   "COV-060": {
+    "feature_ids": [
+     "FL-053"
+    ],
+    "feature": "[PMP] PMP permission / privilege",
+    "covergroup": "cg_pmp",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_pmp.cp_pmp_permission_scenario.LR_Ronly_allow"
+    ],
+    "n_native": 1
+   },
+   "COV-062": {
+    "feature_ids": [
+     "FL-055"
+    ],
+    "feature": "[PMP] PMP fault ordering",
+    "covergroup": "cg_pmp",
+    "matrix_map": "GAP",
+    "native_bins": [
+     "cg_pmp.cp_fault_combination.PMP_deny_plus_memory_map_deny_selects_access_fault",
+     "cg_pmp.cp_fault_combination.misaligned_plus_access_fault_selects_misaligned",
+     "cg_pmp.cp_fault_combination.misaligned_plus_page_fault_selects_misaligned",
+     "cg_pmp.cp_fault_combination.page_fault_plus_access_fault_selects_page_fault",
+     "cg_pmp.cp_selected_fault.access_fault",
+     "cg_pmp.cp_selected_fault.misaligned",
+     "cg_pmp.cp_selected_fault.page_fault"
+    ],
+    "n_native": 7
+   },
+   "COV-065": {
+    "feature_ids": [
+     "FL-057"
+    ],
+    "feature": "[SV39] Sv39 page-table walk",
+    "covergroup": "cg_sv39",
+    "matrix_map": "GAP",
+    "native_bins": [
+     "cg_sv39.cp_sv39_translation_scenario.noncanonical_VA_fault"
+    ],
+    "n_native": 1
+   },
+   "COV-068": {
+    "feature_ids": [
+     "FL-061"
+    ],
+    "feature": "[SV39] SFENCE.VMA / TLB invalidation",
+    "covergroup": "cg_sv39",
+    "matrix_map": "GAP",
+    "native_bins": [
+     "cg_sv39.cp_mapping_visibility.old_mapping_seen_before_fence",
+     "cg_sv39.cp_sfence_scope.rs1_vaddr_rs2_asid_addr_asid",
+     "cg_sv39.cp_sfence_scope.rs1_vaddr_rs2_x0_address",
+     "cg_sv39.cp_sfence_scope.rs1_x0_rs2_asid_asid"
+    ],
+    "n_native": 4
+   },
+   "COV-071": {
+    "feature_ids": [
+     "FL-064"
+    ],
+    "feature": "[EXC] Load exceptions",
+    "covergroup": "cg_exception",
+    "matrix_map": "TRACE",
+    "native_bins": [
+     "cg_exception.cp_load_exception_scenario.LR_cause13_page_fault_where_translation_applies",
+     "cg_exception.cp_load_exception_scenario.LR_cause4_misaligned",
+     "cg_exception.cp_load_exception_scenario.LR_cause5_access_fault"
+    ],
+    "n_native": 3
+   },
+   "COV-072": {
+    "feature_ids": [
+     "FL-065"
+    ],
+    "feature": "[EXC] Store / AMO exceptions",
+    "covergroup": "cg_exception",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_exception.cp_store_exception_scenario.store_cause6_misaligned"
+    ],
+    "n_native": 1
+   },
+   "COV-073": {
+    "feature_ids": [
+     "FL-066"
+    ],
+    "feature": "[EXC] ECALL exceptions",
+    "covergroup": "cg_exception",
+    "matrix_map": "TRACE",
+    "native_bins": [
+     "cg_exception.cross_ecall_source_target.M_x_S",
+     "cg_exception.cross_ecall_source_target.S_x_S"
+    ],
+    "n_native": 2
+   },
+   "COV-074": {
+    "feature_ids": [
+     "FL-067"
+    ],
+    "feature": "[EXC] tval contract",
+    "covergroup": "cg_exception",
+    "matrix_map": "TRACE",
+    "native_bins": [
+     "cg_exception.cp_tval_contract_scenario.ECALL_0",
+     "cg_exception.cp_tval_contract_scenario.interrupt_0",
+     "cg_exception.cp_tval_contract_scenario.software_EBREAK_PC"
+    ],
+    "n_native": 3
+   },
+   "COV-075": {
+    "feature_ids": [
+     "FL-068"
+    ],
+    "feature": "[EXC] Synchronous exception priority",
+    "covergroup": "cg_exception",
+    "matrix_map": "GAP",
+    "native_bins": [
+     "cg_exception.cp_priority_scenario.crafted_fetch_competing_fault_selects_highest_fetch_cause",
+     "cg_exception.cp_priority_scenario.data_misaligned_plus_access_selects_misaligned",
+     "cg_exception.cp_priority_scenario.data_misaligned_plus_page_selects_misaligned",
+     "cg_exception.cp_priority_scenario.data_page_plus_access_selects_page",
+     "cg_exception.cp_priority_scenario.illegal_vs_lower_priority_condition_selects_illegal"
+    ],
+    "n_native": 5
+   },
+   "COV-076": {
+    "feature_ids": [
+     "FL-069"
+    ],
+    "feature": "[INT] Software interrupt",
+    "covergroup": "cg_interrupt",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_interrupt.cp_msip_eligibility_scenario.source_cleared_no_retrigger"
+    ],
+    "n_native": 1
+   },
+   "COV-078": {
+    "feature_ids": [
+     "FL-071"
+    ],
+    "feature": "[INT] External interrupt",
+    "covergroup": "cg_interrupt",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_interrupt.cp_external_irq_scenario.nondelegated_MEIP_take_M_code11"
+    ],
+    "n_native": 1
+   },
+   "COV-079": {
+    "feature_ids": [
+     "FL-072"
+    ],
+    "feature": "[INT] Interrupt enable / delegation path",
+    "covergroup": "cg_interrupt",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_interrupt.cross_irq_source_scenario.MEIP_x_delegated_pending_visible_via_sip_sie",
+     "cg_interrupt.cross_irq_source_scenario.MEIP_x_eligible_delegated_take_S",
+     "cg_interrupt.cross_irq_source_scenario.MEIP_x_eligible_nondelegated_take_M",
+     "cg_interrupt.cross_irq_source_scenario.MEIP_x_global_enable0_no_take",
+     "cg_interrupt.cross_irq_source_scenario.MEIP_x_source_enable0_no_take",
+     "cg_interrupt.cross_irq_source_scenario.MSIP_x_delegated_pending_visible_via_sip_sie",
+     "cg_interrupt.cross_irq_source_scenario.MSIP_x_eligible_delegated_take_S",
+     "cg_interrupt.cross_irq_source_scenario.MTIP_x_delegated_pending_visible_via_sip_sie",
+     "cg_interrupt.cross_irq_source_scenario.MTIP_x_eligible_delegated_take_S"
+    ],
+    "n_native": 9
+   },
+   "COV-080": {
+    "feature_ids": [
+     "FL-073"
+    ],
+    "feature": "[INT] Simultaneous interrupt priority",
+    "covergroup": "cg_interrupt",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_interrupt.cp_priority_pending_set.MEIP_MSIP_MTIP_selects_MEIP",
+     "cg_interrupt.cp_priority_pending_set.SEIP_SSIP_STIP_selects_SEIP",
+     "cg_interrupt.cp_priority_pending_set.after_MEIP_clear_MSIP_MTIP_selects_MSIP",
+     "cg_interrupt.cp_priority_pending_set.after_MSIP_clear_MTIP_selects_MTIP",
+     "cg_interrupt.cp_priority_pending_set.after_SEIP_clear_SSIP_STIP_selects_SSIP",
+     "cg_interrupt.cp_priority_pending_set.after_SSIP_clear_STIP_selects_STIP",
+     "cg_interrupt.cp_selected_irq.MEIP"
+    ],
+    "n_native": 7
+   },
+   "COV-085": {
+    "feature_ids": [
+     "FL-078"
+    ],
+    "feature": "[FENCE.T] fence.t decode",
+    "covergroup": "cg_fence_t",
+    "matrix_map": "TRACE",
+    "native_bins": [
+     "cg_fence_t.cp_field_pattern.all_nonopcode_fields_one",
+     "cg_fence_t.cp_field_pattern.all_nonopcode_fields_zero",
+     "cg_fence_t.cp_field_pattern.at_least_16_random_nonopcode_patterns",
+     "cg_fence_t.cp_field_pattern.funct3_each_0_to_7[0]",
+     "cg_fence_t.cp_field_pattern.funct3_each_0_to_7[1]",
+     "cg_fence_t.cp_field_pattern.funct3_each_0_to_7[2]",
+     "cg_fence_t.cp_field_pattern.funct3_each_0_to_7[3]",
+     "cg_fence_t.cp_field_pattern.funct3_each_0_to_7[4]",
+     "cg_fence_t.cp_field_pattern.funct3_each_0_to_7[5]",
+     "cg_fence_t.cp_field_pattern.funct3_each_0_to_7[6]",
+     "cg_fence_t.cp_field_pattern.funct3_each_0_to_7[7]",
+     "cg_fence_t.cp_field_pattern.rd_other",
+     "cg_fence_t.cp_field_pattern.rd_x0",
+     "cg_fence_t.cp_field_pattern.rd_x1",
+     "cg_fence_t.cp_field_pattern.rs1_other",
+     "cg_fence_t.cp_field_pattern.rs1_x0",
+     "cg_fence_t.cp_field_pattern.rs1_x1",
+     "cg_fence_t.cp_field_pattern.rs2_other",
+     "cg_fence_t.cp_field_pattern.rs2_x0",
+     "cg_fence_t.cp_field_pattern.rs2_x1",
+     "cg_fence_t.cp_opcode0b.opcode_0x0B"
+    ],
+    "n_native": 21
+   },
+   "COV-086": {
+    "feature_ids": [
+     "FL-079"
+    ],
+    "feature": "[FENCE.T] Temporal fence operation",
+    "covergroup": "cg_fence_t",
+    "matrix_map": "GAP",
+    "native_bins": [
+     "cg_fence_t.cp_observed_effect.completion_seen",
+     "cg_fence_t.cp_observed_effect.pipeline_drain_seen",
+     "cg_fence_t.cp_observed_effect.required_flush_seen",
+     "cg_fence_t.cp_pad_class.pad_0",
+     "cg_fence_t.cp_pad_class.pad_nonzero",
+     "cg_fence_t.cp_prefence_activity.cache_activity_if_observable",
+     "cg_fence_t.cp_prefence_activity.none",
+     "cg_fence_t.cp_prefence_activity.outstanding_load_or_store"
+    ],
+    "n_native": 8
+   },
+   "COV-087": {
+    "feature_ids": [
+     "FL-080"
+    ],
+    "feature": "[FENCE.T] fence.t control CSRs",
+    "covergroup": "cg_fence_t",
+    "matrix_map": "PARTIAL",
+    "native_bins": [
+     "cg_fence_t.cp_ceil_high_zero.bits63_33_all_zero",
+     "cg_fence_t.cp_ceil_relation.increase_when_new_measurement_larger",
+     "cg_fence_t.cp_ceil_relation.same_when_new_measurement_not_larger",
+     "cg_fence_t.cp_ceil_trigger.U_mode_exit",
+     "cg_fence_t.cp_pad_pattern.pattern_0x00000000",
+     "cg_fence_t.cp_pad_pattern.pattern_0x00000001",
+     "cg_fence_t.cp_pad_pattern.pattern_0xFFFFFFFF",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[0]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[10]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[11]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[12]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[13]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[14]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[15]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[16]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[17]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[18]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[19]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[1]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[20]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[21]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[22]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[23]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[24]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[25]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[26]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[27]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[28]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[29]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[2]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[30]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[31]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[3]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[4]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[5]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[6]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[7]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[8]",
+     "cg_fence_t.cp_pad_pattern.walking_1_each_of_32_bits[9]"
+    ],
+    "n_native": 39
+   },
+   "COV-088": {
+    "feature_ids": [
+     "FL-081"
+    ],
+    "feature": "[PERF] cycle / instret counters",
+    "covergroup": "cg_perf",
+    "matrix_map": "TRACE",
+    "native_bins": [
+     "cg_perf.cp_counter_scenario.mcountinhibit_CY0_counts",
+     "cg_perf.cp_counter_scenario.mcountinhibit_CY1_stops_cycle",
+     "cg_perf.cp_counter_scenario.mcountinhibit_IR0_counts",
+     "cg_perf.cp_counter_scenario.mcountinhibit_IR1_stops_instret"
+    ],
+    "n_native": 4
+   }
+  },
+  "unmapped": {
+   "COV-001": {
+    "feature_ids": [
+     "FL-001"
+    ],
+    "feature": "[CORE] RTL configuration",
+    "covergroup": "cg_core_config",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-002": {
+    "feature_ids": [
+     "FL-002"
+    ],
+    "feature": "[CORE] Reset / boot state",
+    "covergroup": "cg_reset_boot",
+    "matrix_map": "TRACE"
+   },
+   "COV-003": {
+    "feature_ids": [
+     "FL-004"
+    ],
+    "feature": "[CORE] Physical-address width",
+    "covergroup": "cg_pa_width",
+    "matrix_map": "TRACE"
+   },
+   "COV-004": {
+    "feature_ids": [
+     "FL-006"
+    ],
+    "feature": "[CORE] Superscalar / predictor transparency",
+    "covergroup": "cg_superscalar",
+    "matrix_map": "GAP"
+   },
+   "COV-005": {
+    "feature_ids": [
+     "FL-003"
+    ],
+    "feature": "[I] RV64 architectural width",
+    "covergroup": "cg_rv64_width",
+    "matrix_map": "TRACE"
+   },
+   "COV-006": {
+    "feature_ids": [
+     "FL-007"
+    ],
+    "feature": "[I] RV64I arithmetic / logic",
+    "covergroup": "cg_rv64i_alu",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-007": {
+    "feature_ids": [
+     "FL-008"
+    ],
+    "feature": "[I] RV64I word operations",
+    "covergroup": "cg_rv64i_alu",
+    "matrix_map": "TRACE"
+   },
+   "COV-008": {
+    "feature_ids": [
+     "FL-009"
+    ],
+    "feature": "[I] RV64I load",
+    "covergroup": "cg_rv64i_mem",
+    "matrix_map": "TRACE"
+   },
+   "COV-009": {
+    "feature_ids": [
+     "FL-010"
+    ],
+    "feature": "[I] RV64I store",
+    "covergroup": "cg_rv64i_mem",
+    "matrix_map": "TRACE"
+   },
+   "COV-010": {
+    "feature_ids": [
+     "FL-011"
+    ],
+    "feature": "[I] Conditional branch",
+    "covergroup": "cg_rv64i_ctrl",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-011": {
+    "feature_ids": [
+     "FL-012"
+    ],
+    "feature": "[I] Jump / PC-relative control",
+    "covergroup": "cg_rv64i_ctrl",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-012": {
+    "feature_ids": [
+     "FL-013"
+    ],
+    "feature": "[I] FENCE / FENCE.I",
+    "covergroup": "cg_fence",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-013": {
+    "feature_ids": [
+     "FL-014"
+    ],
+    "feature": "[M] Multiply",
+    "covergroup": "cg_m_ext",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-014": {
+    "feature_ids": [
+     "FL-015"
+    ],
+    "feature": "[M] Divide / remainder",
+    "covergroup": "cg_m_ext",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-015": {
+    "feature_ids": [
+     "FL-016"
+    ],
+    "feature": "[A] LR/SC functional behavior",
+    "covergroup": "cg_atomic",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-016": {
+    "feature_ids": [
+     "FL-017"
+    ],
+    "feature": "[A] AMO functional behavior",
+    "covergroup": "cg_atomic",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-018": {
+    "feature_ids": [
+     "FL-017"
+    ],
+    "feature": "[A] AMO permission / ordering",
+    "covergroup": "cg_atomic_permission",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-020": {
+    "feature_ids": [
+     "FL-019"
+    ],
+    "feature": "[F] F extension load/store (.S)",
+    "covergroup": "cg_f_ext_mem",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-021": {
+    "feature_ids": [
+     "FL-020"
+    ],
+    "feature": "[F] F extension arithmetic (.S)",
+    "covergroup": "cg_f_ext_arith",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-022": {
+    "feature_ids": [
+     "FL-021"
+    ],
+    "feature": "[F] F extension fused multiply-add (.S)",
+    "covergroup": "cg_f_ext_fma",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-023": {
+    "feature_ids": [
+     "FL-022"
+    ],
+    "feature": "[F] F extension compare/classify/min-max/sign (.S)",
+    "covergroup": "cg_f_ext_misc",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-025": {
+    "feature_ids": [
+     "FL-019"
+    ],
+    "feature": "[D] D extension load/store (.D)",
+    "covergroup": "cg_d_ext_mem",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-026": {
+    "feature_ids": [
+     "FL-020"
+    ],
+    "feature": "[D] D extension arithmetic (.D)",
+    "covergroup": "cg_d_ext_arith",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-027": {
+    "feature_ids": [
+     "FL-021"
+    ],
+    "feature": "[D] D extension fused multiply-add (.D)",
+    "covergroup": "cg_d_ext_fma",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-028": {
+    "feature_ids": [
+     "FL-022"
+    ],
+    "feature": "[D] D extension compare/classify/min-max/sign (.D)",
+    "covergroup": "cg_d_ext_misc",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-031": {
+    "feature_ids": [
+     "FL-025"
+    ],
+    "feature": "[C] C load / store",
+    "covergroup": "cg_compressed",
+    "matrix_map": "TRACE"
+   },
+   "COV-034": {
+    "feature_ids": [
+     "FL-028"
+    ],
+    "feature": "[EXTRA] Zba",
+    "covergroup": "cg_extra_isa",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-036": {
+    "feature_ids": [
+     "FL-030"
+    ],
+    "feature": "[EXTRA] Zbs / Zbc",
+    "covergroup": "cg_extra_isa",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-038": {
+    "feature_ids": [
+     "FL-032"
+    ],
+    "feature": "[PRIV/CSR] CSR instruction semantics",
+    "covergroup": "cg_csr",
+    "matrix_map": "TRACE"
+   },
+   "COV-041": {
+    "feature_ids": [
+     "FL-005"
+    ],
+    "feature": "[PRIV/CSR] Privilege operation",
+    "covergroup": "cg_privilege",
+    "matrix_map": "TRACE"
+   },
+   "COV-046": {
+    "feature_ids": [
+     "FL-038"
+    ],
+    "feature": "[PRIV/CSR] Trap delegation",
+    "covergroup": "cg_trap_context",
+    "matrix_map": "TRACE"
+   },
+   "COV-048": {
+    "feature_ids": [
+     "FL-041"
+    ],
+    "feature": "[PRIV/CSR] WFI",
+    "covergroup": "cg_wfi",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-049": {
+    "feature_ids": [
+     "FL-042"
+    ],
+    "feature": "[PRIV/CSR] TSR / TW gating",
+    "covergroup": "cg_wfi",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-057": {
+    "feature_ids": [
+     "FL-050"
+    ],
+    "feature": "[PMP] PMP register bank",
+    "covergroup": "cg_pmp",
+    "matrix_map": "TRACE"
+   },
+   "COV-058": {
+    "feature_ids": [
+     "FL-051"
+    ],
+    "feature": "[PMP] PMP match modes",
+    "covergroup": "cg_pmp",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-059": {
+    "feature_ids": [
+     "FL-052"
+    ],
+    "feature": "[PMP] pmpaddr WARL / readback",
+    "covergroup": "cg_pmp",
+    "matrix_map": "TRACE"
+   },
+   "COV-061": {
+    "feature_ids": [
+     "FL-054"
+    ],
+    "feature": "[PMP] PMP priority / lock",
+    "covergroup": "cg_pmp",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-063": {
+    "feature_ids": [
+     "FL-056"
+    ],
+    "feature": "[SV39] satp mode / fields",
+    "covergroup": "cg_sv39",
+    "matrix_map": "TRACE"
+   },
+   "COV-064": {
+    "feature_ids": [
+     "FL-058"
+    ],
+    "feature": "[SV39] Unsupported satp.MODE WARL",
+    "covergroup": "cg_sv39",
+    "matrix_map": "TRACE"
+   },
+   "COV-066": {
+    "feature_ids": [
+     "FL-059"
+    ],
+    "feature": "[SV39] PTE A/D bits",
+    "covergroup": "cg_sv39",
+    "matrix_map": "GAP"
+   },
+   "COV-067": {
+    "feature_ids": [
+     "FL-060"
+    ],
+    "feature": "[SV39] PTE permissions / SUM / MXR",
+    "covergroup": "cg_sv39",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-069": {
+    "feature_ids": [
+     "FL-062"
+    ],
+    "feature": "[SV39] TVM gate",
+    "covergroup": "cg_sv39",
+    "matrix_map": "TRACE"
+   },
+   "COV-070": {
+    "feature_ids": [
+     "FL-063"
+    ],
+    "feature": "[EXC] Instruction-side exceptions",
+    "covergroup": "cg_exception",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-077": {
+    "feature_ids": [
+     "FL-070"
+    ],
+    "feature": "[INT] Timer interrupt",
+    "covergroup": "cg_interrupt",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-081": {
+    "feature_ids": [
+     "FL-074"
+    ],
+    "feature": "[DEBUG] Debug entry",
+    "covergroup": "cg_debug",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-082": {
+    "feature_ids": [
+     "FL-076"
+    ],
+    "feature": "[DEBUG] EBREAK debug saved state",
+    "covergroup": "cg_debug",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-083": {
+    "feature_ids": [
+     "FL-075"
+    ],
+    "feature": "[DEBUG] Debug CSR behavior",
+    "covergroup": "cg_debug",
+    "matrix_map": "TRACE"
+   },
+   "COV-084": {
+    "feature_ids": [
+     "FL-077"
+    ],
+    "feature": "[DEBUG] Debug region / DRET",
+    "covergroup": "cg_debug",
+    "matrix_map": "PARTIAL"
+   },
+   "COV-089": {
+    "feature_ids": [
+     "FL-082"
+    ],
+    "feature": "[PERF] HPM / access control",
+    "covergroup": "cg_perf",
+    "matrix_map": "GAP"
+   }
+  },
+  "counts": {
+   "partial": 40,
+   "unmapped": 49,
+   "total": 89
+  }
+ },
+ "summary": "DUT = CVA6 PULP v1.0.0 cv64a6_imafdc_sv39 (WT D-cache, 8 PMP, single-issue/2 commit ports, CVXIF on) vs VtCPU doc target cv64a6_sc_imafdc_sv39_wb. ISA (RV64IMAFDC+Zba/Zbb/Zbs/Zbc+Zicond+Zcb+fence.t), misa/ID CSRs, custom 0x7C0/0x7C1/0x7C3/0x7C4, ftran 0x800, HPM 3..8, PMP granularity, Sv39, debug CSRs match the docs at RTL level. Key differences: PMP 8 vs 16; issue width 1 vs 2; WT vs WB cache; ZEXT.H decoded only under OP(0x33), not RV64 OP-32; SoC map (UART 0x1000_0000 vs 0x1002_0000, CLINT 0xC0000 vs 0x10000, PLIC end off-by-one, CC/reset/clock/peripheral windows unmapped); no data-side PMA/bus-error faults (code-read). The sampler compiles the VtCPU matrix map, not the DUT TB map. Spike replay ISA string omits Zicond/Zcb/fence.t/custom CSRs. Crosswalk: 40 partial + 49 unmapped Coverage Matrix rows, none verified. Status counts: DIFFERENT=13, DOC_ONLY=2, DUT_ONLY=5, SAME=26, UNVERIFIED=3",
+ "provenance": {
+  "generated": "2026-11-08",
+  "method": "static read of files; DUT/Spike/LLM not run",
+  "sampler_dir": "r7/build/src-r7/src/cov",
+  "paths_relative_to": "/home/kiman/fusiondv-r7-wip"
+ }
+}

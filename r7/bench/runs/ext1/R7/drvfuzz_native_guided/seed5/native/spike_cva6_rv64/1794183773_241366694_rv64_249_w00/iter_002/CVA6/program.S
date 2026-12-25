@@ -1,0 +1,165 @@
+    .section .text
+    .globl   _start
+
+_start:
+    la       t0, trap_handler
+    csrw     mtvec, t0
+
+    csrr     t0, mstatus
+    li       t1, 0x00003000         # enable FPU (FS = 0b11)
+    or       t0, t0, t1
+    csrw     mstatus, t0
+    csrw     fcsr, x0               # clear floating-point status
+
+    j        user_code
+
+user_code:
+li x13, 0x59aef1d0be751a61
+li x14, 0x4008e95a78b0b6d5
+li x15, 0x9511f7da37825bf8
+li x16, 0x33a22e9c0c46ef01
+li x17, 0xb0891efe4598b312
+li x18, 0x88419cfe4b34210a
+li x19, 0x6e5a72b323eb8213
+li x20, 0x8021795da2c1b5e2
+li x8, 0x4a9e650c3125f6fe
+fmv.d.x f13, x8
+li x8, 0x894de66c996d256b
+fmv.d.x f14, x8
+li x8, 0x31046ac3e58ac64a
+fmv.d.x f15, x8
+li x8, 0x2cfcab21c102d3e6
+fmv.d.x f16, x8
+li x8, 0xae4975bdb88b4020
+fmv.d.x f17, x8
+li x8, 0xf71bf3a73da1c2d5
+fmv.d.x f18, x8
+li x8, 0x21296db397b48fe2
+fmv.d.x f19, x8
+li x8, 0x16cd463f77a5f839
+fmv.d.x f20, x8
+li x9, 0x8fffffb8
+li x10, 0x378bd51b38ac969d
+sd x10, 0(x9)
+li x10, 0x3ff66ab2bba2584f
+sd x10, 8(x9)
+li x10, 0x2002a3f7cb95d6da
+sd x10, 16(x9)
+li x10, 0xaf2b72623d419d1a
+sd x10, 24(x9)
+li x10, 0x15d7ed16a13f587f
+sd x10, 32(x9)
+li x10, 0x141de661ab774f2e
+sd x10, 40(x9)
+li x10, 0x731f4d367d50692a
+sd x10, 48(x9)
+li x10, 0x5bff3c83fcb42047
+sd x10, 56(x9)
+li x8, 0
+li x9, 0
+li x10, 0
+li x11, 0
+li x12, 0
+csrrs x20, fflags, x0
+li x14, 9223372036854775807 # SDModel boundary_value: integer boundary operand
+sub x14, x14, x14
+fence.i
+li x11, 2415919041
+sw x15, 16(x11)
+fmul.s f17, f16, f13, rmm
+csrrs x19, fflags, x0
+c.addiw x13, 24
+xor x17, x15, x20
+csrrs x17, fflags, x0
+li x8, 9221120237041090560 # Pseudo instruction for data-sensitive setup
+fmv.d.x f14, x8 # Pseudo instruction for data-sensitive setup
+csrrs x16, fflags, x0
+li x19, 0 # SDModel exception_trigger: divide-by-zero operand
+rem x15, x20, x19
+c.slli x19, 50
+li x18, 3
+csrrs x16, frm, x18
+csrrs x15, fflags, x0
+li x15, -1 # SDModel boundary_value: integer boundary operand
+mulh x19, x15, x18
+li x8, 2143289344 # Pseudo instruction for data-sensitive setup
+fmv.w.x f18, x8 # Pseudo instruction for data-sensitive setup
+fsgnjx.s f15, f18, f13 # Post data-sensitive cleanup
+csrrs x16, fflags, x0
+rem x19, x19, x20
+c.lui x14, 0xffff7
+fence.i
+c.xor x13, x13
+li x8, 2139095041 # Pseudo instruction for data-sensitive setup
+fmv.w.x f15, x8 # Pseudo instruction for data-sensitive setup
+fmax.s f14, f15, f18 # Post data-sensitive cleanup
+csrrs x18, fflags, x0
+fsqrt.s f20, f13, rne
+csrrs x17, fflags, x0
+li x2, 2415919037
+c.sdsp x18, 16(sp)
+csrrs x16, fflags, x0
+fsgnjx.d f18, f20, f19
+csrrs x13, fflags, x0
+csrrw x0, frm, 0 # Pseudo instruction for data-sensitive setup
+li x8, 9218868437227405311 # Pseudo instruction for data-sensitive setup
+fmv.d.x f20, x8 # Pseudo instruction for data-sensitive setup
+li x8, 9218868437227405311 # Pseudo instruction for data-sensitive setup
+fmv.d.x f18, x8 # Pseudo instruction for data-sensitive setup
+fsub.d f15, f20, f18, rdn # Post data-sensitive cleanup
+csrrs x16, fflags, x0
+
+exit:
+    li       t0, 1                  # always report success (exit code 0)
+    la       t1, tohost
+    sd       t0, 0(t1)
+1:
+    j        1b
+
+    .align   2
+trap_handler:
+    csrr     t0, mepc               # offending PC
+    csrr     t1, mcause             # trap cause
+    slli     t5, t1, 1              # clear interrupt bit -> synchronous cause only
+    srli     t1, t5, 1
+
+    li       t2, 2                  # default length (compressed)
+    li       t3, 2                  # illegal instruction -> mtval holds encoding
+    beq      t1, t3, use_mtval
+    li       t3, 1                  # instruction access fault
+    beq      t1, t3, update_mepc
+    li       t3, 12                 # instruction page fault
+    beq      t1, t3, update_mepc
+
+    lhu      t4, 0(t0)              # fetch lower half-word of instruction
+    j        decode_length
+
+use_mtval:
+    csrr     t4, mtval              # mtval contains the faulting instruction
+
+decode_length:
+    andi     t4, t4, 3
+    li       t3, 3
+    bne      t4, t3, compressed_len
+    li       t2, 4                  # standard 32-bit instruction
+    j        update_mepc
+
+compressed_len:
+    li       t2, 2                  # compressed instruction
+
+update_mepc:
+    add      t0, t0, t2             # skip offending instruction
+    csrw     mepc, t0
+    csrw     mcause, x0
+    csrw     mtval, x0
+    csrw     mip, x0
+    mret
+
+    .section .tohost,"aw",@progbits
+    .align   6
+    .globl   tohost
+    .globl   fromhost
+tohost:
+    .dword  0
+fromhost:
+    .dword  0

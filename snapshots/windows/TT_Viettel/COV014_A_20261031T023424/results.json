@@ -1,0 +1,71 @@
+{
+  "compile": {
+    "command": [
+      "riscv64-unknown-elf-gcc",
+      "-march=rv64im_zicsr",
+      "-mabi=lp64",
+      "-nostdlib",
+      "-nostartfiles",
+      "-static",
+      "-mcmodel=medany",
+      "-Wl,--no-relax",
+      "-T",
+      "/mnt/c/Users/kiman/OneDrive/Ta\u0300i li\u00ea\u0323u/ChatGPT/TT Viettel/COV014_A_20261031T023424/test.ld",
+      "/mnt/c/Users/kiman/OneDrive/Ta\u0300i li\u00ea\u0323u/ChatGPT/TT Viettel/COV014_A_20261031T023424/cov014.S",
+      "-o",
+      "/mnt/c/Users/kiman/OneDrive/Ta\u0300i li\u00ea\u0323u/ChatGPT/TT Viettel/COV014_A_20261031T023424/cov014.elf"
+    ],
+    "returncode": 0
+  },
+  "spike": {
+    "command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "--isa=rv64gc",
+      "-l",
+      "--log-commits",
+      "/mnt/c/Users/kiman/OneDrive/Ta\u0300i li\u00ea\u0323u/ChatGPT/TT Viettel/COV014_A_20261031T023424/cov014.elf"
+    ],
+    "returncode": 0
+  },
+  "rtl": {
+    "command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+      "--max-cycles=100000",
+      "+debug_disable=1",
+      "/mnt/c/Users/kiman/OneDrive/Ta\u0300i li\u00ea\u0323u/ChatGPT/TT Viettel/COV014_A_20261031T023424/cov014.elf",
+      "+tohost_addr=80004000"
+    ],
+    "returncode": 0
+  },
+  "trace_diff": {
+    "scope": "Ordered privilege, PC, instruction, nonzero GPR/FPR writes and retired stores from ELF entry through tohost. No CSR/trap equivalence claim.",
+    "dut_records": 196,
+    "spike_records": 196,
+    "match": true,
+    "first_differences": []
+  },
+  "case_count": 26,
+  "native_universe": 2275,
+  "native_hit": 127,
+  "cov014_total": 44,
+  "cov014_hit": 36,
+  "cov014_missing": [
+    "cg_m_ext.cross_div_opcode_signed_overflow.DIVUW_x_no_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.DIVUW_x_signed_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.DIVU_x_no_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.DIVU_x_signed_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REMUW_x_no_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REMUW_x_signed_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REMU_x_no_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REMU_x_signed_overflow"
+  ],
+  "deviations": [],
+  "protected_changed": [],
+  "asm_sha256": "67a71b7eebf561adbd5bad7d5c92f6e0b316f93c915348348806e3347bcc567c",
+  "elf_sha256": "7b4c41c01e3e463d5cd3e59f9e6cc5980a2c152232798c83119a023cdd081743",
+  "coverage_merged": false,
+  "mandatory_total": 36,
+  "mandatory_hit": 36,
+  "unsigned_overflow_cross_note": "8 native bins remain in the unchanged 2275-bin universe despite source ignore_bins. Listed separately; no waiver or native denominator change.",
+  "status": "PASS_DIRECTED"
+}

@@ -1,0 +1,28 @@
+{
+ "name": "B2_fdiv_d_rne_overflow_nx",
+ "group": "DIVSQRT_OVERFLOW_BRANCH",
+ "source": "r7/bench/runs/main1/E0/drvfuzz/seed4/round_069/attempt_1",
+ "source_pc": "0x800002e6",
+ "op": "fdiv",
+ "w": 64,
+ "rm": "rne",
+ "operands": [
+  "0xd9ed05d2a78b8b1d",
+  "0x8108dd4a4f0a2784"
+ ],
+ "gate": "PASS_SCOPED",
+ "oracle": {
+  "GPR_RESULT": "FAIL",
+  "STORE_MEM": "FAIL",
+  "FFLAGS": "FAIL"
+ },
+ "dut_result": "0x7ff0000000000000",
+ "dut_flags": "OF",
+ "spike_result": "0x7ff0000000000000",
+ "spike_flags": "OF|NX",
+ "ieee_result": "0x7ff0000000000000",
+ "ieee_flags": "OF|NX",
+ "dut_matches_ieee": false,
+ "spike_matches_ieee": true,
+ "reproduced": true
+}

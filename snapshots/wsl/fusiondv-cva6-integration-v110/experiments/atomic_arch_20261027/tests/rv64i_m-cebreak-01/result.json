@@ -1,0 +1,88 @@
+{
+  "name": "rv64i_m-cebreak-01",
+  "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cebreak-01.S",
+  "group": "C",
+  "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+  "source_sha256": "56e64f127858f8ab5f6e0845bf11578224995a99734b39e451f1d16eda4ca1f4",
+  "status": "BUG_OBSERVED",
+  "seed": 20261026,
+  "coverage_merge": "EXCLUDED_BUG",
+  "compile": {
+    "command": [
+      "riscv64-unknown-elf-gcc",
+      "-march=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+      "-mabi=lp64d",
+      "-DXLEN=64",
+      "-DTEST_CASE_1=True",
+      "-static",
+      "-mcmodel=medany",
+      "-fvisibility=hidden",
+      "-nostdlib",
+      "-nostartfiles",
+      "-I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/",
+      "-I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "-T",
+      "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/link.ld",
+      "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cebreak-01.S",
+      "-o",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/tests/rv64i_m-cebreak-01/test.elf"
+    ],
+    "returncode": 0,
+    "seconds": 0.328
+  },
+  "elf_sha256": "3f3d1903bc82ee1c83c461fc80bdd23cab243d7c20f79ba3f1c7aec1a3a4920f",
+  "symbols": {
+    "begin_signature": "0x80003000",
+    "end_signature": "0x80003020",
+    "tohost": "0x80001000"
+  },
+  "reference": {
+    "command": [
+      "timeout",
+      "-k",
+      "2s",
+      "30s",
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "--isa=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+      "+signature=/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/tests/rv64i_m-cebreak-01/spike.signature",
+      "+signature-granularity=4",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/tests/rv64i_m-cebreak-01/test.elf"
+    ],
+    "returncode": 124,
+    "seconds": 30.052
+  },
+  "dut": {
+    "command": [
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/Variane_native_signature",
+      "--seed=20261026",
+      "--max-cycles=200000",
+      "+debug_disable=1",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/tests/rv64i_m-cebreak-01/test.elf",
+      "+tohost_addr=80001000",
+      "+time_out=200000"
+    ],
+    "returncode": 124,
+    "seconds": 5.692
+  },
+  "retired": 274,
+  "atomic_retired": 0,
+  "lr_retired": 0,
+  "sc_retired": 0,
+  "signature_stores": 0,
+  "unsafe_signature_stores": [],
+  "tohost_writes": [],
+  "trace_sha256": "756e08655c16fcdd2eccabbdfe5c7365183a460895dcf16cd826bceed97c79a9",
+  "signature_source": "Direct simulated SRAM dump",
+  "cycles": null,
+  "reason": "Native monitor reported DEV_074_EBREAK_TVAL; no waiver",
+  "observed_deviations": [
+    "DEV_074_EBREAK_TVAL"
+  ],
+  "signature_validation_status": "TIMEOUT",
+  "elf_entry": "0x80000000",
+  "symbol_addresses": {
+    "begin_signature": "0x80003000",
+    "end_signature": "0x80003020",
+    "tohost": "0x80001000"
+  }
+}

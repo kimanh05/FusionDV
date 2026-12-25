@@ -1,0 +1,29 @@
+{
+ "name": "B1_fdiv_s_rtz_overflow_inf",
+ "group": "DIVSQRT_OVERFLOW_BRANCH",
+ "source": "r7/bench/runs/main1/E0/claude/seed3/round_013/attempt_1",
+ "source_pc": "0x8000093a",
+ "op": "fdiv",
+ "w": 32,
+ "rm": "rtz",
+ "operands": [
+  "0xffffffff70bb63c3",
+  "0xffffffff1401cdc2"
+ ],
+ "gate": "PASS_SCOPED",
+ "oracle": {
+  "GPR_RESULT": "FAIL",
+  "FPR_RESULT": "FAIL",
+  "STORE_MEM": "FAIL",
+  "FFLAGS": "FAIL"
+ },
+ "dut_result": "0x7f800000",
+ "dut_flags": "OF",
+ "spike_result": "0x7f7fffff",
+ "spike_flags": "OF|NX",
+ "ieee_result": "0x7f7fffff",
+ "ieee_flags": "OF|NX",
+ "dut_matches_ieee": false,
+ "spike_matches_ieee": true,
+ "reproduced": true
+}

@@ -1,0 +1,70 @@
+{
+  "result": {
+    "name": "bootrom_start",
+    "target": [
+      "cg_memory_map.cp_boundary_address.BOOTROM_start",
+      "cg_memory_map.cross_boundary_access.BOOTROM_start_x_R"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/bootrom_start/test.elf",
+    "elf_sha256": "bb1036864781b2cc66ad4e492c79a8a16f13fbad9de6e3ffd8d5d99a9f7945e3",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/bootrom_start/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": [],
+    "gate": "CVA6_CONTRACT",
+    "index": 4,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/runs/004/attempt-1793865629745726927",
+    "validation": "MATCH_SCOPED",
+    "coverage_eligible": true,
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/bootrom_start/test.elf",
+        "+tohost_addr=80004000",
+        "+time_out=200000"
+      ],
+      "returncode": 0,
+      "seconds": 0.721
+    },
+    "dut_completion": true,
+    "deviations": [],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/runs/004/attempt-1793865629745726927/logs/round1b/coverage_smoke.dat",
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "-l",
+        "--log-commits",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/bootrom_start/test.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.068
+    },
+    "trace_commits": [
+      20,
+      20
+    ],
+    "first_mismatch": null,
+    "validation_scope": "Ordered PC/opcode/privilege/GPR/FPR through tohost; no full memory/CSR/trap equivalence",
+    "validated_eligible": true
+  },
+  "evidence": {
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/runs/004/attempt-1793865629745726927/dut.log": "bdd00376ed7baaf2b2d4f2a171e9dc79f46f6fe12832c6720c34c75a244bdd8d",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/runs/004/attempt-1793865629745726927/spike.log": "628555d162e6e9f3636df9f19fa5ba1f7bd8c63174d0f8144484e712beceb7e2",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/runs/004/attempt-1793865629745726927/trace_rvfi_hart_00.dasm": "2d3f5a7518e114031e859b13c731137c61794ee7a2baaaa2fcb79f1a7a16f0e9",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/runs/004/attempt-1793865629745726927/result.json": "266c0a4be610acde8dfee13c833a063d10615582d1373fbb6b41e44feae51523",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/runs/004/attempt-1793865629745726927/trace_hart_0.dasm": "4a84f7e228dae21ba6fca04ee598fe541eea5d49c82387b9a4f625e811073163",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/runs/004/attempt-1793865629745726927/normalized.json": "bca1a0dd6dd0f070746c5f34e95fa2abc90a830a09b624ecfa8f2562765bd728",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/runs/004/attempt-1793865629745726927/logs/round1b/coverage_smoke.dat": "346932be52701353418a2952d4e2279ffaa9d430cac8920f1f047980d8875149"
+  }
+}

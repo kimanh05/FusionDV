@@ -1,0 +1,230 @@
+[
+  {
+    "name": "rv64i_m-zext.h_64-01",
+    "origin": "POST_E0_ARCH_RETRY",
+    "signature_validation": true,
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/excluded_arch_retry/rv64i_m-zext.h_64-01/test.elf",
+    "elf_sha256": "ebc0374c12d04f10c2e65be5562928a44fcc95933a7d2bc18914093c3472a82e",
+    "historical_status": "VALIDATION_FAILED",
+    "compile": {
+      "command": [
+        "riscv64-unknown-elf-gcc",
+        "-march=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+        "-mabi=lp64d",
+        "-DXLEN=64",
+        "-DTEST_CASE_1=True",
+        "-static",
+        "-mcmodel=medany",
+        "-fvisibility=hidden",
+        "-nostdlib",
+        "-nostartfiles",
+        "-I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/",
+        "-I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+        "-T",
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/link.ld",
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/zext.h_64-01.S",
+        "-o",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/excluded_arch_retry/rv64i_m-zext.h_64-01/test.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.939
+    },
+    "index": 334,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/334/attempt-1793781285538290831",
+    "validation": "SIGNATURE_FAIL",
+    "coverage_eligible": false,
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "--isa=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+        "+signature=/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/334/attempt-1793781285538290831/spike.signature",
+        "+signature-granularity=4",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/excluded_arch_retry/rv64i_m-zext.h_64-01/test.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.327
+    },
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/excluded_arch_retry/rv64i_m-zext.h_64-01/test.elf",
+        "+tohost_addr=80002000",
+        "+time_out=200000"
+      ],
+      "returncode": 124,
+      "seconds": 4.777
+    },
+    "dut_completion": false,
+    "deviations": [],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/334/attempt-1793781285538290831/logs/round1b/coverage_smoke.dat",
+    "signature_match": false,
+    "validated_eligible": false
+  },
+  {
+    "name": "rv64i_m-cebreak-01",
+    "origin": "POST_E0_ARCH_RETRY",
+    "signature_validation": true,
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/excluded_arch_retry/rv64i_m-cebreak-01/test.elf",
+    "elf_sha256": "3af7e568d9a1f79afb01bb42fa15634eeb55e2a43da152a452fcdc26a6f7cbc5",
+    "historical_status": "INFRA_ERROR",
+    "compile": {
+      "command": [
+        "riscv64-unknown-elf-gcc",
+        "-march=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+        "-mabi=lp64d",
+        "-DXLEN=64",
+        "-DTEST_CASE_1=True",
+        "-static",
+        "-mcmodel=medany",
+        "-fvisibility=hidden",
+        "-nostdlib",
+        "-nostartfiles",
+        "-I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/",
+        "-I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+        "-T",
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/link.ld",
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cebreak-01.S",
+        "-o",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/excluded_arch_retry/rv64i_m-cebreak-01/test.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.686
+    },
+    "index": 335,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/335/attempt-1793781291347340064",
+    "validation": "UNKNOWN",
+    "coverage_eligible": false,
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "--isa=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+        "+signature=/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/335/attempt-1793781291347340064/spike.signature",
+        "+signature-granularity=4",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/excluded_arch_retry/rv64i_m-cebreak-01/test.elf"
+      ],
+      "returncode": 124,
+      "seconds": 30.003
+    },
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/excluded_arch_retry/rv64i_m-cebreak-01/test.elf",
+        "+tohost_addr=80001000",
+        "+time_out=200000"
+      ],
+      "returncode": 124,
+      "seconds": 4.727
+    },
+    "dut_completion": false,
+    "deviations": [
+      "DEV_074_EBREAK_TVAL"
+    ],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/335/attempt-1793781291347340064/logs/round1b/coverage_smoke.dat",
+    "error": "FileNotFoundError(2, 'No such file or directory')",
+    "validated_eligible": false
+  },
+  {
+    "name": "rv64i_m-fcvt.l.d_b28-01",
+    "origin": "POST_E0_ARCH_RETRY",
+    "signature_validation": true,
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/excluded_arch_retry/rv64i_m-fcvt.l.d_b28-01/test.elf",
+    "elf_sha256": "5b595670e7b23372020a8ba55da21eb1cb5f635fea6e6c50517766d8e3e3ac3b",
+    "historical_status": "VALIDATION_FAILED",
+    "compile": {
+      "command": [
+        "riscv64-unknown-elf-gcc",
+        "-march=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+        "-mabi=lp64d",
+        "-DXLEN=64",
+        "-DFLEN=64",
+        "-DTEST_CASE_1=True",
+        "-static",
+        "-mcmodel=medany",
+        "-fvisibility=hidden",
+        "-nostdlib",
+        "-nostartfiles",
+        "-I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/",
+        "-I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+        "-T",
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/link.ld",
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.l.d_b28-01.S",
+        "-o",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/excluded_arch_retry/rv64i_m-fcvt.l.d_b28-01/test.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.786
+    },
+    "index": 336,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/336/attempt-1793781324800819487",
+    "validation": "SIGNATURE_FAIL",
+    "coverage_eligible": true,
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "--isa=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+        "+signature=/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/336/attempt-1793781324800819487/spike.signature",
+        "+signature-granularity=4",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/excluded_arch_retry/rv64i_m-fcvt.l.d_b28-01/test.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.267
+    },
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/excluded_arch_retry/rv64i_m-fcvt.l.d_b28-01/test.elf",
+        "+tohost_addr=80001000",
+        "+time_out=200000"
+      ],
+      "returncode": 0,
+      "seconds": 0.367
+    },
+    "dut_completion": true,
+    "deviations": [],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/336/attempt-1793781324800819487/logs/round1b/coverage_smoke.dat",
+    "signature_match": false,
+    "validated_eligible": false
+  },
+  {
+    "name": "rv64i_m-jalr-01",
+    "index": 337,
+    "origin": "POST_E0_ARCH_RETRY",
+    "historical_status": "BUILD_ERROR",
+    "compile": {
+      "command": [
+        "riscv64-unknown-elf-gcc",
+        "-march=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+        "-mabi=lp64d",
+        "-DXLEN=64",
+        "-DTEST_CASE_1=True",
+        "-static",
+        "-mcmodel=medany",
+        "-fvisibility=hidden",
+        "-nostdlib",
+        "-nostartfiles",
+        "-I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/",
+        "-I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+        "-T",
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/link.ld",
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/jalr-01.S",
+        "-o",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/excluded_arch_retry/rv64i_m-jalr-01/test.elf"
+      ],
+      "returncode": 1,
+      "seconds": 0.066
+    },
+    "validation": "BUILD_ERROR",
+    "dut_completion": false,
+    "coverage_eligible": false,
+    "validated_eligible": false
+  }
+]

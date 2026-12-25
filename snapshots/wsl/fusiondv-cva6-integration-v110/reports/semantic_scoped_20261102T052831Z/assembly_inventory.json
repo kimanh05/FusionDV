@@ -1,0 +1,639 @@
+[
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/amo_misaligned.S",
+    "group": "atomic_directed",
+    "runner_recipe": {
+      "directory": "atomic_directed",
+      "cov_ids": [
+        "COV-072"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED",
+      "spike_profile": "configs/branch_a/spike_pmp8.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/test.ld",
+    "sha256": "d6b231e88a1dd84ed5a490dc8a526f76ab889da421051b3591379d5b5a6cbf94"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/amo_write_denied.S",
+    "group": "atomic_directed",
+    "runner_recipe": {
+      "directory": "atomic_directed",
+      "cov_ids": [
+        "COV-018"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED",
+      "spike_profile": "configs/branch_a/spike_pmp8.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/test.ld",
+    "sha256": "15a48646fc27e3ff4bc19f77627180db9f080e571db18d75cb6f904f8d924730"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/sc_misaligned.S",
+    "group": "atomic_directed",
+    "runner_recipe": {
+      "directory": "atomic_directed",
+      "cov_ids": [
+        "COV-072"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED",
+      "spike_profile": "configs/branch_a/spike_pmp8.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/test.ld",
+    "sha256": "3dac3c1f3273d56d5080f7ba2af14fe5b8ff6a31ec7fa5cdaafcc81349c6d9e3"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/sc_page_write_denied.S",
+    "group": "atomic_directed",
+    "runner_recipe": {
+      "directory": "atomic_directed",
+      "cov_ids": [
+        "COV-017",
+        "COV-072"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED",
+      "spike_profile": "configs/branch_a/spike_pmp8.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/test.ld",
+    "sha256": "3c4b3f4fee70522fd3a6196f5099f1a2ba79878d149712704318fba6b31ab2e6"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/csr_directed/cache_control_csrs.S",
+    "group": "csr_directed",
+    "runner_recipe": {
+      "directory": "csr_directed",
+      "cov_ids": [
+        "COV-047"
+      ],
+      "policy": "QUARANTINED_REFERENCE_CUSTOM_CSR_GAP; reproduction only"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/csr_directed/test.ld",
+    "sha256": "2309fb6546814a5b9fc625363f462184a004f0d0cf940b7c38dfa55973b25c89"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/csr_directed/csr_privilege_legality.S",
+    "group": "csr_directed",
+    "runner_recipe": {
+      "directory": "csr_directed",
+      "cov_ids": [
+        "COV-038",
+        "COV-039"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED",
+      "spike_profile": "configs/branch_a/spike_counters.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/csr_directed/test.ld",
+    "sha256": "963a22729f64557f6c50b4dafd92548ff82ff6241c402be04af238a1b77bf883"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/csr_directed/id_zero_csrs.S",
+    "group": "csr_directed",
+    "runner_recipe": {
+      "directory": "csr_directed",
+      "cov_ids": [
+        "COV-047"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/csr_directed/test.ld",
+    "sha256": "59aa4df8fdfd42bb8b5108b6f76de197710496964dea23de0a645e814a541355"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/extra_isa_directed/extra_isa_corners.S",
+    "group": "extra_isa_directed",
+    "runner_recipe": null,
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/extra_isa_directed/test.ld",
+    "sha256": "05df243fb00cdc0827cc8075a1a5c160d4023ab209d3165375400ab54233a3f2"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/extra_isa_directed/zcb_corners.S",
+    "group": "extra_isa_directed",
+    "runner_recipe": {
+      "directory": "extra_isa_directed",
+      "cov_ids": [
+        "COV-037"
+      ],
+      "policy": "QUARANTINED_REFERENCE_OR_DUT_MISMATCH; reproduction only",
+      "spike_profile": "configs/branch_a/spike_extra_isa.json",
+      "march": "rv64imafdc_zba_zbb_zbc_zbs_zicond_zcb_zicsr_zifencei"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/extra_isa_directed/test.ld",
+    "sha256": "6a01ce478c5a8c2b141027a8f13ec7983d3cb20a9ecb8ae42099f5e437e18676"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/extra_isa_directed/zcb_without_zext_h.S",
+    "group": "extra_isa_directed",
+    "runner_recipe": {
+      "directory": "extra_isa_directed",
+      "cov_ids": [
+        "COV-037"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED",
+      "spike_profile": "configs/branch_a/spike_extra_isa.json",
+      "march": "rv64imafdc_zba_zbb_zbc_zbs_zicond_zcb_zicsr_zifencei"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/extra_isa_directed/test.ld",
+    "sha256": "e049ca447e784795f7d420b002d7c08370094a0ff87ab99a4d649e5750f0d4f1"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/extra_isa_directed/zicond_corners.S",
+    "group": "extra_isa_directed",
+    "runner_recipe": {
+      "directory": "extra_isa_directed",
+      "cov_ids": [
+        "COV-037"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED",
+      "spike_profile": "configs/branch_a/spike_extra_isa.json",
+      "march": "rv64imafdc_zba_zbb_zbc_zbs_zicond_zcb_zicsr_zifencei"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/extra_isa_directed/test.ld",
+    "sha256": "7a71f6b0d92e7a9347a0f1260e3b7d74dd96ecc033ed8911d34ccc3827a412b6"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fence_directed/fence_masks_smc.S",
+    "group": "fence_directed",
+    "runner_recipe": {
+      "directory": "fence_directed",
+      "cov_ids": [
+        "COV-012"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fence_directed/test.ld",
+    "sha256": "a62391e1c25bbfe8782d3e832bb41c658fcb06c51e10fd8770fa39e0e0e94781"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fence_directed/fence_sd_patch.S",
+    "group": "fence_directed",
+    "runner_recipe": {
+      "directory": "fence_directed",
+      "cov_ids": [
+        "COV-012"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fence_directed/test.ld",
+    "sha256": "3bd7df72c47b619cc13c6c6e8fcd15e36ef4e700b1c37af9a84a5bd4b49f838d"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/fp_class_fs_off.S",
+    "group": "fp_directed",
+    "runner_recipe": {
+      "directory": "fp_directed",
+      "cov_ids": [
+        "COV-028",
+        "COV-030"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/test.ld",
+    "sha256": "bd7c108c4ebb41188971ebeb0d3748b1d6986f895321b052447ffd0ede9e6bcc"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/fp_exact_boundaries.S",
+    "group": "fp_directed",
+    "runner_recipe": {
+      "directory": "fp_directed",
+      "cov_ids": [
+        "COV-024",
+        "COV-029"
+      ],
+      "policy": "QUARANTINED_MISMATCH; reproduction only; never counted by default"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/test.ld",
+    "sha256": "401ac6dfc3bcc25056a8eff7d30c08c44ec47281cbea573868f907e4fe89e64c"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/fp_flags_fma.S",
+    "group": "fp_directed",
+    "runner_recipe": {
+      "directory": "fp_directed",
+      "cov_ids": [
+        "COV-021",
+        "COV-022",
+        "COV-026",
+        "COV-027",
+        "COV-030"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/test.ld",
+    "sha256": "52b6768b611c4fac271a59b0e79be28c82793831735247a53b8ff4f467bba69d"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/fp_positive_and_inf.S",
+    "group": "fp_directed",
+    "runner_recipe": {
+      "directory": "fp_directed",
+      "cov_ids": [
+        "COV-024",
+        "COV-026",
+        "COV-029"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/test.ld",
+    "sha256": "58e270b624bb9d8c2dfd24730e55181762c75873e118474a85b9ca483ac2b649"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/ftran_patterns.S",
+    "group": "fp_directed",
+    "runner_recipe": {
+      "directory": "fp_directed",
+      "cov_ids": [
+        "COV-030"
+      ],
+      "policy": "QUARANTINED_REFERENCE_CUSTOM_CSR_GAP; reproduction only"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/test.ld",
+    "sha256": "c7c5c8bdd1f87ccd35f7c49e952017135b99eed693e600a8d9698d7aac303f64"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/interrupt_directed/clint_no_take_gates.S",
+    "group": "interrupt_directed",
+    "runner_recipe": {
+      "directory": "interrupt_directed",
+      "cov_ids": [
+        "COV-076",
+        "COV-077",
+        "COV-079",
+        "COV-053"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/interrupt_directed/test.ld",
+    "sha256": "e7c5e34eefee5b4ddad9188a5f50d9b1bd3c8b91694367eb918300e472ab2a50"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/interrupt_directed/delegated_pending_no_take.S",
+    "group": "interrupt_directed",
+    "runner_recipe": {
+      "directory": "interrupt_directed",
+      "cov_ids": [
+        "COV-040",
+        "COV-079"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/interrupt_directed/test.ld",
+    "sha256": "2ed2c15252092fde3a87b5c415b872a6951ea5a67bb3bc3c4072c1af64f1c4a0"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/interrupt_directed/enabled_delegated_pending.S",
+    "group": "interrupt_directed",
+    "runner_recipe": {
+      "directory": "interrupt_directed",
+      "cov_ids": [
+        "COV-040",
+        "COV-079"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/interrupt_directed/test.ld",
+    "sha256": "d7adc4b9c664223c4864fc3237c842abe0c538a3a595b000ed47fe930a8adb9d"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/interrupt_directed/wfi_m_pending.S",
+    "group": "interrupt_directed",
+    "runner_recipe": {
+      "directory": "interrupt_directed",
+      "cov_ids": [
+        "COV-048",
+        "COV-049"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/interrupt_directed/test.ld",
+    "sha256": "9b566d7f120da441783474f3936f66464ede59b2ae600eed39767174a1ba934a"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/interrupt_directed/wfi_no_event_timer.S",
+    "group": "interrupt_directed",
+    "runner_recipe": {
+      "directory": "interrupt_directed",
+      "cov_ids": [
+        "COV-048",
+        "COV-049"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/interrupt_directed/test.ld",
+    "sha256": "de2c198f35e10fd3cb1fd3e6511f4b62b5d48a5f613631ce842cf24bb08441f6"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/interrupt_directed/wfi_s_pending.S",
+    "group": "interrupt_directed",
+    "runner_recipe": {
+      "directory": "interrupt_directed",
+      "cov_ids": [
+        "COV-048",
+        "COV-049"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED",
+      "spike_profile": "configs/branch_a/spike_pmp8.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/interrupt_directed/test.ld",
+    "sha256": "14577f627152bedd89a1ea803eff951ee8c3c095349376e656647851631a13f8"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/m_ext/m_ext_corners.S",
+    "group": "m_ext",
+    "runner_recipe": null,
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/m_ext/test.ld",
+    "sha256": "a50d8ab3e98468240586a1bf664f1ebcbdf2654e910426ac084a3afb93828810"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/m_ext/m_ext_semantics.S",
+    "group": "m_ext",
+    "runner_recipe": null,
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/m_ext/test.ld",
+    "sha256": "dc121fe6a773df6fb8c4136ba179a909e89706c60612be724ade86f3721ae70a"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/cycle_instret_denied.S",
+    "group": "perf_directed",
+    "runner_recipe": {
+      "directory": "perf_directed",
+      "cov_ids": [
+        "COV-088"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED",
+      "spike_profile": "configs/branch_a/spike_counters.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/test.ld",
+    "sha256": "ba7c43e6e5d9ce52f9785a8f3ef0182867954888eefd33f887789223da515b2f"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/cycle_instret_frozen.S",
+    "group": "perf_directed",
+    "runner_recipe": {
+      "directory": "perf_directed",
+      "cov_ids": [
+        "COV-088"
+      ],
+      "policy": "QUARANTINED_DUT_OR_REFERENCE_MISMATCH; reproduction only",
+      "spike_profile": "configs/branch_a/spike_counters.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/test.ld",
+    "sha256": "fb79e817c6f79f9f493dc23630e58d5fd8d17b4f313bbfedcd2016f97f8c5b3c"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/hpm3_8_storage.S",
+    "group": "perf_directed",
+    "runner_recipe": {
+      "directory": "perf_directed",
+      "cov_ids": [
+        "COV-089"
+      ],
+      "policy": "QUARANTINED_DUT_OR_REFERENCE_MISMATCH; reproduction only",
+      "spike_profile": "configs/branch_a/spike_counters.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/test.ld",
+    "sha256": "e47a8ac7673444fd2be74e8b00ae6ebecf93bc1d6b208b1ccd40d512ec0366af"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/hpm3_8_su_gates.S",
+    "group": "perf_directed",
+    "runner_recipe": {
+      "directory": "perf_directed",
+      "cov_ids": [
+        "COV-089"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED",
+      "spike_profile": "configs/branch_a/spike_counters.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/test.ld",
+    "sha256": "8676818bdd2580fc2790cacc5f60c37eea8722c6f20115d454b83dcd2feb966d"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/hpm9_31_warl_noop.S",
+    "group": "perf_directed",
+    "runner_recipe": {
+      "directory": "perf_directed",
+      "cov_ids": [
+        "COV-089"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/test.ld",
+    "sha256": "8a1f3e117c1b44a31f06c859438ca0e9549c9d16d27e04388bd474fb312b89ee"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_fetch_denied.S",
+    "group": "pmp_directed",
+    "runner_recipe": {
+      "directory": "pmp_directed",
+      "cov_ids": [
+        "COV-060",
+        "COV-070"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED",
+      "spike_profile": "configs/branch_a/spike_pmp8.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/test.ld",
+    "sha256": "f13c3c113b3b4a9f76c2af025c22af803a60014021c17de8835f696fbb5c4ffb"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_lock_napot_only.S",
+    "group": "pmp_directed",
+    "runner_recipe": {
+      "directory": "pmp_directed",
+      "cov_ids": [
+        "COV-058",
+        "COV-061"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED",
+      "spike_profile": "configs/branch_a/spike_pmp8.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/test.ld",
+    "sha256": "db46fc844d8a1ee9830ecba5668d8a8bf73e83cad81e4c5e0d52f523acf71413"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_na4_warl.S",
+    "group": "pmp_directed",
+    "runner_recipe": {
+      "directory": "pmp_directed",
+      "cov_ids": [
+        "COV-058"
+      ],
+      "policy": "QUARANTINED_REFERENCE_OR_DUT_MISMATCH; reproduction only",
+      "spike_profile": "configs/branch_a/spike_pmp8.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/test.ld",
+    "sha256": "343eb58c54f53db28c69385ea822fcd1f7a46cb6a073118a1585356e737d5958"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_napot_lock.S",
+    "group": "pmp_directed",
+    "runner_recipe": {
+      "directory": "pmp_directed",
+      "cov_ids": [
+        "COV-058",
+        "COV-061"
+      ],
+      "policy": "QUARANTINED_REFERENCE_OR_DUT_MISMATCH; reproduction only",
+      "spike_profile": "configs/branch_a/spike_pmp8.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/test.ld",
+    "sha256": "00a72e58e0d092261da9840293ad69f1710edb7fa71387bce016836d66f6026f"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_permission_faults.S",
+    "group": "pmp_directed",
+    "runner_recipe": {
+      "directory": "pmp_directed",
+      "cov_ids": [
+        "COV-018",
+        "COV-060"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED",
+      "spike_profile": "configs/branch_a/spike_pmp8.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/test.ld",
+    "sha256": "78c34b6ca91795d65dcf327feeb8dcd193a03c52e35929775e1491ea7d48f761"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_tor_lower_bound.S",
+    "group": "pmp_directed",
+    "runner_recipe": {
+      "directory": "pmp_directed",
+      "cov_ids": [
+        "COV-061"
+      ],
+      "policy": "QUARANTINED_DUT_OR_REFERENCE_MISMATCH; reproduction only",
+      "spike_profile": "configs/branch_a/spike_pmp8.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/test.ld",
+    "sha256": "f5339342d14edf89fe2fc6268685698c2bf003965c6cc4ffc8c2706e96912dce"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_tor_lower_bound_confirm.S",
+    "group": "pmp_directed",
+    "runner_recipe": {
+      "directory": "pmp_directed",
+      "cov_ids": [
+        "COV-061"
+      ],
+      "policy": "QUARANTINED_DUT_LOCK_LOWER_BOUND_MISMATCH; reproduction only",
+      "spike_profile": "configs/branch_a/spike_pmp8.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/test.ld",
+    "sha256": "ca50deab8886fa80912faafd3477643301ca96b5aab7c37b3422dd6a30431210"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/sc_write_denied.S",
+    "group": "pmp_directed",
+    "runner_recipe": {
+      "directory": "pmp_directed",
+      "cov_ids": [
+        "COV-017",
+        "COV-060"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED",
+      "spike_profile": "configs/branch_a/spike_pmp8.json"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/test.ld",
+    "sha256": "51a96cf4891dbf7bc1eea64b8c03d565181865117f90f9da5d05b992be23f6f7"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/privilege_directed/sret_s_delegated_trap.S",
+    "group": "privilege_directed",
+    "runner_recipe": {
+      "directory": "privilege_directed",
+      "cov_ids": [
+        "COV-041",
+        "COV-042",
+        "COV-043"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/privilege_directed/test.ld",
+    "sha256": "a8d4fcca451a2f3e88979d727175f79ca6f0f01bddf5dfc56aaa0ffacfa7c9d0"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/privilege_directed/tsr_tw_gating.S",
+    "group": "privilege_directed",
+    "runner_recipe": {
+      "directory": "privilege_directed",
+      "cov_ids": [
+        "COV-049"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/privilege_directed/test.ld",
+    "sha256": "d152823d99e957454ddf39833f5b60b742b258841dc13f642d36b8c619faca59"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/rv64i_mem/byte_lanes.S",
+    "group": "rv64i_mem",
+    "runner_recipe": null,
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/rv64i_mem/test.ld",
+    "sha256": "84ef19b6c9be05e0c8c24b69ab115fc65f61f7198662c1201490e0431cfbbf22"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/sv39_directed/sv39_permission_faults.S",
+    "group": "sv39_directed",
+    "runner_recipe": {
+      "directory": "sv39_directed",
+      "cov_ids": [
+        "COV-067"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/sv39_directed/test.ld",
+    "sha256": "829cfe7638525acc9dea2d4e728188e3580b334bb5e9ecf97bfe3e816e745ee0"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/sv39_directed/sv39_success.S",
+    "group": "sv39_directed",
+    "runner_recipe": {
+      "directory": "sv39_directed",
+      "cov_ids": [
+        "COV-065",
+        "COV-067"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED; COV-065 noncanonical known issue NOT exercised"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/sv39_directed/test.ld",
+    "sha256": "27bc2dec265d45c66c27e5d9cb73564e4bfbe1ece3d5361c5ee8c21e4da4cb39"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/sv39_directed/sv39_superpage_faults.S",
+    "group": "sv39_directed",
+    "runner_recipe": {
+      "directory": "sv39_directed",
+      "cov_ids": [
+        "COV-065"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/sv39_directed/test.ld",
+    "sha256": "3e1812dd5a443d1c3e5e049db2596e4e1f526a98d95e6718031fc483b4f44fc4"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/sv39_directed/sv39_user_fetch.S",
+    "group": "sv39_directed",
+    "runner_recipe": {
+      "directory": "sv39_directed",
+      "cov_ids": [
+        "COV-067"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/sv39_directed/test.ld",
+    "sha256": "a238d6dc0ef332716aedc7fd9c380990f89797188030b377fbf10312e6ea8f0f"
+  },
+  {
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/sv39_directed/tvm_satp_sfence.S",
+    "group": "sv39_directed",
+    "runner_recipe": {
+      "directory": "sv39_directed",
+      "cov_ids": [
+        "COV-069"
+      ],
+      "policy": "SCOPED_PASS_REQUIRED"
+    },
+    "linker": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/sv39_directed/test.ld",
+    "sha256": "0f92493a855a78dd1a44b12f49209299b88ebd7632e62d5616449bf892562bd0"
+  }
+]

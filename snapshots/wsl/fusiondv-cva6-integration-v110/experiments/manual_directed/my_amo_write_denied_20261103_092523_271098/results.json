@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "case": "amo_write_denied",
+      "pass_scoped": true,
+      "quarantined": false,
+      "comparison": {
+        "status": "MATCH_SCOPED",
+        "rtl_commits": 368,
+        "spike_commits": 368,
+        "first_mismatch": null,
+        "return_codes": [
+          0,
+          0
+        ],
+        "complete_through_tohost": true,
+        "commands": [
+          [
+            "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+            "-l",
+            "--log-commits",
+            "--isa=rv64gc",
+            "--param",
+            "/top/core/0/pmpregions_max:uint64_t=8",
+            "--param",
+            "/top/core/0/pmpregions_writable:uint64_t=8",
+            "--param",
+            "/top/core/0/pmp_granularity:uint64_t=8",
+            "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/my_amo_write_denied_20261103_092523_271098/amo_write_denied/amo_write_denied.elf"
+          ],
+          [
+            "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+            "--max-cycles=200000",
+            "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/my_amo_write_denied_20261103_092523_271098/amo_write_denied/amo_write_denied.elf",
+            "+tohost_addr=80004000"
+          ]
+        ],
+        "elf": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/my_amo_write_denied_20261103_092523_271098/amo_write_denied/amo_write_denied.elf",
+        "elf_sha256": "2bb56ad6d459e325efc8233a161c11f56ab41f241c594dcd46667417b7a48714",
+        "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+      },
+      "elf_sha256": "2bb56ad6d459e325efc8233a161c11f56ab41f241c594dcd46667417b7a48714"
+    }
+  ],
+  "protected_E1": {
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/per_group.tsv": "714c80bf4aaae54264033c71ee93466423ae64c2baa0b24acf852983e46ff431",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/remaining_bins.tsv": "2f34aa3dc57c12ae83e7aae2f1aafd95e3ce8df944978b8b68a9465bde30e610",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/merged_bins.tsv": "cdf8ad8cbe82d0709d5f3db9e79af8242978429251d00074f96e1a7243428d07",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/summary.json": "f612e8f33f27df1099816abdf0d95afd6a80f42ec61594ff31d69aaaad9e7853"
+  },
+  "accepted_promotion": "NOT_PERFORMED"
+}

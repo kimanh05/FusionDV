@@ -1,0 +1,174 @@
+--- /home/kiman/riscv-tools/cva6-pulp-v1.0.0/tests/round1e/scope_accounting_backup_20261104/cva6_verilator_bridge.py
++++ /home/kiman/riscv-tools/cva6-pulp-v1.0.0/tests/round1e/cva6_verilator_bridge.py
+@@ -20,6 +20,60 @@
+ T_FIELD = "\x01t\x02covergroup"
+ 
+ 
++class CoverageBins(dict):
++    """Integer-count mapping compatible with legacy callers; retains native metadata."""
++    def __init__(self, *args, metadata=None, **kwargs):
++        super().__init__(*args, **kwargs)
++        self.metadata = metadata or {}
++
++
++def model_fingerprint(bins) -> str:
++    # Counts and source line numbers are not model semantics. Ignore status is.
++    meta = getattr(bins, 'metadata', {})
++    payload = [(bid, meta.get(bid, {}).get('bin_type', 'normal')) for bid in sorted(bins)]
++    return 'cva6_model_' + hashlib.sha256(json.dumps(payload).encode()).hexdigest()
++
++
++def assert_same_model(before, after):
++    if before.keys() != after.keys() or model_fingerprint(before) != model_fingerprint(after):
++        raise ValueError('Coverage models differ (bin universe or native bin_type); refusing merge/comparison')
++
++
++def merge_covergroups(inputs):
++    if not inputs:
++        raise ValueError('No coverage inputs')
++    merged = CoverageBins(inputs[0], metadata=getattr(inputs[0], 'metadata', {}))
++    for bins in inputs[1:]:
++        assert_same_model(merged, bins)
++        for bid, hits in bins.items():
++            merged[bid] += hits
++    return merged
++
++
++def scope_rows(bins, exclusions=None):
++    exclusions = exclusions or {}
++    unknown = set(exclusions) - bins.keys()
++    if unknown:
++        raise ValueError(f'Unknown exclusion IDs: {sorted(unknown)}')
++    if any(not isinstance(reason, str) or not reason.strip() for reason in exclusions.values()):
++        raise ValueError('Each explicit exclusion needs a reason')
++    metadata = getattr(bins, 'metadata', {})
++    rows = []
++    for bid in sorted(bins):
++        kind = metadata.get(bid, {}).get('bin_type', 'normal')
++        reason = 'VERILATOR_IGNORE' if kind == 'ignore' else exclusions.get(bid)
++        rows.append(dict(id=bid, hits=bins[bid], enabled=reason is None,
++                         native_bin_type=kind, scope_reason=reason))
++    return rows
++
++
++def accounting(rows):
++    active = [r for r in rows if r['enabled']]
++    return dict(raw_total=len(rows), raw_hit=sum(r['hits'] > 0 for r in rows),
++                applicable_total=len(active), applicable_hit=sum(r['hits'] > 0 for r in active),
++                excluded_total=len(rows)-len(active))
++
++
+ def read_covergroups(path: Path) -> dict[str, int]:
+     if not path.is_file():
+         raise ValueError(f"coverage file missing: {path}")
+@@ -27,7 +81,7 @@
+         header = stream.readline().rstrip('\r\n')
+         if header != '# SystemC::Coverage-3':
+             raise ValueError(f"Unexpected coverage header in {path}: {header!r}")
+-        bins: dict[str, int] = {}
++        bins = CoverageBins()
+         for lineno, line in enumerate(stream, 2):
+             line = line.rstrip('\r\n')
+             if not line:
+@@ -42,12 +96,21 @@
+             # the 'h' field; separators are bytes 0x01 / 0x02, not ordinary text.
+             if meta.count(H_FIELD) != 1:
+                 raise ValueError(f"Missing/ambiguous bin-name field at {path}:{lineno}")
+-            bid = meta.split(H_FIELD, 1)[1]
++            fields = {}
++            for segment in meta.split('\x01')[1:]:
++                if '\x02' not in segment:
++                    raise ValueError(f'Malformed metadata at {path}:{lineno}')
++                key, value = segment.split('\x02', 1)
++                if key in fields:
++                    raise ValueError(f'Duplicate metadata key at {path}:{lineno}: {key}')
++                fields[key] = value
++            bid = fields['h']
+             if not bid.startswith('cg_') or '.' not in bid:
+                 raise ValueError(f"Invalid coverage bin ID at {path}:{lineno}: {bid!r}")
+             if bid in bins:
+                 raise ValueError(f"Duplicate bin ID at {path}:{lineno}: {bid}")
+             bins[bid] = int(count)
++            bins.metadata[bid] = fields
+     if not bins:
+         raise ValueError(f"No covergroup bins found in {path}")
+     return bins
+@@ -59,24 +122,28 @@
+ 
+ 
+ def make_report(*, bins: dict[str, int], path: Path, run_id: str,
+-                config: str, model_id: str, result: str) -> dict:
++                config: str, model_id: str, result: str, exclusions=None) -> dict:
+     return {
+         'schema_version': 1,
++        'native_model_fingerprint': model_fingerprint(bins),
++        'accounting': accounting(scope_rows(bins, exclusions)),
+         'run_id': run_id,
+         'dut': 'CVA6',
+         'dut_config': config,
+-        'model_id': model_id,
++        'model_id': model_id + '_' + hashlib.sha256(json.dumps([(r['id'], r['native_bin_type'], r['enabled'], r['scope_reason']) for r in scope_rows(bins, exclusions)]).encode()).hexdigest()[:16],
++        'bin_universe_id': fingerprint(bins),
+         'origin': 'rtl',
+         'aggregation': 'cumulative',
+         'test_result': result,
+         'evidence': {
+             'coverage_file': str(path.resolve()),
++            'coverage_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
++            'scope_policy': json.dumps(exclusions or {}, sort_keys=True),
+             'simulator': 'Verilator 5.052 (native covergroup coverage)',
+             'test_result_semantics': 'DUT simulator completion only, not ISA equivalence',
+             'known_deviations': 'DEV_074_ECALL_TVAL observed; not waived',
+         },
+-        'bins': [{'id': bid, 'hits': bins[bid], 'enabled': True}
+-                 for bid in sorted(bins)],
++        'bins': scope_rows(bins, exclusions),
+     }
+ 
+ 
+@@ -124,6 +191,8 @@
+         print(f'Covergroups: {len(set(k.split(".", 1)[0] for k in bins))}')
+         print(f'Bins: {sum(v > 0 for v in bins.values())}/{len(bins)}')
+         print(f'Bin-universe ID: {fingerprint(bins)}')
++        print(f'Native model: {model_fingerprint(bins)}')
++        print(json.dumps(accounting(scope_rows(bins)), sort_keys=True))
+         return 0
+ 
+     if not (a.before and a.after and a.out):
+@@ -135,6 +204,7 @@
+         only_b = sorted(before.keys() - after.keys())[:5]
+         only_a = sorted(after.keys() - before.keys())[:5]
+         raise ValueError(f'Coverage bin universes differ! before-only={only_b}; after-only={only_a}')
++    assert_same_model(before, after)
+     n = len(before)
+     covered_before = sum(v > 0 for v in before.values())
+     covered_after = sum(v > 0 for v in after.values())
+@@ -163,7 +233,7 @@
+     compare = compare_reports(parse_report(raw_before), parse_report(raw_after))
+     if compare['lost_covered_bins']:
+         raise ValueError('Coverage non-monotonic: unexpected lost bins. Aborting.')
+-    if compare['delta_bins'] != covered_after - covered_before:
++    if compare['delta_bins'] != raw_after['accounting']['applicable_hit'] - raw_before['accounting']['applicable_hit']:
+         raise ValueError('Delta count inconsistent with native Verilator data')
+     if len(compare['newly_covered_bins']) != compare['delta_bins']:
+         raise ValueError('Newly covered bin list inconsistent with count')
+@@ -177,11 +247,15 @@
+     planner_input = {
+         'status': 'MEASURED_RTL_COVERAGE_NOT_CLOSURE',
+         'run_id': a.after_run_id,
+-        'model_id': mid,
+-        'before': {'hit': covered_before, 'total': n},
+-        'after': {'hit': covered_after, 'total': n},
++        'model_id': raw_after['model_id'],
++        'accounting_basis': 'applicable; raw counts retained separately',
++        'raw_before': raw_before['accounting'],
++        'raw_after': raw_after['accounting'],
++        'before': {'hit': raw_before['accounting']['applicable_hit'], 'total': raw_before['accounting']['applicable_total']},
++        'after': {'hit': raw_after['accounting']['applicable_hit'], 'total': raw_after['accounting']['applicable_total']},
+         'newly_hit': compare['delta_bins'],
+-        'still_missing': n - covered_after,
++        'still_missing': raw_after['accounting']['applicable_total'] - raw_after['accounting']['applicable_hit'],
++        'groups_basis': 'raw (legacy compatibility)',
+         'known_deviation': 'DEV_074_ECALL_TVAL',
+         'backend_execution': 'NOT_RUN_BY_AGENT',
+         'backend_policy': 'NOT_SELECTED',

@@ -1,0 +1,324 @@
+    .section .text
+    .globl   _start
+
+_start:
+    la       t0, trap_handler
+    csrw     mtvec, t0
+
+    csrr     t0, mstatus
+    li       t1, 0x00003000         # enable FPU (FS = 0b11)
+    or       t0, t0, t1
+    csrw     mstatus, t0
+    csrw     fcsr, x0               # clear floating-point status
+
+    j        user_code
+
+user_code:
+li x13, 0xe7d3e2e2afc96615
+li x14, 0x878b5f6e366f62a5
+li x15, 0xc5a3704a5da18f81
+li x16, 0x67fb380544338886
+li x17, 0x772c901d8e8a03
+li x18, 0xf0bb0b519a3ed852
+li x19, 0x8b6823f4aa0bea24
+li x20, 0x3648c45f42388751
+li x8, 0x644867d4a3267798
+fmv.d.x f13, x8
+li x8, 0x352beb5414185afc
+fmv.d.x f14, x8
+li x8, 0x58988337c2fe8324
+fmv.d.x f15, x8
+li x8, 0xc450261060867ad6
+fmv.d.x f16, x8
+li x8, 0xb9b78881e5a60b52
+fmv.d.x f17, x8
+li x8, 0x6dd440ae76ffc56d
+fmv.d.x f18, x8
+li x8, 0x35e10a6d8051435e
+fmv.d.x f19, x8
+li x8, 0x8f614f5c754bd6ab
+fmv.d.x f20, x8
+li x9, 0x8fffffb8
+li x10, 0xe36c1b921e9e0fc2
+sd x10, 0(x9)
+li x10, 0x15cb940334ac2795
+sd x10, 8(x9)
+li x10, 0x27f567da6cb869f9
+sd x10, 16(x9)
+li x10, 0xe7de3ff6953b8c2
+sd x10, 24(x9)
+li x10, 0xcf9ec72ab7349aa8
+sd x10, 32(x9)
+li x10, 0xcb1ef0ed7752acb9
+sd x10, 40(x9)
+li x10, 0xff1c5bf245bcc09e
+sd x10, 48(x9)
+li x10, 0x32ce9d701d90c9a7
+sd x10, 56(x9)
+li x8, 0
+li x9, 0
+li x10, 0
+li x11, 0
+li x12, 0
+fli.s f17, 0.75
+csrrs x16, fflags, x0
+li x16, -2147483648 # SDModel boundary_value: integer boundary operand
+c.mv x17, x16
+fmaxm.d f19, f19, f18
+csrrs x19, fflags, x0
+mulw x19, x19, x15
+slti x18, x15, 416
+li x8, 9218868437227405313 # Pseudo instruction for data-sensitive setup
+fmv.d.x f20, x8 # Pseudo instruction for data-sensitive setup
+fcvt.d.s f18, f20 # Post data-sensitive cleanup
+csrrs x15, fflags, x0
+remuw x14, x13, x17
+sll x18, x14, x19
+li x19, 6148914691236517205 # SDModel boundary_value: integer boundary operand
+slli x13, x19, 25
+fsgnjx.d f19, f14, f20
+csrrs x18, fflags, x0
+fence.i
+fsub.d f15, f14, f20, dyn
+csrrs x15, fflags, x0
+li x15, 0 # SDModel boundary_value: integer boundary operand
+c.sub x13, x15
+fence.i
+fmv.x.d x14, f13
+csrrs x15, fflags, x0
+fence.i
+fence.i
+li x8, 9218868437227405313 # Pseudo instruction for data-sensitive setup
+fmv.d.x f15, x8 # Pseudo instruction for data-sensitive setup
+fsqrt.d f20, f15, rne # Post data-sensitive cleanup
+csrrs x15, fflags, x0
+li x13, -6148914691236517206 # SDModel boundary_value: integer boundary operand
+c.addw x14, x13
+srliw x19, x13, 31
+fence.i
+li x8, 9218868437227405313 # Pseudo instruction for data-sensitive setup
+fmv.d.x f15, x8 # Pseudo instruction for data-sensitive setup
+fsqrt.d f18, f15, dyn # Post data-sensitive cleanup
+csrrs x13, fflags, x0
+li x13, -8319181584888464130
+csrrw x14, dscratch0, x13
+slliw x20, x16, 28
+li x13, 6148914691236517205 # SDModel boundary_value: integer boundary operand
+fcvt.d.wu f19, x13
+csrrs x17, fflags, x0
+fence.i
+fence.i
+li x15, 0 # SDModel exception_trigger: divide-by-zero operand
+remw x14, x17, x15
+fminm.s f17, f14, f13
+csrrs x17, fflags, x0
+remuw x19, x18, x14
+fminm.s f18, f20, f13
+csrrs x15, fflags, x0
+fcvt.d.w f15, x13
+csrrs x18, fflags, x0
+add x15, x15, x19
+li x8, 9221120237041090560 # Pseudo instruction for data-sensitive setup
+fmv.d.x f15, x8 # Pseudo instruction for data-sensitive setup
+fcvtmod.w.d x19, f15, rtz # Post data-sensitive cleanup
+csrrs x14, fflags, x0
+li x9, 2415919064
+sb x18, 15(x9)
+li x13, -6148914691236517206 # SDModel boundary_value: integer boundary operand
+c.sub x15, x13
+fadd.s f15, f20, f20, dyn
+csrrs x16, fflags, x0
+li x10, 2415919033 # SDModel exception_trigger: misaligned effective address for 8-byte access
+c.sd x14, 0(x10)
+li x14, 2147483647 # SDModel boundary_value: integer boundary operand
+fmv.d.x f18, x14
+csrrs x15, fflags, x0
+li x14, 6148914691236517205 # SDModel boundary_value: integer boundary operand
+c.andi x14, -29
+lui x17, 659456
+csrrsi x16, cycle, 3
+c.srai x14, 51
+li x20, -2147483648 # SDModel boundary_value: integer boundary operand
+slt x15, x20, x18
+li x17, 1
+li x17, -6148914691236517206 # SDModel boundary_value: integer boundary operand
+csrrs x14, frm, x17
+li x8, 9218868437227405313 # Pseudo instruction for data-sensitive setup
+fmv.d.x f17, x8 # Pseudo instruction for data-sensitive setup
+froundnx.d f16, f17, dyn # Post data-sensitive cleanup
+csrrs x15, fflags, x0
+fleq.s x17, f13, f19
+csrrs x17, fflags, x0
+fnmadd.s f16, f20, f14, f14, rtz
+csrrs x19, fflags, x0
+fence io, ir
+fcvt.s.w f17, x14, rdn
+csrrs x13, fflags, x0
+csrrw x0, frm, 2 # Pseudo instruction for data-sensitive setup
+li x8, 4503599627370495 # Pseudo instruction for data-sensitive setup
+fmv.d.x f19, x8 # Pseudo instruction for data-sensitive setup
+li x8, 4503599627370495 # Pseudo instruction for data-sensitive setup
+fmv.d.x f15, x8 # Pseudo instruction for data-sensitive setup
+fadd.d f14, f19, f15, dyn # Post data-sensitive cleanup
+csrrs x13, fflags, x0
+fminm.d f14, f20, f14
+csrrs x14, fflags, x0
+csrrw x0, frm, 2 # Pseudo instruction for data-sensitive setup
+li x8, -7086603874228661939 # Pseudo instruction for data-sensitive setup
+fmv.d.x f17, x8 # Pseudo instruction for data-sensitive setup
+li x8, -7255188927569945184 # Pseudo instruction for data-sensitive setup
+fmv.d.x f20, x8 # Pseudo instruction for data-sensitive setup
+fmul.d f20, f17, f20, rmm # Post data-sensitive cleanup
+csrrs x17, fflags, x0
+li x8, 2415919059
+fsw f14, 5(x8)
+csrrs x13, fflags, x0
+li x9, 2415919057
+sh x15, 14(x9)
+fmaxm.s f16, f18, f15
+csrrs x15, fflags, x0
+fminm.d f17, f19, f17
+csrrs x17, fflags, x0
+li x8, 9218868437227405313 # Pseudo instruction for data-sensitive setup
+fmv.d.x f17, x8 # Pseudo instruction for data-sensitive setup
+fcvt.w.d x20, f17, dyn # Post data-sensitive cleanup
+csrrs x15, fflags, x0
+li x9, 2415919066
+sh x15, 3(x9)
+subw x16, x18, x16
+li x12, 2415919022 # SDModel exception_trigger: misaligned effective address for 4-byte access
+fsw f14, 11(x12)
+csrrs x13, fflags, x0
+li x16, 9223372036854775807 # SDModel boundary_value: integer boundary operand
+mul x13, x16, x20
+li x13, 0 # SDModel exception_trigger: divide-by-zero operand
+remw x18, x19, x13
+fcvt.l.s x19, f19, rup
+csrrs x16, fflags, x0
+fmax.s f19, f18, f18
+csrrs x13, fflags, x0
+li x9, 2415919040
+fsw f19, 4(x9)
+csrrs x19, fflags, x0
+divw x18, x16, x15
+fle.d x17, f19, f17
+csrrs x16, fflags, x0
+fcvt.lu.d x18, f17, rup
+csrrs x13, fflags, x0
+c.mv x16, x16
+c.andi x13, -28
+li x8, 2143289344 # Pseudo instruction for data-sensitive setup
+fmv.w.x f18, x8 # Pseudo instruction for data-sensitive setup
+fle.s x18, f18, f14 # Post data-sensitive cleanup
+csrrs x18, fflags, x0
+mul x18, x13, x15
+li x11, 2415919018 # SDModel boundary_value: memory lower-edge effective address for 2-byte access
+sh x13, 14(x11)
+li x15, 0 # SDModel exception_trigger: divide-by-zero operand
+remuw x14, x14, x15
+fclass.s x20, f16
+csrrs x15, fflags, x0
+fence.i
+li x19, -9223372036854775808
+li x20, -1 # SDModel boundary_value: signed division overflow corner
+remu x17, x19, x20
+sll x19, x17, x19
+addiw x13, x14, 919
+li x9, 2415919030 # SDModel exception_trigger: misaligned effective address for 4-byte access
+flw f14, 3(x9)
+csrrs x18, fflags, x0
+li x8, 9218868437227405313 # Pseudo instruction for data-sensitive setup
+fmv.d.x f14, x8 # Pseudo instruction for data-sensitive setup
+fcvt.l.d x20, f14, dyn # Post data-sensitive cleanup
+csrrs x17, fflags, x0
+li x12, 2415919063
+c.ld x13, 0(x12)
+fmax.d f19, f14, f14
+csrrs x20, fflags, x0
+li x16, -1 # SDModel boundary_value: integer boundary operand
+addiw x19, x16, -1745
+li x2, 2415919017 # SDModel exception_trigger: misaligned effective address for 4-byte access
+c.swsp x20, 16(sp)
+div x14, x20, x15
+fence.i
+li x14, -1 # SDModel boundary_value: integer boundary operand
+c.addiw x14, 31
+csrrci x15, instret, 22
+fmv.x.w x15, f13
+csrrs x17, fflags, x0
+li x11, 2415919055
+c.sd x15, 16(x11)
+c.sub x15, x13
+fence.i
+mul x20, x18, x14
+fence i, orw
+li x13, 0 # SDModel boundary_value: integer boundary operand
+c.addiw x13, 11
+li x19, -5238710143200945348
+li x19, 6148914691236517205 # SDModel boundary_value: integer boundary operand
+csrrs x20, dpc, x19
+fmul.s f13, f16, f13, rtz
+csrrs x14, fflags, x0
+li x9, 2415919058
+c.sw x15, 0(x9)
+fdiv.s f14, f20, f15, dyn
+csrrs x13, fflags, x0
+fcvt.wu.d x13, f15, dyn
+csrrs x18, fflags, x0
+mulw x17, x19, x19
+c.xor x14, x14
+
+exit:
+    li       t0, 1                  # always report success (exit code 0)
+    la       t1, tohost
+    sd       t0, 0(t1)
+1:
+    j        1b
+
+    .align   2
+trap_handler:
+    csrr     t0, mepc               # offending PC
+    csrr     t1, mcause             # trap cause
+    slli     t5, t1, 1              # clear interrupt bit -> synchronous cause only
+    srli     t1, t5, 1
+
+    li       t2, 2                  # default length (compressed)
+    li       t3, 2                  # illegal instruction -> mtval holds encoding
+    beq      t1, t3, use_mtval
+    li       t3, 1                  # instruction access fault
+    beq      t1, t3, update_mepc
+    li       t3, 12                 # instruction page fault
+    beq      t1, t3, update_mepc
+
+    lhu      t4, 0(t0)              # fetch lower half-word of instruction
+    j        decode_length
+
+use_mtval:
+    csrr     t4, mtval              # mtval contains the faulting instruction
+
+decode_length:
+    andi     t4, t4, 3
+    li       t3, 3
+    bne      t4, t3, compressed_len
+    li       t2, 4                  # standard 32-bit instruction
+    j        update_mepc
+
+compressed_len:
+    li       t2, 2                  # compressed instruction
+
+update_mepc:
+    add      t0, t0, t2             # skip offending instruction
+    csrw     mepc, t0
+    csrw     mcause, x0
+    csrw     mtval, x0
+    csrw     mip, x0
+    mret
+
+    .section .tohost,"aw",@progbits
+    .align   6
+    .globl   tohost
+    .globl   fromhost
+tohost:
+    .dword  0
+fromhost:
+    .dword  0

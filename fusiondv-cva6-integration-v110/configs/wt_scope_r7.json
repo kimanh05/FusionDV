@@ -1,0 +1,1570 @@
+{
+ "version": 1,
+ "base": "WT Stage F frozen_policy.tsv applicable scope (2020) used by R6 and the R7 checkpoint",
+ "rule": "A bin leaves the denominator only if its ignore_bins declaration is verified as a deliberate exclusion consistent with the spec and DUT, or the bin is impossible for this DUT configuration. Hard to hit, no generator, no oracle or a suspected RTL bug are not reasons.",
+ "excludable_categories": [
+  "CONFIRMED_IGNORE",
+  "CONFIRMED_NA"
+ ],
+ "sources": {
+  "r7/scope/ignore_set.json": "186578fe6e14b7e947baaa09062d053a3575cd777431c538b6347e87ece9130d",
+  "r7/scope/classify_isa.json": "3cd6a0e65df0fa72ffe7c77b3562c0bd562a237124de9257dc443078a7e6fc3e",
+  "r7/scope/classify_priv.json": "bb1847cafbbaf7c967a69d125bedd268b0e5236f566646527de75b81a91de497"
+ },
+ "excluded": {
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_00_x_BootROM_no_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. ROM region exists in SoC (ROMBase 0x1_0000).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_00_x_MMIO_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. MMIO class in sampler mixes existing (CLINT, CTRL inside CLINT window, PLIC) and non-existent (UART@0x1002_0000, RESET, CLOCK, PERIPH) regions; sampler map is the VtCPU matrix map, not ariane_soc_pkg.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_00_x_cache_controlled_LRSC_AMO": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. CC region 0x0800_0000 has no slave in this SoC; still reachable via trapping atomics (address classified from rs1).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_01_x_BootROM_no_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. ROM region exists in SoC (ROMBase 0x1_0000).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_01_x_MMIO_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. MMIO class in sampler mixes existing (CLINT, CTRL inside CLINT window, PLIC) and non-existent (UART@0x1002_0000, RESET, CLOCK, PERIPH) regions; sampler map is the VtCPU matrix map, not ariane_soc_pkg.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_01_x_cache_controlled_LRSC_AMO": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. CC region 0x0800_0000 has no slave in this SoC; still reachable via trapping atomics (address classified from rs1).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_10_x_BootROM_no_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. ROM region exists in SoC (ROMBase 0x1_0000).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_10_x_MMIO_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. MMIO class in sampler mixes existing (CLINT, CTRL inside CLINT window, PLIC) and non-existent (UART@0x1002_0000, RESET, CLOCK, PERIPH) regions; sampler map is the VtCPU matrix map, not ariane_soc_pkg.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_10_x_cache_controlled_LRSC_AMO": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. CC region 0x0800_0000 has no slave in this SoC; still reachable via trapping atomics (address classified from rs1).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_11_x_BootROM_no_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. ROM region exists in SoC (ROMBase 0x1_0000).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_11_x_MMIO_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. MMIO class in sampler mixes existing (CLINT, CTRL inside CLINT window, PLIC) and non-existent (UART@0x1002_0000, RESET, CLOCK, PERIPH) regions; sampler map is the VtCPU matrix map, not ariane_soc_pkg.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_11_x_cache_controlled_LRSC_AMO": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. CC region 0x0800_0000 has no slave in this SoC; still reachable via trapping atomics (address classified from rs1).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_atomic.cross_atomic_kind_region.AMO_x_BootROM_no_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:64-67 ignore_bins atomic_on_bootrom",
+   "reason": "Deliberate scope exclusion (comment atomic_cov.sv:62-63, added in R7 source; stale riscv-tools copy has no ignore). Reachable at sampler level (trapping atomic with rs1 in 0x1_0000..0x1_FFFF), so not NA; BootROM is a real SoC slave but not an atomic-capable target, consistent with the bin label 'no_AMO_no_LRSC'. Caveat: DUT has no data-side PMA check, so what a retired atomic to ROM does on the bus is UNVERIFIED.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:62-67",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:60 BootROM_no_AMO_no_LRSC = {CAP_ROM}",
+    "diff riscv-tools/cva6-pulp-v1.0.0/src/cov/atomic_cov.sv:62-63 (no ignore) vs src-r7 atomic_cov.sv:62-67; observed.dat l=64 matches src-r7 line",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_atomic.cross_atomic_kind_region.LR_x_BootROM_no_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:64-67 ignore_bins atomic_on_bootrom",
+   "reason": "Deliberate scope exclusion (comment atomic_cov.sv:62-63, added in R7 source; stale riscv-tools copy has no ignore). Reachable at sampler level (trapping atomic with rs1 in 0x1_0000..0x1_FFFF), so not NA; BootROM is a real SoC slave but not an atomic-capable target, consistent with the bin label 'no_AMO_no_LRSC'. Caveat: DUT has no data-side PMA check, so what a retired atomic to ROM does on the bus is UNVERIFIED.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:62-67",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:60 BootROM_no_AMO_no_LRSC = {CAP_ROM}",
+    "diff riscv-tools/cva6-pulp-v1.0.0/src/cov/atomic_cov.sv:62-63 (no ignore) vs src-r7 atomic_cov.sv:62-67; observed.dat l=64 matches src-r7 line",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_atomic.cross_atomic_kind_region.SC_x_BootROM_no_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "r7/build/src-r7/src/cov/atomic_cov.sv:64-67 ignore_bins atomic_on_bootrom",
+   "reason": "Deliberate scope exclusion (comment atomic_cov.sv:62-63, added in R7 source; stale riscv-tools copy has no ignore). Reachable at sampler level (trapping atomic with rs1 in 0x1_0000..0x1_FFFF), so not NA; BootROM is a real SoC slave but not an atomic-capable target, consistent with the bin label 'no_AMO_no_LRSC'. Caveat: DUT has no data-side PMA check, so what a retired atomic to ROM does on the bus is UNVERIFIED.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:62-67",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:60 BootROM_no_AMO_no_LRSC = {CAP_ROM}",
+    "diff riscv-tools/cva6-pulp-v1.0.0/src/cov/atomic_cov.sv:62-63 (no ignore) vs src-r7 atomic_cov.sv:62-67; observed.dat l=64 matches src-r7 line",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_imm.c_addi16sp_x_zero": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:48",
+   "reason": "Reserved encoding: C.ADDI16SP nzimm=0 is reserved (spec). nzimm bits {12,4,3,5,2,6} are the same bit set as {12,6:2}; CVA6 compressed_decoder raises illegal when those are all 0. DUT path: compressed_decoder flags illegal; CvxifEn=1 so decoder offloads to CVXIF instead of setting ex.valid; the example coprocessor only accepts opcode[6:0]=custom-1/custom-2 (low bits 11), which an RVC parcel (bits[1:0]!=11) cannot match, so cvxif_fu returns ILLEGAL_INSTR, scoreboard stores ex.valid, commit_ack is never raised for ex.valid, and RETIRE sampling = commit_ack; the TRAP-path sampler only samples C_EBREAK.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:48-49",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:610-615 (C.ADDI16SP valid only when nzimm!=0; nzimm=0 reserved)",
+    "r7/build/src-r7/core/compressed_decoder.sv:392-412",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:565",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:660",
+    "r7/build/src-r7/core/id_stage.sv:101-107",
+    "r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:22",
+    "r7/build/src-r7/core/decoder.sv:1394-1400",
+    "r7/build/src-r7/core/decoder.sv:1515-1518",
+    "r7/build/src-r7/core/cvxif_example/include/cvxif_instr_pkg.sv:22-35",
+    "r7/build/src-r7/core/cvxif_example/instr_decoder.sv:24",
+    "r7/build/src-r7/core/cvxif_fu.sv:85-88",
+    "r7/build/src-r7/core/cvxif_fu.sv:100-106",
+    "r7/build/src-r7/core/cva6.sv:619-620",
+    "r7/build/src-r7/core/issue_stage.sv:194",
+    "r7/build/src-r7/core/scoreboard.sv:195",
+    "r7/build/src-r7/core/commit_stage.sv:153",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:251",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:121-126"
+   ]
+  },
+  "cg_compressed.cross_c_alu_imm.c_addi4spn_x_zero": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:48",
+   "reason": "Reserved encoding: C.ADDI4SPN nzuimm=0 is reserved (spec). The 8 nzuimm bits are exactly instr[12:5]; CVA6 compressed_decoder raises illegal when instr[12:5]==0, and the sampler's own decode_rvc maps that case to C_ILLEGAL, so C_ADDI4SPN with imm 0 can never retire nor be classified. DUT path: compressed_decoder flags illegal; CvxifEn=1 so decoder offloads to CVXIF instead of setting ex.valid; the example coprocessor only accepts opcode[6:0]=custom-1/custom-2 (low bits 11), which an RVC parcel (bits[1:0]!=11) cannot match, so cvxif_fu returns ILLEGAL_INSTR, scoreboard stores ex.valid, commit_ack is never raised for ex.valid, and RETIRE sampling = commit_ack; the TRAP-path sampler only samples C_EBREAK.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:48-49",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:626-634 (C.ADDI4SPN valid only when nzuimm!=0; nzuimm=0 reserved)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:773-791 (Defined Illegal Instruction, 0x0000)",
+    "r7/build/src-r7/core/compressed_decoder.sv:50-65",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:546",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:657",
+    "r7/build/src-r7/core/id_stage.sv:101-107",
+    "r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:22",
+    "r7/build/src-r7/core/decoder.sv:1394-1400",
+    "r7/build/src-r7/core/decoder.sv:1515-1518",
+    "r7/build/src-r7/core/cvxif_example/include/cvxif_instr_pkg.sv:22-35",
+    "r7/build/src-r7/core/cvxif_example/instr_decoder.sv:24",
+    "r7/build/src-r7/core/cvxif_fu.sv:85-88",
+    "r7/build/src-r7/core/cvxif_fu.sv:100-106",
+    "r7/build/src-r7/core/cva6.sv:619-620",
+    "r7/build/src-r7/core/issue_stage.sv:194",
+    "r7/build/src-r7/core/scoreboard.sv:195",
+    "r7/build/src-r7/core/commit_stage.sv:153",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:251",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:121-126"
+   ]
+  },
+  "cg_compressed.cross_c_alu_imm.c_lui_x_zero": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:48",
+   "reason": "Reserved encoding: C.LUI with imm=0 is reserved (spec). CVA6 compressed_decoder raises illegal when {instr[12],instr[6:2]}==0 for the C.LUI/C.ADDI16SP opcode, so it never retires. Sampler decode_rvc does NOT itself reject it (would classify as C_LUI, imm 0), so impossibility rests on the DUT illegal path. DUT path: compressed_decoder flags illegal; CvxifEn=1 so decoder offloads to CVXIF instead of setting ex.valid; the example coprocessor only accepts opcode[6:0]=custom-1/custom-2 (low bits 11), which an RVC parcel (bits[1:0]!=11) cannot match, so cvxif_fu returns ILLEGAL_INSTR, scoreboard stores ex.valid, commit_ack is never raised for ex.valid, and RETIRE sampling = commit_ack; the TRAP-path sampler only samples C_EBREAK.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:48-49",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:575-582 (C.LUI valid only when rd!={x0,x2} and imm!=0; imm=0 reserved)",
+    "r7/build/src-r7/core/compressed_decoder.sv:392-412",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:565",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:659",
+    "r7/build/src-r7/core/id_stage.sv:101-107",
+    "r7/build/src-r7/core/include/cv64a6_imafdc_sv39_config_pkg.sv:22",
+    "r7/build/src-r7/core/decoder.sv:1394-1400",
+    "r7/build/src-r7/core/decoder.sv:1515-1518",
+    "r7/build/src-r7/core/cvxif_example/include/cvxif_instr_pkg.sv:22-35",
+    "r7/build/src-r7/core/cvxif_example/instr_decoder.sv:24",
+    "r7/build/src-r7/core/cvxif_fu.sv:85-88",
+    "r7/build/src-r7/core/cvxif_fu.sv:100-106",
+    "r7/build/src-r7/core/cva6.sv:619-620",
+    "r7/build/src-r7/core/issue_stage.sv:194",
+    "r7/build/src-r7/core/scoreboard.sv:195",
+    "r7/build/src-r7/core/commit_stage.sv:153",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:251",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:121-126"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_addi16sp_x_compact_x8_to_x15": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:57",
+   "reason": "Encoding: C.ADDI16SP is the C.LUI-opcode code point with rd=x2; its destination is always x2 (spec). Sampler decode_rvc returns C_ADDI16SP only when rd==2 and c_regs sets rd=5'd2, so reg_cls is always CR_SP.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:57-58",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:575-582 (rd=x2 code points correspond to C.ADDI16SP)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:610-615",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:565",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:636",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_addi16sp_x_other_legal_GPR": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:57",
+   "reason": "Encoding: C.ADDI16SP is the C.LUI-opcode code point with rd=x2; its destination is always x2 (spec). Sampler decode_rvc returns C_ADDI16SP only when rd==2 and c_regs sets rd=5'd2, so reg_cls is always CR_SP.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:57-58",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:575-582 (rd=x2 code points correspond to C.ADDI16SP)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:610-615",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:565",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:636",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_addi4spn_x_SP_x2": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.ADDI4SPN has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:626-634 (CIW, writes rd')",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:631",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_addi4spn_x_other_legal_GPR": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.ADDI4SPN has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:626-634 (CIW, writes rd')",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:631",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_addw_x_SP_x2": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.ADDW has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:753-757 (CA, rd')",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:639-640",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_addw_x_other_legal_GPR": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.ADDW has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:753-757 (CA, rd')",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:639-640",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_and_x_SP_x2": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.AND has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:726-765",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:639-640",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_and_x_other_legal_GPR": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.AND has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:726-765",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:639-640",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_andi_x_SP_x2": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.ANDI has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:695-698 (CB, rd')",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:637-638",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_andi_x_other_legal_GPR": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.ANDI has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:695-698 (CB, rd')",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:637-638",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_lui_x_SP_x2": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:61",
+   "reason": "Encoding: the C.LUI opcode with rd=x2 is C.ADDI16SP, not C.LUI (spec). Sampler decode_rvc returns C_LUI only when rd!=2 (and CVA6 likewise expands rd=2 as addi16sp), so C_LUI with reg class SP cannot be produced.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:61",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:575-582",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:565",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:635",
+    "r7/build/src-r7/core/compressed_decoder.sv:392-410",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_nop_x_SP_x2": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:59",
+   "reason": "Encoding: C.NOP is by definition the C.ADDI code point with rd=x0. Sampler decode_rvc returns C_NOP only when rd==0 and c_regs sets rd=h[11:7]=0, so reg_cls is always CR_OTHER; rd=x2 or x8-x15 decodes as C_ADDI instead.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:59-60",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:597-598 (rd=x0 code points encode C.NOP)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:797-802",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:562",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:634",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_nop_x_compact_x8_to_x15": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:59",
+   "reason": "Encoding: C.NOP is by definition the C.ADDI code point with rd=x0. Sampler decode_rvc returns C_NOP only when rd==0 and c_regs sets rd=h[11:7]=0, so reg_cls is always CR_OTHER; rd=x2 or x8-x15 decodes as C_ADDI instead.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:59-60",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:597-598 (rd=x0 code points encode C.NOP)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:797-802",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:562",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:634",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_or_x_SP_x2": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.OR has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:726-765",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:639-640",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_or_x_other_legal_GPR": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.OR has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:726-765",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:639-640",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_srai_x_SP_x2": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.SRAI has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:670-675",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:637-638",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_srai_x_other_legal_GPR": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.SRAI has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:670-675",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:637-638",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_srli_x_SP_x2": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.SRLI has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:660-668 (CB, rd')",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:637-638",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_srli_x_other_legal_GPR": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.SRLI has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:660-668 (CB, rd')",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:637-638",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_sub_x_SP_x2": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.SUB has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:726-765 (CA format, rd/rs2 primes)",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:639-640",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_sub_x_other_legal_GPR": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.SUB has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:726-765 (CA format, rd/rs2 primes)",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:639-640",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_subw_x_SP_x2": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.SUBW has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:759-763 (CA, rd')",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:639-640",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_subw_x_other_legal_GPR": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.SUBW has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:759-763 (CA, rd')",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:639-640",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_xor_x_SP_x2": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.XOR has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:726-765",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:639-640",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_compressed.cross_c_alu_reg.c_xor_x_other_legal_GPR": {
+   "category": "CONFIRMED_NA",
+   "declaration": "compressed_cov.sv:54",
+   "reason": "Encoding: C.XOR has only a 3-bit rd' field, which the spec maps to x8-x15; x2 and other GPRs are not encodable. Sampler derives rd from the raw parcel via c_regs, rd=cr(field)={2'b01,field} in 8..15, so reg_cls always returns CR_COMPACT for this opcode.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:54-56",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:260-278 (3-bit rs1'/rs2'/rd' fields of CIW/CL/CS/CA/CB formats encode x8-x15 only)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:726-765",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:639-640",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:84-88 (reg_cls: 8..15->compact, 2->SP, else other)",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:107 (reg_cls(r.rd))",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:214",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:219",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:357 (cr(r)={2'b01,r} = x8..x15)"
+   ]
+  },
+  "cg_csr.cross_csr_legality.WARL_noop_x_S_x_commit": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/csr_cov.sv:65-66 CVA6_COV_NA_BINS warl_low_commit (= ignore_bins)",
+   "reason": "Impossible on this DUT: all WARL no-op CSRs (0x301, 0x329-0x33F, 0xB09-0xB1F) have addr[9:8]=11 (M-level); from S/U the privilege check raises ILLEGAL_INSTR. The sampled priv is csr_regfile priv_lvl_o, forced to M in debug mode, so no S/U-labelled commit can occur.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:774-776 WARL_noop list",
+    "r7/build/src-r7/core/csr_regfile.sv:2205-2208 privilege_violation when (priv & csr.priv_lvl) != csr.priv_lvl",
+    "r7/build/src-r7/core/csr_regfile.sv:2251-2254 -> ILLEGAL_INSTR",
+    "r7/build/src-r7/core/csr_regfile.sv:2353 priv_lvl_o = M in debug mode",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:302 csr.priv = priv_lvl_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:73 + core/cva6.sv:942 priv_lvl = csr_regfile priv_lvl_o",
+    "r7/build/src-r7/src/cov/cva6_cov_defines.svh:13-16",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_csr.cross_csr_legality.WARL_noop_x_U_x_commit": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/csr_cov.sv:65-66 CVA6_COV_NA_BINS warl_low_commit (= ignore_bins)",
+   "reason": "Impossible on this DUT: all WARL no-op CSRs (0x301, 0x329-0x33F, 0xB09-0xB1F) have addr[9:8]=11 (M-level); from S/U the privilege check raises ILLEGAL_INSTR. The sampled priv is csr_regfile priv_lvl_o, forced to M in debug mode, so no S/U-labelled commit can occur.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:774-776 WARL_noop list",
+    "r7/build/src-r7/core/csr_regfile.sv:2205-2208 privilege_violation when (priv & csr.priv_lvl) != csr.priv_lvl",
+    "r7/build/src-r7/core/csr_regfile.sv:2251-2254 -> ILLEGAL_INSTR",
+    "r7/build/src-r7/core/csr_regfile.sv:2353 priv_lvl_o = M in debug mode",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:302 csr.priv = priv_lvl_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:73 + core/cva6.sv:942 priv_lvl = csr_regfile priv_lvl_o",
+    "r7/build/src-r7/src/cov/cva6_cov_defines.svh:13-16",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_csr.cross_csr_legality.unimplemented_x_M_x_commit": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/csr_cov.sv:64 ignore_bins unimpl_commit",
+   "reason": "Impossible on this DUT: every CSR op reads (csr_read=1) and any address not listed in the read case hits default -> read_access_exception -> ILLEGAL_INSTR; the sampler UNIMPL class is the complement of csr_class() whose RW/RO/WARL lists cover exactly the addresses that commit in this config (H, CLIC, accelerator, *H counters, mstatush/menvcfgh, pmpcfg1/3, tselect/tdata1-3, time all raise illegal). Debug mode does not change this (no debug-only commit of unknown addresses).",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:341-342 read case gated by csr_read",
+    "r7/build/src-r7/core/csr_regfile.sv:846 default: read_access_exception = 1",
+    "r7/build/src-r7/core/csr_regfile.sv:2101-2104 csr_read=1 for CSR_WRITE/SET/CLEAR/READ",
+    "r7/build/src-r7/core/csr_regfile.sv:2138-2141 only privilege_violation clears it (itself illegal, :2251-2254)",
+    "r7/build/src-r7/core/csr_regfile.sv:2244-2248 read/update_access_exception -> ILLEGAL_INSTR",
+    "r7/build/src-r7/core/csr_regfile.sv:386-389 tselect/tdata1-3 illegal",
+    "r7/build/src-r7/core/csr_regfile.sv:300-303 conv_csr_addr=csr_addr when RVH=0",
+    "core/include/cv64a6_imafdc_sv39_config_pkg.sv:26,30,117-119,155 RVH=0, SCLIC=0, accel=0, RVS=RVU=1, DebugEn=1",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:772-794 csr_class table",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:282-288 csr.valid / csr.illegal = !commit_ack_i[0]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_csr.cross_csr_legality.unimplemented_x_S_x_commit": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/csr_cov.sv:64 ignore_bins unimpl_commit",
+   "reason": "Impossible on this DUT: every CSR op reads (csr_read=1) and any address not listed in the read case hits default -> read_access_exception -> ILLEGAL_INSTR; the sampler UNIMPL class is the complement of csr_class() whose RW/RO/WARL lists cover exactly the addresses that commit in this config (H, CLIC, accelerator, *H counters, mstatush/menvcfgh, pmpcfg1/3, tselect/tdata1-3, time all raise illegal). Debug mode does not change this (no debug-only commit of unknown addresses).",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:341-342 read case gated by csr_read",
+    "r7/build/src-r7/core/csr_regfile.sv:846 default: read_access_exception = 1",
+    "r7/build/src-r7/core/csr_regfile.sv:2101-2104 csr_read=1 for CSR_WRITE/SET/CLEAR/READ",
+    "r7/build/src-r7/core/csr_regfile.sv:2138-2141 only privilege_violation clears it (itself illegal, :2251-2254)",
+    "r7/build/src-r7/core/csr_regfile.sv:2244-2248 read/update_access_exception -> ILLEGAL_INSTR",
+    "r7/build/src-r7/core/csr_regfile.sv:386-389 tselect/tdata1-3 illegal",
+    "r7/build/src-r7/core/csr_regfile.sv:300-303 conv_csr_addr=csr_addr when RVH=0",
+    "core/include/cv64a6_imafdc_sv39_config_pkg.sv:26,30,117-119,155 RVH=0, SCLIC=0, accel=0, RVS=RVU=1, DebugEn=1",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:772-794 csr_class table",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:282-288 csr.valid / csr.illegal = !commit_ack_i[0]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_csr.cross_csr_legality.unimplemented_x_U_x_commit": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/csr_cov.sv:64 ignore_bins unimpl_commit",
+   "reason": "Impossible on this DUT: every CSR op reads (csr_read=1) and any address not listed in the read case hits default -> read_access_exception -> ILLEGAL_INSTR; the sampler UNIMPL class is the complement of csr_class() whose RW/RO/WARL lists cover exactly the addresses that commit in this config (H, CLIC, accelerator, *H counters, mstatush/menvcfgh, pmpcfg1/3, tselect/tdata1-3, time all raise illegal). Debug mode does not change this (no debug-only commit of unknown addresses).",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:341-342 read case gated by csr_read",
+    "r7/build/src-r7/core/csr_regfile.sv:846 default: read_access_exception = 1",
+    "r7/build/src-r7/core/csr_regfile.sv:2101-2104 csr_read=1 for CSR_WRITE/SET/CLEAR/READ",
+    "r7/build/src-r7/core/csr_regfile.sv:2138-2141 only privilege_violation clears it (itself illegal, :2251-2254)",
+    "r7/build/src-r7/core/csr_regfile.sv:2244-2248 read/update_access_exception -> ILLEGAL_INSTR",
+    "r7/build/src-r7/core/csr_regfile.sv:386-389 tselect/tdata1-3 illegal",
+    "r7/build/src-r7/core/csr_regfile.sv:300-303 conv_csr_addr=csr_addr when RVH=0",
+    "core/include/cv64a6_imafdc_sv39_config_pkg.sv:26,30,117-119,155 RVH=0, SCLIC=0, accel=0, RVS=RVU=1, DebugEn=1",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:772-794 csr_class table",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:282-288 csr.valid / csr.illegal = !commit_ack_i[0]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_LU_x_just_below_min_or_above_max": {
+   "category": "CONFIRMED_NA",
+   "declaration": "d_ext_cov.sv:116",
+   "reason": "Value cannot occur: for integer->FP conversion the source is an integer register value, which by definition is never below the minimum or above the maximum of its integer type, and the FP destination range (FP32 max ~3.4e38, FP64 larger) exceeds 2^64, so no out-of-range/overflow case exists; the spec defines out-of-range/invalid handling only for FP->int. The sampler's bnd_mask for this opcode only ever sets bits 0..2 (zero/min/max) and never bit 3, so the bin cannot be produced either.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:116-117",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:128-145 (FCVT.D.W[U] always exact; invalid-input behavior defined for FCVT.int.D)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:154-157",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_L_x_just_below_min_or_above_max": {
+   "category": "CONFIRMED_NA",
+   "declaration": "d_ext_cov.sv:116",
+   "reason": "Value cannot occur: for integer->FP conversion the source is an integer register value, which by definition is never below the minimum or above the maximum of its integer type, and the FP destination range (FP32 max ~3.4e38, FP64 larger) exceeds 2^64, so no out-of-range/overflow case exists; the spec defines out-of-range/invalid handling only for FP->int. The sampler's bnd_mask for this opcode only ever sets bits 0..2 (zero/min/max) and never bit 3, so the bin cannot be produced either.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:116-117",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:128-145 (FCVT.D.W[U] always exact; invalid-input behavior defined for FCVT.int.D)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:154-157",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_just_below_min_or_above_max": {
+   "category": "CONFIRMED_NA",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "Value cannot occur: FCVT.D.S is a widening conversion that never rounds (spec); every FP32 value, including +-inf and NaN, is representable in FP64, so no out-of-range/overflow input exists. Sampler bnd_mask also returns 0 for FCVT_D_S.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:149-156 (FCVT.D.S will never round)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_WU_x_just_below_min_or_above_max": {
+   "category": "CONFIRMED_NA",
+   "declaration": "d_ext_cov.sv:116",
+   "reason": "Value cannot occur: for integer->FP conversion the source is an integer register value, which by definition is never below the minimum or above the maximum of its integer type, and the FP destination range (FP32 max ~3.4e38, FP64 larger) exceeds 2^64, so no out-of-range/overflow case exists; the spec defines out-of-range/invalid handling only for FP->int. The sampler's bnd_mask for this opcode only ever sets bits 0..2 (zero/min/max) and never bit 3, so the bin cannot be produced either.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:116-117",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:128-145 (FCVT.D.W[U] always exact; invalid-input behavior defined for FCVT.int.D)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:154-157",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_just_below_min_or_above_max": {
+   "category": "CONFIRMED_NA",
+   "declaration": "d_ext_cov.sv:116",
+   "reason": "Value cannot occur: for integer->FP conversion the source is an integer register value, which by definition is never below the minimum or above the maximum of its integer type, and the FP destination range (FP32 max ~3.4e38, FP64 larger) exceeds 2^64, so no out-of-range/overflow case exists; the spec defines out-of-range/invalid handling only for FP->int. The sampler's bnd_mask for this opcode only ever sets bits 0..2 (zero/min/max) and never bit 3, so the bin cannot be produced either.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:116-117",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:128-145 (FCVT.D.W[U] always exact; invalid-input behavior defined for FCVT.int.D)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:154-157",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_D_X_x_just_below_min_or_above_max": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:171-182",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_D_X_x_max_in_range": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:171-182",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_D_X_x_min_in_range": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:171-182",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_D_X_x_zero": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:171-182",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_X_D_x_just_below_min_or_above_max": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:171-182 (FMV.X.D/FMV.D.X do not modify the bits being transferred)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_X_D_x_max_in_range": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:171-182 (FMV.X.D/FMV.D.X do not modify the bits being transferred)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_X_D_x_min_in_range": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:171-182 (FMV.X.D/FMV.D.X do not modify the bits being transferred)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_X_D_x_zero": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:171-182 (FMV.X.D/FMV.D.X do not modify the bits being transferred)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_exception.cross_ecall_source_target.M_x_S": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/exception_cov.sv:73-76 ignore_bins impossible",
+   "reason": "Architecturally impossible (a trap never lowers privilege) and enforced in RTL: when priv_lvl_o==M the trap target stays M even if delegated. medeleg[11] (ENV_CALL_MMODE) is also not writable.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1747-1753 trap_to_priv_lvl = (priv==M) ? M : S",
+    "r7/build/src-r7/core/csr_regfile.sv:1362-1379 medeleg mask excludes ENV_CALL_MMODE",
+    "r7/build/src-r7/src/cov/exception_cov.sv:166-167 etgt = post-trap cif.st.priv",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:267-270",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_exception.cross_ecall_source_target.S_x_S": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/exception_cov.sv:73-76 ignore_bins impossible",
+   "reason": "Impossible for this DUT configuration: the medeleg write mask omits ENV_CALL_SMODE (cause 9), medeleg resets to 0 and has no other writer, so medeleg[9] is read-only zero and an S-mode ECALL always traps to M (the sampler even has a dedicated bin for that, trap_cov.sv:92). Spec nuance: the privileged spec does not hard-wire medeleg[9]; an implementation could make it writable, so the ignore is DUT-specific, not universal (spec statement UNVERIFIED: no local spec copy).",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1360-1379 medeleg mask (bits 0,1,2,3,4,5,6,7,8,12,13,15; RVH-only bits 10,20,21,22,23 are 0) - no ENV_CALL_SMODE",
+    "r7/build/src-r7/core/csr_regfile.sv:2449 medeleg_q reset 0",
+    "r7/build/src-r7/core/csr_regfile.sv:920,1379,2534 only writers of medeleg",
+    "r7/build/src-r7/core/csr_regfile.sv:1745-1753 delegation uses medeleg_q",
+    "r7/build/src-r7/src/cov/trap_cov.sv:92,157-159 DS_SECALL_M 'S_ECALL_cause9_forced_to_M'",
+    "r7/build/src-r7/src/cov/exception_cov.sv:166-167",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_LU_x_just_below_min_or_above_max": {
+   "category": "CONFIRMED_NA",
+   "declaration": "f_ext_cov.sv:131",
+   "reason": "Value cannot occur: for integer->FP conversion the source is an integer register value, which by definition is never below the minimum or above the maximum of its integer type, and the FP destination range (FP32 max ~3.4e38, FP64 larger) exceeds 2^64, so no out-of-range/overflow case exists; the spec defines out-of-range/invalid handling only for FP->int. The sampler's bnd_mask for this opcode only ever sets bits 0..2 (zero/min/max) and never bit 3, so the bin cannot be produced either.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:131-132",
+    "SPEC:riscv-isa-manual/src/f-st-ext.adoc:344-358 (out-of-range clipping/NV defined for FP->int; int->FP rounds only)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:172-175",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:158-179 (bnd_mask)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:213-216",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:102-104 (comment: I->F cannot be out of range)"
+   ]
+  },
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_L_x_just_below_min_or_above_max": {
+   "category": "CONFIRMED_NA",
+   "declaration": "f_ext_cov.sv:131",
+   "reason": "Value cannot occur: for integer->FP conversion the source is an integer register value, which by definition is never below the minimum or above the maximum of its integer type, and the FP destination range (FP32 max ~3.4e38, FP64 larger) exceeds 2^64, so no out-of-range/overflow case exists; the spec defines out-of-range/invalid handling only for FP->int. The sampler's bnd_mask for this opcode only ever sets bits 0..2 (zero/min/max) and never bit 3, so the bin cannot be produced either.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:131-132",
+    "SPEC:riscv-isa-manual/src/f-st-ext.adoc:344-358 (out-of-range clipping/NV defined for FP->int; int->FP rounds only)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:172-175",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:158-179 (bnd_mask)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:213-216",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:102-104 (comment: I->F cannot be out of range)"
+   ]
+  },
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_just_below_min_or_above_max": {
+   "category": "CONFIRMED_NA",
+   "declaration": "f_ext_cov.sv:131",
+   "reason": "Value cannot occur: for integer->FP conversion the source is an integer register value, which by definition is never below the minimum or above the maximum of its integer type, and the FP destination range (FP32 max ~3.4e38, FP64 larger) exceeds 2^64, so no out-of-range/overflow case exists; the spec defines out-of-range/invalid handling only for FP->int. The sampler's bnd_mask for this opcode only ever sets bits 0..2 (zero/min/max) and never bit 3, so the bin cannot be produced either.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:131-132",
+    "SPEC:riscv-isa-manual/src/f-st-ext.adoc:344-358 (out-of-range clipping/NV defined for FP->int; int->FP rounds only)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:172-175",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:158-179 (bnd_mask)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:213-216",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:102-104 (comment: I->F cannot be out of range)"
+   ]
+  },
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_just_below_min_or_above_max": {
+   "category": "CONFIRMED_NA",
+   "declaration": "f_ext_cov.sv:131",
+   "reason": "Value cannot occur: for integer->FP conversion the source is an integer register value, which by definition is never below the minimum or above the maximum of its integer type, and the FP destination range (FP32 max ~3.4e38, FP64 larger) exceeds 2^64, so no out-of-range/overflow case exists; the spec defines out-of-range/invalid handling only for FP->int. The sampler's bnd_mask for this opcode only ever sets bits 0..2 (zero/min/max) and never bit 3, so the bin cannot be produced either.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:131-132",
+    "SPEC:riscv-isa-manual/src/f-st-ext.adoc:344-358 (out-of-range clipping/NV defined for FP->int; int->FP rounds only)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:172-175",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:158-179 (bnd_mask)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:213-216",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:102-104 (comment: I->F cannot be out of range)"
+   ]
+  },
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_W_X_x_just_below_min_or_above_max": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "f_ext_cov.sv:130",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:130",
+    "SPEC:riscv-isa-manual/src/f-st-ext.adoc:417-429",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:176 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:158-179 (bnd_mask)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:213-216",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_W_X_x_max_in_range": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "f_ext_cov.sv:130",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:130",
+    "SPEC:riscv-isa-manual/src/f-st-ext.adoc:417-429",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:176 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:158-179 (bnd_mask)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:213-216",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_W_X_x_min_in_range": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "f_ext_cov.sv:130",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:130",
+    "SPEC:riscv-isa-manual/src/f-st-ext.adoc:417-429",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:176 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:158-179 (bnd_mask)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:213-216",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_W_X_x_zero": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "f_ext_cov.sv:130",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:130",
+    "SPEC:riscv-isa-manual/src/f-st-ext.adoc:417-429",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:176 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:158-179 (bnd_mask)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:213-216",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_X_W_x_just_below_min_or_above_max": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "f_ext_cov.sv:130",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:130",
+    "SPEC:riscv-isa-manual/src/f-st-ext.adoc:417-429 (FMV.X.W/FMV.W.X: bits not modified; moves 32 bits without interpreting them)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:176 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:158-179 (bnd_mask)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:213-216",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_X_W_x_max_in_range": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "f_ext_cov.sv:130",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:130",
+    "SPEC:riscv-isa-manual/src/f-st-ext.adoc:417-429 (FMV.X.W/FMV.W.X: bits not modified; moves 32 bits without interpreting them)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:176 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:158-179 (bnd_mask)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:213-216",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_X_W_x_min_in_range": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "f_ext_cov.sv:130",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:130",
+    "SPEC:riscv-isa-manual/src/f-st-ext.adoc:417-429 (FMV.X.W/FMV.W.X: bits not modified; moves 32 bits without interpreting them)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:176 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:158-179 (bnd_mask)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:213-216",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_X_W_x_zero": {
+   "category": "CONFIRMED_IGNORE",
+   "declaration": "f_ext_cov.sv:130",
+   "reason": "FMV is a raw bit move with no rounding, no range check and no exception (spec), so the integer/FP conversion boundary classes (min/max representable, out-of-range) have no semantics for it; the plan's closure criterion for FMV is raw-bit preservation, not boundary. Deliberate ignore is consistent with spec and DUT. Sampler: bnd_mask falls to 'default: ;' for FMV and returns 0, so the boundary sample (bnd_v=1) is never issued. Note: an FMV of value 0 does occur at runtime, so this is an intentional model exclusion, not an impossible value.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:130",
+    "SPEC:riscv-isa-manual/src/f-st-ext.adoc:417-429 (FMV.X.W/FMV.W.X: bits not modified; moves 32 bits without interpreting them)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:176 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:158-179 (bnd_mask)",
+    "r7/build/src-r7/src/cov/f_ext_cov.sv:213-216",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:25 (COV-024 CLOSE: FMV raw-bit preservation checked by oracle)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 same)"
+   ]
+  },
+  "cg_interrupt.cross_irq_source_scenario.MEIP_x_delegated_pending_visible_via_sip_sie": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/interrupt_cov.sv:75-77 ignore_bins m_src_deleg",
+   "reason": "Impossible on this DUT: mideleg write mask is SSIP|STIP|SEIP, reset 0, no other writer, so mideleg bits 3/7/11 are read-only zero. GD_TAKE_S needs trap.tgt_priv==S, which the sampler derives from mideleg_q[code]; GD_SIP_VISIBLE needs st.mideleg[code]=1. Neither can be true for MSIP/MTIP/MEIP.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393 mideleg mask = MIP_SSIP|MIP_STIP|MIP_SEIP",
+    "r7/build/src-r7/core/csr_regfile.sv:2450 mideleg_q reset 0",
+    "r7/build/src-r7/core/csr_regfile.sv:921,1392,2535 only writers",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270 tgt_priv from mideleg_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:80 mideleg_i = csr_regfile_i.mideleg_q",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:189-190 GD_TAKE_S",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:202-207 GD_SIP_VISIBLE requires st.mideleg[code]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_interrupt.cross_irq_source_scenario.MEIP_x_eligible_delegated_take_S": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/interrupt_cov.sv:75-77 ignore_bins m_src_deleg",
+   "reason": "Impossible on this DUT: mideleg write mask is SSIP|STIP|SEIP, reset 0, no other writer, so mideleg bits 3/7/11 are read-only zero. GD_TAKE_S needs trap.tgt_priv==S, which the sampler derives from mideleg_q[code]; GD_SIP_VISIBLE needs st.mideleg[code]=1. Neither can be true for MSIP/MTIP/MEIP.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393 mideleg mask = MIP_SSIP|MIP_STIP|MIP_SEIP",
+    "r7/build/src-r7/core/csr_regfile.sv:2450 mideleg_q reset 0",
+    "r7/build/src-r7/core/csr_regfile.sv:921,1392,2535 only writers",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270 tgt_priv from mideleg_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:80 mideleg_i = csr_regfile_i.mideleg_q",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:189-190 GD_TAKE_S",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:202-207 GD_SIP_VISIBLE requires st.mideleg[code]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_interrupt.cross_irq_source_scenario.MSIP_x_delegated_pending_visible_via_sip_sie": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/interrupt_cov.sv:75-77 ignore_bins m_src_deleg",
+   "reason": "Impossible on this DUT: mideleg write mask is SSIP|STIP|SEIP, reset 0, no other writer, so mideleg bits 3/7/11 are read-only zero. GD_TAKE_S needs trap.tgt_priv==S, which the sampler derives from mideleg_q[code]; GD_SIP_VISIBLE needs st.mideleg[code]=1. Neither can be true for MSIP/MTIP/MEIP.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393 mideleg mask = MIP_SSIP|MIP_STIP|MIP_SEIP",
+    "r7/build/src-r7/core/csr_regfile.sv:2450 mideleg_q reset 0",
+    "r7/build/src-r7/core/csr_regfile.sv:921,1392,2535 only writers",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270 tgt_priv from mideleg_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:80 mideleg_i = csr_regfile_i.mideleg_q",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:189-190 GD_TAKE_S",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:202-207 GD_SIP_VISIBLE requires st.mideleg[code]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_interrupt.cross_irq_source_scenario.MSIP_x_eligible_delegated_take_S": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/interrupt_cov.sv:75-77 ignore_bins m_src_deleg",
+   "reason": "Impossible on this DUT: mideleg write mask is SSIP|STIP|SEIP, reset 0, no other writer, so mideleg bits 3/7/11 are read-only zero. GD_TAKE_S needs trap.tgt_priv==S, which the sampler derives from mideleg_q[code]; GD_SIP_VISIBLE needs st.mideleg[code]=1. Neither can be true for MSIP/MTIP/MEIP.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393 mideleg mask = MIP_SSIP|MIP_STIP|MIP_SEIP",
+    "r7/build/src-r7/core/csr_regfile.sv:2450 mideleg_q reset 0",
+    "r7/build/src-r7/core/csr_regfile.sv:921,1392,2535 only writers",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270 tgt_priv from mideleg_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:80 mideleg_i = csr_regfile_i.mideleg_q",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:189-190 GD_TAKE_S",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:202-207 GD_SIP_VISIBLE requires st.mideleg[code]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_interrupt.cross_irq_source_scenario.MTIP_x_delegated_pending_visible_via_sip_sie": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/interrupt_cov.sv:75-77 ignore_bins m_src_deleg",
+   "reason": "Impossible on this DUT: mideleg write mask is SSIP|STIP|SEIP, reset 0, no other writer, so mideleg bits 3/7/11 are read-only zero. GD_TAKE_S needs trap.tgt_priv==S, which the sampler derives from mideleg_q[code]; GD_SIP_VISIBLE needs st.mideleg[code]=1. Neither can be true for MSIP/MTIP/MEIP.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393 mideleg mask = MIP_SSIP|MIP_STIP|MIP_SEIP",
+    "r7/build/src-r7/core/csr_regfile.sv:2450 mideleg_q reset 0",
+    "r7/build/src-r7/core/csr_regfile.sv:921,1392,2535 only writers",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270 tgt_priv from mideleg_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:80 mideleg_i = csr_regfile_i.mideleg_q",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:189-190 GD_TAKE_S",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:202-207 GD_SIP_VISIBLE requires st.mideleg[code]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_interrupt.cross_irq_source_scenario.MTIP_x_eligible_delegated_take_S": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/interrupt_cov.sv:75-77 ignore_bins m_src_deleg",
+   "reason": "Impossible on this DUT: mideleg write mask is SSIP|STIP|SEIP, reset 0, no other writer, so mideleg bits 3/7/11 are read-only zero. GD_TAKE_S needs trap.tgt_priv==S, which the sampler derives from mideleg_q[code]; GD_SIP_VISIBLE needs st.mideleg[code]=1. Neither can be true for MSIP/MTIP/MEIP.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393 mideleg mask = MIP_SSIP|MIP_STIP|MIP_SEIP",
+    "r7/build/src-r7/core/csr_regfile.sv:2450 mideleg_q reset 0",
+    "r7/build/src-r7/core/csr_regfile.sv:921,1392,2535 only writers",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270 tgt_priv from mideleg_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:80 mideleg_i = csr_regfile_i.mideleg_q",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:189-190 GD_TAKE_S",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:202-207 GD_SIP_VISIBLE requires st.mideleg[code]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_privilege.cross_xret_mprv_clear.MRET_to_M_x_required_and_observed": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/privilege_cov.sv:45-47 ignore_bins to_m",
+   "reason": "Structurally unreachable and architecturally empty: the MPRV-clear obligation exists only for xRET to a mode below M (priv 1.12 rule; CVA6 docs cite priv 1.11, which has no MRET MPRV-clear at all). The sampler sets mprv_v = oblig only if post != M, while xr = MRET_to_M only if post == M, so cp_mprv_clear never samples together with MRET_to_M. Spec text itself UNVERIFIED (no local spec copy). Related, separate issue: with RVH=0 the RTL never clears MPRV on MRET/SRET (DEV_042), affecting MRET_to_S/U, not this bin.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/privilege_cov.sv:41-44 cp_mprv_clear iff (mprv_v)",
+    "r7/build/src-r7/src/cov/privilege_cov.sv:69-71 post==M -> XR_MRET_M",
+    "r7/build/src-r7/src/cov/privilege_cov.sv:93,98 oblig = xret && mprv && post != M",
+    "r7/build/src-r7/src/cov/privilege_cov.sv:17-22",
+    "r7/build/src-r7/core/csr_regfile.sv:2034-2041 MPRV clear only inside if (CVA6Cfg.RVH)",
+    "r7/build/src-r7/docs/01_cva6_user/CSR_Performance_Counters.rst:33 cites Privileged Spec v1.11",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MEIP_11": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/trap_cov.sv:52-55 CVA6_COV_NA_BINS m_irq_to_stvec (= ignore_bins)",
+   "reason": "Impossible on this DUT: stvec is selected only when trap.tgt_priv==S, which for interrupts needs mideleg[code]=1; mideleg bits 3/7/11 are read-only zero, so MSIP/MTIP/MEIP always vector through mtvec.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/trap_cov.sv:174-176 vec_to_s = tgt_priv==S",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270",
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393",
+    "r7/build/src-r7/core/csr_regfile.sv:2450",
+    "r7/build/src-r7/src/cov/cva6_cov_defines.svh:13-16",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MSIP_3": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/trap_cov.sv:52-55 CVA6_COV_NA_BINS m_irq_to_stvec (= ignore_bins)",
+   "reason": "Impossible on this DUT: stvec is selected only when trap.tgt_priv==S, which for interrupts needs mideleg[code]=1; mideleg bits 3/7/11 are read-only zero, so MSIP/MTIP/MEIP always vector through mtvec.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/trap_cov.sv:174-176 vec_to_s = tgt_priv==S",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270",
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393",
+    "r7/build/src-r7/core/csr_regfile.sv:2450",
+    "r7/build/src-r7/src/cov/cva6_cov_defines.svh:13-16",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MTIP_7": {
+   "category": "CONFIRMED_NA",
+   "declaration": "r7/build/src-r7/src/cov/trap_cov.sv:52-55 CVA6_COV_NA_BINS m_irq_to_stvec (= ignore_bins)",
+   "reason": "Impossible on this DUT: stvec is selected only when trap.tgt_priv==S, which for interrupts needs mideleg[code]=1; mideleg bits 3/7/11 are read-only zero, so MSIP/MTIP/MEIP always vector through mtvec.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/trap_cov.sv:174-176 vec_to_s = tgt_priv==S",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270",
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393",
+    "r7/build/src-r7/core/csr_regfile.sv:2450",
+    "r7/build/src-r7/src/cov/cva6_cov_defines.svh:13-16",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  }
+ },
+ "kept_for_review": {
+  "cg_compressed.cross_c_alu_imm.c_nop_x_max_legal": {
+   "category": "PENDING_REVIEW",
+   "declaration": "compressed_cov.sv:50",
+   "reason": "Conflict: ignore 'nop_imm' with comment 'only legal combinations counted' treats C.NOP imm!=0 as illegal, but the spec defines those code points as legal HINTs (RVC HINT table, C.NOP imm!=0, 63 code points). Additionally, the sampler as written cannot produce this bin: c_imm_range gives C_NOP mn=mx=0, so a nonzero imm can never equal mx; HINT imm=31 would be classified non_corner_legal. Un-ignoring alone would not make it hittable.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:45",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:50-51",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:797-802 (C.NOP valid only when imm=0; imm!=0 encode HINTs)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:876 (HINT table row C.NOP imm!=0)",
+    "r7/build/src-r7/core/compressed_decoder.sv:327-339",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:562",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:658",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:673",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:101-105"
+   ]
+  },
+  "cg_compressed.cross_c_alu_imm.c_nop_x_min_legal": {
+   "category": "PENDING_REVIEW",
+   "declaration": "compressed_cov.sv:50",
+   "reason": "Conflict: ignore 'nop_imm' with comment 'only legal combinations counted' treats C.NOP imm!=0 as illegal, but the spec defines those code points as legal HINTs (RVC HINT table, C.NOP imm!=0, 63 code points). Additionally, the sampler as written cannot produce this bin: c_imm_range gives C_NOP mn=mx=0, so a nonzero imm can never equal mn (and imm 0 is caught first as CI_ZERO); HINT imm=-32 would be classified non_corner_legal. Un-ignoring alone would not make it hittable; a sampler range change (e.g. -32..31) would be needed.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:45",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:50-51",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:797-802 (C.NOP valid only when imm=0; imm!=0 encode HINTs)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:876 (HINT table row C.NOP imm!=0)",
+    "r7/build/src-r7/core/compressed_decoder.sv:327-339",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:562",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:658",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:673",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:101-105"
+   ]
+  },
+  "cg_compressed.cross_c_alu_imm.c_nop_x_non_corner_legal": {
+   "category": "PENDING_REVIEW",
+   "declaration": "compressed_cov.sv:50",
+   "reason": "Conflict: ignore 'nop_imm' with comment 'only legal combinations counted' treats C.NOP imm!=0 as illegal, but the spec defines those code points as legal HINTs (RVC HINT table, C.NOP imm!=0, 63 code points). Observed retiring in stage F (C.NOP with imm!=0 HINT) and KEEP in R6/R7; CVA6 c.addi/c.nop path has no illegal check. Sampler: C_NOP range mn=mx=0, so every nonzero imm lands in CI_NONCORNER.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:45",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:50-51",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:797-802 (C.NOP valid only when imm=0; imm!=0 encode HINTs)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:876 (HINT table row C.NOP imm!=0)",
+    "r7/build/src-r7/core/compressed_decoder.sv:327-339",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:562",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:658",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:673",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:101-105"
+   ]
+  },
+  "cg_compressed.cross_c_alu_imm.c_slli_x_zero": {
+   "category": "PENDING_REVIEW",
+   "declaration": "compressed_cov.sv:48",
+   "reason": "Conflict: ignore 'nz_imm' plus comment 'only legal opcode x class combinations counted' treats shamt=0 as illegal, but on RV64C the spec defines C.SLLI shamt=0 as a legal HINT (C.SLLI64 row in the RVC HINT table). CVA6 does not flag it illegal (expands to slli rd,rd,0) and it was actually observed retiring in stage F and KEEP-validated by R6/R7. Sampler c_imm_range marks zero_legal=0 for shifts, i.e. the model encodes the RV32-style 'non-zero' rule. Needs a coverage-model owner decision (count HINT or explicitly declare HINTs out of scope); not NA.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:45",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:48-49",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:645-652 (RV32C/RV64C: shamt=0 code points are HINTs)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:830-898 (HINT Instructions; RVC HINT table, C.SLLI64/C.SRLI64/C.SRAI64 rows 892-898)",
+    "r7/build/src-r7/core/compressed_decoder.sv:742-753 (c.slli expansion, no illegal check)",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:661",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:676",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:99-102"
+   ]
+  },
+  "cg_compressed.cross_c_alu_imm.c_srai_x_zero": {
+   "category": "PENDING_REVIEW",
+   "declaration": "compressed_cov.sv:48",
+   "reason": "Conflict: ignore 'nz_imm' plus comment 'only legal opcode x class combinations counted' treats shamt=0 as illegal, but on RV64C the spec defines C.SRAI shamt=0 as a legal HINT (C.SRAI64 row in the RVC HINT table). CVA6 does not flag it illegal (expands to srai rd,rd,0) and it was actually observed retiring in stage F and KEEP-validated by R6/R7. Sampler c_imm_range marks zero_legal=0 for shifts, i.e. the model encodes the RV32-style 'non-zero' rule. Needs a coverage-model owner decision (count HINT or explicitly declare HINTs out of scope); not NA.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:45",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:48-49",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:670-675 (C.SRAI defined analogously to C.SRLI; shamt=0 HINT)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:830-898 (HINT Instructions; RVC HINT table, C.SLLI64/C.SRLI64/C.SRAI64 rows 892-898)",
+    "r7/build/src-r7/core/compressed_decoder.sv:415-431 (c.srli/c.srai expansion, no illegal check)",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:661",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:676",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:99-102"
+   ]
+  },
+  "cg_compressed.cross_c_alu_imm.c_srli_x_zero": {
+   "category": "PENDING_REVIEW",
+   "declaration": "compressed_cov.sv:48",
+   "reason": "Conflict: ignore 'nz_imm' plus comment 'only legal opcode x class combinations counted' treats shamt=0 as illegal, but on RV64C the spec defines C.SRLI shamt=0 as a legal HINT (C.SRLI64 row in the RVC HINT table). CVA6 does not flag it illegal (expands to srli rd,rd,0) and it was actually observed retiring in stage F and KEEP-validated by R6/R7. Sampler c_imm_range marks zero_legal=0 for shifts, i.e. the model encodes the RV32-style 'non-zero' rule. Needs a coverage-model owner decision (count HINT or explicitly declare HINTs out of scope); not NA.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/compressed_cov.sv:45",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:48-49",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:660-671 (RV32C/RV64C: shamt=0 code points are HINTs)",
+    "SPEC:riscv-isa-manual/src/c-st-ext.adoc:830-898 (HINT Instructions; RVC HINT table, C.SLLI64/C.SRLI64/C.SRAI64 rows 892-898)",
+    "r7/build/src-r7/core/compressed_decoder.sv:415-431 (c.srli/c.srai expansion, no illegal check)",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:661",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:676",
+    "r7/build/src-r7/src/cov/compressed_cov.sv:99-102"
+   ]
+  },
+  "cg_csr.cross_status_field_value.MPP_x_value_2": {
+   "category": "KNOWN_RTL_ISSUE",
+   "declaration": "r7/build/src-r7/src/cov/csr_cov.sv:85 ignore_bins mpp_h",
+   "reason": "Ignore intent is spec-correct (MPP=2 is not a legal privilege for an M/S/U hart, MPP is WARL), but the DUT does not legalize MPP: a M-mode write of mstatus stores csr_wdata unmodified, MPP is only forced when RVU=0, and MRET restores priv from MPP. A csrw mstatus with MPP=2 followed by MRET makes the sampler see MPP=2 at MRET retire (mstatus_q pre-update). Reachable only because of this RTL WARL bug; already reported as an R7 finding. Not observed in stage F.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1338-1354 mstatus_d = csr_wdata (no MPP legalization)",
+    "r7/build/src-r7/core/csr_regfile.sv:1650-1654 mpp forced to M only if !RVU",
+    "r7/build/src-r7/core/csr_regfile.sv:2027-2032 MRET: priv_lvl_d = mstatus_q.mpp",
+    "r7/build/src-r7/core/csr_regfile.sv:1824 trap saves mpp = priv_lvl_q",
+    "r7/build/src-r7/src/cov/csr_cov.sv:162 s_field(SF_MPP, ms.mpp, DO_XRET) at MRET retire",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:75 mstatus_i = csr_regfile_i.mstatus_q",
+    "BAO_CAO_R7_VI.md:228 known finding: DUT keeps reserved MPP=2, Spike legalizes",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_max_in_range": {
+   "category": "PENDING_REVIEW",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "Conflict / undefined applicability: ignore 'no_int' excludes FCVT.D.S because boundary_class is integer-defined. A +-0 source and +-FLT_MAX / smallest FP32 sources can occur and retire, so the bin is not NA by value; whether these are 'applicable boundary bins' (plan COV-029) is not defined. If boundary means destination extremes (FP64 min/max), min/max are unreachable from FP32 (would be NA) but zero is still reachable. Sampler bnd_mask returns 0 for FCVT_D_S. Needs owner decision.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:149-156",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_min_in_range": {
+   "category": "PENDING_REVIEW",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "Conflict / undefined applicability: ignore 'no_int' excludes FCVT.D.S because boundary_class is integer-defined. A +-0 source and +-FLT_MAX / smallest FP32 sources can occur and retire, so the bin is not NA by value; whether these are 'applicable boundary bins' (plan COV-029) is not defined. If boundary means destination extremes (FP64 min/max), min/max are unreachable from FP32 (would be NA) but zero is still reachable. Sampler bnd_mask returns 0 for FCVT_D_S. Needs owner decision.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:149-156",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_zero": {
+   "category": "PENDING_REVIEW",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "Conflict / undefined applicability: ignore 'no_int' excludes FCVT.D.S because boundary_class is integer-defined. A +-0 source and +-FLT_MAX / smallest FP32 sources can occur and retire, so the bin is not NA by value; whether these are 'applicable boundary bins' (plan COV-029) is not defined. If boundary means destination extremes (FP64 min/max), min/max are unreachable from FP32 (would be NA) but zero is still reachable. Sampler bnd_mask returns 0 for FCVT_D_S. Needs owner decision.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:149-156",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_just_below_min_or_above_max": {
+   "category": "PENDING_REVIEW",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "Conflict: ignore 'no_int' excludes FCVT.S.D because boundary_class is defined only for integer conversions, but FCVT.S.D is a narrowing conversion that rounds per rm and has real FP32 range semantics (inputs above FLT_MAX overflow, zero/min/max-finite are meaningful boundaries); the plan says 'all applicable boundary bins' without defining applicability for S<->D. Not NA: values exist and FCVT.S.D retires. Sampler: bnd_mask has no FCVT_S_D case (default -> 0), so un-ignoring would also need sampler support. Needs owner decision.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:149-156 (FCVT.S.D rounds according to RM)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:104 (comment: S.D rounding-sensitive)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 CLOSE: all applicable boundary bins)"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_max_in_range": {
+   "category": "PENDING_REVIEW",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "Conflict: ignore 'no_int' excludes FCVT.S.D because boundary_class is defined only for integer conversions, but FCVT.S.D is a narrowing conversion that rounds per rm and has real FP32 range semantics (inputs above FLT_MAX overflow, zero/min/max-finite are meaningful boundaries); the plan says 'all applicable boundary bins' without defining applicability for S<->D. Not NA: values exist and FCVT.S.D retires. Sampler: bnd_mask has no FCVT_S_D case (default -> 0), so un-ignoring would also need sampler support. Needs owner decision.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:149-156 (FCVT.S.D rounds according to RM)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:104 (comment: S.D rounding-sensitive)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 CLOSE: all applicable boundary bins)"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_min_in_range": {
+   "category": "PENDING_REVIEW",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "Conflict: ignore 'no_int' excludes FCVT.S.D because boundary_class is defined only for integer conversions, but FCVT.S.D is a narrowing conversion that rounds per rm and has real FP32 range semantics (inputs above FLT_MAX overflow, zero/min/max-finite are meaningful boundaries); the plan says 'all applicable boundary bins' without defining applicability for S<->D. Not NA: values exist and FCVT.S.D retires. Sampler: bnd_mask has no FCVT_S_D case (default -> 0), so un-ignoring would also need sampler support. Needs owner decision.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:149-156 (FCVT.S.D rounds according to RM)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:104 (comment: S.D rounding-sensitive)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 CLOSE: all applicable boundary bins)"
+   ]
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_zero": {
+   "category": "PENDING_REVIEW",
+   "declaration": "d_ext_cov.sv:115",
+   "reason": "Conflict: ignore 'no_int' excludes FCVT.S.D because boundary_class is defined only for integer conversions, but FCVT.S.D is a narrowing conversion that rounds per rm and has real FP32 range semantics (inputs above FLT_MAX overflow, zero/min/max-finite are meaningful boundaries); the plan says 'all applicable boundary bins' without defining applicability for S<->D. Not NA: values exist and FCVT.S.D retires. Sampler: bnd_mask has no FCVT_S_D case (default -> 0), so un-ignoring would also need sampler support. Needs owner decision.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:115",
+    "SPEC:riscv-isa-manual/src/d-st-ext.adoc:149-156 (FCVT.S.D rounds according to RM)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:158 (bnd_mask default)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:140-161 (bnd_mask)",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:196-199",
+    "r7/build/src-r7/src/cov/d_ext_cov.sv:104 (comment: S.D rounding-sensitive)",
+    "fusiondv-cva6-integration-v110/experiments/cva6_closure/coverage_matrix_89.tsv:30 (COV-029 CLOSE: all applicable boundary bins)"
+   ]
+  }
+ }
+}

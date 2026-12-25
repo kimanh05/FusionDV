@@ -1,0 +1,158 @@
+{
+  "programs": 100,
+  "DUT_completion": 100,
+  "spike_exit0": 100,
+  "strict_pass": 37,
+  "strict_rejected": 63,
+  "matrix_fp_cases": 1085,
+  "matrix_result_flags_match": 1029,
+  "matrix_mismatch_cases": 56,
+  "isolated_mismatch_reproduced": 56,
+  "additional_positive_control_cases": 20,
+  "failure_family_counts": {
+    "RDN_RUP_ENCODING_SWAP": 10,
+    "RMM_NOT_IMPLEMENTED_DEFAULT_TRUNCATION": 4,
+    "SPURIOUS_OF_ON_INFINITY": 30,
+    "SPURIOUS_UF_ON_EXACT_SUBNORMAL": 10,
+    "NAN_BOXING_INPUT_IGNORED": 2
+  },
+  "groups": [
+    {
+      "group": "cg_f_ext_misc",
+      "total": 16,
+      "before": 0,
+      "after": 16,
+      "new_bins": [
+        "cg_f_ext_misc.cp_f_misc_opcode.FEQ_S",
+        "cg_f_ext_misc.cp_f_misc_opcode.FLT_S",
+        "cg_f_ext_misc.cp_f_misc_opcode.FLE_S",
+        "cg_f_ext_misc.cp_f_misc_opcode.FCLASS_S",
+        "cg_f_ext_misc.cp_f_misc_opcode.FMIN_S",
+        "cg_f_ext_misc.cp_f_misc_opcode.FMAX_S",
+        "cg_f_ext_misc.cp_f_misc_opcode.FSGNJ_S",
+        "cg_f_ext_misc.cp_f_misc_opcode.FSGNJN_S",
+        "cg_f_ext_misc.cp_f_misc_opcode.FSGNJX_S",
+        "cg_f_ext_misc.cp_f32_special_class.pos_zero",
+        "cg_f_ext_misc.cp_f32_special_class.neg_zero",
+        "cg_f_ext_misc.cp_f32_special_class.pos_inf",
+        "cg_f_ext_misc.cp_f32_special_class.neg_inf",
+        "cg_f_ext_misc.cp_f32_special_class.qnan",
+        "cg_f_ext_misc.cp_f32_special_class.snan",
+        "cg_f_ext_misc.cp_f32_special_class.finite_nonzero"
+      ],
+      "missing": []
+    },
+    {
+      "group": "cg_d_ext_misc",
+      "total": 16,
+      "before": 4,
+      "after": 16,
+      "new_bins": [
+        "cg_d_ext_misc.cp_d_misc_opcode.FEQ_D",
+        "cg_d_ext_misc.cp_d_misc_opcode.FLT_D",
+        "cg_d_ext_misc.cp_d_misc_opcode.FLE_D",
+        "cg_d_ext_misc.cp_d_misc_opcode.FMIN_D",
+        "cg_d_ext_misc.cp_d_misc_opcode.FMAX_D",
+        "cg_d_ext_misc.cp_d_misc_opcode.FSGNJ_D",
+        "cg_d_ext_misc.cp_d_misc_opcode.FSGNJN_D",
+        "cg_d_ext_misc.cp_d_misc_opcode.FSGNJX_D",
+        "cg_d_ext_misc.cp_f64_special_class.pos_zero",
+        "cg_d_ext_misc.cp_f64_special_class.neg_zero",
+        "cg_d_ext_misc.cp_f64_special_class.qnan",
+        "cg_d_ext_misc.cp_f64_special_class.finite_nonzero"
+      ],
+      "missing": []
+    },
+    {
+      "group": "cg_f_ext_arith",
+      "total": 25,
+      "before": 11,
+      "after": 25,
+      "new_bins": [
+        "cg_f_ext_arith.cp_f_arith_opcode.FSUB_S",
+        "cg_f_ext_arith.cp_f_arith_opcode.FDIV_S",
+        "cg_f_ext_arith.cp_f_arith_opcode.FSQRT_S",
+        "cg_f_ext_arith.cp_rounding_mode.RTZ",
+        "cg_f_ext_arith.cp_rounding_mode.RDN",
+        "cg_f_ext_arith.cp_rounding_mode.RUP",
+        "cg_f_ext_arith.cp_rounding_mode.RMM",
+        "cg_f_ext_arith.cp_f32_value_class.pos_zero",
+        "cg_f_ext_arith.cp_f32_value_class.neg_zero",
+        "cg_f_ext_arith.cp_f32_value_class.pos_inf",
+        "cg_f_ext_arith.cp_f32_value_class.neg_inf",
+        "cg_f_ext_arith.cp_f32_value_class.qnan",
+        "cg_f_ext_arith.cp_fflag.DZ",
+        "cg_f_ext_arith.cp_fflag.OF"
+      ],
+      "missing": []
+    },
+    {
+      "group": "cg_d_ext_arith",
+      "total": 25,
+      "before": 15,
+      "after": 25,
+      "new_bins": [
+        "cg_d_ext_arith.cp_d_arith_opcode.FSUB_D",
+        "cg_d_ext_arith.cp_d_arith_opcode.FSQRT_D",
+        "cg_d_ext_arith.cp_rounding_mode.RTZ",
+        "cg_d_ext_arith.cp_rounding_mode.RDN",
+        "cg_d_ext_arith.cp_rounding_mode.RUP",
+        "cg_d_ext_arith.cp_rounding_mode.RMM",
+        "cg_d_ext_arith.cp_f64_value_class.neg_zero",
+        "cg_d_ext_arith.cp_f64_value_class.qnan",
+        "cg_d_ext_arith.cp_f64_value_class.smallest_subnormal",
+        "cg_d_ext_arith.cp_fflag.UF"
+      ],
+      "missing": []
+    },
+    {
+      "group": "cg_f_ext_fma",
+      "total": 10,
+      "before": 3,
+      "after": 10,
+      "new_bins": [
+        "cg_f_ext_fma.cp_f_fma_opcode.FMSUB_S",
+        "cg_f_ext_fma.cp_f_fma_opcode.FNMSUB_S",
+        "cg_f_ext_fma.cp_f_fma_opcode.FNMADD_S",
+        "cg_f_ext_fma.cp_rounding_mode.RTZ",
+        "cg_f_ext_fma.cp_rounding_mode.RDN",
+        "cg_f_ext_fma.cp_rounding_mode.RUP",
+        "cg_f_ext_fma.cp_rounding_mode.RMM"
+      ],
+      "missing": []
+    },
+    {
+      "group": "cg_d_ext_fma",
+      "total": 10,
+      "before": 3,
+      "after": 10,
+      "new_bins": [
+        "cg_d_ext_fma.cp_d_fma_opcode.FMSUB_D",
+        "cg_d_ext_fma.cp_d_fma_opcode.FNMSUB_D",
+        "cg_d_ext_fma.cp_d_fma_opcode.FNMADD_D",
+        "cg_d_ext_fma.cp_rounding_mode.RTZ",
+        "cg_d_ext_fma.cp_rounding_mode.RDN",
+        "cg_d_ext_fma.cp_rounding_mode.RUP",
+        "cg_d_ext_fma.cp_rounding_mode.RMM"
+      ],
+      "missing": []
+    },
+    {
+      "group": "cg_rv64i_mem",
+      "total": 43,
+      "before": 41,
+      "after": 43,
+      "new_bins": [
+        "cg_rv64i_mem.cp_addr_offset_class.half_off[3]",
+        "cg_rv64i_mem.cp_store_byte_lane.SH_lane[3]"
+      ],
+      "missing": []
+    }
+  ],
+  "validated_before": 1189,
+  "validated_after": 1257,
+  "originals_unchanged": true,
+  "tested_ELFs_unchanged": true,
+  "checkpoint_evidence_unchanged": true,
+  "full_ISA_signoff": false
+}

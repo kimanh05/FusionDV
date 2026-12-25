@@ -1,0 +1,41 @@
+{
+  "decision": {
+    "action_id": "EXPLORE_STATE_BMC",
+    "reason": "Selected the highest-ranked available coverage candidate.",
+    "first_check": "Generate one new ELF testcase.",
+    "execution_ready": false
+  },
+  "planner": "deterministic",
+  "requested_goal": "STATE",
+  "resume_binding": {
+    "round": "round1wt_1"
+  },
+  "candidates": [
+    {
+      "id": "EXPLORE_STATE_BMC",
+      "target": "cg_pmp.cp_pmp_permission_scenario.LR_Ronly_allow",
+      "backend": "CVA6 bounded module RTL",
+      "strategy": "STATE",
+      "profile": "CVA6_JALR_PROXY_BMC_V120",
+      "capability": "BOUNDED_PROXY_FORMAL_WITNESS_TO_NATIVE_DUT",
+      "execution_ready": false,
+      "missing_bin_count": 1,
+      "example_bin_ids": [
+        "cg_pmp.cp_pmp_permission_scenario.LR_Ronly_allow"
+      ],
+      "exact_bin_to_cov": {
+        "cg_pmp.cp_pmp_permission_scenario.LR_Ronly_allow": null
+      },
+      "mapping_status": "PINNED_NATIVE_SAMPLER_REQUIRES_REPLAY",
+      "sampling_predicate": "TOR entry 1 covers the LR.D address, permits read and denies write",
+      "preflight": "Fresh solver witness -> synthesized ELF -> isolated full DUT -> RVFI and native target HIT required. RTL_PMP_MODULE_ONLY; locked TOR read/write contrast; LR pipeline checked by replay"
+    }
+  ],
+  "state_binding": {
+    "profile": "CVA6_JALR_PROXY_BMC_V120",
+    "target": "cg_pmp.cp_pmp_permission_scenario.LR_Ronly_allow",
+    "profile_sha256": "f5198d5f9067b3ca970b8e11c4658257e1f71d130aa55795c6a9b70a27f771f6",
+    "scope": "RTL_PMP_MODULE_ONLY; locked TOR read/write contrast; LR pipeline checked by replay",
+    "coverage_universe": "WT_NATIVE"
+  }
+}

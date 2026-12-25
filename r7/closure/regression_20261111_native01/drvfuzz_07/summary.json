@@ -1,0 +1,107 @@
+{
+ "arm": "drvfuzz",
+ "checkpoint": "R7",
+ "seed": 708,
+ "stop": "ATTEMPT_BUDGET",
+ "crash": null,
+ "seconds": 1.188,
+ "budget_seconds": 90,
+ "overshoot_seconds": 0.0,
+ "triage_seconds": 0.0,
+ "start": [
+  1664,
+  1539
+ ],
+ "final": [
+  1664,
+  1540
+ ],
+ "final_at_budget": [
+  1664,
+  1540
+ ],
+ "denominator": 1935,
+ "new_validated": [
+  "cg_exception.cp_store_exception_scenario.store_cause6_misaligned"
+ ],
+ "new_observed": [],
+ "attempts": 1,
+ "attempts_in_budget": 1,
+ "rounds": 1,
+ "agent_seconds": 0.0,
+ "agent_cost_usd_list_price": 0,
+ "validator_rejections": 0,
+ "agent_calls": 0,
+ "backend_counts": {
+  "DRVFUZZ": 1
+ },
+ "failed_attempts": 0,
+ "voided_attempts": 0,
+ "bugs_preliminary": {
+  "DEVIATION:DEV_074_EBREAK_TVAL": {
+   "sig": "DEVIATION:DEV_074_EBREAK_TVAL",
+   "category": "KNOWN_RTL_ISSUE",
+   "ki": "KI-074",
+   "first_t": 1.148,
+   "first_attempt": 1,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/closure/regression_20261111_native01/drvfuzz_07/round_001/attempt_1"
+  },
+  "GPR_RESULT:csr_read_0x1": {
+   "sig": "GPR_RESULT:csr_read_0x1",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 265,
+   "first_t": 1.148,
+   "first_attempt": 1,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/closure/regression_20261111_native01/drvfuzz_07/round_001/attempt_1"
+  },
+  "FPR_RESULT:fdiv.s": {
+   "sig": "FPR_RESULT:fdiv.s",
+   "category": "RTL_CANDIDATE",
+   "ki": "KI-DIVSQRT-RM/BOX",
+   "index": 264,
+   "first_t": 1.148,
+   "first_attempt": 1,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/closure/regression_20261111_native01/drvfuzz_07/round_001/attempt_1"
+  },
+  "FFLAGS:fdiv.s": {
+   "sig": "FFLAGS:fdiv.s",
+   "category": "RTL_CANDIDATE",
+   "ki": "SI-DIVSQRT-FLAGS",
+   "index": 264,
+   "first_t": 1.148,
+   "first_attempt": 1,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/closure/regression_20261111_native01/drvfuzz_07/round_001/attempt_1"
+  },
+  "CSR_STATE:0x300": {
+   "sig": "CSR_STATE:0x300",
+   "category": "CONFIG_OR_REFERENCE",
+   "ki": null,
+   "index": 6,
+   "first_t": 1.148,
+   "first_attempt": 1,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/closure/regression_20261111_native01/drvfuzz_07/round_001/attempt_1"
+  },
+  "TRAP_TVAL:cause3": {
+   "sig": "TRAP_TVAL:cause3",
+   "category": "KNOWN_RTL_ISSUE",
+   "ki": "KI-074",
+   "index": null,
+   "first_t": 1.148,
+   "first_attempt": 1,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/closure/regression_20261111_native01/drvfuzz_07/round_001/attempt_1"
+  }
+ }
+}

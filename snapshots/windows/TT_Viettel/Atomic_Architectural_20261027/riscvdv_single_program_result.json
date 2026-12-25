@@ -1,0 +1,147 @@
+{
+  "test": "riscv_amo_single_program_test",
+  "configuration": "rv64imafdc, pyflow, disable_compressed_instr=1, boot_mode=m, no_csr_instr=1, no subprograms; instruction-count upper bound 5000",
+  "seed": 20261026,
+  "asm_sha256": "37a6169d213b0ee126280564a1da7a5dcf4e8f8f7616b2bd7f3dd8c1031632a5",
+  "original_elf_sha256": "1c36839d3b7c5b8653c7125579b66af5853ed3eea824c3d489da1b735afaa976",
+  "executed_elf_sha256": "d94c36bcc460f79f2536c8d98cbac353efeed54ccc91f3b94cdb6cac907f3cab",
+  "loadable_segments_unchanged": true,
+  "signature_note": "Only absolute symbol-table entries added to ELF. Compared entire writable data/stack sections; no instruction or loaded data changed.",
+  "signature_sections": [
+    {
+      "section": ".data",
+      "address": 2147508224,
+      "size": 72
+    },
+    {
+      "section": ".region_0",
+      "address": 2147508296,
+      "size": 4096
+    },
+    {
+      "section": ".region_1",
+      "address": 2147512392,
+      "size": 4096
+    },
+    {
+      "section": ".amo_0",
+      "address": 2147516488,
+      "size": 64
+    },
+    {
+      "section": ".s_region_0",
+      "address": 2147516552,
+      "size": 4096
+    },
+    {
+      "section": ".s_region_1",
+      "address": 2147520648,
+      "size": 4096
+    },
+    {
+      "section": ".user_stack",
+      "address": 2147528704,
+      "size": 40960
+    },
+    {
+      "section": ".kernel_stack",
+      "address": 2147569664,
+      "size": 40000
+    }
+  ],
+  "signature_begin": "0x80006000",
+  "signature_end": "0x8001ec40",
+  "status": "BUG_OBSERVED",
+  "coverage_merge": "EXCLUDED",
+  "reference": {
+    "command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "--isa=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+      "-l",
+      "--log-commits",
+      "+signature=/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/dv_single_run/spike.signature",
+      "+signature-granularity=4",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/dv_single_run/test_signature_symbols.elf"
+    ],
+    "returncode": 0,
+    "seconds": 0.38
+  },
+  "dut": {
+    "command": [
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/Variane_native_signature",
+      "--seed=20261026",
+      "--max-cycles=1000000",
+      "+debug_disable=1",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/dv_single_run/test_signature_symbols.elf",
+      "+tohost_addr=80006000",
+      "+time_out=1000000"
+    ],
+    "returncode": 0,
+    "seconds": 0.801
+  },
+  "retired": 1159,
+  "atomic_retired": 132,
+  "lr_retired": 15,
+  "sc_retired": 15,
+  "signature_stores": 32,
+  "unsafe_signature_stores": [
+    "3 0x000000008000018c (0x1d40a02f) mem 0x0000000080008068 0x0000000000000000",
+    "3 0x000000008000018c (0x1d40a02f) mem 0x0000000080008068 0x0000000000000000",
+    "3 0x000000008000019c (0x21c5302f) mem 0x0000000080008080 0x0000000000000003",
+    "3 0x000000008000019c (0x21c5302f) mem 0x0000000080008080 0x0000000000000003",
+    "3 0x00000000800001b8 (0xc3bab02f) mem 0x0000000080008058 0x0000000000000000",
+    "3 0x00000000800001b8 (0xc3bab02f) mem 0x0000000080008058 0x0000000000000000",
+    "3 0x00000000800001c4 (0xc26ab02f) mem 0x0000000080008058 0x0000000080000000",
+    "3 0x00000000800001c4 (0xc26ab02f) mem 0x0000000080008058 0x0000000080000000",
+    "3 0x00000000800002d4 (0x6215302f) mem 0x0000000080008070 0xffffffff8522ff6b",
+    "3 0x00000000800002d4 (0x6215302f) mem 0x0000000080008070 0xffffffff8522ff6b",
+    "3 0x00000000800003b4 (0x25f0b02f) mem 0x0000000080008058 0x000000000000000d",
+    "3 0x00000000800003b4 (0x25f0b02f) mem 0x0000000080008058 0x000000000000000d",
+    "3 0x00000000800003ec (0x1876302f) mem 0x0000000080008058 0x0000000000000000",
+    "3 0x00000000800003ec (0x1876302f) mem 0x0000000080008058 0x0000000000000000",
+    "3 0x000000008000040c (0xa4b0b02f) mem 0x0000000080008050 0x000000000000000d",
+    "3 0x000000008000040c (0xa4b0b02f) mem 0x0000000080008050 0x000000000000000d",
+    "3 0x000000008000041c (0x0220b02f) mem 0x0000000080008050 0x0000000000000000",
+    "3 0x000000008000041c (0x0220b02f) mem 0x0000000080008050 0x0000000000000000",
+    "3 0x000000008000043c (0x2050b02f) mem 0x0000000080008068 0xffffffff8000805d",
+    "3 0x000000008000043c (0x2050b02f) mem 0x0000000080008068 0xffffffff8000805d",
+    "3 0x00000000800004a8 (0x24adb02f) mem 0x0000000080008060 0x0000000000000000",
+    "3 0x00000000800004a8 (0x24adb02f) mem 0x0000000080008060 0x0000000000000000",
+    "3 0x00000000800004ec (0x18b8302f) mem 0x0000000080008068 0x0000000000000001",
+    "3 0x00000000800004ec (0x18b8302f) mem 0x0000000080008068 0x0000000000000001",
+    "3 0x00000000800004f8 (0xa153202f) mem 0x0000000080008060 0x0000000000000000",
+    "3 0x00000000800004f8 (0xa153202f) mem 0x0000000080008060 0x0000000000000000",
+    "3 0x0000000080000524 (0x20c3202f) mem 0x0000000080008060 0x0000000000000000",
+    "3 0x0000000080000524 (0x20c3202f) mem 0x0000000080008060 0x0000000000000000",
+    "3 0x000000008000052c (0xc543302f) mem 0x0000000080008060 0x8c43f13e804bb47f",
+    "3 0x000000008000052c (0xc543302f) mem 0x0000000080008060 0x8c43f13e804bb47f",
+    "3 0x0000000080000cc0 (0xe2feb02f) mem 0x0000000080008080 0x0000000000000000",
+    "3 0x0000000080000cc0 (0xe2feb02f) mem 0x0000000080008080 0x0000000000000000",
+    "3 0x0000000080000cd0 (0x04fea02f) mem 0x0000000080008080 0x0000000000000000",
+    "3 0x0000000080000cd0 (0x04fea02f) mem 0x0000000080008080 0x0000000000000000",
+    "3 0x0000000080000cd8 (0xa13ea02f) mem 0x0000000080008080 0xfffffffffffff77e",
+    "3 0x0000000080000cd8 (0xa13ea02f) mem 0x0000000080008080 0xfffffffffffff77e",
+    "3 0x0000000080000de8 (0x4220a02f) mem 0x0000000080008048 0x0000000000000000",
+    "3 0x0000000080000de8 (0x4220a02f) mem 0x0000000080008048 0x0000000000000000",
+    "3 0x0000000080001230 (0x1408b02f) mem 0x0000000080008078 0x0000000000000000",
+    "3 0x0000000080001230 (0x1408b02f) mem 0x0000000080008078 0x0000000000000000",
+    "3 0x0000000080001508 (0x120ab02f) mem 0x0000000080008058 0x0000000000000000",
+    "3 0x0000000080001508 (0x120ab02f) mem 0x0000000080008058 0x0000000000000000",
+    "3 0x0000000080001510 (0x1c3ab02f) mem 0x0000000080008058 0x0000000017a624f0",
+    "3 0x0000000080001510 (0x1c3ab02f) mem 0x0000000080008058 0x0000000017a624f0",
+    "3 0x0000000080001670 (0x0368b02f) mem 0x0000000080008058 0x0000000000000000",
+    "3 0x0000000080001670 (0x0368b02f) mem 0x0000000080008058 0x0000000000000000",
+    "3 0x0000000080001680 (0x0558b02f) mem 0x0000000080008058 0x0000000000000000",
+    "3 0x0000000080001680 (0x0558b02f) mem 0x0000000080008058 0x0000000000000000"
+  ],
+  "tohost_writes": [
+    1
+  ],
+  "trace_sha256": "a501af1c0948f4ec043f37889519640ef5b8975b0447551836f73c2f7ff3f63e",
+  "signature_match": true,
+  "signature_differences": [],
+  "observed_deviations": [
+    "DEV_074_ECALL_TVAL"
+  ],
+  "reason": "Native monitor reports DEV_074_ECALL_TVAL; no waiver or coverage merge"
+}

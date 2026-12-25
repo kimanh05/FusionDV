@@ -1,0 +1,14 @@
+- test: riscv_full_interrupt_test
+  description: 'Random instruction test with complete interrupt handling
+
+    '
+  iterations: 1
+  gen_test: riscv_rand_instr_test
+  gen_opts: +enable_interrupt=1 +instr_cnt=120 +num_of_sub_program=0
+  rtl_test: core_base_test
+  sim_opts: '+enable_irq_seq=1
+
+    '
+  compare_opts: '+compare_final_value_only=1
+
+    '

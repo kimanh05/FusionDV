@@ -1,0 +1,392 @@
+{
+  "summary": "Adversarial review of the new FusionDV multi-backend orchestration code before the main benchmark",
+  "agentCount": 4,
+  "logs": [],
+  "result": [
+    {
+      "key": "fairness",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:535 (calls fusiondv_backends.py:377-394, state.preflight at :389)",
+          "problem": "bmc_available() runs every round and re-checks the SHA pins of each open BMC property's RTL files (state.preflight). On E0 that takes about 0.6-1.0 s per round and counts against the wall budget. Planners that run 1 attempt per round pay it on every attempt. The fixed DRVFuzz and Cascade arms never validate the 3 BMC targets, so they pay it for the whole run. Claude pays it once per batch of up to 10 attempts. RR and UCB stop paying it once they have validated the BMC targets. Only Claude ever reads the routing/hole context.",
+          "scenario": "From pilot1 E0 seed1 events.jsonl, measured gap between the end of one attempt and the next plan (rounds without a repro): drvfuzz median 0.65 s early and 0.62 s late; cascade 0.67/0.60; round_robin 0.25 then 0.04 after its first BMC validation at t=15 s; ucb 0.42 then 0.04. Time that is neither attempt, repro nor plan: drvfuzz 66.2 s of 300 s (22%) against a 2.09 s median attempt; cascade 33.4 s (11%); claude 6.0 s over 8 rounds. Timing bmc_available on E0 directly gave 0.98 s, route() 0.011 s. The single-backend arms lose roughly 20-30% of their attempts to work they never use.",
+          "fix": "Run state.preflight once per property before `start` and cache the result. Inside the loop, only filter the cached passing targets by `t in open_bins`. Also build route()/hole_summary only for ClaudePlanner (non-AI planners use only ctx['bmc_targets']), or charge context building the same way for every arm."
+        },
+        {
+          "severity": "HIGH",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:573 (with cva6_agent.py:103 and fusiondv_orchestrate.py:567)",
+          "problem": "The planner try only catches (KnobError, RuntimeError, ValueError, OSError). claude_code_choose calls subprocess.run(timeout=--llm-timeout). On timeout it raises subprocess.TimeoutExpired, which is SubprocessError -> Exception, not one of the caught types. A KeyError from validate_decision on the retry at line 567 also escapes, because KeyError is only caught for the first validation. There is no try/finally around the loop, so summary.json is never written. Code that runs outside the per-attempt try (signatures/mnemonic_at, compress_traces, resolve_knobs) can crash the campaign the same way.",
+          "scenario": "One Claude CLI call takes more than 240 s (slow or overloaded API). TimeoutExpired propagates out of run_campaign and the process exits with a traceback. run_bench records rc=1 and there is no summary.json for that claude/seed. Either the seed is dropped (survivorship bias in the Claude results) or all the coverage that arm earned before the timeout is lost.",
+          "fix": "Catch Exception (at least subprocess.TimeoutExpired and KeyError) at line 573. Wrap the round loop in try/finally so summary.json is always written, with stop='AGENT_UNAVAILABLE' or 'CRASH:<type>'. Optionally retry a transport failure once, charged to the budget."
+        },
+        {
+          "severity": "HIGH",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:725 (gen-timeout 170) + fusiondv_backends.py:366; r7/bench/run_bench.py:37-43",
+          "problem": "The riscv_dv reference arm uses the same --gen-timeout (170 s) as DRVFuzz, Cascade and BMC, whose generation takes about 0.2-5 s. PyFlow needs about 150 s per test when run alone, and run_bench runs all 7 arms at once. Under that load PyFlow goes over 170 s and is killed, so the arm never runs a testcase.",
+          "scenario": "pilot1 E0 seed1 riscv_dv: both attempts 'GEN: riscv-dv generation failed: TIMEOUT rc=-9' at t=171.0 and t=342.6. final == start [846,682]. The same first attempt (riscv_arithmetic_basic_test, seed_for(1,RISCV_DV,0)) ran alone in smoke/riscv_dv_e0, finished generation in about 150 s and replayed PASS_SCOPED.",
+          "fix": "Use a per-backend generation timeout, e.g. a registry field gen_timeout_s with riscv_dv around 600 s, still charged to the budget. Alternatively, do not co-schedule the riscv_dv arm with the CPU-bound arms (see the concurrency finding). Report the arm as invalid when every attempt times out instead of plotting it as 0 gain."
+        },
+        {
+          "severity": "MEDIUM",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:594, 609, 614, 639, 662",
+          "problem": "The wall budget is only checked before a plan or attempt starts. The generator, DUT/Spike replay and repro timeouts are fixed (170/150/150, plus 2x150 for the repro) and are not capped at the time left. summary.final, and the stop='WALL_BUDGET' label, include coverage from attempts that end after the budget. Arms with long attempts get extra time that is not counted.",
+          "scenario": "pilot1 E0: riscv_dv started its second attempt at about t=172 and ended at 342.6 s on a 300 s budget (14% over). round_robin ended at 303.8 s. Worst case per attempt is about 770 s over (gen 170 + DUT 150 + Spike 150 + repro 300), and that coverage still lands in summary.final.",
+          "fix": "Pass min(timeout, deadline - now) into fb.generate, wt.replay (via replay_args), reproduce and the LLM call, and void attempts cut off at the deadline. Alternatively, compute the headline metric from attempt['cumulative'] at the last attempt with attempt['t'] <= budget. Record the overshoot in the summary either way."
+        },
+        {
+          "severity": "MEDIUM",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:313-336",
+          "problem": "The UCB1 reward is new_validated + 0.2*new_observed per attempt. It is not normalized (values run from 0 to about 50) and ignores how long the attempt took, even though the budget is wall-clock. The exploration term sqrt(2 ln n / n_a) is at most about 2, which is negligible at that scale, so the policy is close to greedy on its first few draws. Gains shrink as coverage saturates, so whichever preset untried[0] picks first (always DRVFUZZ:GENERAL) gets an inflated mean. Claude is shown seconds per backend; UCB is not, which makes this baseline weaker than it needs to be.",
+          "scenario": "pilot1 E0 median attempt time: Cascade 4.9 s, DRVFuzz 2.0 s, BMC 6.1 s. UCB scores one Cascade attempt the same as one DRVFuzz attempt even though it costs about 2.5x the budget. In smoke, CASCADE:upstream got 46 on its first draw against an exploration bonus of about 1, so it was chosen repeatedly until its mean fell below about 9.",
+          "fix": "Use reward = (new_validated + 0.2*new_observed) / (attempt seconds + repro seconds). Normalize it to [0,1] with a running maximum, or scale c to the reward range. Consider discounted or sliding-window UCB for the decaying gains, and seed the initial try order from the campaign seed."
+        },
+        {
+          "severity": "MEDIUM",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:634-640, 472",
+          "problem": "Bug-triage repro replays (a full DUT + Spike run) count against the coverage budget, but only for arms that hit fresh triage signatures. Signatures are keyed by class:mnemonic, so the number of repros grows with instruction diversity. attempt['seconds'] excludes the repro, so backend_stats/mean_seconds_per_attempt shown to Claude, and to any per-second analysis, understate the real cost.",
+          "scenario": "pilot1 E0: drvfuzz spent 16.7 s on 9 repros (5.6% of its budget), claude 8.4 s, round_robin 7.7 s, ucb 7.2 s, cascade 0 s. Arms that expose more distinct mismatches get fewer coverage attempts.",
+          "fix": "Stop the coverage clock during repro, or queue repros and run them after the budget for every arm. Report triage time separately. If repro stays charged, add seconds_repro into backend_stats seconds."
+        },
+        {
+          "severity": "MEDIUM",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:118, 491-493, 548-551 (KNOWN_ISSUES at :37)",
+          "problem": "Only Claude's packet carries knowledge that postdates the E0 checkpoint. route() marks holes UNREACHABLE_PROVEN, NEEDS_HARNESS or BLOCKED_KNOWN_BUG from cva6_hole_analysis.inventory(), which is built from the R3 audit-final dispositions. It also blocks bins using r7/knowledge/known_issues.json (KIs verified during R7), and known_issue_notes hard-code KI-DIVSQRT-RM and KI-FCVT-NV. E0 is defined as the traditional phase before any directed test, so this is future data from Claude's point of view at that checkpoint.",
+          "scenario": "At E0 Claude is told that some holes are unreachable or blocked by RTL issues and which FP cases void runs. It can avoid futile backends or knobs using information an E0-era engineer would not have had, and the non-AI arms get nothing equivalent. Any Claude advantage at E0 is mixed up with this prior knowledge.",
+          "fix": "For checkpoint E0, call route() without inventory and with an empty KI list and notes (keep only registry capabilities and oracle classes). Alternatively, label the arm 'claude+R7 prior' and add a no-prior Claude ablation."
+        },
+        {
+          "severity": "MEDIUM",
+          "confidence": "SUSPECTED",
+          "file_line": "r7/bench/run_bench.py:37-46",
+          "problem": "All 7 arms of a group run at the same time without CPU or memory isolation (16 logical CPUs, 7 GB RAM, WSL2). Arms that stop early change the load for the others: bmc stops after 20 s on E0 and in round 1 on R7. The claude arm leaves its CPU idle while waiting on the LLM. So wall-clock throughput depends on which arms happen to share the group.",
+          "scenario": "The riscv_dv timeout above is the visible case: the same test and seed took about 150 s alone and more than 170 s in the group. DRVFuzz and Cascade medians did not get slower in pilot1, so the effect is per-tool and depends on memory and load.",
+          "fix": "Pin each arm to its own cores and memory limit (taskset/cgroups), or run the arms one after another in a seed-randomized order. Keep the Timer CPU rows and also report results normalized by CPU time."
+        },
+        {
+          "severity": "LOW",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_backends.py:345-347 with fusiondv_orchestrate.py:609",
+          "problem": "Common random numbers break for BMC. The PMP search window is sha(plan)%8 (cva6_state_proxy_v120.parameters), and the plan includes resume_binding.round = f'r{round_index}a{j+1}'. That value depends on the arm's round structure, so the k-th BMC attempt on the same target gets a different window in different arms even though seed_for(seed,BMC,k) is the same. The FP-cast target uses a fixed search_domain, so its second try (tried<2) just repeats the first.",
+          "scenario": "In the bmc arm the k=0 PMP attempt is 'r1a1'. In round_robin the same k=0 attempt is 'r3a1', which gives a different plan hash and a possibly different witness and outcome for an identical seed.",
+          "fix": "For BMC, use round_name = f'bmc{k}' (k = per_backend_index) for both the plan and state.generate, so the plan depends only on (target, k, seed). Drop the second try for targets that have a fixed search_domain."
+        },
+        {
+          "severity": "LOW",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:402-414, 573-578, 666-669",
+          "problem": "When planning fails (plan_error), the round is never added to `decisions`, so summary.agent_seconds, agent_cost_usd_list_price and validator_rejections leave it out. ClaudePlanner.decide only returns metrics on success, so the timing and cost of a failed call or retry are lost. Wall time is still charged.",
+          "scenario": "In test_invalid_knob_gets_one_retry_then_stops_without_fallback there are 2 LLM calls and 1 rejection, but summary.validator_rejections is 0 and agent_seconds is 0.",
+          "fix": "Have the caller create the metrics dict and pass it in, and append a record (action='ERROR', agent=metrics, rejected=rejected) to decisions before the break."
+        },
+        {
+          "severity": "LOW",
+          "confidence": "CONFIRMED",
+          "file_line": "r7/bench/run_bench.py:37-43",
+          "problem": "Output names collide when --arms, --seeds or --checkpoints contain duplicates. Logs are opened with 'w', and procs is a dict keyed by arm.",
+          "scenario": "With `--seeds 1 1`, the second group truncates the finished seed1.log and then fails with FileExistsError at out.mkdir. With `--arms claude claude`, two processes write the same log; the first Popen is overwritten in procs, so it is never waited on, its rc is never recorded and its file handle leaks.",
+          "fix": "Reject or remove duplicates in args.arms, args.seeds and args.checkpoints, and open logs with 'x'."
+        },
+        {
+          "severity": "LOW",
+          "confidence": "SUSPECTED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:722; r7/bench/run_bench.py:41-42",
+          "problem": "The default --max-attempts of 400 does not bind equally. Fast-attempt arms hit it before the wall budget runs out, and run_bench does not override it.",
+          "scenario": "pilot1 drvfuzz ran 100 attempts in 300 s. With --seconds >= about 1200 the fixed DRVFuzz arm (and a DRVFuzz-heavy Claude run) stops with ATTEMPT_BUDGET while Cascade and UCB keep using the full wall budget.",
+          "fix": "Set max_attempts very large for benchmark phases (or remove it), and flag in the summary when it was the binding limit."
+        }
+      ],
+      "notes": "I read all the new files and the reused helpers (wt.replay/credit_bins, cva6_agent.claude_code_choose, the state proxy's parameters/generate, upstream Cascade fuzzfromdescriptor/spike, the DRVFuzz CLI and base TOMLs). The Registry and Signatures unit tests pass (4 OK). I measured overhead and timeouts from the existing smoke runs and the finished pilot1/E0 group, without running anything new. One read-only python3 -c timed bmc_available, route() and hole_summary on E0. pilot1/R7 looked like it was still running and I did not touch it.\n\nWhat checked out:\n- DUT, Spike, oracle, scope, checkpoint, max_cycles and timeouts are the same for every arm (run_bench passes identical args; replay pins SIM/Spike SHAs; the DUT seed is constant).\n- Agent time, validator retries and failed/voided attempts are all inside the wall clock.\n- The batch loop stops mid-batch on the budget and on max_attempts.\n- Cascade and riscv-dv seeds and the sampled Cascade knobs come only from seed_for/rng_for(campaign seed, backend, k), never from planner text.\n- The Claude CLI runs with no tools, no settings sources and no session persistence, and there is no CLAUDE.md above the run directories, so it cannot read other arms' outputs.\n- Cascade temp files are per attempt (PATH_TO_TMP = CASCADE_DATADIR), so concurrent Cascade runs do not collide.\n- The fixed, round-robin and UCB planners cannot crash or loop forever. UCB always has the 4 non-BMC presets, round-robin always has 2 backends, and the fixed BMC arm STOPs when it runs out of targets (on R7 that is round 1).\n- Baseline defaults are not deliberately weak. DRVFuzz runs with SDModel on at p=0.5 and 20 instructions per extension, against a base TOML of 10-20 with SDModel off. Cascade nmax_bbs is drawn from [20,100) as upstream does. memsize is drawn from [2^15,2^20) instead of upstream's [2^14,2^20) (the registry wording says 'clamped'). authorize_privileges is forced off where upstream turns it on with p=0.05; this is documented.\n- DRVFuzz has no seed input, so common random numbers do not apply to it and it needs more seeds; this is documented, not a bug.\n- At E0 the riscv_dv arm resamples the same 5-test distribution that built the E0 corpus, so expect little or no gain even once its timeout is fixed.\n\nFiles: /home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py, /home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/fusiondv_backends.py, /home/kiman/fusiondv-r7-wip/r7/bench/run_bench.py. Evidence: /home/kiman/fusiondv-r7-wip/r7/bench/runs/pilot1/E0/*/seed1/events.jsonl and /home/kiman/fusiondv-r7-wip/r7/bench/smoke/*/events.jsonl."
+    },
+    {
+      "key": "coverage",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "confidence": "CONFIRMED",
+          "file_line": "/home/kiman/fusiondv-r7-wip/r7/bench/build_checkpoint_e0.py:50-53 (and :64)",
+          "problem": "E0 credits validated bins using the raw audit rule (usable run and empty oracle.unmet). The R7 ledger rule is narrower: make_ledger.py keeps R6-credited bins with a KEEP verdict and adds a new_eligible bin only if it has an approved promotion file ('the audit alone cannot add a bin'). Because of this, E0 validates cg_exception.cp_store_exception_scenario.store_cause6_misaligned. That bin is in r7/audit_result/credit_ledger.json awaiting_decision and is not in the R7 1539. So E0_val is not a subset of R7_val, even though every E0 ELF is part of the R7 chain. The builder computes validated_outside_r7_proven but never acts on it.",
+          "scenario": "Running load_checkpoint('E0') and load_checkpoint('R7') and taking v_E0 - v_R7 gives exactly that bin. Every arm that starts from E0 gets credit for a bin the user has not approved, while from R7 the same bin is still open and has to be earned. The E0 number 682 therefore uses a looser rule than R7's 1539, and E0 to R7 is not a monotone progression.",
+          "fix": "After the loop in the builder, apply the ledger rule: `validated &= r7_val`. Equivalently, drop `set(ledger['new_eligible']) - set(r7ckpt['promoted'])`. Raise SystemExit if `validated - r7_val` (or `observed - r7_obs`) is still non-empty. In load_checkpoint('E0') add `v <= r7_val and o <= r7_obs` (r7 sets from baseline_r7). This gives 1935/846/681."
+        },
+        {
+          "severity": "MEDIUM",
+          "confidence": "CONFIRMED",
+          "file_line": "/home/kiman/fusiondv-r7-wip/r7/bench/build_checkpoint_e0.py:4-7,21,41",
+          "problem": "The stage filter C70/E0_arch_INCLUDED is described as riscv-arch-test, 'the traditional phase before any directed test'. It actually contains two FusionDV-written directed tests. c70:039 directed-lrsc-w-d-aqrl is labelled 'Supplemental directed test; upstream suite contains no LR/SC sources' in e0_fresh_20261028/E0_arch_atomic_replay_v1/code_v1/atomic_arch_campaign.py:69. c70:239 directed-amo-ordering-alias is generated by atomic_ordering_supplement.py. The 20 extra-rv64-* tests are genuine upstream riscv-test-suite sources, so they are fine.",
+          "scenario": "Rebuilding with the same rule but skipping runs whose names start with 'directed-' gives 1935/812/622 instead of 1935/846/682. Those two hand-written tests alone account for 60 validated bins (all of cg_atomic opcode/aq_rl/lrsc/sc_outcome/crosses, cg_atomic_permission.*, cg_fence pred/succ RW) and 34 observed bins. The E0 'traditional baseline' therefore already includes directed atomic closure, which changes which holes are open for every arm and misstates what E0 means.",
+          "fix": "In the stage filter, also exclude ELFs whose provenance name starts with 'directed-' (or whose origin is 'Supplemental directed'), e.g. `if not all(stage.get(i) in STAGES and not name[i].startswith('directed-') for i in run['ids']): continue`. Record the excluded ids in the checkpoint. Together with the first fix this gives 1935/812/621. If the C70 stage label is kept on purpose, correct the docstring and the 'definition' field instead."
+        },
+        {
+          "severity": "MEDIUM",
+          "confidence": "CONFIRMED",
+          "file_line": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:68-78,495",
+          "problem": "load_checkpoint('E0') only checks that checkpoint_e0.json is consistent with itself. inputs_sha256 is computed over the record's own `inputs` list, so adding or removing inputs and recomputing the digest still passes. The checkpoint file itself is not pinned. The code that produced observed/validated (cva6_oracle.run_blockers/unmet and build_checkpoint_e0.py) is not pinned or re-run. Nothing checks that `inputs` equals the current set of E0-stage audit summaries. campaign_config records only counts and the 'built' timestamp, not sha(checkpoint_e0.json).",
+          "scenario": "The builder is re-run after a change to cva6_oracle.unmet, or after audit_run --skip-existing adds summaries. Alternatively the observed/validated lists are hand-edited together with counts. The changed start state loads silently, and runs from different bench phases claim the same 'E0' while starting from different sets. Campaign credit (current cva6_oracle) and the E0 start set (the oracle at build time) could then follow different rules with no check failing.",
+          "fix": "Move the derivation into one function shared by the builder and load_checkpoint. In load_checkpoint, recompute observed/validated from the pinned inputs and assert they equal the stored sets. Also assert that the inputs list equals the glob of r7/audit/*/summary.json filtered to E0 stages. Add cva6_oracle.py and build_checkpoint_e0.py to `pins`. Record sha(E0_CHECKPOINT), or a pinned constant for it, in campaign_config['checkpoint']."
+        },
+        {
+          "severity": "LOW",
+          "confidence": "CONFIRMED",
+          "file_line": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:62-65,495-503",
+          "problem": "The R7 branch of load_checkpoint checks only the counts 1935/1664/1539. wt_r7_checkpoint.json and wt_scope_r7.json, which define the R7 kept/promoted/excluded sets in baseline_r7, are hash-checked for E0 (through its pins) but not for R7. campaign_config does not record them either.",
+          "scenario": "make_ledger.py is re-run with one promotion added and one bin moved to pending, or wt_scope_r7.json swaps an excluded bin. The counts stay 1935/1664/1539, so the R7 arms start from a different validated set without any error, and nothing in the run directory shows which ledger was used.",
+          "fix": "Use the same pinned sha256 values for configs/wt_r7_checkpoint.json and configs/wt_scope_r7.json in the R7 path (e.g. a module constant shared with the E0 pins) and raise on mismatch. Add both hashes to campaign_config (next to oracle_sha256)."
+        },
+        {
+          "severity": "LOW",
+          "confidence": "CONFIRMED",
+          "file_line": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:705-713 (with cva6_campaign_wt.py:415-416)",
+          "problem": "reproduce() replays into adir/repro. For BMC attempts (action STATE), wt.replay unconditionally reads out/'generator/generated/testcase.json', outside its try block. adir/repro/generator does not exist, so this raises FileNotFoundError after the full DUT and Spike runs, and reproduce returns 'REPLAY_ERROR: ...'. No coverage is credited, which is correct, but repro of BMC signatures can never succeed.",
+          "scenario": "A BMC_PROXY attempt produces a fresh RTL_CANDIDATE or UNCLASSIFIED signature. reproduce runs the DUT and Spike again, costing wall-clock budget, and then records reproduced='REPLAY_ERROR: [Errno 2] ...testcase.json' for every such signature.",
+          "fix": "Before calling wt.replay in reproduce, add `(rdir / 'generator').symlink_to(adir / 'generator', target_is_directory=True)` (or copy generator/generated/testcase.json into rdir/generator/generated/)."
+        }
+      ],
+      "notes": "I found five problems: three MEDIUM and two LOW, all CONFIRMED. The two that change the E0 numbers were measured from the audit data. The first is the unapproved bin store_cause6_misaligned (682 becomes 681). The second is the two FusionDV directed atomic tests counted as riscv-arch-test (682 becomes 622 and 846 becomes 812). With both fixed, E0 is 1935/812/621.\n\nChecked and found correct:\n- build_checkpoint_e0 matches r7/tools/audit_verdict.py for the parts the lens asked about: same run_blockers call (dut_success, spike_rc==0, classes, deviation), same oracle.unmet with wt_oracle_classes and wt_boot_baseline, same per-run hit count, same requirement that the bin is in the table. It differs only in the promotion step (finding 1).\n- Stage restriction: all 240 E0 ELFs (201 arch + 39 riscv-dv) were replayed, no run mixes stages, and DUT-failed runs add no extra observed bins. E0 observed and validated are subsets of scope, validated is a subset of observed, and observed is a subset of R7 observed.\n- The E0 pins and inputs_sha256 match the current files. load_checkpoint('R7') returns 1935/1664/1539, and E0 uses the identical R7 scope (verified with python3 -c).\n- run_campaign credits only through wt.credit_bins(scope, obs, val, counts, gate=='PASS_SCOPED', oracle or {}), exactly as the pinned run_trial does. Bins with no oracle class are withheld. For STATE/BMC runs, TARGET_NOT_HIT voids the run. new_observed/new_validated are taken against the running obs/val, so nothing is counted twice across attempts. reproduce() never calls credit_bins. replay(keys) uses the full 2219-key universe from baseline_r7.\n- None of the new code writes to configs/wt_* or r7/audit_result. Those files' timestamps all predate the new files and match the E0 pins.\n- The allowed Registry and Signatures unit tests pass (4 tests).\n\nPossible issues I did not count as findings:\n1. Inferred, not tested: the E0 arch-test audit replays used Spike '--isa=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei' without --pmpregions=8, while campaigns always pass --pmpregions=8. The E0 start state therefore used a slightly different Spike setup than campaign credit, which could matter for PMP CSR comparisons.\n2. Seed lens: the BMC plan includes round_name 'r{round}a{j}', which depends on the planner's batching. The proxy's search window therefore varies across arms for the same target, so BMC attempts are not common-random-number matched. DRVFuzz attempts carry no seed at all.\n\nRelevant paths:\n- /home/kiman/fusiondv-r7-wip/r7/tools/make_ledger.py (promotion rule)\n- /home/kiman/fusiondv-r7-wip/r7/audit_result/credit_ledger.json (awaiting_decision list)\n- /home/kiman/fusiondv-cva6-integration-v110/experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1/code_v1/atomic_arch_campaign.py:69\n- /home/kiman/fusiondv-cva6-integration-v110/experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1/code_v1/e0_arch_atomic_replay.py:88-98"
+    },
+    {
+      "key": "fidelity",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "confidence": "CONFIRMED",
+          "file_line": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:428 (also :571, :600); fusiondv_backends.py:88-89, :223-224; cascade_cva6_handoff_v2.py:62",
+          "problem": "validate_decision() calls fb.validate_knobs() but throws away the normalized knobs it returns, and the campaign then passes the raw planner knobs to resolve_knobs/generate. validate_knobs accepts max_num_instructions=0 and turns it into None (the registry type is int_or_null, and the error text says '... or 0/null'). The raw 0 skips that conversion: resolve_knobs keeps 0 (setdefault does not overwrite it), and cascade_command sets FUSIONDV_CASCADE_MAX_INSTRUCTIONS='0'. The handoff then raises 'out of range: 0', because its range is [50, 20000]. The non-Claude path at :571 also discards the result. The DrvFuzz/Cascade tests always pass validate_knobs() output into resolve_knobs, so they never exercise the production path.",
+          "scenario": "Traced: validate_decision({backend:CASCADE, knobs:{max_num_instructions:0, nmax_bbs:10}}) returns knobs {max_num_instructions:0}, and resolve_knobs keeps 0, so the env value is '0'. The handoff exits rc=1 and every attempt in that batch (up to 10) is recorded as GEN_FAIL. A realistic trigger: Claude sends 49, gets the rejection message '... or 0/null', and retries with 0. JSON SCHEMA only allows an integer here, so 0 is the only way Claude can say 'no cap'.",
+          "fix": "In validate_decision use `raw = dict(raw, knobs=fb.validate_knobs(raw['backend'], raw['knobs'], registry, bmc_targets)); return raw`. At :571 assign `decision['knobs'] = fb.validate_knobs(...)`. As a second guard, have resolve_knobs/cascade_command map 0 to None. Add a unit test for validate_decision -> resolve_knobs -> the cascade env value (expect '' for 0)."
+        },
+        {
+          "severity": "MEDIUM",
+          "confidence": "CONFIRMED",
+          "file_line": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/configs/backend_capabilities.json:74-89; tools/fusiondv_orchestrate.py:124-128, :359, :580-583",
+          "problem": "DRVFuzz GENERAL routing works per coverage group (cg_exception, cg_trap_context, cg_perf, cg_csr, cg_fence) with no per-bin exclusions, so it claims bins the DRVFuzz CVA6 port cannot produce. (1) The program never leaves M-mode: the template at impls/cva6/config.rs:143-190 runs user code in M, MRET/ECALL are removed (instruction.rs:603-605), and the trap handler mrets back to M. (2) The CSR tables (riscv-instruction-types/src/csr.rs:128, :533) have no mcountinhibit, mcycle/minstret (only the user aliases cycle/instret/time), mhpmcounter/mhpmevent, 0x7C0/0x7C1, mconfigptr or ftran. (3) sscratch, medeleg, mideleg and satp belong to the Supervisor domain, which the base TOML turns off (enable_supervisor_csrs=false) and which is not exposed as a knob, so satp stays bare and page faults cannot occur. (4) There is no A extension, so no LR/SC/AMO. (5) Loads and stores only target 0x80002000+, so no self-modifying code for fence.i visibility. Plausible bins do exist: misaligned loads/stores from SDModel (data_sensitive.rs:287-314), illegal-instruction traps from CSR access, c.ebreak (not filtered), and marchid/mvendorid/misa reads.",
+          "scenario": "R7: cg_perf.cp_counter_scenario.mcountinhibit_IR0_counts and mcountinhibit_IR1_stops_instret are routed only to DRVFUZZ:GENERAL, but DRVFuzz cannot emit any access to mcountinhibit. E0: 221 of the 422 bins routed only to DRVFuzz need one of the missing features (cg_perf 110, cg_trap_context 76, e.g. sscratch_x_walking_1_*; cg_exception 19, e.g. AMO/SC/page_fault/ecall_U; cg_csr 15, e.g. *_x_S_x_* / *_x_U_x_*). These go into hole_summary as 'routable'. SYSTEM forbids STOP while plausible targets remain, so the planner is pushed to keep spending DRVFuzz budget on them. unsupported_focus_groups is computed from the same routes, so it never flags them.",
+          "fix": "Add per-bin exclusions for DRVFUZZ, like Cascade's excluded_bin_tokens, e.g. an `excluded_bin_patterns` regex list `mcountinhibit|hpm|mcycle|minstret|sscratch|medeleg|mideleg|0x7C[01]|mconfigptr|ftran|ecall|_x_[SU]_x_|priv\\.[SU]$|target_priv\\.S|(^|\\.)[SU]_(x_|cycle|instret)|lower_priv|delegat|AMO_|SC_|LR_|page_fault|instruction_access_fault|fencei_visibility`, applied in route(). Optionally expose a 'supervisor' csr_group (it maps to the upstream enable_supervisor_csrs key) so the sscratch/medeleg/mideleg bins become plausible again. Add a Routing test asserting the two R7 mcountinhibit bins and the S/U/AMO/page-fault bins have no DRVFUZZ option."
+        },
+        {
+          "severity": "MEDIUM",
+          "confidence": "CONFIRMED",
+          "file_line": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/fusiondv_backends.py:126-131; configs/backend_capabilities.json:121-127; cascade_cva6_handoff_v2.py:60",
+          "problem": "The Cascade max_num_instructions knob never limits anything. nmax_bbs is always set (planner value 1..99, or sampled from [20,100)), and generation stops at whichever limit comes first (basicblock.py:68). With at most 99 blocks, programs stay far below the instruction caps the planner picks, and the registry advertises a range up to 20000. Upstream's intended semantics differ: when nmax_instructions is given, upstream sets num_bbs=10000 (top/fuzzdesigntiming.py:88-89) so the instruction cap is the binding limit.",
+          "scenario": "Pilot evidence (r7/bench/runs/pilot1/{E0,R7}/claude/seed1 and smoke/claude_e0): Claude set max_num_instructions in 34 Cascade attempts (1500 with nmax_bbs=30, 2000 with 40, 5000 with 80). The cap was never reached: generated_instructions maxed at 1173, 1518 and 3116 respectively, and the maximum over all 313 handoff_v2 runs is 3752. The planner thinks it is controlling program length, but the decision has no effect on the generated program.",
+          "fix": "When max_num_instructions is set and the planner omits nmax_bbs, pass nmax_bbs=None, as upstream does. Upstream asserts accept None and basicblock.py:68 handles it. This needs the handoff's FUSIONDV_CASCADE_NMAX_BBS to be optional when MAX_INSTRUCTIONS is set. Otherwise, document the min() semantics and lower the registry max to the measured bound. In either case add `instruction_cap_reached = generated_instructions >= max_num_instructions` to tool_echo and history so the planner can see when the knob had no effect."
+        },
+        {
+          "severity": "LOW",
+          "confidence": "CONFIRMED",
+          "file_line": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/fusiondv_backends.py:110-121; configs/backend_capabilities.json:37-62",
+          "problem": "With profile FP_CONVERSIONS the csr_groups knob does nothing: DRVFuzz generates every extension and then keeps only the 16 fcvt mnemonics (riscv_impls_vec.rs:760-768), so all Zicsr instructions are dropped. The registry still offers the knob for this profile, tool_echo reports it, and DrvFuzzReachesTool asserts on it, which only proves the TOML was parsed. Separately, resolve_knobs defaults do not match the pinned base profiles, although the docstring says 'DRVFuzz uses its FusionDV base profile values'. (a) csr_groups defaults to all three groups for both profiles, which flips the pinned FP base (machine=false, debug=false) to true. (b) insts_per_extension=20 always rewrites the block to min=max=20. The base uses min_insts=10, max_insts=20 clamped per extension, which gives Zicsr/Zifencei 10 and M 13. So the fixed 'drvfuzz default knobs' arm is not the pinned DRVFuzz configuration.",
+          "scenario": "Diffed parsed TOML: with default knobs on rv64_fusiondv_wt_fp.toml, enable_machine_csrs and enable_debug_csrs change False->True and min_insts 10->20; on rv64_fusiondv.toml, min_insts 10->20. In pilot1/E0/claude, two FP_CONVERSIONS rounds (10 attempts) set csr_groups=['floating'] with no effect on the generated program.",
+          "fix": "In validate_knobs, raise KnobError when profile=FP_CONVERSIONS and csr_groups is given, or mark the knob GENERAL-only in the registry. In resolve_knobs, read omitted defaults from the parsed base TOML of the chosen profile. When insts_per_extension is omitted, leave the base extension_inst_scaling block unchanged instead of writing min=max=20."
+        },
+        {
+          "severity": "LOW",
+          "confidence": "CONFIRMED",
+          "file_line": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/configs/backend_capabilities.json:148-166",
+          "problem": "Cascade routing (no privileges) is wrong in both directions. Cascade can hit cg_fp_ctrl frm/fcsr alias bins, FS Off and OF/UF via FPUFSM, but the registry also claims three bins it cannot produce. (1) cp_fflags.DZ: fdiv.s and fdiv.d have weight 0 on cva6 (pickinstrtype.py:133-148) and fcsr writes clear the flags (pickfpuop.py:39-42). (2) cp_fs_off_access.FS_Off_access_IllegalInstruction: FP classes are zeroed while the FPU is off (pickisainstrclass.py:84) and PROBA_PICK_WRONG_FPU=0.0. (3) cp_fs_state.Clean: Cascade only csrrs/csrrc mstatus with 0x6000 (initialblock.py:102), so FS is either Dirty or Off. In the other direction, RANDOM_CSR (mscratch, sscratch, mcause, scause; pickrandomcsrop.py:15-56) and SPECIAL (fence, fence.i) stay enabled in M-mode without privileges (pickisainstrclass.py:128-136), but cg_trap_context scratch bins and cg_fence are not routed to Cascade.",
+          "scenario": "E0: cg_fp_ctrl.cp_fflags.DZ, cp_fs_off_access.FS_Off_access_IllegalInstruction and cp_fs_state.Clean list CASCADE:default as plausible. cg_trap_context.cross_scratch_csr_pattern.sscratch_x_* lists only DRVFUZZ:GENERAL, which cannot access sscratch, while Cascade, which can, is not offered.",
+          "fix": "Add Cascade per-bin exclusions `cp_fflags.DZ`, `FS_Off_access`, `cp_fs_state.Clean`. Add Cascade routes for the mscratch/sscratch bins of cg_trap_context, the mcause/mscratch bins of cg_csr, and cg_fence (fence/fence.i; very low weight, 0.0001). Cover these in the Routing test."
+        },
+        {
+          "severity": "LOW",
+          "confidence": "CONFIRMED",
+          "file_line": "/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/fusiondv_backends.py:345-359; tools/fusiondv_orchestrate.py:609; tools/cva6_state_proxy_v120.py:229-234",
+          "problem": "The BMC search window for PMP targets comes from sha(plan file) (PmpAllow has no search_domain). The plan includes resume_binding.round = f'r{round_index}a{j+1}', which depends on how the planner batched attempts into rounds. So the k-th BMC attempt on the same target gets a different window in the bmc, round_robin, ucb and claude arms, which breaks the common-random-numbers claim in seed_for(). No LLM text reaches the window, but the planner's trajectory does. Also, applied.seed is recorded as 'NOT_APPLICABLE' even though benchmark_seed feeds the window hash.",
+          "scenario": "E0 target cg_pmp.cp_pmp_permission_scenario.R_allow_load: in the bmc arm its first attempt has round 'r1a1'. In the claude arm, after two DRVFuzz rounds, the same k gives 'r3a1'. The plan hashes differ, so n = sha[:8] % 8 differs and the solver searches different base windows.",
+          "fix": "Build the BMC round_name from the per-backend index only (e.g. pass k into generate and use f'bmc{k}'), so the window is f(target, campaign seed, k). Record applied.seed = seed, plus the derived window."
+        }
+      ],
+      "notes": "I found six problems. Two are confirmed bugs with a concrete failure or wrong output: max_num_instructions=0 crashes Cascade attempts, and DRVFuzz GENERAL routing claims bins the tool cannot produce, including two R7 mcountinhibit bins and 221 of the 422 E0 bins routed only to DRVFuzz. Two more are knobs that reach the tool but change nothing: the Cascade instruction cap never limited a program in 34 pilot attempts, and csr_groups does nothing under FP_CONVERSIONS. All six are traced in code.\n\nChecks that came out clean:\n- **Knobs exist upstream.** DRVFuzz generate takes --sdmodel/--sdmodel-probability (main.rs:304-336, 1424-1445). extension_inst_scaling and the csr_config overrides are defined in riscv_impls_vec.rs:40-150. These are also in /home/kiman/riscv-tools/DRVFuzz; only fp_conversions_only is FusionDV's own patch, and it is present only in the DRVFuzz-wt-fp binary, as intended.\n- **drvfuzz_toml.** I diffed the parsed base and derived TOML for both profiles: only min/max_insts and the three enable_*_csrs keys change, and the self-check matches the knobs.\n- **Handoff v2 vs v1.** The diff shows only the env parsing, two added kwargs (max_num_instructions, no_dependency_bias), the file name, the schema string and the metadata fields. The env names in cascade_command match what the handoff reads. Note the v2 file is not in the pinned Cascade profile; only its sha256 is recorded per attempt.\n- **BMC plan.** It holds only static keys (target, round, seed) and satisfies validate_plan.\n- **Unsupported controls.** DRVFuzz is unseeded (rand::rng() at riscv_impls_vec.rs:566 and instruction.rs:136). The Cascade cva6 opcode exclusions match pickinstrtype.py:133-148, with the toleratebugs flags all False. authorize_privileges is blocked only by profiledesign.PROFILED_MEDELEG_MASK, but the handoff's final-block patch also assumes M-mode, so keeping it off is justified.\n- **Seeds and windows.** No planner text reaches any seed or window. Cascade temp files go into the per-attempt CASCADE_DATADIR, so concurrent arms with identical descriptors do not collide. The riscv-dv --seed reaches PyFlow (run.py:319).\n- **Routing answers.** DRVFuzz GENERAL is plausible only for M-mode parts of cg_exception, cg_trap_context and cg_csr: misaligned loads/stores from SDModel, illegal-instruction traps from CSR access, c.ebreak, and marchid/mvendorid/misa. For cg_perf, only the cycle/instret write-trap bins are plausible. Cascade without privileges can hit some of cg_fp_ctrl (frm/fcsr alias, FS Off, OF/UF) but not DZ, FS-off access or Clean.\n\nTest run: `python3 -m unittest test_fusiondv_orchestrate.Registry test_fusiondv_orchestrate.Signatures` ran 4 tests, all passed. I ran no campaigns, simulators or generators and edited no files. The routing tables I computed are saved in /tmp/claude-1000/-home-kiman-fusiondv-cva6-integration-v110/59b85b8f-bb45-4429-a3a0-710a9ed59f6c/scratchpad/routes.json.\n\nrun_bench.py changed during the review (taskset core pinning and duplicate-argument checks). It is outside this lens and I did not review it."
+    },
+    {
+      "key": "triage",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:223-224",
+          "problem": "Every FPR_RESULT mismatch on fdiv.*/fsqrt.* gets ki=\"KI-DIVSQRT-RM/BOX\" with no evidence check. That id is not in known_issues.json, which has two separate VERIFIED entries, KI-DIVSQRT-RM (rounding modes RDN/RUP/RMM only) and KI-DIVSQRT-BOX (FSQRT.S with an un-NaN-boxed operand). Both are labelled RTL_CANDIDATE. analyze_bench.bug_root() counts the composite id as one rediscovered known issue, so new div/sqrt result bugs disappear into it.",
+          "scenario": "Pilot E0/drvfuzz/seed1, re-evaluated from the stored traces. (1) round_094/attempt_1, idx 825: fdiv.s fs3,fs3,fs4 (0x194989d3, funct3=0 = RNE), operands boxed (0xffffffffa4908819 / 0xffffffff33ee1970). DUT gives 0xb01b65d0, Spike 0xb01b65d1. Exact arithmetic confirms Spike is correctly rounded and the DUT is 1 ulp low. (2) round_082/attempt_1, idx 566: fdiv.s 0x18f696d3 (funct3=1 = RTZ), boxed operands, positive overflow. DUT gives +inf 0x7f800000, Spike gives max-finite 0x7f7fffff. This matches norm_div_sqrt_mvp.sv:286-295, where the overflow branch always produces infinity whatever the rounding mode. Neither case is RDN/RUP/RMM or unboxed, and r7/audit_result/fpu_findings.json has no RNE/RTZ DUT_WRONG rows. Both are recorded as the known issue, so the 'new candidates' list never shows them. The Signatures unit test pins this behaviour (test_fusiondv_orchestrate.py:158).",
+          "fix": "Decide from the commit-log row at first['index']. Check row['pc']==int(first['pc'],16) first. Rows come from [r for r in oracle.committed_stream(oracle.parse_commit_log((out/'cov_commit_hart_0.log').read_text())) if r['kind']=='R'], read before compress_traces. Rules: for a single-precision op where (opa>>32)!=0xffffffff, or for fdiv.s where (opb>>32)!=0xffffffff, return KNOWN_RTL_ISSUE ki='KI-DIVSQRT-BOX' (note that FDIV.S is inferred only). Otherwise, if row['rm'] in (2,3,4), return KNOWN_RTL_ISSUE ki='KI-DIVSQRT-RM'. If rm==7 (dynamic), return UNDETERMINED. Otherwise return RTL_CANDIDATE with ki=None and sig f'FPR_RESULT:{mn}:rm{rm}'. rm is the raw funct3 (DIVUW rows show 5). Update the unit test to cover all three branches."
+        },
+        {
+          "severity": "HIGH",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:215-216 and 248-256",
+          "problem": "Every FFLAGS mismatch on fdiv/fsqrt is mapped to SI-DIVSQRT-FLAGS. That suspected issue only covers OF with an infinite operand and UF on an exact-subnormal result. Nothing checks which flags differ, whether the operands are boxed, or the rounding mode. Separately, the DERIVED rule only fires when index > root, so an FPR_RESULT mismatch and an FFLAGS mismatch on the same instruction become two independent roots (KI-DIVSQRT-RM/BOX plus SI-DIVSQRT-FLAGS) for one root cause.",
+          "scenario": "Pilot E0/claude/seed1 has 3 attempts behind its SI-DIVSQRT-FLAGS bug root (first_t=22.4 s). round_001/attempt_1 idx 226: fsqrt.s, opa=0x340a57843aef699c (unboxed), DUT raises NX. round_003/attempt_4 idx 1093: fdiv.s, opb=0x7ff8000000000000 (unboxed), DUT raises DZ. round_003/attempt_5 idx 1544: fdiv.s 0/0 with both operands unboxed, DUT raises NV|DZ. All three are side effects of the boxing bug, and none matches the SI description, so the claude arm is credited with a suspected bug it never showed. The same-index double root also appears in drvfuzz round_060 (idx 221) and round_063 (idx 274).",
+          "fix": "(a) Merge by instruction: when FFLAGS fails at the same index as FPR_RESULT or GPR_RESULT, keep one root. The result class is the root and FFLAGS becomes DERIVED (or an extra field on the root). (b) Apply the same boxing and rm checks as the FPR rule, giving KI-DIVSQRT-BOX or KI-DIVSQRT-RM. (c) Use SI-DIVSQRT-FLAGS only when the extra DUT flags are OF (0x4) or UF (0x2), and opa/opb is infinite (for OF) or the result is subnormal (for UF). (d) Otherwise return RTL_CANDIDATE with ki=None and sig f'FFLAGS:{mn}:dut{dut_op_flags:#x}'."
+        },
+        {
+          "severity": "HIGH",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:208-211, 248-256",
+          "problem": "A COMMIT_FLOW divergence is never treated as a root, so data mismatches at or after the divergence index are counted as independent UNCLASSIFIED roots, even though they compare different instructions. The FFLAGS 'alignment' record ({index, alignment:[...]}, which has no pc) is in DATA_CLASSES and becomes 'FFLAGS:?' UNCLASSIFIED. The TRAP count record becomes the cross-run catch-all 'TRAP:causeNone:?'. The COMMIT_FLOW signature looks up the mnemonic at the DUT pc after the divergence, not at the instruction that diverged. A trap taken by Spike but not by the DUT is never recognised as a possible reference/config difference.",
+          "scenario": "Pilot E0/drvfuzz/seed1/round_089/attempt_1. The DRVFuzz body contains `csrrci a3, cycle, 0` (0xc00076f3). The DUT executes it, but Spike raises trap_illegal_instruction (spike.log line 1917). This is a reference/config difference; most likely the pinned --isa string (cva6_campaign_wt.py:393) has no Zicntr. Signatures produced: COMMIT_FLOW:lui (UNDETERMINED), GPR_RESULT:lui (UNCLASSIFIED; rtl {x15} vs ref {x5}, i.e. two different instructions), FFLAGS:? (UNCLASSIFIED, the alignment record), TRAP:causeNone:? (UNCLASSIFIED). All are REPRODUCED and appear in analyze_bench's unclassified_signatures. round_097/attempt_1 hits the same csrrci and produces COMMIT_FLOW:c.addi16sp plus TRAP:causeNone:?.",
+          "fix": "In signatures(): let flow_idx be the COMMIT_FLOW first_mismatch['index'] (or 0 when only first_tohost or count keys are present). Set root = min(data indices + [flow_idx]). Mark every data-class mismatch with index >= flow_idx as DERIVED, and every TRAP/INTERRUPT/TRAP_TVAL record when COMMIT_FLOW failed. Mark any first_mismatch containing 'alignment' as DERIVED. Classify COMMIT_FLOW with oracle.parse_trace(spike_text, tohost): if a Spike trap has index == flow_idx (or flow_idx-1) and the DUT has none at that epc, use sig f'SPIKE_ONLY_TRAP:cause{c}:{mnemonic_at(epc)}'. Make it CONFIG_OR_REFERENCE when the instruction accesses CSR 0xc00-0xc1f or an OL-* CSR, otherwise UNDETERMINED. Use the symmetric rule for DUT-only traps. Take the mnemonic from the ref row at flow_idx-1, not from first['rtl']."
+        },
+        {
+          "severity": "MEDIUM",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:741-757",
+          "problem": "bugs[] is keyed by sig, and category, ki, first_t and reproduced are frozen at the first sighting (`fresh = [s for s in sigs if s['sig'] not in bugs]`). If a signature is first seen as DERIVED, later attempts where it is the root never upgrade it, never trigger reproduce(), and never reach bug_root(). A REPLAY_ERROR on the first sighting also excludes the signature for good. Time-to-first-bug is then either missing or taken from the wrong attempt.",
+          "scenario": "Re-running signatures() over the stored pilot traces: E0/drvfuzz: FPR_RESULT:fdiv.d is first seen DERIVED (attempt 12), then is RTL_CANDIDATE in 3 later attempts, yet summary.json keeps it DERIVED with reproduced=None. E0/round_robin: FFLAGS:fdiv.s is first DERIVED (attempt 15), then root in 5 later attempts. Both are also DERIVED in summary.json. Here the KI was still credited through sibling signatures, but a KI reached through only one such signature would never be counted.",
+          "fix": "Separate sighting from root: entry = bugs.setdefault(sig, dict(first_seen_t=t, root_t=None, category=None, ki=None, categories=Counter(), count=0, reproduced=None)). On each attempt, entry['categories'][cat] += 1. If cat != 'DERIVED' and entry['root_t'] is None, set category, ki, root_t=t and first_attempt, and queue reproduction for that attempt. Retry reproduction while reproduced is None or starts with 'REPLAY_ERROR'. bug_root() and TTFB should use root_t."
+        },
+        {
+          "severity": "MEDIUM",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:206-207; riscv-tools/DRVFuzz-cva6-rv64imafdc/DRVFuzz/src/impls/cva6/config.rs:136",
+          "problem": "CSR_STATE is labelled CONFIG_OR_REFERENCE without any check, which hides the VERIFIED KNOWN_RTL_ISSUE entries KI-MPP2 and KI-PMP-TOR, and any new CSR bug. The most frequent mismatch in the pilot is in fact KI-MPP2, triggered by DRVFuzz's fixed prologue rather than by fuzzing: `li t1, 0x00003000  # enable FPU (FS = 0b11)` sets MPP=2 and FS=01 (FS=0b11 would be 0x6000). If someone naively maps CSR_STATE to KI-MPP2, every arm that uses DRVFuzz 'finds' a verified bug in its first attempt.",
+          "scenario": "Every DRVFuzz attempt (E0 drvfuzz 100/100, plus all DRVFuzz attempts under claude, round_robin and ucb) has CSR_STATE first_mismatch {index:6, csr:'0x300', dut:'0xa00003000', ref:'0xa00002000'}: the DUT keeps MPP=2 and Spike legalizes it to 0. A side effect is that CSR_STATE is FAIL in every DRVFuzz run, so credit_bins/oracle.unmet withhold every bin whose oracle classes include CSR_STATE. That biases the coverage comparison against DRVFuzz-based arms.",
+          "fix": "Add a TEMPLATE category for mismatches whose pc lies outside the generated body. For DRVFuzz the body is the `user_code` symbol up to the trap handler, readable from generator/generated/program.dump or ELF symbols; Cascade and riscv-dv need equivalent ranges. Exclude TEMPLATE from bug metrics and from the DERIVED root. For CSR_STATE body events: csr 0x300 with ((dut>>11)&3)==2 and ((ref>>11)&3)!=2 gives KNOWN KI-MPP2. 0x3b0-0x3bf with dut^ref==1 gives CONFIG OL-PMP-G. Other 0x3b0-0x3bf differences give RTL_CANDIDATE ki='KI-PMP-TOR' (pending check of the lock state). 0x301 gives CONFIG OL-MISA. Anything else gives UNCLASSIFIED (not CONFIG). Report the DRVFuzz prologue bug separately (an adapter patch to 0x6000 would change the pinned tool, so record it as a benchmark caveat)."
+        },
+        {
+          "severity": "MEDIUM",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:212-214 and 83-84",
+          "problem": "Every FFLAGS mismatch on fcvt.w.*/fcvt.l.* is mapped to KI-FCVT-NV. That VERIFIED issue is specific: the DUT raises NV for a negative operand with exponent 31 (W) or 63 (L), i.e. exact INT_MIN or a value that rounds to INT_MIN (fpnew_cast_multi.sv:441-445). There is no check of direction (DUT NV set and Spike NV clear) or operand value, and the category is RTL_CANDIDATE although the issue is VERIFIED. The R7 planner note at line 83, and the comment at line 213, misstate the issue as '|x|>=2^31', where NV is the correct IEEE behaviour.",
+          "scenario": "E0/drvfuzz round_064 idx 449: fcvt.w.s receives 1.0 on the DUT but NaN on Spike, because an earlier unboxed fdiv.s at idx 359 gave different results. dut_op_flags=0 and Spike raises NV, the opposite direction to the KI. It was only spared because the DERIVED rule applied. If the earlier mismatch is missing (e.g. FPR excluded or at the same index), this becomes ki=KI-FCVT-NV. The one true pilot hit (claude round_008 idx 268: opa=0xc1e0000000000000 = -2^31, DUT NV, Spike none) would pass the proposed check.",
+          "fix": "Require (dut_op_flags & 0x10), Spike raising no NV (row not logged, or (ref_after & ~ref_before & 0x10)==0), a negative opa (unboxing for .s), and an unbiased exponent of 31 for W or 63 for L. Then return KNOWN_RTL_ISSUE ki='KI-FCVT-NV'. Otherwise return RTL_CANDIDATE with ki=None. Correct the planner note to say 'exact INT_MIN (or values rounding to INT_MIN)'."
+        },
+        {
+          "severity": "MEDIUM",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:197-205",
+          "problem": "The known-issue mapping for trap classes uses wrong keys. (a) KI-071 is assigned to any TRAP, TRAP_TVAL or INTERRUPT mismatch whose epc is an lr.*. But TRAP_TVAL is only compared when cause and epc already agree (cva6_oracle.py:345-348), so a TRAP_TVAL mismatch at an lr can never be the KI-071 cause bug. An interrupt taken at an lr is not KI-071 either, and there is no check of the cause pair (6/7/15 vs 4/5/13). (b) KI-074 is keyed on the number in first['cause']. For interrupt tval records that field holds the interrupt code (cva6_oracle.py:359-360), so MSI 3, SEI 9 and MEI 11 map to KI-074 under the same sig as EBREAK ('TRAP_TVAL:cause3'). MTI 7, STI 5 and SSI 1 instead become UNCLASSIFIED sigs that include the interrupted instruction's mnemonic, one per mnemonic. (c) Visible symptoms of KI-065 (cause 5 vs 13), KI-ZEXTH (zext.h: GPR write missing plus a DUT-only cause 2) and KI-044 (handler pc) end up UNCLASSIFIED or UNDETERMINED, even when the matching DEV_ monitor fired in the same attempt.",
+          "scenario": "A riscv-dv or Cascade program with a timer interrupt where the DUT leaves tval non-zero (KI-074, static reading, flagged by DEV_074_IRQ_TVAL) produces DEVIATION:DEV_074_IRQ_TVAL (KNOWN) plus TRAP_TVAL:cause7:addi, TRAP_TVAL:cause7:ld and so on, each REPRODUCED and listed as an unclassified candidate. A misaligned or PMP-faulting LR that also has a tval difference gets TRAP_TVAL:lr labelled KI-071. No pilot run contained interrupts or LR faults, so this is traced in code only.",
+          "fix": "Use the encoding that mnemonic_at already returns (it is currently discarded at line 200). TRAP_TVAL is KI-074 iff int(first['dut'],16)==encoding and the ref value is 0 or the epc, or a DEV_074_* id fired. Tell interrupts apart by finding 'exception interrupt #N, epc <epc>' in spike.log, and use sig f'TRAP_TVAL:irq{N}' without the mnemonic. KI-071 applies only to cls==TRAP with mnemonic lr.*, dut cause in {6,7,15} and ref cause == {6:4,7:5,15:13}[dut]. KI-060 applies to a DUT cause 7 at an lr with no Spike trap at that epc. KI-065 applies to a TRAP with dut in {1,5,7} and ref in {12,13,15}. KI-ZEXTH applies to mnemonic zext.h with a DUT-only cause 2. INTERRUPT index or epc differences should go to CONFIG_OR_REFERENCE (OL-IRQ/OL-PLATFORM timer model), not UNCLASSIFIED."
+        },
+        {
+          "severity": "LOW",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:39-40, 237-240, 214/216/224",
+          "problem": "Categories are hard-coded rather than read from known_issues.json kind/status, so a report cannot separate verified from suspected issues. DEV_082 and DEV_084 map to KNOWN_RTL_ISSUE, but KI-082 and KI-084 are SUSPECTED_RTL_ISSUE/DOCUMENTED_ONLY, and KI-084's notes say DEV_082/083/084 cannot fire on this DUT (debug_cov is not instantiated, and the run uses +debug_disable=1). KI-FCVT-NV, KI-DIVSQRT-RM and KI-DIVSQRT-BOX are VERIFIED but labelled RTL_CANDIDATE, while SI-DIVSQRT-FLAGS (suspected) carries the same label.",
+          "scenario": "analyze_bench.bug_root() treats KNOWN and RTL_CANDIDATE the same way, so the headline 'bug roots' mixes verified KIs, a suspected SI and a composite id that does not exist. If a DEV_08x id ever appears, it signals a harness or monitor anomaly, yet it would be counted as a verified known bug.",
+          "fix": "Load KI = {e['id']: e for e in entries} once and derive the category from it: KNOWN_RTL_ISSUE iff kind=='KNOWN_RTL_ISSUE' and status=='VERIFIED'; SUSPECTED_RTL_ISSUE iff kind=='SUSPECTED_RTL_ISSUE'; CONFIG_OR_REFERENCE iff kind in ('ORACLE_LIMIT','TESTBENCH_LIMIT'). Fail loudly when a mapped id is missing from the file, which would catch the composite id. Map DEV_082/083/084 to HARNESS_ANOMALY. Use RTL_CANDIDATE only for evidence that matches no KI (ki=None)."
+        },
+        {
+          "severity": "LOW",
+          "confidence": "CONFIRMED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:789-799; tools/cva6_campaign_wt.py:390-393",
+          "problem": "reproduce() re-runs exactly the same commands: same ELF, fixed DUT --seed=20261028, same Spike. Verilator and Spike are deterministic, so 'REPRODUCED' only shows determinism, and the reproduction gate in analyze_bench.bug_root() filters nothing.",
+          "scenario": "In pilot1 E0, every triage signature in every arm is REPRODUCED (claude 4 replays, drvfuzz 9, round_robin 4, ucb 4). The gate is effectively always true while the reports present it as confirmation.",
+          "fix": "Either relabel it as DETERMINISTIC_REPLAY and drop it from the counting rule, or make it a real check: replay with a different DUT --seed (if the Verilator model randomises memory latency or initial state), or rebuild a minimal test around the root instruction and require the same root sig."
+        },
+        {
+          "severity": "LOW",
+          "confidence": "SUSPECTED",
+          "file_line": "fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:241-245, 218-221",
+          "problem": "(a) DUT_NOT_COMPLETED is labelled HARNESS_OR_GENERATOR with no reference evidence (Spike is never run when the DUT fails), so an RTL hang or deadlock is never surfaced for triage. (b) After SPIKE_NOT_COMPLETED is recorded, classification continues on a truncated reference, so the resulting COMMIT_FLOW, TRAP-count and data mismatches become UNCLASSIFIED. (c) A GPR mismatch on a read of an FP CSR is always DERIVED, even when no FFLAGS/FPR/CSR_STATE mismatch appears at a lower index (e.g. FFLAGS UNAVAILABLE because the commit log has no boot row). That read can be the only evidence of a flags bug: KI-FCVT-NV's archived evidence was a csrr fflags mismatch.",
+          "scenario": "(a) A DUT livelock that times out shows up as 'DUT_NOT_COMPLETED:TIMEOUT', is excluded from triage and is never compared. (b) Spike exits with a non-zero code on a test that diverges, and the remaining classes are counted as UNCLASSIFIED candidates. (c) Commit-log classes are UNAVAILABLE, a frflags read differs, and the signature is DERIVED so the bug is dropped.",
+          "fix": "(a) When the DUT does not complete, run Spike anyway (cheap). If Spike exits 0, emit 'DUT_HANG_SPIKE_OK' as UNDETERMINED inside triage. (b) After SPIKE_NOT_COMPLETED, mark every oracle signature DERIVED. (c) Mark the FP-CSR read DERIVED only if an FFLAGS, FPR_RESULT or FP-CSR CSR_STATE mismatch exists at an index <= this one; otherwise return UNCLASSIFIED 'FFLAGS_READ:<csr>'."
+        }
+      ],
+      "notes": "I reviewed the current file. fusiondv_orchestrate.py was modified at 15:14 while I was reviewing; I re-read it and classify()/signatures() are unchanged. reproduce() now pauses the budget clock, so it no longer uses up coverage budget. Line numbers above refer to the 824-line version. The two fast suites (Registry, Signatures) pass (4 tests). The Signatures test pins the evidence-free fdiv mapping (test_fusiondv_orchestrate.py:158).\n\nFormat checks: pc and epc strings from the oracle are hex like '0x800002d6', and int(x,16) parses them correctly. Spike runs with -l, which prints the disassembly line even for instructions that trap. Spike prints csrrs/csrrw rather than pseudo-ops, so `startswith('csrr')` and `'lr.'` work. Deviation ids are only the ones that fired (cva6_cov_pkg.sv:350 prints only non-zero counts). The DEV_xxx prefix mapping is correct for 042/044/060/065/071/074.\n\nEvidence: I re-ran oracle.evaluate and signatures() offline on stored pilot1 traces, with no simulation. Scripts are in /tmp/claude-1000/-home-kiman-fusiondv-cva6-integration-v110/59b85b8f-bb45-4429-a3a0-710a9ed59f6c/scratchpad/ (inspect_attempt.py, resig.py, fpstats.py; output in fpstats.out). Two possible new RTL candidates are currently absorbed into the composite KI-DIVSQRT-RM/BOX id: an fdiv.s that is 1 ulp low under RNE (drvfuzz round_094) and an fdiv.s that overflows to +inf under RTZ (drvfuzz round_082). Both deserve manual triage.\n\nProposed minimal counting rule, per campaign:\n1. Event: per attempt, take only the first divergence. That is the lowest commit index across all failing classes, including COMMIT_FLOW, with trap events mapped to their Spike row index. Classes failing on the same instruction merge into one event. Everything later is DERIVED. Each DEV_ id that fired is a separate monitor event.\n2. Attribution: assign each event to exactly one bucket using explicit evidence checks (cause pair, rm/funct3, operand boxing or value, CSR field, or a matching DEV_ id). The buckets are:\n   - VERIFIED_KI(id)\n   - SUSPECTED_KI(id)\n   - RTL_CANDIDATE(key=(class, mnemonic, rm or cause))\n   - REFERENCE_OR_CONFIG (an OL-* id or a Spike-only trap)\n   - TEMPLATE (pc outside the backend-generated body)\n   - HARNESS\n   Read the bucket from known_issues.json, not from code.\n3. Unique bugs: report three separate numbers and never add them together: |verified KI ids|, |suspected KI ids|, |candidate keys| (candidates count only after manual triage). Never count REFERENCE_OR_CONFIG, TEMPLATE, HARNESS or DERIVED. Before the benchmark, freeze an 'ambient' list from pilot1: KI-074 via c.ebreak, which DRVFuzz emits in almost every program, and KI-MPP2 via the DRVFuzz prologue. Report ambient roots separately so they do not dominate the comparison.\n4. Time-to-first-bug: per arm and per root, the wall time including agent time (attempt['t'] on the paused clock) at the end of the first attempt where that root is the first-divergence event. Report the time to the first non-ambient root. Treat runs that find nothing as right-censored at the budget (fraction of seeds that found it, plus a Kaplan-Meier median), not a mean over the seeds that did find it.\n5. Reproduction: either drop the identical-replay gate (it is deterministic) or replace it with a perturbed or minimised replay.\n\nOutside this lens but worth noting: the DRVFuzz prologue's MPP=2 write makes CSR_STATE FAIL in every DRVFuzz run, so bins that need CSR_STATE can never validate through DRVFuzz. Also, oracle.align_trapped (pinned code) drops the DUT's row for an instruction where only Spike trapped, which shifts the trace and commit-log indices by one at such divergences."
+    }
+  ],
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Review"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "review:fairness",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "ae37528576470102a",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794149997007,
+      "queuedAt": 1794149996790,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "I read all the new files and the reused helpers (wt.replay/…",
+      "promptPreview": "You review NEW code in a local research repo (read-only; do NOT edit files, do NOT run campaigns, simulators, benchmarks or the claude CLI; you may run grep/sed/python3 -c to inspect, and you may run the fast unit tests with: cd /home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools && python3 -m unittest test_fusiondv_orchestrate.Registry test_fusiondv_orchestrate.Signatures).\nProject: …",
+      "promptFramed": true,
+      "lastProgressAt": 1794150620540,
+      "tokens": 140001,
+      "toolCalls": 38,
+      "durationMs": 623523,
+      "resultPreview": "{\"findings\":[{\"severity\":\"HIGH\",\"confidence\":\"CONFIRMED\",\"file_line\":\"fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:535 (calls fusiondv_backends.py:377-394, state.preflight at :389)\",\"problem\":\"bmc_available() runs every round and re-checks the SHA pins of each open BMC property's RTL files (state.preflight). On E0 that takes about 0.6-1.0 s per round and counts against the wall bud…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "review:coverage",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "a17eb60320282473f",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794149997009,
+      "queuedAt": 1794149996792,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "I found five problems: three MEDIUM and two LOW, all CONFIR…",
+      "promptPreview": "You review NEW code in a local research repo (read-only; do NOT edit files, do NOT run campaigns, simulators, benchmarks or the claude CLI; you may run grep/sed/python3 -c to inspect, and you may run the fast unit tests with: cd /home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools && python3 -m unittest test_fusiondv_orchestrate.Registry test_fusiondv_orchestrate.Signatures).\nProject: …",
+      "promptFramed": true,
+      "lastProgressAt": 1794150558425,
+      "tokens": 145955,
+      "toolCalls": 48,
+      "durationMs": 558552,
+      "resultPreview": "{\"findings\":[{\"severity\":\"MEDIUM\",\"confidence\":\"CONFIRMED\",\"file_line\":\"/home/kiman/fusiondv-r7-wip/r7/bench/build_checkpoint_e0.py:50-53 (and :64)\",\"problem\":\"E0 credits validated bins using the raw audit rule (usable run and empty oracle.unmet). The R7 ledger rule is narrower: make_ledger.py keeps R6-credited bins with a KEEP verdict and adds a new_eligible bin only if it has an approved promoti…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "review:fidelity",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "a2514ab5b8436cb95",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794149997010,
+      "queuedAt": 1794149996793,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "I found six problems. Two are confirmed bugs with a concret…",
+      "promptPreview": "You review NEW code in a local research repo (read-only; do NOT edit files, do NOT run campaigns, simulators, benchmarks or the claude CLI; you may run grep/sed/python3 -c to inspect, and you may run the fast unit tests with: cd /home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools && python3 -m unittest test_fusiondv_orchestrate.Registry test_fusiondv_orchestrate.Signatures).\nProject: …",
+      "promptFramed": true,
+      "lastProgressAt": 1794151138945,
+      "tokens": 271503,
+      "toolCalls": 97,
+      "durationMs": 1139079,
+      "resultPreview": "{\"findings\":[{\"severity\":\"MEDIUM\",\"confidence\":\"CONFIRMED\",\"file_line\":\"/home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:428 (also :571, :600); fusiondv_backends.py:88-89, :223-224; cascade_cva6_handoff_v2.py:62\",\"problem\":\"validate_decision() calls fb.validate_knobs() but throws away the normalized knobs it returns, and the campaign then passes the raw plan…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "review:triage",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "a6fe8e89db29ff61f",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1794149997010,
+      "queuedAt": 1794149996794,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "I reviewed the current file. fusiondv_orchestrate.py was mo…",
+      "promptPreview": "You review NEW code in a local research repo (read-only; do NOT edit files, do NOT run campaigns, simulators, benchmarks or the claude CLI; you may run grep/sed/python3 -c to inspect, and you may run the fast unit tests with: cd /home/kiman/fusiondv-r7-wip/fusiondv-cva6-integration-v110/tools && python3 -m unittest test_fusiondv_orchestrate.Registry test_fusiondv_orchestrate.Signatures).\nProject: …",
+      "promptFramed": true,
+      "lastProgressAt": 1794151233111,
+      "tokens": 221626,
+      "toolCalls": 58,
+      "durationMs": 1233246,
+      "resultPreview": "{\"findings\":[{\"severity\":\"HIGH\",\"confidence\":\"CONFIRMED\",\"file_line\":\"fusiondv-cva6-integration-v110/tools/fusiondv_orchestrate.py:223-224\",\"problem\":\"Every FPR_RESULT mismatch on fdiv.*/fsqrt.* gets ki=\\\"KI-DIVSQRT-RM/BOX\\\" with no evidence check. That id is not in known_issues.json, which has two separate VERIFIED entries, KI-DIVSQRT-RM (rounding modes RDN/RUP/RMM only) and KI-DIVSQRT-BOX (FSQRT…"
+    }
+  ],
+  "totalTokens": 779085,
+  "totalToolCalls": 241
+}

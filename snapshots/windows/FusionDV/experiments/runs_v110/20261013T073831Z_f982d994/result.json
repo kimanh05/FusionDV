@@ -1,0 +1,72 @@
+{
+  "schema": "fusiondv.v110.three_backend.1",
+  "version": "1.1.0-research-prototype",
+  "run_id": "20261013T073831Z_f982d994",
+  "goal_id": "LW_ADD_ADJACENT_RAW",
+  "expected_strategy": "SEQUENCE",
+  "policy": "registry",
+  "status": "MISS",
+  "attempts": [
+    {
+      "attempt": 1,
+      "plan": {
+        "goal_id": "LW_ADD_ADJACENT_RAW",
+        "strategy": "SEQUENCE",
+        "backend": "RISCV-DV_PyFlow",
+        "sdmodel_probability": 1.0,
+        "profile": "hazard",
+        "reason": "registry baseline",
+        "capability_match": true
+      },
+      "planning_seconds": 0.0,
+      "backend_executed": true,
+      "backend_seconds": 12.175,
+      "status": "MISS",
+      "feedback": {
+        "goal_id": "LW_ADD_ADJACENT_RAW",
+        "status": "MISS",
+        "execution_mode": "SPIKE_ISS_TRACE_ONLY",
+        "dut_coverage_measured": false,
+        "validation_scope": "Register-data self-consistency within Spike commit trace, NOT independent DUT oracle",
+        "total_executed_instructions": 5239,
+        "retired_lw": 0,
+        "retired_add_after_lw": 0,
+        "observed_raw_pairs": 0,
+        "trace_consistent_pairs": 0,
+        "inconsistent_pairs": 0,
+        "examples": [],
+        "trace_file": "/home/kiman/fusiondv-iss-v093/runs/20261013T073831Z_f982d994_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.spike.trace",
+        "diagnostics_v093": {
+          "decoded_instruction_lines": 5239,
+          "commit_record_lines": 5237,
+          "trap_log_lines": 3,
+          "decoded_load_opcodes": {
+            "ld": 1,
+            "lhu": 1
+          },
+          "decoded_load_examples": [
+            "core   0: 0x000000000000100c (0x0182b283) ld      t0, 24(t0)",
+            "core   0: 0x0000000080000322 (0xd2d65803) lhu     a6, -723(a2)"
+          ],
+          "note": "Decoded instruction lines may include faulting instructions. Do not equate these counts with retired/committed instructions."
+        },
+        "pipeline_v093": {
+          "assembly": "/home/kiman/fusiondv-iss-v093/runs/20261013T073831Z_f982d994_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.S",
+          "elf": "/home/kiman/fusiondv-iss-v093/runs/20261013T073831Z_f982d994_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.elf",
+          "trace": "/home/kiman/fusiondv-iss-v093/runs/20261013T073831Z_f982d994_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.spike.trace",
+          "backend": "ORIGINAL_RISCV_DV_PYFLOW",
+          "oracle": "SPIKE_ISS_ONLY",
+          "simfuzz_integrated": false,
+          "dut_functional_coverage_measured": false
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 12.176,
+  "backend_executed": true,
+  "dut_functional_coverage_measured": false,
+  "native_bmcfuzz_integrated": true,
+  "native_bmcfuzz_coverage_proven": false,
+  "simfuzz_original_integrated": false,
+  "note": "DATA/SEQUENCE are Spike ISS checks. STATE requires native BMCFuzz and validated RTL coverage report."
+}

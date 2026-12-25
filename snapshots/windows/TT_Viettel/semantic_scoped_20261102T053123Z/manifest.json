@@ -1,0 +1,136 @@
+[
+  {
+    "test_id": "34_E1_fl_trap_000_scratch_misaligned",
+    "original_run": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T164902_071110_seed20261031/fl_trap_000_scratch_misaligned",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T164902_071110_seed20261031/fl_trap_000_scratch_misaligned/fl_trap_000_scratch_misaligned.elf",
+    "elf_sha256": "d497bedefd5df2467c40b8c3a253b9f584a4938e412ca80780765db0b3070819",
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T164902_071110_seed20261031/fl_trap_000_scratch_misaligned/fl_trap_000_scratch_misaligned.S",
+    "source_sha256": "b93dbb1cfa538a1d3cd0c22f4f35c65a30c35224dc3e73ac52ea600ff4e9b098",
+    "kind": "scratch",
+    "scope": "semantic-scoped only, never exact strict or full architectural signoff",
+    "counter_width": 64,
+    "counter_control": "reset CY=0, no counter/inhibit/filter writes in program, M-mode samples; mcounteren/scounteren do not restrict M access",
+    "allowlist": [
+      {
+        "pc": "0x80000068",
+        "opcode": "0xb00022f3",
+        "privilege": 3,
+        "destination": "x5",
+        "expected": "independent modular delta >=17 <=200000, RTL delta equals cycle tracer; Spike delta17; unsigned branch not taken"
+      },
+      {
+        "pc": "0x800000ac",
+        "opcode": "0xb0002373",
+        "privilege": 3,
+        "destination": "x6",
+        "expected": "independent modular delta >=17 <=200000, RTL delta equals cycle tracer; Spike delta17; unsigned branch not taken"
+      }
+    ]
+  },
+  {
+    "test_id": "36_E1_fl_trap_000_scratch_misaligned",
+    "original_run": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T165526_168304_seed20261031/fl_trap_000_scratch_misaligned",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T165526_168304_seed20261031/fl_trap_000_scratch_misaligned/fl_trap_000_scratch_misaligned.elf",
+    "elf_sha256": "b0ab672c85701e1d0cb24ef0122392696424327a5b99e0de6b538f04f1c37e74",
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T165526_168304_seed20261031/fl_trap_000_scratch_misaligned/fl_trap_000_scratch_misaligned.S",
+    "source_sha256": "b93dbb1cfa538a1d3cd0c22f4f35c65a30c35224dc3e73ac52ea600ff4e9b098",
+    "kind": "scratch",
+    "scope": "semantic-scoped only, never exact strict or full architectural signoff",
+    "counter_width": 64,
+    "counter_control": "reset CY=0, no counter/inhibit/filter writes in program, M-mode samples; mcounteren/scounteren do not restrict M access",
+    "allowlist": [
+      {
+        "pc": "0x80000068",
+        "opcode": "0xb00022f3",
+        "privilege": 3,
+        "destination": "x5",
+        "expected": "independent modular delta >=17 <=200000, RTL delta equals cycle tracer; Spike delta17; unsigned branch not taken"
+      },
+      {
+        "pc": "0x800000ac",
+        "opcode": "0xb0002373",
+        "privilege": 3,
+        "destination": "x6",
+        "expected": "independent modular delta >=17 <=200000, RTL delta equals cycle tracer; Spike delta17; unsigned branch not taken"
+      }
+    ]
+  },
+  {
+    "test_id": "43_E1_fl_vm_001_sfence_mapping",
+    "original_run": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T173946_515543_seed20261033/fl_vm_001_sfence_mapping",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T173946_515543_seed20261033/fl_vm_001_sfence_mapping/fl_vm_001_sfence_mapping.elf",
+    "elf_sha256": "1146b21b7237156f808623d758b401cd03cec1b20c32288d9dd84d8829618f3b",
+    "source": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T173946_515543_seed20261033/fl_vm_001_sfence_mapping/fl_vm_001_sfence_mapping.S",
+    "source_sha256": "02a7b1d1e40f29cb2aa9677ad05cfde7d46c1a0ad59bbbdbf7cdb8009131a302",
+    "kind": "sfence",
+    "scope": "semantic-scoped only, never exact strict or full architectural signoff",
+    "counter_width": 64,
+    "counter_control": "reset CY=0, no counter/inhibit/filter writes in program, M-mode samples; mcounteren/scounteren do not restrict M access",
+    "allowlist": [
+      {
+        "label": "before_fence_0",
+        "pc": "0x8000017c",
+        "opcode": "0xa3383",
+        "privilege": 3,
+        "destination": "x7",
+        "expected": [
+          "0x1122334455667788",
+          "0x6677889911223344"
+        ],
+        "branch_pc": "0x80000188",
+        "optional_bne_pc": "0x8000018c",
+        "optional_bne_opcode": "0x39b39c63",
+        "after_fence_pc": "0x800001b4",
+        "after_fence_expected": "0x6677889911223344"
+      },
+      {
+        "label": "before_fence_1",
+        "pc": "0x8000027c",
+        "opcode": "0xa3383",
+        "privilege": 3,
+        "destination": "x7",
+        "expected": [
+          "0x1122334455667788",
+          "0x6677889911223344"
+        ],
+        "branch_pc": "0x80000288",
+        "optional_bne_pc": "0x8000028c",
+        "optional_bne_opcode": "0x29b39c63",
+        "after_fence_pc": "0x800002b4",
+        "after_fence_expected": "0x6677889911223344"
+      },
+      {
+        "label": "before_fence_2",
+        "pc": "0x8000037c",
+        "opcode": "0xa3383",
+        "privilege": 3,
+        "destination": "x7",
+        "expected": [
+          "0x1122334455667788",
+          "0x6677889911223344"
+        ],
+        "branch_pc": "0x80000388",
+        "optional_bne_pc": "0x8000038c",
+        "optional_bne_opcode": "0x19b39c63",
+        "after_fence_pc": "0x800003b4",
+        "after_fence_expected": "0x6677889911223344"
+      },
+      {
+        "label": "before_fence_3",
+        "pc": "0x8000047c",
+        "opcode": "0xa3383",
+        "privilege": 3,
+        "destination": "x7",
+        "expected": [
+          "0x1122334455667788",
+          "0x6677889911223344"
+        ],
+        "branch_pc": "0x80000488",
+        "optional_bne_pc": "0x8000048c",
+        "optional_bne_opcode": "0x9b39c63",
+        "after_fence_pc": "0x800004b4",
+        "after_fence_expected": "0x6677889911223344"
+      }
+    ]
+  }
+]

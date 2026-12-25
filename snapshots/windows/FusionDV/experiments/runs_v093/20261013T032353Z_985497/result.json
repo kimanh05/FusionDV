@@ -1,0 +1,74 @@
+{
+  "schema_version": "fusiondv.v093.iss.1",
+  "run_id": "20261013T032353Z_985497",
+  "goal_id": "DIV_OVERFLOW",
+  "strategy": "DATA",
+  "router": "DETERMINISTIC_GOAL_REGISTRY",
+  "policy": "fixed",
+  "status": "HIT",
+  "attempts_used": 1,
+  "budget": 1,
+  "total_seconds": 3.472,
+  "execution_scope": "ISS_ONLY",
+  "dut_functional_coverage_measured": false,
+  "simfuzz_integrated": false,
+  "bmc_integrated": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "HIT",
+      "seconds": 3.471,
+      "plan": {
+        "tool": "run_drvfuzz_sdmodel",
+        "goal_id": "DIV_OVERFLOW",
+        "sdmodel": true,
+        "sdmodel_probability": 1.0
+      },
+      "feedback": {
+        "backend": "DRVFuzz",
+        "execution_mode": "SPIKE_ISS",
+        "goal_id": "DIV_OVERFLOW",
+        "status": "HIT",
+        "all_goals": {
+          "DIV_OVERFLOW": "HIT",
+          "DIV_BY_ZERO_NONZERO": "HIT",
+          "REM_OVERFLOW": "HIT",
+          "REM_BY_ZERO_NEGATIVE": "HIT"
+        },
+        "goal_counts": {
+          "DIV_OVERFLOW": {
+            "matching_retired_instructions": 1,
+            "oracle_pass_count": 1
+          },
+          "DIV_BY_ZERO_NONZERO": {
+            "matching_retired_instructions": 2,
+            "oracle_pass_count": 2
+          },
+          "REM_OVERFLOW": {
+            "matching_retired_instructions": 2,
+            "oracle_pass_count": 2
+          },
+          "REM_BY_ZERO_NEGATIVE": {
+            "matching_retired_instructions": 1,
+            "oracle_pass_count": 1
+          }
+        },
+        "metrics": {
+          "instruction_log_entries": 5472,
+          "isa_results_checked": 13,
+          "isa_result_mismatches": 0,
+          "unknown_operand_events": 0
+        },
+        "tohost_exit_signal": true,
+        "sdmodel": true,
+        "sdmodel_probability": 1.0,
+        "run_dir": "/home/kiman/fusiondv-drvfuzz/adapter-runs/20261013_032354_a9412c",
+        "result_json": "/home/kiman/fusiondv-drvfuzz/adapter-runs/20261013_032354_a9412c/fusiondv_result.json",
+        "trace": "/home/kiman/fusiondv-drvfuzz/adapter-runs/20261013_032354_a9412c/program_compat.spike.trace",
+        "elf": "/home/kiman/fusiondv-drvfuzz/adapter-runs/20261013_032354_a9412c/program_compat.elf",
+        "generation_cli_exit_code": 1,
+        "compatibility_fallback_reason": "known -march assembler incompatibility"
+      }
+    }
+  ]
+}

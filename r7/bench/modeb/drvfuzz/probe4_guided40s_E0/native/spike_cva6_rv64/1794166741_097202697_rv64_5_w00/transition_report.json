@@ -1,0 +1,4620 @@
+{
+  "implementation": "Spike",
+  "states": [
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fmv.d.x",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fmv.d.x",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fmv.d.x",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fmv.d.x",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fmv.d.x",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fmv.d.x",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fmv.d.x",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fmv.d.x",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "sd",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "sd",
+      "predicates": [
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "sd",
+      "predicates": [
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "sd",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "sd",
+      "predicates": [
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "sd",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "sd",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "sd",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:cause:0x2",
+        "exception_trigger:csr-access",
+        "exception_trigger:illegal-or-csr",
+        "exception_trigger:trap"
+      ]
+    },
+    {
+      "opcode": "fence.i",
+      "predicates": [
+        "exception_trigger:ordering-cache-or-privileged"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "lb",
+      "predicates": []
+    },
+    {
+      "opcode": "c.lui",
+      "predicates": []
+    },
+    {
+      "opcode": "mulhsu",
+      "predicates": []
+    },
+    {
+      "opcode": "fcvt.d.w",
+      "predicates": []
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "c.lw",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "exception_trigger:cause:0x4",
+        "exception_trigger:misaligned-memory",
+        "exception_trigger:trap"
+      ]
+    },
+    {
+      "opcode": "fdiv.d",
+      "predicates": []
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "fence.i",
+      "predicates": [
+        "exception_trigger:ordering-cache-or-privileged"
+      ]
+    },
+    {
+      "opcode": "fmin.s",
+      "predicates": []
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "flt.d",
+      "predicates": []
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "flw",
+      "predicates": [
+        "boundary_value:fp-qnan",
+        "exception_trigger:cause:0x4",
+        "exception_trigger:misaligned-memory",
+        "exception_trigger:trap"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "fadd.d",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fmv.w.x",
+      "predicates": [
+        "boundary_value:fp-qnan",
+        "boundary_value:fp-zero"
+      ]
+    },
+    {
+      "opcode": "fround.s",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fsw",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "mulh",
+      "predicates": []
+    },
+    {
+      "opcode": "fence.i",
+      "predicates": [
+        "exception_trigger:ordering-cache-or-privileged"
+      ]
+    },
+    {
+      "opcode": "csrrwi",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "c.addw",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-minus-one",
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "c.addw",
+      "predicates": [
+        "boundary_value:int-minus-one",
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "sltiu",
+      "predicates": [
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "csrrsi",
+      "predicates": [
+        "exception_trigger:cause:0x2",
+        "exception_trigger:csr-access",
+        "exception_trigger:illegal-or-csr",
+        "exception_trigger:trap"
+      ]
+    },
+    {
+      "opcode": "fnmadd.s",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "c.sdsp",
+      "predicates": [
+        "boundary_value:int-zero",
+        "exception_trigger:cause:0x6",
+        "exception_trigger:trap"
+      ]
+    },
+    {
+      "opcode": "c.add",
+      "predicates": [
+        "boundary_value:int-minus-one"
+      ]
+    },
+    {
+      "opcode": "fcvtmod.w.d",
+      "predicates": []
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "div",
+      "predicates": []
+    },
+    {
+      "opcode": "sraiw",
+      "predicates": []
+    },
+    {
+      "opcode": "fminm.s",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "fltq.s",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "mulw",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "mul",
+      "predicates": []
+    },
+    {
+      "opcode": "fclass.d",
+      "predicates": []
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "fence.i",
+      "predicates": [
+        "exception_trigger:ordering-cache-or-privileged"
+      ]
+    },
+    {
+      "opcode": "fminm.d",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "c.and",
+      "predicates": []
+    },
+    {
+      "opcode": "fnmadd.s",
+      "predicates": [
+        "boundary_value:fp-qnan",
+        "boundary_value:fp-zero"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "fmv.w.x",
+      "predicates": [
+        "boundary_value:fp-qnan",
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "fsqrt.s",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fmv.w.x",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "fmadd.s",
+      "predicates": [
+        "boundary_value:fp-qnan",
+        "boundary_value:fp-snan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "c.sdsp",
+      "predicates": [
+        "boundary_value:int-zero",
+        "exception_trigger:cause:0x6",
+        "exception_trigger:trap"
+      ]
+    },
+    {
+      "opcode": "mulhu",
+      "predicates": [
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "fadd.s",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "c.add",
+      "predicates": []
+    },
+    {
+      "opcode": "c.lui",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fmv.w.x",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "fcvt.w.s",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "xori",
+      "predicates": []
+    },
+    {
+      "opcode": "fnmsub.d",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "divu",
+      "predicates": [
+        "boundary_value:int-zero",
+        "exception_trigger:divide-by-zero"
+      ]
+    },
+    {
+      "opcode": "csrrci",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "fmsub.s",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-minus-one"
+      ]
+    },
+    {
+      "opcode": "c.srai",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-minus-one"
+      ]
+    },
+    {
+      "opcode": "fmaxm.d",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-signed-max"
+      ]
+    },
+    {
+      "opcode": "addiw",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-signed-max"
+      ]
+    },
+    {
+      "opcode": "fence.i",
+      "predicates": [
+        "exception_trigger:ordering-cache-or-privileged"
+      ]
+    },
+    {
+      "opcode": "fleq.s",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-signed-min"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-minus-one"
+      ]
+    },
+    {
+      "opcode": "div",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-minus-one",
+        "boundary_value:int-signed-min"
+      ]
+    },
+    {
+      "opcode": "c.nop",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "remu",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-signed-max",
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "fence.tso",
+      "predicates": [
+        "exception_trigger:ordering-cache-or-privileged"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "lbu",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-signed-max"
+      ]
+    },
+    {
+      "opcode": "fence.i",
+      "predicates": [
+        "exception_trigger:ordering-cache-or-privileged"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fsd",
+      "predicates": [
+        "boundary_value:fp-qnan",
+        "boundary_value:fp-snan",
+        "boundary_value:int-bitmask",
+        "boundary_value:int-one",
+        "exception_trigger:cause:0x6",
+        "exception_trigger:misaligned-memory",
+        "exception_trigger:trap"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "fence.i",
+      "predicates": [
+        "exception_trigger:ordering-cache-or-privileged"
+      ]
+    },
+    {
+      "opcode": "lui",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "fmin.d",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fld",
+      "predicates": [
+        "boundary_value:fp-qnan",
+        "exception_trigger:cause:0x4",
+        "exception_trigger:misaligned-memory",
+        "exception_trigger:trap"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "c.subw",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-signed-min"
+      ]
+    },
+    {
+      "opcode": "fcvt.s.lu",
+      "predicates": [
+        "boundary_value:fp-zero"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "ld",
+      "predicates": [
+        "exception_trigger:cause:0x4",
+        "exception_trigger:misaligned-memory",
+        "exception_trigger:trap"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "csrrc",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fmv.d.x",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "fcvt.s.d",
+      "predicates": [
+        "boundary_value:fp-qnan",
+        "boundary_value:fp-zero"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fsd",
+      "predicates": [
+        "boundary_value:fp-qnan",
+        "exception_trigger:cause:0x6",
+        "exception_trigger:misaligned-memory",
+        "exception_trigger:trap"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "rem",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-signed-min"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-minus-one"
+      ]
+    },
+    {
+      "opcode": "divw",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-minus-one",
+        "boundary_value:int-signed-min"
+      ]
+    },
+    {
+      "opcode": "c.lui",
+      "predicates": []
+    },
+    {
+      "opcode": "fdiv.s",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-signed-min"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-minus-one"
+      ]
+    },
+    {
+      "opcode": "divu",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-minus-one",
+        "boundary_value:int-signed-min",
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "fcvt.d.w",
+      "predicates": [
+        "boundary_value:fp-qnan",
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "fminm.d",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-minus-one",
+        "boundary_value:int-one"
+      ]
+    },
+    {
+      "opcode": "srlw",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-one"
+      ]
+    },
+    {
+      "opcode": "fli.d",
+      "predicates": [
+        "boundary_value:fp-literal-constant"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "fmaxm.d",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "sllw",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fmv.d.x",
+      "predicates": []
+    },
+    {
+      "opcode": "fsgnjn.d",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "fsgnjx.d",
+      "predicates": [
+        "boundary_value:fp-qnan"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-minus-one"
+      ]
+    },
+    {
+      "opcode": "c.addi16sp",
+      "predicates": [
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-minus-one"
+      ]
+    },
+    {
+      "opcode": "or",
+      "predicates": [
+        "boundary_value:int-minus-one"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "c.xor",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "csrrwi",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "csrrci",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-signed-min",
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "srli",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "slt",
+      "predicates": []
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "c.swsp",
+      "predicates": [
+        "boundary_value:int-zero",
+        "exception_trigger:cause:0x6",
+        "exception_trigger:trap"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": []
+    },
+    {
+      "opcode": "fmv.w.x",
+      "predicates": [
+        "boundary_value:fp-qnan",
+        "boundary_value:fp-zero"
+      ]
+    },
+    {
+      "opcode": "fround.s",
+      "predicates": [
+        "boundary_value:fp-qnan",
+        "boundary_value:fp-zero"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "fence.i",
+      "predicates": [
+        "exception_trigger:ordering-cache-or-privileged"
+      ]
+    },
+    {
+      "opcode": "fence.i",
+      "predicates": [
+        "exception_trigger:ordering-cache-or-privileged"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "sb",
+      "predicates": [
+        "boundary_value:int-minus-one"
+      ]
+    },
+    {
+      "opcode": "or",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "fence.i",
+      "predicates": [
+        "exception_trigger:ordering-cache-or-privileged"
+      ]
+    },
+    {
+      "opcode": "fence.i",
+      "predicates": [
+        "exception_trigger:ordering-cache-or-privileged"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-one"
+      ]
+    },
+    {
+      "opcode": "mulw",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-one",
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "fcvt.s.d",
+      "predicates": [
+        "boundary_value:fp-qnan",
+        "boundary_value:fp-zero"
+      ]
+    },
+    {
+      "opcode": "csrrs",
+      "predicates": [
+        "exception_trigger:csr-access"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-bitmask",
+        "boundary_value:int-minus-one"
+      ]
+    },
+    {
+      "opcode": "c.srli",
+      "predicates": [
+        "boundary_value:int-bitmask"
+      ]
+    },
+    {
+      "opcode": "li",
+      "predicates": [
+        "boundary_value:int-zero"
+      ]
+    },
+    {
+      "opcode": "fcvt.s.w",
+      "predicates": [
+        "boundary_value:fp-zero",
+        "boundary_value:int-zero"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "sd",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "sd",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "sd",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "sd",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "sd",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "sd",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "sd",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "sd",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "sd",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "sd",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "sd",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "sd",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "sd",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "sd",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "sd",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "sd",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:cause:0x2",
+          "exception_trigger:csr-access",
+          "exception_trigger:illegal-or-csr",
+          "exception_trigger:trap"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:cause:0x2",
+          "exception_trigger:csr-access",
+          "exception_trigger:illegal-or-csr",
+          "exception_trigger:trap"
+        ]
+      },
+      "to": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "lb",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "lb",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "c.lui",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.lui",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "mulhsu",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "mulhsu",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fcvt.d.w",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "fcvt.d.w",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "c.lw",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "exception_trigger:cause:0x4",
+          "exception_trigger:misaligned-memory",
+          "exception_trigger:trap"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.lw",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "exception_trigger:cause:0x4",
+          "exception_trigger:misaligned-memory",
+          "exception_trigger:trap"
+        ]
+      },
+      "to": {
+        "opcode": "fdiv.d",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "fdiv.d",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      },
+      "to": {
+        "opcode": "fmin.s",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmin.s",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "flt.d",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "flt.d",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "flw",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "exception_trigger:cause:0x4",
+          "exception_trigger:misaligned-memory",
+          "exception_trigger:trap"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "flw",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "exception_trigger:cause:0x4",
+          "exception_trigger:misaligned-memory",
+          "exception_trigger:trap"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "fadd.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fadd.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fmv.w.x",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.w.x",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-zero"
+        ]
+      },
+      "to": {
+        "opcode": "fround.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fround.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fsw",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fsw",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "mulh",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "mulh",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      },
+      "to": {
+        "opcode": "csrrwi",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrwi",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "c.addw",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.addw",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-minus-one",
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-minus-one",
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "c.addw",
+        "predicates": [
+          "boundary_value:int-minus-one",
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.addw",
+        "predicates": [
+          "boundary_value:int-minus-one",
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "sltiu",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "sltiu",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "csrrsi",
+        "predicates": [
+          "exception_trigger:cause:0x2",
+          "exception_trigger:csr-access",
+          "exception_trigger:illegal-or-csr",
+          "exception_trigger:trap"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrsi",
+        "predicates": [
+          "exception_trigger:cause:0x2",
+          "exception_trigger:csr-access",
+          "exception_trigger:illegal-or-csr",
+          "exception_trigger:trap"
+        ]
+      },
+      "to": {
+        "opcode": "fnmadd.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fnmadd.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "c.sdsp",
+        "predicates": [
+          "boundary_value:int-zero",
+          "exception_trigger:cause:0x6",
+          "exception_trigger:trap"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.sdsp",
+        "predicates": [
+          "boundary_value:int-zero",
+          "exception_trigger:cause:0x6",
+          "exception_trigger:trap"
+        ]
+      },
+      "to": {
+        "opcode": "c.add",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.add",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      },
+      "to": {
+        "opcode": "fcvtmod.w.d",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "fcvtmod.w.d",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "div",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "div",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "sraiw",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "sraiw",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fminm.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fminm.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "fltq.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fltq.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "mulw",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "mulw",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "mul",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "mul",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fclass.d",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "fclass.d",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      },
+      "to": {
+        "opcode": "fminm.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fminm.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "c.and",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.and",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fnmadd.s",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fnmadd.s",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-zero"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "fmv.w.x",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.w.x",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "fsqrt.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fsqrt.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fmv.w.x",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.w.x",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "fmadd.s",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-snan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmadd.s",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-snan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "c.sdsp",
+        "predicates": [
+          "boundary_value:int-zero",
+          "exception_trigger:cause:0x6",
+          "exception_trigger:trap"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.sdsp",
+        "predicates": [
+          "boundary_value:int-zero",
+          "exception_trigger:cause:0x6",
+          "exception_trigger:trap"
+        ]
+      },
+      "to": {
+        "opcode": "mulhu",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "mulhu",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "fadd.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fadd.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "c.add",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.add",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "c.lui",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.lui",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fmv.w.x",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.w.x",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "fcvt.w.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fcvt.w.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "xori",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "xori",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fnmsub.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fnmsub.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "divu",
+        "predicates": [
+          "boundary_value:int-zero",
+          "exception_trigger:divide-by-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "divu",
+        "predicates": [
+          "boundary_value:int-zero",
+          "exception_trigger:divide-by-zero"
+        ]
+      },
+      "to": {
+        "opcode": "csrrci",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrci",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "fmsub.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmsub.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      },
+      "to": {
+        "opcode": "c.srai",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-minus-one"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.srai",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-minus-one"
+        ]
+      },
+      "to": {
+        "opcode": "fmaxm.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmaxm.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-max"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-max"
+        ]
+      },
+      "to": {
+        "opcode": "addiw",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-max"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "addiw",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-max"
+        ]
+      },
+      "to": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      },
+      "to": {
+        "opcode": "fleq.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fleq.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-min"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-min"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      },
+      "to": {
+        "opcode": "div",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-minus-one",
+          "boundary_value:int-signed-min"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "div",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-minus-one",
+          "boundary_value:int-signed-min"
+        ]
+      },
+      "to": {
+        "opcode": "c.nop",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.nop",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "remu",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-max",
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "remu",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-max",
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "fence.tso",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fence.tso",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "lbu",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-max"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "lbu",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-max"
+        ]
+      },
+      "to": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fsd",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-snan",
+          "boundary_value:int-bitmask",
+          "boundary_value:int-one",
+          "exception_trigger:cause:0x6",
+          "exception_trigger:misaligned-memory",
+          "exception_trigger:trap"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fsd",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-snan",
+          "boundary_value:int-bitmask",
+          "boundary_value:int-one",
+          "exception_trigger:cause:0x6",
+          "exception_trigger:misaligned-memory",
+          "exception_trigger:trap"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      },
+      "to": {
+        "opcode": "lui",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "lui",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "fmin.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmin.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fld",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "exception_trigger:cause:0x4",
+          "exception_trigger:misaligned-memory",
+          "exception_trigger:trap"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fld",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "exception_trigger:cause:0x4",
+          "exception_trigger:misaligned-memory",
+          "exception_trigger:trap"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "c.subw",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-min"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.subw",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-min"
+        ]
+      },
+      "to": {
+        "opcode": "fcvt.s.lu",
+        "predicates": [
+          "boundary_value:fp-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fcvt.s.lu",
+        "predicates": [
+          "boundary_value:fp-zero"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "ld",
+        "predicates": [
+          "exception_trigger:cause:0x4",
+          "exception_trigger:misaligned-memory",
+          "exception_trigger:trap"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "ld",
+        "predicates": [
+          "exception_trigger:cause:0x4",
+          "exception_trigger:misaligned-memory",
+          "exception_trigger:trap"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "csrrc",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrc",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fmv.d.x",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.d.x",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "fcvt.s.d",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fcvt.s.d",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-zero"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fsd",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "exception_trigger:cause:0x6",
+          "exception_trigger:misaligned-memory",
+          "exception_trigger:trap"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fsd",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "exception_trigger:cause:0x6",
+          "exception_trigger:misaligned-memory",
+          "exception_trigger:trap"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "rem",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "rem",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-min"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-min"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      },
+      "to": {
+        "opcode": "divw",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-minus-one",
+          "boundary_value:int-signed-min"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "divw",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-minus-one",
+          "boundary_value:int-signed-min"
+        ]
+      },
+      "to": {
+        "opcode": "c.lui",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.lui",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fdiv.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fdiv.s",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-min"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-min"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      },
+      "to": {
+        "opcode": "divu",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-minus-one",
+          "boundary_value:int-signed-min",
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "divu",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-minus-one",
+          "boundary_value:int-signed-min",
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "fcvt.d.w",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fcvt.d.w",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "fminm.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fminm.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-minus-one",
+          "boundary_value:int-one"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-minus-one",
+          "boundary_value:int-one"
+        ]
+      },
+      "to": {
+        "opcode": "srlw",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-one"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "srlw",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-one"
+        ]
+      },
+      "to": {
+        "opcode": "fli.d",
+        "predicates": [
+          "boundary_value:fp-literal-constant"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fli.d",
+        "predicates": [
+          "boundary_value:fp-literal-constant"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "fmaxm.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmaxm.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "sllw",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "sllw",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.d.x",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fsgnjn.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fsgnjn.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "fsgnjx.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fsgnjx.d",
+        "predicates": [
+          "boundary_value:fp-qnan"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      },
+      "to": {
+        "opcode": "c.addi16sp",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.addi16sp",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      },
+      "to": {
+        "opcode": "or",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "or",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "c.xor",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.xor",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "csrrwi",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrwi",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "csrrci",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrci",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-min",
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-signed-min",
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "srli",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "srli",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "slt",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "slt",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "c.swsp",
+        "predicates": [
+          "boundary_value:int-zero",
+          "exception_trigger:cause:0x6",
+          "exception_trigger:trap"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.swsp",
+        "predicates": [
+          "boundary_value:int-zero",
+          "exception_trigger:cause:0x6",
+          "exception_trigger:trap"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": []
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": []
+      },
+      "to": {
+        "opcode": "fmv.w.x",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fmv.w.x",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-zero"
+        ]
+      },
+      "to": {
+        "opcode": "fround.s",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fround.s",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-zero"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      },
+      "to": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "sb",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "sb",
+        "predicates": [
+          "boundary_value:int-minus-one"
+        ]
+      },
+      "to": {
+        "opcode": "or",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "or",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      },
+      "to": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fence.i",
+        "predicates": [
+          "exception_trigger:ordering-cache-or-privileged"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-one"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-one"
+        ]
+      },
+      "to": {
+        "opcode": "mulw",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-one",
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "mulw",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-one",
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "fcvt.s.d",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "fcvt.s.d",
+        "predicates": [
+          "boundary_value:fp-qnan",
+          "boundary_value:fp-zero"
+        ]
+      },
+      "to": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "csrrs",
+        "predicates": [
+          "exception_trigger:csr-access"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-minus-one"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-bitmask",
+          "boundary_value:int-minus-one"
+        ]
+      },
+      "to": {
+        "opcode": "c.srli",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "c.srli",
+        "predicates": [
+          "boundary_value:int-bitmask"
+        ]
+      },
+      "to": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      }
+    },
+    {
+      "from": {
+        "opcode": "li",
+        "predicates": [
+          "boundary_value:int-zero"
+        ]
+      },
+      "to": {
+        "opcode": "fcvt.s.w",
+        "predicates": [
+          "boundary_value:fp-zero",
+          "boundary_value:int-zero"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "implementation": "Spike",
+    "total_states": 243,
+    "total_transitions": 242,
+    "unique_transitions": 165
+  }
+}

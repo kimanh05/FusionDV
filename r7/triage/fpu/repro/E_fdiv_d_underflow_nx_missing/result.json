@@ -1,0 +1,28 @@
+{
+ "name": "E_fdiv_d_underflow_nx_missing",
+ "group": "DIVSQRT_RTZ_FLAGS:extra=-:missing=NX",
+ "source": "r7/bench/runs/main1/E0/drvfuzz/seed2/round_006/attempt_1",
+ "source_pc": "0x800002dc",
+ "op": "fdiv",
+ "w": 64,
+ "rm": "rtz",
+ "operands": [
+  "0x81f0851a34dca851",
+  "0xcfad0eb0ad69b50c"
+ ],
+ "gate": "PASS_SCOPED",
+ "oracle": {
+  "GPR_RESULT": "FAIL",
+  "STORE_MEM": "FAIL",
+  "FFLAGS": "FAIL"
+ },
+ "dut_result": "0x0",
+ "dut_flags": "UF",
+ "spike_result": "0x0",
+ "spike_flags": "UF|NX",
+ "ieee_result": "0x0",
+ "ieee_flags": "UF|NX",
+ "dut_matches_ieee": false,
+ "spike_matches_ieee": true,
+ "reproduced": true
+}

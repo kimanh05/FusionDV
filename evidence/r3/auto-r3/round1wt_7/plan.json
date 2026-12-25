@@ -1,0 +1,49 @@
+{
+  "decision": {
+    "action_id": "EXPLORE_SEQUENCE_CASCADE",
+    "first_check": "Generate one new ELF testcase.",
+    "reason": "It has the most unobserved holes and recent pass outcomes, indicating active coverage exploration.",
+    "execution_ready": false
+  },
+  "planner": "windows-ollama",
+  "requested_goal": "AUTO",
+  "resume_binding": {
+    "round": "round1wt_7"
+  },
+  "candidates": [
+    {
+      "id": "EXPLORE_SEQUENCE_CASCADE",
+      "profile": "CASCADE_CVA6_HANDOFF_V117",
+      "strategy": "SEQUENCE",
+      "missing_bin_count": 33,
+      "unobserved_count": 31,
+      "attempts": 4,
+      "validated_gain": 0,
+      "stalled": true,
+      "last_gate": "PASS_SCOPED",
+      "ranked_holes": [
+        "cg_compressed.cp_c_ctrl_opcode.c_ebreak",
+        "cg_compressed.cross_c_alu_imm.c_addi16sp_x_zero",
+        "cg_compressed.cross_c_alu_imm.c_addi4spn_x_zero",
+        "cg_compressed.cross_c_alu_imm.c_lui_x_zero",
+        "cg_compressed.cross_c_alu_imm.c_nop_x_max_legal",
+        "cg_compressed.cross_c_alu_imm.c_nop_x_min_legal",
+        "cg_compressed.cross_c_alu_reg.c_addi16sp_x_compact_x8_to_x15"
+      ]
+    },
+    {
+      "id": "EXPLORE_M_GENERATOR",
+      "profile": "DRVFUZZ_CVA6_RV64_PROVEN",
+      "strategy": "DATA",
+      "missing_bin_count": 17,
+      "unobserved_count": 10,
+      "attempts": 2,
+      "validated_gain": 0,
+      "stalled": true,
+      "last_gate": "WITHHELD",
+      "ranked_holes": [
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_LU_D_x_max_in_range"
+      ]
+    }
+  ]
+}

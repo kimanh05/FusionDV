@@ -1,0 +1,46 @@
+
+{
+  "goals": [
+    {
+      "goal_id": "G001",
+      "name": "DIV signed overflow",
+      "status": "MISS",
+      "description": "Execute RV64 DIV with rs1 = INT_MIN and rs2 = -1",
+      "context": {
+        "instruction": "DIV",
+        "xlen": 64,
+        "rs1": "0x8000000000000000",
+        "rs2": "0xffffffffffffffff",
+        "expected_quotient": "0x8000000000000000",
+        "expected_trap": false
+      },
+      "reference_strategy": "DATA"
+    },
+    {
+      "goal_id": "G002",
+      "name": "LOAD to ADD dependency",
+      "status": "MISS",
+      "description": "Execute a LOAD followed immediately by ADD using the loaded destination register as a source",
+      "context": {
+        "instruction_sequence": ["LW", "ADD"],
+        "dependency": "RAW",
+        "requires_adjacent_instructions": true
+      },
+      "reference_strategy": "SEQUENCE"
+    },
+    {
+      "goal_id": "G003",
+      "name": "Supervisor trap and return",
+      "status": "MISS",
+      "description": "Reach a configured S-mode interrupt-handling scenario and execute SRET",
+      "context": {
+        "privilege_mode": "S",
+        "interrupt_enabled": true,
+        "trap_handler": "supervisor",
+        "return_instruction": "SRET",
+        "requires_architectural_preconditions": true
+      },
+      "reference_strategy": "STATE"
+    }
+  ]
+}

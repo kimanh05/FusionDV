@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:4b-instruct",
+  "created_at": "2026-11-06T03:07:33.0003566Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"backend\": \"DirectedFP\",\n  \"citations\": [\n    \"cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D\",\n    \"src/cov/d_ext_cov.sv:97@5848b6e950cc\",\n    \"COV-029\",\n    \"FL-023\",\n    \"TP-014\",\n    \"RUN-c177c405285037e5\"\n  ],\n  \"expected_hit\": \"Convert +1.5 from S to D with RNE, verify raw bits and zero fflags in assembly, match WT and Spike.\",\n  \"interpretation\": \"Hole persists due to lack of validated hit with exact operand steering and architectural trace comparison.\",\n  \"oracle\": \"WT_SPIKE_STRICT\",\n  \"status\": \"EXECUTABLE\",\n  \"stimulus\": \"Operand: +1.5, rounding: RNE, CSR: mstatus.FS, fflags, sequence: Enable FS, clear flags, convert, compare raw bits and flags.\",\n  \"strategy\": \"Run directed FP conversion with pinned operand and validate against Spike using raw bits and flags.\",\n  \"target_id\": \"cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D\",\n  \"tradeoff\": \"High precision required; minimal coverage gain per run due to strict architectural validation.\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 154910202500,
+  "load_duration": 45263500,
+  "prompt_eval_count": 2212,
+  "prompt_eval_cached_count": 308,
+  "prompt_eval_duration": 77204651000,
+  "eval_count": 297,
+  "eval_duration": 77019991000
+}

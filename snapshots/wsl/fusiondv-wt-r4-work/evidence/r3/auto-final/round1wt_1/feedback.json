@@ -1,0 +1,93 @@
+{
+  "round": 1,
+  "status": "MEASURED",
+  "action": "EXPLORE_STATE_BMC",
+  "reason": "It has the fewest missing bins and no unobserved holes, indicating minimal coverage gap.",
+  "selected_by": "windows-ollama",
+  "state_target": "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_min_in_range",
+  "dut_returncode": 0,
+  "dut_status": "EXITED",
+  "dut_completed": true,
+  "cycles": 368,
+  "gate": "PASS_SCOPED",
+  "state_replay": {
+    "rvfi": {
+      "status": "RVFI_FP_CAST_OPERAND_AND_RESULT_MATCH",
+      "target": "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_min_in_range",
+      "scope": "RTL_FPNEW_CAST_MODULE_ONLY; combinational signed W to D; CPU replay checks actual FP pipeline",
+      "operand": 18446744071562067968,
+      "result": 13970166044103278592,
+      "fflags": 0
+    },
+    "target": "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_min_in_range",
+    "native_target_hit": true
+  },
+  "spike_returncode": 0,
+  "spike_status": "EXITED",
+  "commits": [
+    16,
+    16
+  ],
+  "first_tohost": [
+    1,
+    1
+  ],
+  "traps_reported": false,
+  "deviation": {
+    "deviation_lines": [
+      "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+    ],
+    "deviation_ids": [],
+    "deviation_event_count": 0,
+    "deviation_summary_counts": [
+      0
+    ],
+    "deviation_parse_issues": [],
+    "deviation_log_sha256": "36e8674847fc6c4ac1a55108415f146f4901deba55a9740f3a4df48ca1981b41",
+    "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+  },
+  "native_sha256": "e244ef64e05a7eeb6cea41357861010f81c9048aea750e574189193098aaa377",
+  "elf_sha256": "ae982ae69b20be158c1dda660f7baf42df8fc4acfb71c6762cc592b0d021782a",
+  "observed_delta": [],
+  "validated_delta": [
+    "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_min_in_range"
+  ],
+  "cumulative": [
+    1664,
+    1620
+  ],
+  "seconds": 63.097,
+  "evidence_sha256": {
+    "backend_status.json": "b8ce2bda45d4adc379d9658b4179b80038bd22c0ce7682dd684e30a0ea278f00",
+    "decision_0.json": "b9e3252812dc4bddc924acff18cd326a165ef7323344754117ff14f2f2fe2f02",
+    "decision_0_bridge_metrics.json": "1e74621725c5c87c8b113eafa36313218b1a6a129aa518ee7d63c448debe2258",
+    "decision_0_bridge_ollama.json": "357eb20886865672006daeb3ac39899ce257446f16499e8ff086110ebc624ff0",
+    "decision_0_bridge_request.json": "c69a8d7cd8fd25bc92163820e4c0acc1d2af92b4b92688241628beaee080a974",
+    "decision_0_metrics.json": "e813e8bd9974d024bc8235676e8cc7c4685904337dd5bb461c94c8fb706d4271",
+    "dut.log": "36e8674847fc6c4ac1a55108415f146f4901deba55a9740f3a4df48ca1981b41",
+    "escalation.json": "06e5f4d4d9e8380e0a4fcc32737d4835e1ad0d076f9653d1b77055521acf95af",
+    "generator/build.ys": "1dac79bf7d576e7d106516f0f8a54f3e6f325de37d52446fafcc0f9dfe747c68",
+    "generator/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "generator/cover.log": "e626a337b8500857c9fdebc6391e753ca9e3eaab03f6ce27b5b979c26a84b05f",
+    "generator/elaborate.log": "957a15e56026b7de1708e67a229d9ad656d9b1298f2565679f7e49132fdde07a",
+    "generator/elf_validation.json": "2089f9528bdce8890c6a45a73f21ddddd89fcc427a6af5f872856de19434389a",
+    "generator/generated/link.ld": "830d5ed5705ce6fe9c43ff49373328462d5f9ce07e4d2f22add1e12c2294b4a2",
+    "generator/generated/program.S": "e4b02385be0a2e5fcc56939930182968d7f3b1afed9df5f396bdf574fca32a4a",
+    "generator/generated/program.elf": "ae982ae69b20be158c1dda660f7baf42df8fc4acfb71c6762cc592b0d021782a",
+    "generator/generated/testcase.json": "b4f78ae97537a1daadbc3d7c9ca8718f41eca3e9aa3d43dda0430a7df6ab3a01",
+    "generator/harness.sv": "6dcf13c29ee570f5e27c772ca19997804528227e0dbbf39cd1b3beeb4e0d193e",
+    "generator/model.smt2": "98e84660635f1382ff03d3e669f68b266e004fbeffb7ea872d52ef4769d4fbb9",
+    "generator/result.json": "644898f61e5e2f5ce205f7f80a40577a794c5e5d394f6cce3d17357e7d9f22fe",
+    "generator/witness.vcd": "493d73ee7e9b611c61946e24000179f6e488c315787a5b9fee7b5ae5aedc54fb",
+    "generator/witness.yw": "bf8d0045c7efc4468f748c4307b42a5e7b2a86955aad4c788595aa3c508c92d8",
+    "logs/round1b/coverage_smoke.dat": "e244ef64e05a7eeb6cea41357861010f81c9048aea750e574189193098aaa377",
+    "native_bins.json": "7e69aecd77f65295ef9b9082df20d0bf8ee3f7ff3f459cf63e936e03102558ca",
+    "normalized.json": "a955935c763a7a755744375eae0bb5b3b04e6dbc1bf8faf8cfdf2b8574cb56be",
+    "plan.json": "fd3205fd9d45ae58c6aa517958a974e1b51f64db105794223e245e32bfeb0087",
+    "replay_inputs.json": "12a3288f8b5a60b4e84315c4a8e594294c708240299838e4fd7fee47348ee3a3",
+    "selector_context.json": "dc9ead4e243860496ab565e804bd6e0f416632afef97898de27849bcbc3b9863",
+    "spike.log": "0b501212bde43718a4d1cfc56820d759b741e27df37e8e9be8750213be504798",
+    "trace_hart_0.dasm": "50ece8f6bad5cfdffb6fcf2bc4086ef45f58d000f2eb86065c26c869c6dcf8f8",
+    "trace_rvfi_hart_00.dasm": "dab5b5f2292c60eeec648edd5d5d56a69a70f9adc3b1ea71c8e44ce5c7ff9f64"
+  }
+}

@@ -1,0 +1,26 @@
+diff --git a/pygen/pygen_src/isa/riscv_instr.py b/pygen/pygen_src/isa/riscv_instr.py
+index e67fd54..85aff1c 100644
+--- a/pygen/pygen_src/isa/riscv_instr.py
++++ b/pygen/pygen_src/isa/riscv_instr.py
+@@ -15,7 +15,7 @@ import copy
+ import sys
+ import random
+ import vsc
+-from imp import reload
++from importlib import reload
+ from collections import defaultdict
+ from bitstring import BitArray
+ from importlib import import_module
+diff --git a/yaml/iss.yaml b/yaml/iss.yaml
+index 1167d7f..8369dd0 100644
+--- a/yaml/iss.yaml
++++ b/yaml/iss.yaml
+@@ -15,7 +15,7 @@
+ - iss: spike
+   path_var: SPIKE_PATH
+   cmd: >
+-    <path_var>/spike --log-commits --isa=<variant> --priv=<priv> --misaligned -l <elf>
++    <path_var>/spike --log-commits --isa=<variant> --priv=<priv> -l <elf>
+ 
+ - iss: ovpsim
+   path_var: OVPSIM_PATH

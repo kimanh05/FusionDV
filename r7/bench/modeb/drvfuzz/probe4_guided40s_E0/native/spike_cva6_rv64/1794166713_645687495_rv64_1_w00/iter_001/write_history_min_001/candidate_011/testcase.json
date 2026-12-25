@@ -1,0 +1,313 @@
+{
+  "config": {
+    "isa_base": "Rv64",
+    "extension_insts_count": 20,
+    "extension_inst_scaling": {
+      "multiplier": 1.0,
+      "min_insts": 10,
+      "max_insts": 20
+    },
+    "mem_size": 64,
+    "mem_access_offset": [
+      0,
+      16
+    ],
+    "test_register_config": {
+      "integer_register_range": [
+        13,
+        20
+      ],
+      "floating_point_register_range": [
+        13,
+        20
+      ],
+      "vector_register_range": [
+        13,
+        20
+      ]
+    },
+    "temp_register_range": [
+      8,
+      12
+    ],
+    "data_sensitive_mode": true,
+    "data_sensitive_probability": 0.5,
+    "unaligned_access_required": false,
+    "random_config": {
+      "capture_fflags": true,
+      "csr_config": {
+        "enable_machine_csrs": true,
+        "enable_supervisor_csrs": false,
+        "enable_hypervisor_csrs": false,
+        "enable_virtual_supervisor_csrs": false,
+        "enable_rnmi_csrs": false,
+        "enable_floating_csrs": true,
+        "enable_vector_csrs": false,
+        "enable_debug_csrs": true
+      }
+    }
+  },
+  "init_insts": {
+    "Spike": {
+      "lines": [
+        "li x13, 0x2b493d0c09cece1b",
+        "li x14, 0x6e81a0aabce0ff76",
+        "li x15, 0x939134f94bd8235",
+        "li x16, 0x34dcadef5506a707",
+        "li x17, 0xee866c43da3af",
+        "li x18, 0xc30c631685f69a04",
+        "li x19, 0x7bc993a79352eca3",
+        "li x20, 0xfa884f5c5566f25b",
+        "li x8, 0x6a44b0539eb9e6bb",
+        "fmv.d.x f13, x8",
+        "li x8, 0x6836984a8c21793c",
+        "fmv.d.x f14, x8",
+        "li x8, 0xa33868b35ccbeb22",
+        "fmv.d.x f15, x8",
+        "li x8, 0x96ec348e8b5b8478",
+        "fmv.d.x f16, x8",
+        "li x8, 0xe73f41900921c1d",
+        "fmv.d.x f17, x8",
+        "li x8, 0xba435ebea026bd26",
+        "fmv.d.x f18, x8",
+        "li x8, 0x15c1e0215d1b7b96",
+        "fmv.d.x f19, x8",
+        "li x8, 0x5bf3661fdecb3beb",
+        "fmv.d.x f20, x8",
+        "li x9, 0x8fffffb8",
+        "li x10, 0x2a70b8bed27ca324",
+        "sd x10, 0(x9)",
+        "li x10, 0x773717258d5a8f01",
+        "sd x10, 8(x9)",
+        "li x10, 0xbe7532d89c11e145",
+        "sd x10, 16(x9)",
+        "li x10, 0xb927863a7ce4992f",
+        "sd x10, 24(x9)",
+        "li x10, 0x55189bcd7d4866c7",
+        "sd x10, 32(x9)",
+        "li x10, 0x851a385db98050bd",
+        "sd x10, 40(x9)",
+        "li x10, 0x603964f4a36b7ce8",
+        "sd x10, 48(x9)",
+        "li x10, 0x22474fcff5b111fe",
+        "sd x10, 56(x9)",
+        "li x8, 0",
+        "li x9, 0",
+        "li x10, 0",
+        "li x11, 0",
+        "li x12, 0"
+      ],
+      "mem_offsets": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0,
+        null,
+        8,
+        null,
+        16,
+        null,
+        24,
+        null,
+        32,
+        null,
+        40,
+        null,
+        48,
+        null,
+        56,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "CVA6": {
+      "lines": [
+        "li x13, 0x2b493d0c09cece1b",
+        "li x14, 0x6e81a0aabce0ff76",
+        "li x15, 0x939134f94bd8235",
+        "li x16, 0x34dcadef5506a707",
+        "li x17, 0xee866c43da3af",
+        "li x18, 0xc30c631685f69a04",
+        "li x19, 0x7bc993a79352eca3",
+        "li x20, 0xfa884f5c5566f25b",
+        "li x8, 0x6a44b0539eb9e6bb",
+        "fmv.d.x f13, x8",
+        "li x8, 0x6836984a8c21793c",
+        "fmv.d.x f14, x8",
+        "li x8, 0xa33868b35ccbeb22",
+        "fmv.d.x f15, x8",
+        "li x8, 0x96ec348e8b5b8478",
+        "fmv.d.x f16, x8",
+        "li x8, 0xe73f41900921c1d",
+        "fmv.d.x f17, x8",
+        "li x8, 0xba435ebea026bd26",
+        "fmv.d.x f18, x8",
+        "li x8, 0x15c1e0215d1b7b96",
+        "fmv.d.x f19, x8",
+        "li x8, 0x5bf3661fdecb3beb",
+        "fmv.d.x f20, x8",
+        "li x9, 0x8fffffb8",
+        "li x10, 0x2a70b8bed27ca324",
+        "sd x10, 0(x9)",
+        "li x10, 0x773717258d5a8f01",
+        "sd x10, 8(x9)",
+        "li x10, 0xbe7532d89c11e145",
+        "sd x10, 16(x9)",
+        "li x10, 0xb927863a7ce4992f",
+        "sd x10, 24(x9)",
+        "li x10, 0x55189bcd7d4866c7",
+        "sd x10, 32(x9)",
+        "li x10, 0x851a385db98050bd",
+        "sd x10, 40(x9)",
+        "li x10, 0x603964f4a36b7ce8",
+        "sd x10, 48(x9)",
+        "li x10, 0x22474fcff5b111fe",
+        "sd x10, 56(x9)",
+        "li x8, 0",
+        "li x9, 0",
+        "li x10, 0",
+        "li x11, 0",
+        "li x12, 0"
+      ],
+      "mem_offsets": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0,
+        null,
+        8,
+        null,
+        16,
+        null,
+        24,
+        null,
+        32,
+        null,
+        40,
+        null,
+        48,
+        null,
+        56,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "test_insts": {
+    "CVA6": {
+      "lines": [
+        "fdiv.d f16, f17, f13, rtz",
+        "csrrs x17, fflags, x0"
+      ],
+      "mem_offsets": [
+        null,
+        null
+      ]
+    },
+    "Spike": {
+      "lines": [
+        "fdiv.d f16, f17, f13, rtz",
+        "csrrs x17, fflags, x0"
+      ],
+      "mem_offsets": [
+        null,
+        null
+      ]
+    }
+  },
+  "mem_range": {
+    "Spike": [
+      2415919032,
+      2415919095
+    ],
+    "CVA6": [
+      2415919032,
+      2415919095
+    ]
+  },
+  "extension_map": {
+    "rv32": [
+      "B",
+      "C",
+      "F",
+      "I",
+      "M",
+      "Zaamo",
+      "Zalrsc",
+      "Zba",
+      "Zbb",
+      "Zbc",
+      "Zbkb",
+      "Zbkx",
+      "Zbs",
+      "Zcb",
+      "Zicond",
+      "Zicsr",
+      "Zifencei",
+      "Zknd",
+      "Zkne",
+      "Zknh"
+    ],
+    "rv64": [
+      "C",
+      "D",
+      "F",
+      "I",
+      "M",
+      "Zicsr",
+      "Zifencei"
+    ]
+  }
+}

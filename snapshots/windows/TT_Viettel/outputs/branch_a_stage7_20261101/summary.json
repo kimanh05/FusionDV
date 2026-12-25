@@ -1,0 +1,89 @@
+{
+  "previous_union": 1495,
+  "observed_union": 1514,
+  "total": 2275,
+  "percentage": 66.54945054945055,
+  "new_bins_count": 19,
+  "new_bins": [
+    "cg_interrupt.cp_msip_eligibility_scenario.pending1_MSIE0_no_take",
+    "cg_interrupt.cp_msip_eligibility_scenario.pending1_MSIE1_globalMIE0_no_take",
+    "cg_interrupt.cp_mtip_eligibility_scenario.pending0_no_take",
+    "cg_interrupt.cp_mtip_eligibility_scenario.pending1_MTIE1_globalMIE0_no_take",
+    "cg_interrupt.cross_irq_source_scenario.MSIP_x_global_enable0_no_take",
+    "cg_interrupt.cross_irq_source_scenario.MSIP_x_source_enable0_no_take",
+    "cg_interrupt.cross_irq_source_scenario.MTIP_x_global_enable0_no_take",
+    "cg_interrupt.cross_irq_source_scenario.MTIP_x_pending0_no_take",
+    "cg_memory_map.cp_access_type.R",
+    "cg_memory_map.cp_boundary_address.CLINT_start",
+    "cg_memory_map.cp_region.CLINT",
+    "cg_memory_map.cross_boundary_access.CLINT_start_x_R",
+    "cg_memory_map.cross_boundary_access.CLINT_start_x_W",
+    "cg_wfi.cp_tw_wfi_scenario.M_WFI_TW0_allowed",
+    "cg_wfi.cp_tw_wfi_scenario.M_WFI_TW1_not_gated",
+    "cg_wfi.cp_tw_wfi_scenario.lower_priv_WFI_TW0_allowed",
+    "cg_wfi.cp_wfi_scenario.M_WFI_event_pending_enabled",
+    "cg_wfi.cp_wfi_scenario.M_WFI_no_event",
+    "cg_wfi.cp_wfi_scenario.S_WFI_TW0"
+  ],
+  "remaining": 761,
+  "to_seventy_percent": 79,
+  "passing_new_cases": [
+    {
+      "case": "clint_no_take_gates",
+      "commits": 540,
+      "new_bins": 13,
+      "bin_ids": [
+        "cg_interrupt.cp_msip_eligibility_scenario.pending1_MSIE0_no_take",
+        "cg_interrupt.cp_msip_eligibility_scenario.pending1_MSIE1_globalMIE0_no_take",
+        "cg_interrupt.cp_mtip_eligibility_scenario.pending0_no_take",
+        "cg_interrupt.cp_mtip_eligibility_scenario.pending1_MTIE1_globalMIE0_no_take",
+        "cg_interrupt.cross_irq_source_scenario.MSIP_x_global_enable0_no_take",
+        "cg_interrupt.cross_irq_source_scenario.MSIP_x_source_enable0_no_take",
+        "cg_interrupt.cross_irq_source_scenario.MTIP_x_global_enable0_no_take",
+        "cg_interrupt.cross_irq_source_scenario.MTIP_x_pending0_no_take",
+        "cg_memory_map.cp_access_type.R",
+        "cg_memory_map.cp_boundary_address.CLINT_start",
+        "cg_memory_map.cp_region.CLINT",
+        "cg_memory_map.cross_boundary_access.CLINT_start_x_R",
+        "cg_memory_map.cross_boundary_access.CLINT_start_x_W"
+      ]
+    },
+    {
+      "case": "wfi_m_pending",
+      "commits": 108,
+      "new_bins": 3,
+      "bin_ids": [
+        "cg_wfi.cp_tw_wfi_scenario.M_WFI_TW0_allowed",
+        "cg_wfi.cp_tw_wfi_scenario.M_WFI_TW1_not_gated",
+        "cg_wfi.cp_wfi_scenario.M_WFI_event_pending_enabled"
+      ]
+    },
+    {
+      "case": "wfi_s_pending",
+      "commits": 62,
+      "new_bins": 2,
+      "bin_ids": [
+        "cg_wfi.cp_tw_wfi_scenario.lower_priv_WFI_TW0_allowed",
+        "cg_wfi.cp_wfi_scenario.S_WFI_TW0"
+      ]
+    },
+    {
+      "case": "wfi_no_event_timer",
+      "commits": 106,
+      "new_bins": 1,
+      "bin_ids": [
+        "cg_wfi.cp_wfi_scenario.M_WFI_no_event"
+      ]
+    }
+  ],
+  "wfi_group": {
+    "hit": 11,
+    "total": 11,
+    "scope": "Observed bin closure, not full formal/architectural proof"
+  },
+  "quarantined_new_cases": [],
+  "mentor_issue_count": 19,
+  "accepted_promotion": "NOT_PERFORMED",
+  "full_architectural_signoff": false,
+  "protected_E1_unchanged": true
+}

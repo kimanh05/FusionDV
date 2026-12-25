@@ -1,0 +1,174 @@
+{
+  "result": {
+    "name": "fsgnj_s",
+    "cases": [
+      {
+        "op": "fsgnj.s",
+        "precision": "s",
+        "inputs": [
+          "0xffffffff00000000",
+          "0xffffffff3f800000"
+        ],
+        "rm": null,
+        "label": "pz",
+        "pc": "0x80000034",
+        "flags_pc": "0x80000038"
+      },
+      {
+        "op": "fsgnj.s",
+        "precision": "s",
+        "inputs": [
+          "0xffffffff80000000",
+          "0xffffffff3f800000"
+        ],
+        "rm": null,
+        "label": "nz",
+        "pc": "0x80000058",
+        "flags_pc": "0x8000005c"
+      },
+      {
+        "op": "fsgnj.s",
+        "precision": "s",
+        "inputs": [
+          "0xffffffff3f800000",
+          "0xffffffff3f800000"
+        ],
+        "rm": null,
+        "label": "one",
+        "pc": "0x80000080",
+        "flags_pc": "0x80000084"
+      },
+      {
+        "op": "fsgnj.s",
+        "precision": "s",
+        "inputs": [
+          "0xffffffffbf800000",
+          "0xffffffff3f800000"
+        ],
+        "rm": null,
+        "label": "negone",
+        "pc": "0x800000a4",
+        "flags_pc": "0x800000a8"
+      },
+      {
+        "op": "fsgnj.s",
+        "precision": "s",
+        "inputs": [
+          "0xffffffff7f800000",
+          "0xffffffff3f800000"
+        ],
+        "rm": null,
+        "label": "pi",
+        "pc": "0x800000cc",
+        "flags_pc": "0x800000d0"
+      },
+      {
+        "op": "fsgnj.s",
+        "precision": "s",
+        "inputs": [
+          "0xffffffffff800000",
+          "0xffffffff3f800000"
+        ],
+        "rm": null,
+        "label": "ni",
+        "pc": "0x800000f0",
+        "flags_pc": "0x800000f4"
+      },
+      {
+        "op": "fsgnj.s",
+        "precision": "s",
+        "inputs": [
+          "0xffffffff7fc00001",
+          "0xffffffff3f800000"
+        ],
+        "rm": null,
+        "label": "qn",
+        "pc": "0x8000011c",
+        "flags_pc": "0x80000120"
+      },
+      {
+        "op": "fsgnj.s",
+        "precision": "s",
+        "inputs": [
+          "0xffffffff7f800001",
+          "0xffffffff3f800000"
+        ],
+        "rm": null,
+        "label": "sn",
+        "pc": "0x80000148",
+        "flags_pc": "0x8000014c"
+      },
+      {
+        "op": "fsgnj.s",
+        "precision": "s",
+        "inputs": [
+          "0xffffffff00000001",
+          "0xffffffff3f800000"
+        ],
+        "rm": null,
+        "label": "sub",
+        "pc": "0x80000174",
+        "flags_pc": "0x80000178"
+      }
+    ],
+    "kind": "MISC_MATRIX",
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/fsgnj_s/test.elf",
+    "elf_sha256": "abc8e39ae483ce90bee4a76dc82031ffaecfe474c6f769d40a8d862f3b6745b7",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/fsgnj_s/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "index": 6,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/006/attempt-1793783040240007847",
+    "validation": "MATCH_SCOPED",
+    "coverage_eligible": true,
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/fsgnj_s/test.elf",
+        "+tohost_addr=80004000",
+        "+time_out=200000"
+      ],
+      "returncode": 0,
+      "seconds": 0.55
+    },
+    "dut_completion": true,
+    "deviations": [],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/006/attempt-1793783040240007847/logs/round1b/coverage_smoke.dat",
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "-l",
+        "--log-commits",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/fsgnj_s/test.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.067
+    },
+    "trace_commits": [
+      101,
+      101
+    ],
+    "first_mismatch": null,
+    "validation_scope": "Ordered PC/opcode/privilege/GPR/FPR through tohost; no full memory/CSR/trap equivalence",
+    "validated_eligible": true
+  },
+  "evidence": {
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/006/attempt-1793783040240007847/dut.log": "a18a2478d814edc00a26e385e0e8ac34a46b2f255c3bb957d7fc1a0420083472",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/006/attempt-1793783040240007847/spike.log": "a5140d3e175c9624b5df7f89157cc97cf8b4520759e30bd32e8bcd6995346f57",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/006/attempt-1793783040240007847/trace_rvfi_hart_00.dasm": "7b092ec0275cc00fb1bbac36bc6e38794d1b16e86366e599f3cdb75cbce9abb8",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/006/attempt-1793783040240007847/result.json": "c3a1bbe336f8e482b9c78a8e5677099f17a5be065d8d91b7674e75144f49b726",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/006/attempt-1793783040240007847/trace_hart_0.dasm": "628d4bd9dda21ca93dfa9272f533b090a02f313a59f5fc9909d07be5d515b3d4",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/006/attempt-1793783040240007847/normalized.json": "34326437122df08672da165b3961b740a3f861846f94723e2b701d474f2a36cd",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/006/attempt-1793783040240007847/logs/round1b/coverage_smoke.dat": "95082c2b06a8955b659c7d72b993a69ff1f5e16c7d41f660b5cb8d0dad973bff"
+  }
+}

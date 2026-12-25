@@ -1,0 +1,13 @@
+﻿goal_id,description,reference,llm_strategy,correct
+G001,DIV with INT_MIN divided by -1,DATA,DATA,True
+G002,DIV with divisor equal to zero,DATA,DATA,True
+G003,REM with signed operand boundary values,DATA,DATA,True
+G004,SLT with minimum and maximum signed operands,DATA,DATA,True
+G005,LW followed immediately by dependent ADD using RAW,SEQUENCE,SEQUENCE,True
+G006,ADD followed by dependent BEQ instruction,SEQUENCE,SEQUENCE,True
+G007,Back-to-back dependent arithmetic instructions,SEQUENCE,SEQUENCE,True
+G008,LR followed by SC with required instruction ordering,SEQUENCE,SEQUENCE,True
+G009,S-mode delegated interrupt followed by SRET,STATE,STATE,True
+G010,M-mode trap return with configured MPP state,STATE,STATE,True
+G011,Supervisor exception delegation using medeleg,STATE,STATE,True
+G012,SRET with configured SPP and SPIE architectural state,STATE,STATE,True

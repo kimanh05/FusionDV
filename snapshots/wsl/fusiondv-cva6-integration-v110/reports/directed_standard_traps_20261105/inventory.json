@@ -1,0 +1,179 @@
+[
+  {
+    "name": "ecall_U_to_M",
+    "target": [
+      "cg_exception.cp_cause.cause8_ecall_U",
+      "cg_exception.cp_ecall_source.U",
+      "cg_exception.cp_target_priv.M",
+      "cg_exception.cross_ecall_source_target.U_x_M"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/ecall_U_to_M/test.elf",
+    "elf_sha256": "a933d54eec9734c443d3645937a59aa577fbbfc6b066aaf9341001a4d61a1750",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/ecall_U_to_M/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": [],
+    "gate": "ECALL_ROUTING"
+  },
+  {
+    "name": "ecall_S_to_M",
+    "target": [
+      "cg_exception.cp_cause.cause9_ecall_S",
+      "cg_exception.cp_ecall_source.S",
+      "cg_exception.cp_target_priv.M",
+      "cg_exception.cross_ecall_source_target.S_x_M",
+      "cg_trap_context.cp_delegation_scenario.S_ECALL_cause9_forced_to_M"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/ecall_S_to_M/test.elf",
+    "elf_sha256": "a136c99fb5a1d744a8ff6380cfad7a72fcef5ab48e0edc90b687417bdf6cd54d",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/ecall_S_to_M/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": [],
+    "gate": "ECALL_ROUTING"
+  },
+  {
+    "name": "ecall_U_to_S",
+    "target": [
+      "cg_exception.cp_cause.cause8_ecall_U",
+      "cg_exception.cp_ecall_source.U",
+      "cg_exception.cp_target_priv.S",
+      "cg_exception.cross_ecall_source_target.U_x_S"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/ecall_U_to_S/test.elf",
+    "elf_sha256": "5daae3588a641acbf453457632cc570fda6047c5b59d28f3cf219f69f58a4720",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/ecall_U_to_S/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": [],
+    "gate": "ECALL_ROUTING"
+  },
+  {
+    "name": "supervisor_irq_priority",
+    "target": [
+      "cg_interrupt.cp_priority_pending_set.SEIP_SSIP_STIP_selects_SEIP",
+      "cg_interrupt.cp_priority_pending_set.after_SEIP_clear_SSIP_STIP_selects_SSIP",
+      "cg_interrupt.cp_priority_pending_set.after_SSIP_clear_STIP_selects_STIP"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/supervisor_irq_priority/test.elf",
+    "elf_sha256": "3f05a8d9f49e9112f40833ab460ee140b8df69cfd538cde604eda90f11b9463b",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/supervisor_irq_priority/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": [],
+    "gate": "IRQ_PRIORITY"
+  },
+  {
+    "name": "bootrom_start",
+    "target": [
+      "cg_memory_map.cp_boundary_address.BOOTROM_start",
+      "cg_memory_map.cross_boundary_access.BOOTROM_start_x_R"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/bootrom_start/test.elf",
+    "elf_sha256": "bb1036864781b2cc66ad4e492c79a8a16f13fbad9de6e3ffd8d5d99a9f7945e3",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/bootrom_start/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": [],
+    "gate": "CVA6_CONTRACT"
+  },
+  {
+    "name": "bootrom_middle",
+    "target": [
+      "cg_memory_map.cp_boundary_address.BOOTROM_middle",
+      "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_R"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/bootrom_middle/test.elf",
+    "elf_sha256": "d0e3ba9bd3919719aa0a18b2c2d9f82fd5363392292f5174eb92ba5c52fc101b",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/bootrom_middle/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": [],
+    "gate": "CVA6_CONTRACT"
+  },
+  {
+    "name": "bootrom_end_minus_1",
+    "target": [
+      "cg_memory_map.cp_boundary_address.BOOTROM_end_minus_1",
+      "cg_memory_map.cross_boundary_access.BOOTROM_end_minus_1_x_R"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/bootrom_end_minus_1/test.elf",
+    "elf_sha256": "fb0c2cf6b4da41b60e28d7174fdec271bdc1077a5e09aa3f0af8d0f4b1bf1a99",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/bootrom_end_minus_1/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": [],
+    "gate": "CVA6_CONTRACT"
+  },
+  {
+    "name": "plic_priority_zero",
+    "target": [
+      "cg_memory_map.cp_boundary_address.PLIC_start",
+      "cg_memory_map.cp_region.PLIC",
+      "cg_memory_map.cross_boundary_access.PLIC_start_x_R"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/plic_priority_zero/test.elf",
+    "elf_sha256": "b632b5facd8632f55dd8a8d2897b990bcf17a9ee67c06960616fad13213b6be2",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_20261105/tests/plic_priority_zero/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": [],
+    "gate": "CVA6_CONTRACT"
+  }
+]

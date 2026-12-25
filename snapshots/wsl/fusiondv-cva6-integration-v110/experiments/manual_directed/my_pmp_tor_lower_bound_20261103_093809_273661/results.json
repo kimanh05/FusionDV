@@ -1,0 +1,70 @@
+{
+  "results": [
+    {
+      "case": "pmp_tor_lower_bound",
+      "pass_scoped": false,
+      "quarantined": true,
+      "comparison": {
+        "status": "MISMATCH_OR_RUN_FAILURE",
+        "rtl_commits": 26,
+        "spike_commits": 26,
+        "first_mismatch": {
+          "index": 19,
+          "rtl": {
+            "pc": "0x8000004c",
+            "opcode": "0x3b502373",
+            "privilege": 3,
+            "writes": {
+              "x6": 536870952
+            }
+          },
+          "spike": {
+            "pc": "0x8000004c",
+            "opcode": "0x3b502373",
+            "privilege": 3,
+            "writes": {
+              "x6": 536870944
+            }
+          }
+        },
+        "return_codes": [
+          0,
+          2
+        ],
+        "complete_through_tohost": false,
+        "commands": [
+          [
+            "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+            "-l",
+            "--log-commits",
+            "--isa=rv64gc",
+            "--param",
+            "/top/core/0/pmpregions_max:uint64_t=8",
+            "--param",
+            "/top/core/0/pmpregions_writable:uint64_t=8",
+            "--param",
+            "/top/core/0/pmp_granularity:uint64_t=8",
+            "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/my_pmp_tor_lower_bound_20261103_093809_273661/pmp_tor_lower_bound/pmp_tor_lower_bound.elf"
+          ],
+          [
+            "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+            "--max-cycles=200000",
+            "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/my_pmp_tor_lower_bound_20261103_093809_273661/pmp_tor_lower_bound/pmp_tor_lower_bound.elf",
+            "+tohost_addr=80004000"
+          ]
+        ],
+        "elf": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/my_pmp_tor_lower_bound_20261103_093809_273661/pmp_tor_lower_bound/pmp_tor_lower_bound.elf",
+        "elf_sha256": "50171c5348381df70d90f70432311d47c9dadb4aa1eac7bf0bce40dda9814db8",
+        "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+      },
+      "elf_sha256": "50171c5348381df70d90f70432311d47c9dadb4aa1eac7bf0bce40dda9814db8"
+    }
+  ],
+  "protected_E1": {
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/per_group.tsv": "714c80bf4aaae54264033c71ee93466423ae64c2baa0b24acf852983e46ff431",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/remaining_bins.tsv": "2f34aa3dc57c12ae83e7aae2f1aafd95e3ce8df944978b8b68a9465bde30e610",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/merged_bins.tsv": "cdf8ad8cbe82d0709d5f3db9e79af8242978429251d00074f96e1a7243428d07",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_CUMULATIVE_OBSERVED/summary.json": "f612e8f33f27df1099816abdf0d95afd6a80f42ec61594ff31d69aaaad9e7853"
+  },
+  "accepted_promotion": "NOT_PERFORMED"
+}

@@ -1,0 +1,233 @@
+{
+ "RC-FMA-UF-MINNORMAL: tiny exact result rounds to +-min normal, UF missing (IEEE/RISC-V: tininess after rounding)": {
+  "instances": 42,
+  "campaigns": 9,
+  "ops": {
+   "fmadd.d": 4,
+   "fmadd.s": 4,
+   "fnmadd.s": 22,
+   "fnmadd.d": 11,
+   "fmsub.s": 1
+  },
+  "rm": {
+   "rup": 9,
+   "rdn": 33
+  },
+  "spike_ok": 42,
+  "spike_known": 42,
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_035/attempt_4",
+    "cls": "FFLAGS",
+    "pc": "0x80000a3c",
+    "op": "fmadd",
+    "w": 64,
+    "rm": 3,
+    "rm_name": "rup",
+    "operands": [
+     "0xfffffffffffff",
+     "0x1",
+     "0xfffffffffffff"
+    ],
+    "backend": "DRVFUZZ",
+    "dut_result": "0x10000000000000",
+    "dut_flags": 1,
+    "spike_result": "0x10000000000000",
+    "spike_flags_before": 17,
+    "spike_flags_after": 19,
+    "ieee_result": "0x10000000000000",
+    "ieee_flags": 3,
+    "dut_result_ok": true,
+    "dut_flags_ok": false,
+    "spike_result_ok": true,
+    "spike_flags_ok": true,
+    "result_is_min_normal": true,
+    "names": {
+     "dut": "NX",
+     "ieee": "UF|NX"
+    },
+    "group": "RC-FMA-UF-MINNORMAL: tiny exact result rounds to +-min normal, UF missing (IEEE/RISC-V: tininess after rounding)"
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/claude/seed5/round_037/attempt_7",
+    "cls": "FFLAGS",
+    "pc": "0x80000434",
+    "op": "fmadd",
+    "w": 32,
+    "rm": 3,
+    "rm_name": "rup",
+    "operands": [
+     "0x7fffff",
+     "0x1",
+     "0x7fffff"
+    ],
+    "backend": "DRVFUZZ",
+    "dut_result": "0x800000",
+    "dut_flags": 1,
+    "spike_result": "0x800000",
+    "spike_flags_before": 16,
+    "spike_flags_after": 19,
+    "ieee_result": "0x800000",
+    "ieee_flags": 3,
+    "dut_result_ok": true,
+    "dut_flags_ok": false,
+    "spike_result_ok": true,
+    "spike_flags_ok": true,
+    "result_is_min_normal": true,
+    "names": {
+     "dut": "NX",
+     "ieee": "UF|NX"
+    },
+    "group": "RC-FMA-UF-MINNORMAL: tiny exact result rounds to +-min normal, UF missing (IEEE/RISC-V: tininess after rounding)"
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/drvfuzz/seed5/round_234/attempt_1",
+    "cls": "FFLAGS",
+    "pc": "0x80000470",
+    "op": "fmadd",
+    "w": 32,
+    "rm": 3,
+    "rm_name": "rup",
+    "operands": [
+     "0x7fffff",
+     "0x1",
+     "0x7fffff"
+    ],
+    "backend": "DRVFUZZ",
+    "dut_result": "0x800000",
+    "dut_flags": 1,
+    "spike_result": "0x800000",
+    "spike_flags_before": 21,
+    "spike_flags_after": 23,
+    "ieee_result": "0x800000",
+    "ieee_flags": 3,
+    "dut_result_ok": true,
+    "dut_flags_ok": false,
+    "spike_result_ok": true,
+    "spike_flags_ok": true,
+    "result_is_min_normal": true,
+    "names": {
+     "dut": "NX",
+     "ieee": "UF|NX"
+    },
+    "group": "RC-FMA-UF-MINNORMAL: tiny exact result rounds to +-min normal, UF missing (IEEE/RISC-V: tininess after rounding)"
+   }
+  ]
+ },
+ "DUT_MATCHES_IEEE (mismatch is Spike or derived from an earlier divergence)": {
+  "instances": 7,
+  "campaigns": 5,
+  "ops": {
+   "fnmsub.s": 2,
+   "fnmsub.d": 1,
+   "fmadd.s": 2,
+   "fnmadd.s": 2
+  },
+  "rm": {
+   "rmm": 1,
+   "rtz": 3,
+   "rdn": 1,
+   "rne": 2
+  },
+  "spike_ok": 1,
+  "spike_known": 1,
+  "examples": [
+   {
+    "dir": "r7/bench/runs/ext1/E0/drvfuzz/seed5/round_560/attempt_1",
+    "cls": "FFLAGS",
+    "pc": "0x8000046c",
+    "op": "fnmsub",
+    "w": 32,
+    "rm": 4,
+    "rm_name": "rmm",
+    "operands": [
+     "0x7fffff",
+     "0x1",
+     "0xc883d0cb"
+    ],
+    "backend": "DRVFUZZ",
+    "dut_result": "0xc883d0cb",
+    "dut_flags": 1,
+    "spike_result": "0x7fc00000",
+    "spike_flags_before": 17,
+    "spike_flags_after": null,
+    "ieee_result": "0xc883d0cb",
+    "ieee_flags": 1,
+    "dut_result_ok": true,
+    "dut_flags_ok": true,
+    "spike_result_ok": false,
+    "spike_flags_ok": null,
+    "result_is_min_normal": false,
+    "names": {
+     "dut": "NX",
+     "ieee": "NX"
+    },
+    "group": "DUT_MATCHES_IEEE (mismatch is Spike or derived from an earlier divergence)"
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/drvfuzz_native_guided/seed5/validation/run_00574",
+    "cls": "FPR_RESULT",
+    "pc": "0x80000312",
+    "op": "fnmsub",
+    "w": 64,
+    "rm": 1,
+    "rm_name": "rtz",
+    "operands": [
+     "0xcc47d99c64e255e7",
+     "0xb11d0656288c18ca",
+     "0x406d5e36c04dc539"
+    ],
+    "backend": "DRVFUZZ",
+    "dut_result": "0x406d5e36c04dc50d",
+    "dut_flags": 1,
+    "spike_result": "0x406d5e36c04dc50d",
+    "spike_flags_before": 0,
+    "spike_flags_after": 1,
+    "ieee_result": "0x406d5e36c04dc50d",
+    "ieee_flags": 1,
+    "dut_result_ok": true,
+    "dut_flags_ok": true,
+    "spike_result_ok": true,
+    "spike_flags_ok": true,
+    "result_is_min_normal": false,
+    "names": {
+     "dut": "NX",
+     "ieee": "NX"
+    },
+    "group": "DUT_MATCHES_IEEE (mismatch is Spike or derived from an earlier divergence)"
+   },
+   {
+    "dir": "r7/bench/runs/ext1/E0/hybrid/seed5/round_204/attempt_4",
+    "cls": "FFLAGS",
+    "pc": "0x80000478",
+    "op": "fmadd",
+    "w": 32,
+    "rm": 2,
+    "rm_name": "rdn",
+    "operands": [
+     "0x7fffff",
+     "0x1",
+     "0x3f800000"
+    ],
+    "backend": "DRVFUZZ",
+    "dut_result": "0x3f800000",
+    "dut_flags": 1,
+    "spike_result": "0x7fc00000",
+    "spike_flags_before": 31,
+    "spike_flags_after": null,
+    "ieee_result": "0x3f800000",
+    "ieee_flags": 1,
+    "dut_result_ok": true,
+    "dut_flags_ok": true,
+    "spike_result_ok": false,
+    "spike_flags_ok": null,
+    "result_is_min_normal": false,
+    "names": {
+     "dut": "NX",
+     "ieee": "NX"
+    },
+    "group": "DUT_MATCHES_IEEE (mismatch is Spike or derived from an earlier divergence)"
+   }
+  ]
+ }
+}

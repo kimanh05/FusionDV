@@ -1,0 +1,119 @@
+{
+ "r6_validated": 1623,
+ "kept": 1538,
+ "pending": 85,
+ "revoked": 0,
+ "promoted": [
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_max_in_range"
+ ],
+ "evidence_replaced": {
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_zero": {
+   "old_evidence": [
+    "ev:r2:auto-r2:round1wt_1"
+   ],
+   "new_evidence": [
+    "r7:oracle:fcvt_w_s_zero"
+   ],
+   "verdict": "KEEP"
+  }
+ },
+ "kept_only_by_new_r7_evidence": {
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_W_D_x_zero": {
+   "old_first_credit": [
+    "campaign_gate"
+   ],
+   "new_evidence": [
+    "r7:oracle:fcvt_w_d_zero"
+   ],
+   "old_evidence_invalid": false
+  },
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_zero": {
+   "old_first_credit": [
+    "campaign_gate"
+   ],
+   "new_evidence": [
+    "r7:oracle:fcvt_w_s_zero"
+   ],
+   "old_evidence_invalid": true
+  }
+ },
+ "awaiting_decision": [
+  "cg_exception.cp_store_exception_scenario.store_cause6_misaligned",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_min_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_zero",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_max_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_min_in_range",
+  "cg_interrupt.cp_priority_pending_set.after_MSIP_clear_MTIP_selects_MTIP",
+  "cg_interrupt.cp_priority_pending_set.after_SSIP_clear_STIP_selects_STIP",
+  "cg_memory_map.cp_access_type.AMO",
+  "cg_memory_map.cp_access_type.LRSC",
+  "cg_perf.cp_counter_scenario.mcountinhibit_IR0_counts",
+  "cg_trap_context.cp_tval_payload_class.zero"
+ ],
+ "count_keeping_pending": 1624,
+ "count_proven_only": 1539,
+ "pending_by_group": {
+  "cg_sv39": {
+   "bins": 17,
+   "reason": "Lấy mẫu ở PTW/TLB, không gắn với commit; Spike không ghi page walk"
+  },
+  "cg_csr": {
+   "bins": 16,
+   "reason": "CSR cache tùy biến 0x7C0/0x7C1 nằm ngoài ISA của Spike"
+  },
+  "cg_perf": {
+   "bins": 16,
+   "reason": "Cần đọc giá trị counter HPM; Spike không có tham chiếu"
+  },
+  "cg_memory_map": {
+   "bins": 15,
+   "reason": "Vùng control 0x02010000 khác giữa DUT và Spike, hoặc chỉ có trong lần chạy bị loại"
+  },
+  "cg_superscalar": {
+   "bins": 9,
+   "reason": "Sự kiện vi kiến trúc (issue, retire, mispredict), không có tham chiếu"
+  },
+  "cg_reset_boot": {
+   "bins": 4,
+   "reason": "Lấy mẫu trước cửa sổ so sánh"
+  },
+  "cg_interrupt": {
+   "bins": 3,
+   "reason": "Chỉ hit ở boot, trước cửa sổ so sánh"
+  },
+  "cg_pmp": {
+   "bins": 3,
+   "reason": "Chỉ có trong lần chạy bị loại (NA4)"
+  },
+  "cg_fence": {
+   "bins": 1,
+   "reason": "Chỉ có trong lần chạy bị loại"
+  },
+  "cg_fence_t": {
+   "bins": 1,
+   "reason": "Lệnh tùy biến fence.t, không có tham chiếu"
+  }
+ },
+ "pending_reasons": [
+  [
+   "MICROARCH",
+   41
+  ],
+  [
+   "ONLY_IN_VOID_RUNS",
+   36
+  ],
+  [
+   "MICROARCH+OUTSIDE_COMPARE_WINDOW",
+   5
+  ],
+  [
+   "OUTSIDE_COMPARE_WINDOW",
+   2
+  ],
+  [
+   "MIP_READ+OUTSIDE_COMPARE_WINDOW",
+   1
+  ]
+ ]
+}

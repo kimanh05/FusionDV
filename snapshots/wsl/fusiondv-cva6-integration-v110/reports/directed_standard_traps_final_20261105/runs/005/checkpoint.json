@@ -1,0 +1,88 @@
+{
+  "result": {
+    "name": "bootrom_middle",
+    "target": [
+      "cg_memory_map.cp_boundary_address.BOOTROM_middle",
+      "cg_memory_map.cross_boundary_access.BOOTROM_middle_x_R"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_final_20261105/tests/bootrom_middle/test.elf",
+    "elf_sha256": "ec921f2a35fb48704896064a2c4a5815240d58b9240157ec1557f8e56006b5db",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_final_20261105/tests/bootrom_middle/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": [],
+    "gate": "CVA6_CONTRACT",
+    "index": 5,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_final_20261105/runs/005/attempt-1793865709622710304",
+    "validation": "MISMATCH_OR_RUN_FAILURE",
+    "coverage_eligible": true,
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_final_20261105/tests/bootrom_middle/test.elf",
+        "+tohost_addr=80004000",
+        "+time_out=200000"
+      ],
+      "returncode": 0,
+      "seconds": 0.67
+    },
+    "dut_completion": true,
+    "deviations": [],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_final_20261105/runs/005/attempt-1793865709622710304/logs/round1b/coverage_smoke.dat",
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "-l",
+        "--log-commits",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_final_20261105/tests/bootrom_middle/test.elf"
+      ],
+      "returncode": 1,
+      "seconds": 0.067
+    },
+    "trace_commits": [
+      20,
+      11
+    ],
+    "first_mismatch": {
+      "index": 7,
+      "rtl": {
+        "pc": "0x8000001c",
+        "opcode": "0x2b303",
+        "privilege": 3,
+        "writes": {
+          "x6": 140759560193311763
+        }
+      },
+      "spike": {
+        "pc": "0x80000044",
+        "opcode": "0x300513",
+        "privilege": 3,
+        "writes": {
+          "x10": 3
+        }
+      }
+    },
+    "validation_scope": "Ordered PC/opcode/privilege/GPR/FPR through tohost; no full memory/CSR/trap equivalence",
+    "validated_eligible": false
+  },
+  "evidence": {
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_final_20261105/runs/005/attempt-1793865709622710304/dut.log": "7ff570087203fe3badcd7d4e66777b4dfc34077eebd501f544a12e0d2f0960a5",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_final_20261105/runs/005/attempt-1793865709622710304/spike.log": "0f67d0ee483294859590fe2b9d1e960e0e96ea27fba0d2e8038e1000e5a8e8ab",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_final_20261105/runs/005/attempt-1793865709622710304/trace_rvfi_hart_00.dasm": "8ec3a7f9e3f90363a6227b2077e60487e4fc7fbf66dcbc427467eb4fdf130c09",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_final_20261105/runs/005/attempt-1793865709622710304/result.json": "78a9fdf932fef5fce09577159c11982eb9faa6de093ad797b9bc38bc7a9cef3d",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_final_20261105/runs/005/attempt-1793865709622710304/trace_hart_0.dasm": "6d19b21223040d576b645bd0da4d739fa82fbdf78a6bb346095f02987272f901",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_final_20261105/runs/005/attempt-1793865709622710304/normalized.json": "dd5be22301e8a403c445688a93c784f9161062e69b38b7a1c6d4141fad893344",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/directed_standard_traps_final_20261105/runs/005/attempt-1793865709622710304/logs/round1b/coverage_smoke.dat": "53e3d95f32db67fb2577ee0637e441ed6a385438fbbea8fee4fd2bfa511f5932"
+  }
+}

@@ -1,0 +1,8 @@
+- test: riscv_non_compressed_instr_test
+  description: 'Random instruction test without compressed instructions
+
+    '
+  iterations: 1
+  gen_test: riscv_rand_instr_test
+  gen_opts: +disable_compressed_instr=1 +instr_cnt=120 +num_of_sub_program=0
+  rtl_test: core_base_test

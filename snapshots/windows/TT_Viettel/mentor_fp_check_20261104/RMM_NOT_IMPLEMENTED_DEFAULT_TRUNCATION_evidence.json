@@ -1,0 +1,163 @@
+{
+  "reason": "RM=4 (RMM) has no branch in normalization rounding case; default roundUp=0 truncates. Reproduces original RMM FSQRT.D one-ULP error and halfway division errors.",
+  "source": [
+    {
+      "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv",
+      "sha256": "b96f2bebe6a2feb2af7e9b937cf980e6681f907c8da9bd7ecf569f15e73cfddf",
+      "lines": [
+        [
+          401,
+          ""
+        ],
+        [
+          402,
+          ""
+        ],
+        [
+          403,
+          "   always_comb //determine whether to round up or not"
+        ],
+        [
+          404,
+          "     begin"
+        ],
+        [
+          405,
+          "        Mant_roundUp_S = 1'b0;"
+        ],
+        [
+          406,
+          "        case (RM_SI)"
+        ],
+        [
+          407,
+          "          C_RM_NEAREST :"
+        ],
+        [
+          408,
+          "            Mant_roundUp_S = Mant_lower_D[1] && ((Mant_lower_D[0] | Mant_sticky_bit_D )| ( (FP32_SI&&Mant_upper_D[C_MANT_FP64-C_MANT_FP32]) | (FP64_SI&&Mant_upper_D[0]) | (FP16_SI&&Mant_upper_D[C_MANT_FP64-C_MANT_FP16]) | (FP16ALT_SI&&Mant_upper_D[C_MANT_FP64-C_MANT_FP16ALT]) ) );"
+        ],
+        [
+          409,
+          "          C_RM_TRUNC   :"
+        ],
+        [
+          410,
+          "            Mant_roundUp_S = 0;"
+        ],
+        [
+          411,
+          "          C_RM_PLUSINF :"
+        ],
+        [
+          412,
+          "            Mant_roundUp_S = Mant_rounded_S & ~Sign_in_DI;"
+        ],
+        [
+          413,
+          "          C_RM_MINUSINF:"
+        ],
+        [
+          414,
+          "            Mant_roundUp_S = Mant_rounded_S & Sign_in_DI;"
+        ],
+        [
+          415,
+          "          default          :"
+        ],
+        [
+          416,
+          "            Mant_roundUp_S = 0;"
+        ],
+        [
+          417,
+          "        endcase // case (RM_DI)"
+        ],
+        [
+          418,
+          "     end // always_comb begin"
+        ],
+        [
+          419,
+          ""
+        ],
+        [
+          420,
+          "  logic                                 Mant_renorm_S;"
+        ]
+      ]
+    }
+  ],
+  "matrix_case_count": 4,
+  "representative": {
+    "op": "fdiv.s",
+    "precision": "s",
+    "inputs": [
+      "0xffffffff00000001",
+      "0xffffffff40000000"
+    ],
+    "rm": "rmm",
+    "label": "underflow",
+    "pc": "0x80000890",
+    "flags_pc": "0x80000894",
+    "test": "fdiv_s",
+    "status": "MISMATCH",
+    "rtl": {
+      "pc": "0x80000890",
+      "opcode": "0x18104153",
+      "privilege": 3,
+      "writes": {
+        "f2": 18446744069414584320
+      }
+    },
+    "spike": {
+      "pc": "0x80000890",
+      "opcode": "0x18104153",
+      "privilege": 3,
+      "writes": {
+        "f2": 18446744069414584321
+      }
+    },
+    "rtl_fflags": {
+      "pc": "0x80000894",
+      "opcode": "0x102ff3",
+      "privilege": 3,
+      "writes": {
+        "x31": 3
+      }
+    },
+    "spike_fflags": {
+      "pc": "0x80000894",
+      "opcode": "0x102ff3",
+      "privilege": 3,
+      "writes": {
+        "x31": 3
+      }
+    },
+    "failure_family": "RMM_NOT_IMPLEMENTED_DEFAULT_TRUNCATION"
+  },
+  "isolated_test": "isolated_17_fdiv_s_rmm",
+  "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/isolated_17_fdiv_s_rmm/test.elf",
+  "elf_sha256": "db3922846b45b3c71ccbd5e8fb3b0dc87f0153306b2ce3af7144526ef356d853",
+  "strict_first_mismatch": {
+    "index": 14,
+    "rtl": {
+      "pc": "0x80000038",
+      "opcode": "0x18104153",
+      "privilege": 3,
+      "writes": {
+        "f2": 18446744069414584320
+      }
+    },
+    "spike": {
+      "pc": "0x80000038",
+      "opcode": "0x18104153",
+      "privilege": 3,
+      "writes": {
+        "f2": 18446744069414584321
+      }
+    }
+  },
+  "verified_by": "Whole ordered trace + result + explicit fflags read; independent one-operation ELF reproducer",
+  "disassembly": "\n/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/isolated_17_fdiv_s_rmm/test.elf:     file format elf64-littleriscv\n\n\nDisassembly of section .text:\n\n0000000080000000 <_start>:\n    80000000:\t00000297          \tauipc\tt0,0x0\n    80000004:\t04c28293          \taddi\tt0,t0,76 # 8000004c <fail>\n    80000008:\t30529073          \tcsrw\tmtvec,t0\n    8000000c:\t000062b7          \tlui\tt0,0x6\n    80000010:\t3002a073          \tcsrs\tmstatus,t0\n    80000014:\t00301073          \tfscsr\tzero\n    80000018:\t00101073          \tfsflags\tzero\n    8000001c:\tfff0029b          \taddiw\tt0,zero,-1\n    80000020:\t02029293          \tslli\tt0,t0,0x20\n    80000024:\t00128293          \taddi\tt0,t0,1 # 6001 <_start-0x7fff9fff>\n    80000028:\tf2028053          \tfmv.d.x\tft0,t0\n    8000002c:\tffd0029b          \taddiw\tt0,zero,-3\n    80000030:\t01e29293          \tslli\tt0,t0,0x1e\n    80000034:\tf20280d3          \tfmv.d.x\tft1,t0\n\n0000000080000038 <case_0>:\n    80000038:\t18104153          \tfdiv.s\tft2,ft0,ft1,rmm\n\n000000008000003c <flags_0>:\n    8000003c:\t00102ff3          \tfrflags\tt6\n    80000040:\te2010e53          \tfmv.x.d\tt3,ft2\n    80000044:\t00100513          \tli\ta0,1\n    80000048:\t0080006f          \tj\t80000050 <finish>\n\n000000008000004c <fail>:\n    8000004c:\t00300513          \tli\ta0,3\n\n0000000080000050 <finish>:\n    80000050:\t00004297          \tauipc\tt0,0x4\n    80000054:\tfb028293          \taddi\tt0,t0,-80 # 80004000 <tohost>\n    80000058:\t00a2b023          \tsd\ta0,0(t0)\n    8000005c:\t0330000f          \tfence\trw,rw\n\n0000000080000060 <halt>:\n    80000060:\t0000006f          \tj\t80000060 <halt>\n"
+}

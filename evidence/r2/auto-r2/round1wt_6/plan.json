@@ -1,0 +1,36 @@
+{
+  "decision": {
+    "action_id": "EXPLORE_SEQUENCE_CASCADE",
+    "first_check": "Generate one new ELF testcase.",
+    "reason": "It has validated gain and recent pass outcomes with no stall.",
+    "execution_ready": false
+  },
+  "planner": "windows-ollama",
+  "requested_goal": "AUTO",
+  "resume_binding": {
+    "round": "round1wt_6"
+  },
+  "candidates": [
+    {
+      "id": "EXPLORE_SEQUENCE_CASCADE",
+      "profile": "CASCADE_CVA6_HANDOFF_V117",
+      "strategy": "SEQUENCE",
+      "missing_bin_count": 31,
+      "unobserved_count": 31,
+      "attempts": 5,
+      "validated_gain": 6,
+      "stalled": false,
+      "last_gate": "PASS_SCOPED",
+      "ranked_holes": [
+        "cg_compressed.cp_c_ctrl_opcode.c_ebreak",
+        "cg_compressed.cross_c_alu_imm.c_addi16sp_x_zero",
+        "cg_compressed.cross_c_alu_imm.c_addi4spn_x_zero",
+        "cg_compressed.cross_c_alu_imm.c_lui_x_zero",
+        "cg_compressed.cross_c_alu_imm.c_nop_x_max_legal",
+        "cg_compressed.cross_c_alu_imm.c_nop_x_min_legal",
+        "cg_compressed.cross_c_alu_reg.c_addi16sp_x_compact_x8_to_x15",
+        "cg_compressed.cross_c_alu_reg.c_addi16sp_x_other_legal_GPR"
+      ]
+    }
+  ]
+}

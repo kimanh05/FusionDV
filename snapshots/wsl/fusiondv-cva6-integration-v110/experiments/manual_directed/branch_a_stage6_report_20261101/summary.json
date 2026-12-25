@@ -1,0 +1,117 @@
+{
+  "previous_union": 1476,
+  "observed_union": 1495,
+  "total": 2275,
+  "percentage": 65.71428571428571,
+  "new_bins_count": 19,
+  "new_bins": [
+    "cg_csr.cp_dependent_operation.interrupt",
+    "cg_csr.cp_status_field.MIE",
+    "cg_csr.cp_status_field.SIE",
+    "cg_csr.cross_status_field_value.MIE_x_value_0",
+    "cg_csr.cross_status_field_value.SIE_x_value_0",
+    "cg_exception.cp_store_exception_scenario.AMO_cause6_misaligned",
+    "cg_exception.cp_store_exception_scenario.SC_cause15_page_fault",
+    "cg_exception.cp_store_exception_scenario.SC_cause6_misaligned",
+    "cg_interrupt.cp_irq_gating_delegation_scenario.delegated_pending_visible_via_sip_sie",
+    "cg_interrupt.cp_irq_gating_delegation_scenario.global_enable0_no_take",
+    "cg_interrupt.cross_irq_source_scenario.SEIP_x_delegated_pending_visible_via_sip_sie",
+    "cg_interrupt.cross_irq_source_scenario.SEIP_x_global_enable0_no_take",
+    "cg_interrupt.cross_irq_source_scenario.SEIP_x_source_enable0_no_take",
+    "cg_interrupt.cross_irq_source_scenario.SSIP_x_delegated_pending_visible_via_sip_sie",
+    "cg_interrupt.cross_irq_source_scenario.SSIP_x_global_enable0_no_take",
+    "cg_interrupt.cross_irq_source_scenario.SSIP_x_source_enable0_no_take",
+    "cg_interrupt.cross_irq_source_scenario.STIP_x_delegated_pending_visible_via_sip_sie",
+    "cg_interrupt.cross_irq_source_scenario.STIP_x_global_enable0_no_take",
+    "cg_interrupt.cross_irq_source_scenario.STIP_x_source_enable0_no_take"
+  ],
+  "remaining": 780,
+  "to_seventy_percent": 98,
+  "passing_new_cases": [
+    {
+      "case": "amo_misaligned",
+      "commits": 93,
+      "new_bins": 1,
+      "bin_ids": [
+        "cg_exception.cp_store_exception_scenario.AMO_cause6_misaligned"
+      ],
+      "cov_ids": [
+        "COV-072"
+      ],
+      "scope": "MATCH_SCOPED"
+    },
+    {
+      "case": "sc_misaligned",
+      "commits": 93,
+      "new_bins": 1,
+      "bin_ids": [
+        "cg_exception.cp_store_exception_scenario.SC_cause6_misaligned"
+      ],
+      "cov_ids": [
+        "COV-072"
+      ],
+      "scope": "MATCH_SCOPED"
+    },
+    {
+      "case": "sc_page_write_denied",
+      "commits": 168,
+      "new_bins": 1,
+      "bin_ids": [
+        "cg_exception.cp_store_exception_scenario.SC_cause15_page_fault"
+      ],
+      "cov_ids": [
+        "COV-017",
+        "COV-072"
+      ],
+      "scope": "MATCH_SCOPED"
+    },
+    {
+      "case": "fence_sd_patch",
+      "commits": 33,
+      "new_bins": 0,
+      "bin_ids": [],
+      "cov_ids": [
+        "COV-012"
+      ],
+      "scope": "MATCH_SCOPED"
+    },
+    {
+      "case": "delegated_pending_no_take",
+      "commits": 462,
+      "new_bins": 16,
+      "bin_ids": [
+        "cg_csr.cp_dependent_operation.interrupt",
+        "cg_csr.cp_status_field.MIE",
+        "cg_csr.cp_status_field.SIE",
+        "cg_csr.cross_status_field_value.MIE_x_value_0",
+        "cg_csr.cross_status_field_value.SIE_x_value_0",
+        "cg_interrupt.cp_irq_gating_delegation_scenario.delegated_pending_visible_via_sip_sie",
+        "cg_interrupt.cp_irq_gating_delegation_scenario.global_enable0_no_take",
+        "cg_interrupt.cross_irq_source_scenario.SEIP_x_delegated_pending_visible_via_sip_sie",
+        "cg_interrupt.cross_irq_source_scenario.SEIP_x_global_enable0_no_take",
+        "cg_interrupt.cross_irq_source_scenario.SEIP_x_source_enable0_no_take",
+        "cg_interrupt.cross_irq_source_scenario.SSIP_x_delegated_pending_visible_via_sip_sie",
+        "cg_interrupt.cross_irq_source_scenario.SSIP_x_global_enable0_no_take",
+        "cg_interrupt.cross_irq_source_scenario.SSIP_x_source_enable0_no_take",
+        "cg_interrupt.cross_irq_source_scenario.STIP_x_delegated_pending_visible_via_sip_sie",
+        "cg_interrupt.cross_irq_source_scenario.STIP_x_global_enable0_no_take",
+        "cg_interrupt.cross_irq_source_scenario.STIP_x_source_enable0_no_take"
+      ],
+      "cov_ids": [
+        "COV-040",
+        "COV-079"
+      ],
+      "scope": "MATCH_SCOPED"
+    }
+  ],
+  "quarantined_cases": [
+    "cache_control_csrs",
+    "ftran_patterns"
+  ],
+  "mentor_issue_count": 19,
+  "mentor_issue_register": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_issues/register.json",
+  "ledger_idempotence_verified": true,
+  "accepted_promotion": "NOT_PERFORMED",
+  "full_architectural_signoff": false,
+  "protected_E1_unchanged": true
+}

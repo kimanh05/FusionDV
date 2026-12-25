@@ -1,0 +1,100 @@
+{
+ "arm": "gpt",
+ "checkpoint": "E0",
+ "seed": 101,
+ "stop": "ATTEMPT_BUDGET",
+ "crash": null,
+ "seconds": 22.474,
+ "budget_seconds": 120,
+ "overshoot_seconds": 0.0,
+ "triage_seconds": 0.0,
+ "start": [
+  812,
+  621
+ ],
+ "final": [
+  840,
+  637
+ ],
+ "final_at_budget": [
+  840,
+  637
+ ],
+ "denominator": 1935,
+ "new_validated": [
+  "cg_csr.cp_csr_addr_class.unimplemented",
+  "cg_csr.cp_outcome.Illegal_Instruction",
+  "cg_csr.cross_csr_legality.implemented_RO_x_M_x_Illegal_Instruction",
+  "cg_csr.cross_csr_legality.implemented_RW_x_M_x_Illegal_Instruction",
+  "cg_csr.cross_csr_legality.unimplemented_x_M_x_Illegal_Instruction",
+  "cg_d_ext_misc.cp_d_misc_opcode.FSGNJN_D",
+  "cg_exception.cp_instruction_exception_cause.cause2_illegal_instruction",
+  "cg_exception.cp_store_exception_scenario.store_cause6_misaligned",
+  "cg_f_ext_conv.cp_f_conv_opcode.FMV_W_X",
+  "cg_f_ext_mem.cp_f_mem_opcode.FSW",
+  "cg_f_ext_misc.cp_f_misc_opcode.FSGNJX_S",
+  "cg_f_ext_misc.cp_f_misc_opcode.FSGNJ_S",
+  "cg_fence.cp_fence_pred_set.RW",
+  "cg_fence.cp_fence_succ_set.RW",
+  "cg_perf.cp_counter_scenario.cycle_write_trap_or_spec_defined_illegal",
+  "cg_rv64i_mem.cp_addr_offset_class.half_off[3]"
+ ],
+ "new_observed": [
+  "cg_csr.cp_access_kind.clear",
+  "cg_csr.cp_csr_addr_class.unimplemented",
+  "cg_csr.cp_csr_op.CSRRC",
+  "cg_csr.cp_csr_op.CSRRCI",
+  "cg_csr.cp_csr_op.CSRRSI",
+  "cg_csr.cp_outcome.Illegal_Instruction",
+  "cg_csr.cross_csr_legality.implemented_RO_x_M_x_Illegal_Instruction",
+  "cg_csr.cross_csr_legality.implemented_RW_x_M_x_Illegal_Instruction",
+  "cg_csr.cross_csr_legality.unimplemented_x_M_x_Illegal_Instruction",
+  "cg_d_ext_arith.cp_f64_value_class.pos_inf",
+  "cg_d_ext_arith.cp_f64_value_class.snan",
+  "cg_d_ext_misc.cp_f64_special_class.snan",
+  "cg_exception.cp_instruction_exception_cause.cause2_illegal_instruction",
+  "cg_exception.cp_tval_contract_scenario.illegal_instruction_faulting_encoding",
+  "cg_f_ext_arith.cp_f32_value_class.snan",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_L_x_min_in_range",
+  "cg_f_ext_mem.cp_f_mem_opcode.FSW",
+  "cg_fence.cp_fence_pred_set.RW",
+  "cg_fence.cp_fence_succ_set.RW",
+  "cg_fp_ctrl.cp_alias_direction.fcsr_to_fflags",
+  "cg_fp_ctrl.cp_fflags.DZ",
+  "cg_fp_ctrl.cp_fflags.OF",
+  "cg_fp_ctrl.cp_fflags.UF",
+  "cg_fp_ctrl.cp_fp_csr.fflags",
+  "cg_perf.cp_counter_scenario.cycle_write_trap_or_spec_defined_illegal",
+  "cg_trap_context.cp_scratch_pattern.walking_1_each_writable_bit[63]",
+  "cg_trap_context.cp_tval_payload_class.instruction_encoding",
+  "cg_trap_context.cross_scratch_csr_pattern.mscratch_x_walking_1_each_writable_bit[63]"
+ ],
+ "attempts": 1,
+ "attempts_in_budget": 1,
+ "rounds": 1,
+ "agent_seconds": 19.125,
+ "agent_cost_usd_list_price": null,
+ "validator_rejections": 0,
+ "agent_calls": 1,
+ "backend_counts": {
+  "DRVFUZZ": 1
+ },
+ "failed_attempts": 0,
+ "voided_attempts": 0,
+ "bugs_preliminary": {
+  "CSR_STATE:0x300": {
+   "sig": "CSR_STATE:0x300",
+   "category": "CONFIG_OR_REFERENCE",
+   "ki": null,
+   "index": 6,
+   "first_t": 22.443,
+   "first_attempt": 1,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/runs/gpt-codex-smoke-20261110-063828/round_001/attempt_1"
+  }
+ },
+ "agent_provider": "codex_cli",
+ "agent_model": "CLI default",
+ "agent_request_attempts": 1
+}

@@ -1,0 +1,463 @@
+{
+ "arm": "claude",
+ "checkpoint": "R7",
+ "seed": 5,
+ "stop": "NO_BACKEND_SUPPORTS_TARGET",
+ "crash": null,
+ "seconds": 1797.219,
+ "budget_seconds": 1800,
+ "overshoot_seconds": 0.0,
+ "triage_seconds": 0.0,
+ "start": [
+  1664,
+  1539
+ ],
+ "final": [
+  1664,
+  1543
+ ],
+ "final_at_budget": [
+  1664,
+  1543
+ ],
+ "denominator": 1935,
+ "new_validated": [
+  "cg_exception.cp_store_exception_scenario.store_cause6_misaligned",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_min_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_zero",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_max_in_range"
+ ],
+ "new_observed": [],
+ "attempts": 416,
+ "attempts_in_budget": 416,
+ "rounds": 46,
+ "agent_seconds": 713.219,
+ "agent_cost_usd_list_price": 3.92,
+ "validator_rejections": 0,
+ "agent_calls": 46,
+ "backend_counts": {
+  "DRVFUZZ": 346,
+  "CASCADE": 70
+ },
+ "failed_attempts": 0,
+ "voided_attempts": 10,
+ "bugs_preliminary": {
+  "CSR_STATE:0x300": {
+   "sig": "CSR_STATE:0x300",
+   "category": "CONFIG_OR_REFERENCE",
+   "ki": null,
+   "index": 6,
+   "first_t": 14.722,
+   "first_attempt": 1,
+   "backend": "DRVFUZZ",
+   "count": 346,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_001/attempt_1"
+  },
+  "DEVIATION:DEV_074_EBREAK_TVAL": {
+   "sig": "DEVIATION:DEV_074_EBREAK_TVAL",
+   "category": "KNOWN_RTL_ISSUE",
+   "ki": "KI-074",
+   "first_t": 35.433,
+   "first_attempt": 6,
+   "backend": "DRVFUZZ",
+   "count": 151,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_002/attempt_1"
+  },
+  "TRAP_TVAL:cause3": {
+   "sig": "TRAP_TVAL:cause3",
+   "category": "KNOWN_RTL_ISSUE",
+   "ki": "KI-074",
+   "index": null,
+   "first_t": 35.433,
+   "first_attempt": 6,
+   "backend": "DRVFUZZ",
+   "count": 151,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_002/attempt_1"
+  },
+  "FPR_RESULT:fdiv.s": {
+   "sig": "FPR_RESULT:fdiv.s",
+   "category": "RTL_CANDIDATE",
+   "ki": "KI-DIVSQRT-RM/BOX",
+   "index": 951,
+   "first_t": 46.676,
+   "first_attempt": 11,
+   "backend": "DRVFUZZ",
+   "count": 47,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_002/attempt_6"
+  },
+  "FFLAGS:fdiv.s": {
+   "sig": "FFLAGS:fdiv.s",
+   "category": "RTL_CANDIDATE",
+   "ki": "SI-DIVSQRT-FLAGS",
+   "index": 515,
+   "first_t": 51.18,
+   "first_attempt": 13,
+   "backend": "DRVFUZZ",
+   "count": 38,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_002/attempt_8"
+  },
+  "FFLAGS:fcvt.l.s": {
+   "sig": "FFLAGS:fcvt.l.s",
+   "category": "RTL_CANDIDATE",
+   "ki": "KI-FCVT-NV",
+   "index": 292,
+   "first_t": 70.401,
+   "first_attempt": 17,
+   "backend": "DRVFUZZ",
+   "count": 3,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_003/attempt_4"
+  },
+  "FPR_RESULT:fdiv.d": {
+   "sig": "FPR_RESULT:fdiv.d",
+   "category": "RTL_CANDIDATE",
+   "ki": "KI-DIVSQRT-RM/BOX",
+   "index": 1410,
+   "first_t": 122.684,
+   "first_attempt": 26,
+   "backend": "DRVFUZZ",
+   "count": 34,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_005/attempt_1"
+  },
+  "FPR_RESULT:fsqrt.s": {
+   "sig": "FPR_RESULT:fsqrt.s",
+   "category": "RTL_CANDIDATE",
+   "ki": "KI-DIVSQRT-RM/BOX",
+   "index": 767,
+   "first_t": 124.833,
+   "first_attempt": 27,
+   "backend": "DRVFUZZ",
+   "count": 34,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_005/attempt_2"
+  },
+  "GPR_RESULT:csr_read_0x1": {
+   "sig": "GPR_RESULT:csr_read_0x1",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 953,
+   "first_t": 197.142,
+   "first_attempt": 46,
+   "backend": "DRVFUZZ",
+   "count": 41,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_007/attempt_1"
+  },
+  "FPR_RESULT:fsqrt.d": {
+   "sig": "FPR_RESULT:fsqrt.d",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 710,
+   "first_t": 205.843,
+   "first_attempt": 50,
+   "backend": "DRVFUZZ",
+   "count": 6,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_007/attempt_5"
+  },
+  "FFLAGS:fsqrt.s": {
+   "sig": "FFLAGS:fsqrt.s",
+   "category": "RTL_CANDIDATE",
+   "ki": "SI-DIVSQRT-FLAGS",
+   "index": 253,
+   "first_t": 210.01,
+   "first_attempt": 52,
+   "backend": "DRVFUZZ",
+   "count": 18,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_007/attempt_7"
+  },
+  "FPR_RESULT:fcvt.d.lu": {
+   "sig": "FPR_RESULT:fcvt.d.lu",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 935,
+   "first_t": 214.273,
+   "first_attempt": 54,
+   "backend": "DRVFUZZ",
+   "count": 3,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_007/attempt_9"
+  },
+  "FFLAGS:fdiv.d": {
+   "sig": "FFLAGS:fdiv.d",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 1257,
+   "first_t": 331.188,
+   "first_attempt": 72,
+   "backend": "DRVFUZZ",
+   "count": 9,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_010/attempt_1"
+  },
+  "STORE_MEM:c.sw": {
+   "sig": "STORE_MEM:c.sw",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 526,
+   "first_t": 340.129,
+   "first_attempt": 76,
+   "backend": "DRVFUZZ",
+   "count": 5,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_010/attempt_5"
+  },
+  "GPR_RESULT:fmv.x.d": {
+   "sig": "GPR_RESULT:fmv.x.d",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 893,
+   "first_t": 487.377,
+   "first_attempt": 108,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_014/attempt_1"
+  },
+  "GPR_RESULT:fcvt.w.s": {
+   "sig": "GPR_RESULT:fcvt.w.s",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 796,
+   "first_t": 498.311,
+   "first_attempt": 113,
+   "backend": "DRVFUZZ",
+   "count": 2,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_014/attempt_6"
+  },
+  "FFLAGS:fcvt.w.s": {
+   "sig": "FFLAGS:fcvt.w.s",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 796,
+   "first_t": 498.311,
+   "first_attempt": 113,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_014/attempt_6"
+  },
+  "GPR_RESULT:fclass.s": {
+   "sig": "GPR_RESULT:fclass.s",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 466,
+   "first_t": 504.906,
+   "first_attempt": 116,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_014/attempt_9"
+  },
+  "STORE_MEM:sb": {
+   "sig": "STORE_MEM:sb",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 449,
+   "first_t": 710.993,
+   "first_attempt": 162,
+   "backend": "DRVFUZZ",
+   "count": 2,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_019/attempt_7"
+  },
+  "STORE_MEM:fsw": {
+   "sig": "STORE_MEM:fsw",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 919,
+   "first_t": 825.393,
+   "first_attempt": 184,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_021/attempt_9"
+  },
+  "STORE_MEM:c.sd": {
+   "sig": "STORE_MEM:c.sd",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 418,
+   "first_t": 966.162,
+   "first_attempt": 209,
+   "backend": "DRVFUZZ",
+   "count": 2,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_024/attempt_4"
+  },
+  "STORE_MEM:sh": {
+   "sig": "STORE_MEM:sh",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 838,
+   "first_t": 972.646,
+   "first_attempt": 212,
+   "backend": "DRVFUZZ",
+   "count": 3,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_024/attempt_7"
+  },
+  "COMMIT_FLOW:addiw": {
+   "sig": "COMMIT_FLOW:addiw",
+   "category": "UNDETERMINED",
+   "ki": null,
+   "index": 1567,
+   "first_t": 1036.447,
+   "first_attempt": 226,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_026/attempt_1"
+  },
+  "GPR_RESULT:addiw": {
+   "sig": "GPR_RESULT:addiw",
+   "category": "UNCLASSIFIED_MISMATCH",
+   "ki": null,
+   "index": 1567,
+   "first_t": 1036.447,
+   "first_attempt": 226,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_026/attempt_1"
+  },
+  "FPR_RESULT:fmv.d.x": {
+   "sig": "FPR_RESULT:fmv.d.x",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 1570,
+   "first_t": 1036.447,
+   "first_attempt": 226,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_026/attempt_1"
+  },
+  "STORE_MEM:sd": {
+   "sig": "STORE_MEM:sd",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 1713,
+   "first_t": 1036.447,
+   "first_attempt": 226,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_026/attempt_1"
+  },
+  "FFLAGS:?": {
+   "sig": "FFLAGS:?",
+   "category": "UNCLASSIFIED_MISMATCH",
+   "ki": null,
+   "index": 1567,
+   "first_t": 1036.447,
+   "first_attempt": 226,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_026/attempt_1"
+  },
+  "TRAP:causeNone:?": {
+   "sig": "TRAP:causeNone:?",
+   "category": "UNCLASSIFIED_MISMATCH",
+   "ki": null,
+   "index": null,
+   "first_t": 1036.447,
+   "first_attempt": 226,
+   "backend": "DRVFUZZ",
+   "count": 2,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_026/attempt_1"
+  },
+  "FFLAGS:fcvt.d.s": {
+   "sig": "FFLAGS:fcvt.d.s",
+   "category": "UNCLASSIFIED_MISMATCH",
+   "ki": null,
+   "index": 757,
+   "first_t": 1151.197,
+   "first_attempt": 251,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_028/attempt_6"
+  },
+  "STORE_MEM:c.sdsp": {
+   "sig": "STORE_MEM:c.sdsp",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 1438,
+   "first_t": 1158.083,
+   "first_attempt": 254,
+   "backend": "DRVFUZZ",
+   "count": 2,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_028/attempt_9"
+  },
+  "FPR_RESULT:fcvt.s.w": {
+   "sig": "FPR_RESULT:fcvt.s.w",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 1089,
+   "first_t": 1431.376,
+   "first_attempt": 322,
+   "backend": "DRVFUZZ",
+   "count": 2,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_035/attempt_9"
+  },
+  "STORE_MEM:c.swsp": {
+   "sig": "STORE_MEM:c.swsp",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 605,
+   "first_t": 1533.918,
+   "first_attempt": 344,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_038/attempt_3"
+  },
+  "STORE_MEM:fsd": {
+   "sig": "STORE_MEM:fsd",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 1030,
+   "first_t": 1596.691,
+   "first_attempt": 362,
+   "backend": "DRVFUZZ",
+   "count": 2,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_040/attempt_1"
+  },
+  "FPR_RESULT:flw": {
+   "sig": "FPR_RESULT:flw",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 930,
+   "first_t": 1601.287,
+   "first_attempt": 364,
+   "backend": "DRVFUZZ",
+   "count": 2,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_040/attempt_3"
+  },
+  "GPR_RESULT:fmv.x.w": {
+   "sig": "GPR_RESULT:fmv.x.w",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 1049,
+   "first_t": 1636.729,
+   "first_attempt": 374,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_041/attempt_3"
+  },
+  "COMMIT_FLOW:fence.i": {
+   "sig": "COMMIT_FLOW:fence.i",
+   "category": "UNDETERMINED",
+   "ki": null,
+   "index": 815,
+   "first_t": 1684.826,
+   "first_attempt": 391,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_042/attempt_10"
+  },
+  "FPR_RESULT:fsgnjx.d": {
+   "sig": "FPR_RESULT:fsgnjx.d",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 842,
+   "first_t": 1684.826,
+   "first_attempt": 391,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_042/attempt_10"
+  },
+  "GPR_RESULT:c.lw": {
+   "sig": "GPR_RESULT:c.lw",
+   "category": "DERIVED",
+   "ki": null,
+   "index": 617,
+   "first_t": 1746.234,
+   "first_attempt": 407,
+   "backend": "DRVFUZZ",
+   "count": 1,
+   "attempt_dir": "/home/kiman/fusiondv-r7-wip/r7/bench/runs/ext1/R7/claude/seed5/round_044/attempt_6"
+  }
+ }
+}

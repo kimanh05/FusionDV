@@ -1,0 +1,42 @@
+{
+  "decision": {
+    "action_id": "EXPLORE_SEQUENCE_CASCADE",
+    "first_check": "Generate one new ELF testcase.",
+    "reason": "It has 31 unobserved holes and is the only available backend with valid holes to explore.",
+    "execution_ready": false
+  },
+  "planner": "WINDOWS_OLLAMA_QWEN",
+  "model": "qwen3:4b-instruct",
+  "requested_goal": "AUTO",
+  "resume_binding": {
+    "round": "round1wt_1"
+  },
+  "candidates": [
+    {
+      "id": "EXPLORE_SEQUENCE_CASCADE",
+      "profile": "CASCADE_CVA6_HANDOFF_V117",
+      "strategy": "SEQUENCE",
+      "missing_bin_count": 31,
+      "unobserved_count": 31,
+      "attempts": 0,
+      "validated_gain": 0,
+      "last_gate": null,
+      "ranked_holes": [
+        "cg_compressed.cp_c_ctrl_opcode.c_ebreak",
+        "cg_compressed.cross_c_alu_imm.c_addi16sp_x_zero",
+        "cg_compressed.cross_c_alu_imm.c_addi4spn_x_zero",
+        "cg_compressed.cross_c_alu_imm.c_lui_x_zero",
+        "cg_compressed.cross_c_alu_imm.c_nop_x_max_legal",
+        "cg_compressed.cross_c_alu_imm.c_nop_x_min_legal",
+        "cg_compressed.cross_c_alu_reg.c_addi16sp_x_compact_x8_to_x15",
+        "cg_compressed.cross_c_alu_reg.c_addi16sp_x_other_legal_GPR"
+      ]
+    }
+  ],
+  "state_binding": {
+    "profile": "CVA6_JALR_PROXY_BMC_V120",
+    "target": "cg_rv64i_ctrl.cp_jalr_preclear_bit0.preclear_bit0_1",
+    "profile_sha256": "f5198d5f9067b3ca970b8e11c4658257e1f71d130aa55795c6a9b70a27f771f6",
+    "scope": "RTL_BRANCH_UNIT_PROXY_ONLY; full-core temporal/internal FSM equivalence NOT_CHECKED; not a CVA6 BMCFuzz port"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "backend": "DirectedFP",
+  "citations": [
+    "COV-029: Feature [D] D extension conversion / move; Bins={FCVT.S.D,FCVT.D.S}; Sampling Point=commit_instr_i[i].fu/.op; Impl Status=Not Started",
+    "FL-023: FP conversion / register move; Subfeature=FCVT between S/D; Description=conversion with rounding behavior",
+    "TP-014: Verification Goal=architectural result and flags with random FP value and directed special/boundary value; Pass/Fail=match ISA reference for NaN/+0/-0, boundary/rounding, FMV raw-bit preservation",
+    "COV-072: Feature [EXC] Store / AMO exceptions; Bins={6_misaligned}; Operation_class=store; Impl Status=Not Started",
+    "FL-065: Store / AMO exceptions; Subfeature=cause6 misaligned; Description=address misaligned triggers cause 6",
+    "TP-035: Verification Goal=generate broad exception stimulus; Pass/Fail=correct cause, epc, tval; faulting store/AMO does not update memory"
+  ],
+  "constraints": [
+    "Operand: exact +1.5 in S to D conversion",
+    "Rounding mode: pinned to round-to-nearest (default)",
+    "No model-defined flags; zero fflags expected in assembly",
+    "Validation: raw result and flag output must match Spike reference"
+  ],
+  "expected_hit": "WT_SPIKE_STRICT: FCVT.S.D and FCVT.D.S conversion with +1.5 operand, zero fflags, raw result matches Spike",
+  "interpretation": "The hole in FCVT.D.S and FCVT.S.D coverage persists due to unverified predicate equivalence between shared coverpoints and lack of directed stimulus with exact operand steering. Historical backend-only runs (RUN-c177c405285037e5) observed the coverpoint but without validation against Spike or raw bit-level output. The predicate resolution is partial due to shared point names and unverified cross-DUT equivalence. No independent oracle has been run to confirm architectural result or flag behavior.",
+  "oracle": "WT_SPIKE_STRICT",
+  "status": "NEEDS_ORACLE",
+  "stimulus": "Convert exact +1.5 between S and D, check raw result and zero fflags in assembly, then compare WT and Spike.",
+  "strategy": "Generate a directed stimulus with exact operand +1.5, pinned rounding mode, and validate raw result and fflags against Spike. Execute in a controlled environment with memory and trap state isolation to ensure no side effects. Commit equality only when both DUT and Spike produce identical raw bits and flags.",
+  "target_id": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+  "tradeoff": "High precision in FP conversion coverage requires significant stimulus engineering and long run times; tradeoff is increased verification cost for architectural correctness vs. coverage breadth."
+}

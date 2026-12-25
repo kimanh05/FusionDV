@@ -1,0 +1,1061 @@
+{
+  "RDN_RUP_ENCODING_SWAP": {
+    "reason": "fpnew RDN=2/RUP=3 passed unchanged to DIV/SQRT, whose constants PLUSINF=2/MINUSINF=3. Encodings are reversed; positive rounded results follow opposite direction.",
+    "source": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpnew_pkg.sv",
+        "sha256": "6fb37b97f2c03aa99dae1ff971e04a809b219d19dd96a863315a55ba853e0409",
+        "lines": [
+          [
+            136,
+            "  // Rounding modes"
+          ],
+          [
+            137,
+            "  typedef enum logic [2:0] {"
+          ],
+          [
+            138,
+            "    RNE = 3'b000,"
+          ],
+          [
+            139,
+            "    RTZ = 3'b001,"
+          ],
+          [
+            140,
+            "    RDN = 3'b010,"
+          ],
+          [
+            141,
+            "    RUP = 3'b011,"
+          ],
+          [
+            142,
+            "    RMM = 3'b100,"
+          ],
+          [
+            143,
+            "    ROD = 3'b101,  // This mode is not defined in RISC-V FP-SPEC"
+          ],
+          [
+            144,
+            "    RSR = 3'b110,  // This mode is not defined in RISC-V FP-SPEC"
+          ],
+          [
+            145,
+            "    DYN = 3'b111"
+          ],
+          [
+            146,
+            "  } roundmode_e;"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpnew_divsqrt_multi.sv",
+        "sha256": "730dcc585a0f93542282708273ecb0355df7b9ccd4f16c214f680fcff07315f2",
+        "lines": [
+          [
+            277,
+            ""
+          ],
+          [
+            278,
+            "  div_sqrt_top_mvp i_divsqrt_lei ("
+          ],
+          [
+            279,
+            "   .Clk_CI           ( clk_i               ),"
+          ],
+          [
+            280,
+            "   .Rst_RBI          ( rst_ni              ),"
+          ],
+          [
+            281,
+            "   .Div_start_SI     ( div_valid           ),"
+          ],
+          [
+            282,
+            "   .Sqrt_start_SI    ( sqrt_valid          ),"
+          ],
+          [
+            283,
+            "   .Operand_a_DI     ( divsqrt_operands[0] ),"
+          ],
+          [
+            284,
+            "   .Operand_b_DI     ( divsqrt_operands[1] ),"
+          ],
+          [
+            285,
+            "   .RM_SI            ( rnd_mode_q          ),"
+          ],
+          [
+            286,
+            "   .Precision_ctl_SI ( '0                  ),"
+          ],
+          [
+            287,
+            "   .Format_sel_SI    ( divsqrt_fmt         ),"
+          ],
+          [
+            288,
+            "   .Kill_SI          ( flush_i             ),"
+          ],
+          [
+            289,
+            "   .Result_DO        ( unit_result         ),"
+          ],
+          [
+            290,
+            "   .Fflags_SO        ( unit_status         ),"
+          ],
+          [
+            291,
+            "   .Ready_SO         ( unit_ready          ),"
+          ],
+          [
+            292,
+            "   .Done_SO          ( unit_done           )"
+          ],
+          [
+            293,
+            "  );"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/defs_div_sqrt_mvp.sv",
+        "sha256": "14814817e16137d2ac1d4f0960dd47d7ce9b3bc289e02d4e041ac4c1da93c08f",
+        "lines": [
+          [
+            17,
+            "   localparam C_RM                  = 3;"
+          ],
+          [
+            18,
+            "   localparam C_RM_NEAREST          = 3'h0;"
+          ],
+          [
+            19,
+            "   localparam C_RM_TRUNC            = 3'h1;"
+          ],
+          [
+            20,
+            "   localparam C_RM_PLUSINF          = 3'h2;"
+          ],
+          [
+            21,
+            "   localparam C_RM_MINUSINF         = 3'h3;"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv",
+        "sha256": "b96f2bebe6a2feb2af7e9b937cf980e6681f907c8da9bd7ecf569f15e73cfddf",
+        "lines": [
+          [
+            401,
+            ""
+          ],
+          [
+            402,
+            ""
+          ],
+          [
+            403,
+            "   always_comb //determine whether to round up or not"
+          ],
+          [
+            404,
+            "     begin"
+          ],
+          [
+            405,
+            "        Mant_roundUp_S = 1'b0;"
+          ],
+          [
+            406,
+            "        case (RM_SI)"
+          ],
+          [
+            407,
+            "          C_RM_NEAREST :"
+          ],
+          [
+            408,
+            "            Mant_roundUp_S = Mant_lower_D[1] && ((Mant_lower_D[0] | Mant_sticky_bit_D )| ( (FP32_SI&&Mant_upper_D[C_MANT_FP64-C_MANT_FP32]) | (FP64_SI&&Mant_upper_D[0]) | (FP16_SI&&Mant_upper_D[C_MANT_FP64-C_MANT_FP16]) | (FP16ALT_SI&&Mant_upper_D[C_MANT_FP64-C_MANT_FP16ALT]) ) );"
+          ],
+          [
+            409,
+            "          C_RM_TRUNC   :"
+          ],
+          [
+            410,
+            "            Mant_roundUp_S = 0;"
+          ],
+          [
+            411,
+            "          C_RM_PLUSINF :"
+          ],
+          [
+            412,
+            "            Mant_roundUp_S = Mant_rounded_S & ~Sign_in_DI;"
+          ],
+          [
+            413,
+            "          C_RM_MINUSINF:"
+          ],
+          [
+            414,
+            "            Mant_roundUp_S = Mant_rounded_S & Sign_in_DI;"
+          ],
+          [
+            415,
+            "          default          :"
+          ],
+          [
+            416,
+            "            Mant_roundUp_S = 0;"
+          ],
+          [
+            417,
+            "        endcase // case (RM_DI)"
+          ],
+          [
+            418,
+            "     end // always_comb begin"
+          ],
+          [
+            419,
+            ""
+          ],
+          [
+            420,
+            "  logic                                 Mant_renorm_S;"
+          ]
+        ]
+      }
+    ],
+    "matrix_case_count": 10,
+    "representative": {
+      "op": "fdiv.s",
+      "precision": "s",
+      "inputs": [
+        "0xffffffff00000001",
+        "0xffffffff40000000"
+      ],
+      "rm": "rdn",
+      "label": "underflow",
+      "pc": "0x80000518",
+      "flags_pc": "0x8000051c",
+      "test": "fdiv_s",
+      "status": "MISMATCH",
+      "rtl": {
+        "pc": "0x80000518",
+        "opcode": "0x18102153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744069414584321
+        }
+      },
+      "spike": {
+        "pc": "0x80000518",
+        "opcode": "0x18102153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744069414584320
+        }
+      },
+      "rtl_fflags": {
+        "pc": "0x8000051c",
+        "opcode": "0x102ff3",
+        "privilege": 3,
+        "writes": {
+          "x31": 3
+        }
+      },
+      "spike_fflags": {
+        "pc": "0x8000051c",
+        "opcode": "0x102ff3",
+        "privilege": 3,
+        "writes": {
+          "x31": 3
+        }
+      },
+      "failure_family": "RDN_RUP_ENCODING_SWAP"
+    },
+    "isolated_test": "isolated_09_fdiv_s_rdn",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/isolated_09_fdiv_s_rdn/test.elf",
+    "elf_sha256": "cd62da1d54871ce68439fa9bc9bce4d5a51262904f755efbbfc30f2ffd745174",
+    "strict_first_mismatch": {
+      "index": 14,
+      "rtl": {
+        "pc": "0x80000038",
+        "opcode": "0x18102153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744069414584321
+        }
+      },
+      "spike": {
+        "pc": "0x80000038",
+        "opcode": "0x18102153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744069414584320
+        }
+      }
+    },
+    "verified_by": "Whole ordered trace + result + explicit fflags read; independent one-operation ELF reproducer"
+  },
+  "RMM_NOT_IMPLEMENTED_DEFAULT_TRUNCATION": {
+    "reason": "RM=4 (RMM) has no branch in normalization rounding case; default roundUp=0 truncates. Reproduces original RMM FSQRT.D one-ULP error and halfway division errors.",
+    "source": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv",
+        "sha256": "b96f2bebe6a2feb2af7e9b937cf980e6681f907c8da9bd7ecf569f15e73cfddf",
+        "lines": [
+          [
+            401,
+            ""
+          ],
+          [
+            402,
+            ""
+          ],
+          [
+            403,
+            "   always_comb //determine whether to round up or not"
+          ],
+          [
+            404,
+            "     begin"
+          ],
+          [
+            405,
+            "        Mant_roundUp_S = 1'b0;"
+          ],
+          [
+            406,
+            "        case (RM_SI)"
+          ],
+          [
+            407,
+            "          C_RM_NEAREST :"
+          ],
+          [
+            408,
+            "            Mant_roundUp_S = Mant_lower_D[1] && ((Mant_lower_D[0] | Mant_sticky_bit_D )| ( (FP32_SI&&Mant_upper_D[C_MANT_FP64-C_MANT_FP32]) | (FP64_SI&&Mant_upper_D[0]) | (FP16_SI&&Mant_upper_D[C_MANT_FP64-C_MANT_FP16]) | (FP16ALT_SI&&Mant_upper_D[C_MANT_FP64-C_MANT_FP16ALT]) ) );"
+          ],
+          [
+            409,
+            "          C_RM_TRUNC   :"
+          ],
+          [
+            410,
+            "            Mant_roundUp_S = 0;"
+          ],
+          [
+            411,
+            "          C_RM_PLUSINF :"
+          ],
+          [
+            412,
+            "            Mant_roundUp_S = Mant_rounded_S & ~Sign_in_DI;"
+          ],
+          [
+            413,
+            "          C_RM_MINUSINF:"
+          ],
+          [
+            414,
+            "            Mant_roundUp_S = Mant_rounded_S & Sign_in_DI;"
+          ],
+          [
+            415,
+            "          default          :"
+          ],
+          [
+            416,
+            "            Mant_roundUp_S = 0;"
+          ],
+          [
+            417,
+            "        endcase // case (RM_DI)"
+          ],
+          [
+            418,
+            "     end // always_comb begin"
+          ],
+          [
+            419,
+            ""
+          ],
+          [
+            420,
+            "  logic                                 Mant_renorm_S;"
+          ]
+        ]
+      }
+    ],
+    "matrix_case_count": 4,
+    "representative": {
+      "op": "fdiv.s",
+      "precision": "s",
+      "inputs": [
+        "0xffffffff00000001",
+        "0xffffffff40000000"
+      ],
+      "rm": "rmm",
+      "label": "underflow",
+      "pc": "0x80000890",
+      "flags_pc": "0x80000894",
+      "test": "fdiv_s",
+      "status": "MISMATCH",
+      "rtl": {
+        "pc": "0x80000890",
+        "opcode": "0x18104153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744069414584320
+        }
+      },
+      "spike": {
+        "pc": "0x80000890",
+        "opcode": "0x18104153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744069414584321
+        }
+      },
+      "rtl_fflags": {
+        "pc": "0x80000894",
+        "opcode": "0x102ff3",
+        "privilege": 3,
+        "writes": {
+          "x31": 3
+        }
+      },
+      "spike_fflags": {
+        "pc": "0x80000894",
+        "opcode": "0x102ff3",
+        "privilege": 3,
+        "writes": {
+          "x31": 3
+        }
+      },
+      "failure_family": "RMM_NOT_IMPLEMENTED_DEFAULT_TRUNCATION"
+    },
+    "isolated_test": "isolated_17_fdiv_s_rmm",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/isolated_17_fdiv_s_rmm/test.elf",
+    "elf_sha256": "db3922846b45b3c71ccbd5e8fb3b0dc87f0153306b2ce3af7144526ef356d853",
+    "strict_first_mismatch": {
+      "index": 14,
+      "rtl": {
+        "pc": "0x80000038",
+        "opcode": "0x18104153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744069414584320
+        }
+      },
+      "spike": {
+        "pc": "0x80000038",
+        "opcode": "0x18104153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744069414584321
+        }
+      }
+    },
+    "verified_by": "Whole ordered trace + result + explicit fflags read; independent one-operation ELF reproducer"
+  },
+  "SPURIOUS_OF_ON_INFINITY": {
+    "reason": "Infinity input special path sets Exp_OF_S=1; output flag wires Exp_OF_S straight into OF. FDIV(+/-inf,1) and FSQRT(+inf) return correct infinity but fflags=4 versus0.",
+    "source": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv",
+        "sha256": "b96f2bebe6a2feb2af7e9b937cf980e6681f907c8da9bd7ecf569f15e73cfddf",
+        "lines": [
+          [
+            140,
+            "      else if(Inf_a_SI)"
+          ],
+          [
+            141,
+            "        begin"
+          ],
+          [
+            142,
+            "          if(Div_enable_SI&&Inf_b_SI)                     //Inf/Inf, retrurn NaN"
+          ],
+          [
+            143,
+            "            begin"
+          ],
+          [
+            144,
+            "              Div_Zero_S=1'b0;"
+          ],
+          [
+            145,
+            "              Exp_OF_S=1'b0;"
+          ],
+          [
+            146,
+            "              Exp_UF_S=1'b0;"
+          ],
+          [
+            147,
+            "              Mant_res_norm_D={1'b0,C_MANT_NAN_FP64};"
+          ],
+          [
+            148,
+            "              Exp_res_norm_D='1;"
+          ],
+          [
+            149,
+            "              Mant_forround_D='0;"
+          ],
+          [
+            150,
+            "              Sign_res_D=1'b0;"
+          ],
+          [
+            151,
+            "              NV_OP_S = 1'b1;"
+          ],
+          [
+            152,
+            "            end"
+          ],
+          [
+            153,
+            "          else if (Sqrt_enable_SI && Sign_in_DI) begin // catch sqrt(-inf)"
+          ],
+          [
+            154,
+            "            Div_Zero_S=1'b0;"
+          ],
+          [
+            155,
+            "            Exp_OF_S=1'b0;"
+          ],
+          [
+            156,
+            "            Exp_UF_S=1'b0;"
+          ],
+          [
+            157,
+            "            Mant_res_norm_D={1'b0,C_MANT_NAN_FP64};"
+          ],
+          [
+            158,
+            "            Exp_res_norm_D='1;"
+          ],
+          [
+            159,
+            "            Mant_forround_D='0;"
+          ],
+          [
+            160,
+            "            Sign_res_D=1'b0;"
+          ],
+          [
+            161,
+            "            NV_OP_S = 1'b1;"
+          ],
+          [
+            162,
+            "          end else begin"
+          ],
+          [
+            163,
+            "            Div_Zero_S=1'b0;"
+          ],
+          [
+            164,
+            "            Exp_OF_S=1'b1;"
+          ],
+          [
+            165,
+            "            Exp_UF_S=1'b0;"
+          ],
+          [
+            166,
+            "            Mant_res_norm_D= '0;"
+          ],
+          [
+            167,
+            "            Exp_res_norm_D='1;"
+          ],
+          [
+            168,
+            "            Mant_forround_D='0;"
+          ],
+          [
+            169,
+            "            Sign_res_D=Sign_in_DI;"
+          ],
+          [
+            170,
+            "            NV_OP_S = 1'b0;"
+          ],
+          [
+            171,
+            "          end"
+          ],
+          [
+            172,
+            "        end"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv",
+        "sha256": "b96f2bebe6a2feb2af7e9b937cf980e6681f907c8da9bd7ecf569f15e73cfddf",
+        "lines": [
+          [
+            467,
+            "assign In_Exact_S = (~Full_precision_SI) | Mant_rounded_S;"
+          ],
+          [
+            468,
+            "assign Fflags_SO = {NV_OP_S,Div_Zero_S,Exp_OF_S,Exp_UF_S,In_Exact_S}; //{NV,DZ,OF,UF,NX}"
+          ]
+        ]
+      }
+    ],
+    "matrix_case_count": 30,
+    "representative": {
+      "op": "fdiv.s",
+      "precision": "s",
+      "inputs": [
+        "0xffffffff7f800000",
+        "0xffffffff3f800000"
+      ],
+      "rm": "rne",
+      "label": "pi",
+      "pc": "0x800000cc",
+      "flags_pc": "0x800000d0",
+      "test": "fdiv_s",
+      "status": "MISMATCH",
+      "rtl": {
+        "pc": "0x800000cc",
+        "opcode": "0x18100153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744071553679360
+        }
+      },
+      "spike": {
+        "pc": "0x800000cc",
+        "opcode": "0x18100153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744071553679360
+        }
+      },
+      "rtl_fflags": {
+        "pc": "0x800000d0",
+        "opcode": "0x102ff3",
+        "privilege": 3,
+        "writes": {
+          "x31": 4
+        }
+      },
+      "spike_fflags": {
+        "pc": "0x800000d0",
+        "opcode": "0x102ff3",
+        "privilege": 3,
+        "writes": {
+          "x31": 0
+        }
+      },
+      "failure_family": "SPURIOUS_OF_ON_INFINITY"
+    },
+    "isolated_test": "isolated_00_fdiv_s_rne",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/isolated_00_fdiv_s_rne/test.elf",
+    "elf_sha256": "4295d2a6db270e7f7ae8681100f32267ad662c594e19b2644e7b859416b1def1",
+    "strict_first_mismatch": {
+      "index": 14,
+      "rtl": {
+        "pc": "0x80000038",
+        "opcode": "0x102ff3",
+        "privilege": 3,
+        "writes": {
+          "x31": 4
+        }
+      },
+      "spike": {
+        "pc": "0x80000038",
+        "opcode": "0x102ff3",
+        "privilege": 3,
+        "writes": {
+          "x31": 0
+        }
+      }
+    },
+    "verified_by": "Whole ordered trace + result + explicit fflags read; independent one-operation ELF reproducer"
+  },
+  "SPURIOUS_UF_ON_EXACT_SUBNORMAL": {
+    "reason": "Denormal normalization path asserts Exp_UF_S unconditionally and publishes it without requiring inexact. minSubnormal/1 is exact: numeric bits agree but RTL UF=2, Spike flags0.",
+    "source": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv",
+        "sha256": "b96f2bebe6a2feb2af7e9b937cf980e6681f907c8da9bd7ecf569f15e73cfddf",
+        "lines": [
+          [
+            258,
+            "             NV_OP_S = 1'b0;"
+          ],
+          [
+            259,
+            "           end"
+          ],
+          [
+            260,
+            "        end"
+          ],
+          [
+            261,
+            ""
+          ],
+          [
+            262,
+            "      else if((Exp_in_DI[C_EXP_FP64:0]==C_EXP_ONE_FP64)&&(~Mant_in_DI[C_MANT_FP64+4]))  //denormal"
+          ],
+          [
+            263,
+            "        begin"
+          ],
+          [
+            264,
+            "          Div_Zero_S=1'b0;"
+          ],
+          [
+            265,
+            "          Exp_OF_S=1'b0;"
+          ],
+          [
+            266,
+            "          Exp_UF_S=1'b1;"
+          ],
+          [
+            267,
+            "          Mant_res_norm_D=Mant_in_DI[C_MANT_FP64+4:4];"
+          ],
+          [
+            268,
+            "          Exp_res_norm_D='0;"
+          ],
+          [
+            269,
+            "          Mant_forround_D={Mant_in_DI[3:0],{(C_MANT_FP64+1){1'b0}}};"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv",
+        "sha256": "b96f2bebe6a2feb2af7e9b937cf980e6681f907c8da9bd7ecf569f15e73cfddf",
+        "lines": [
+          [
+            467,
+            "assign In_Exact_S = (~Full_precision_SI) | Mant_rounded_S;"
+          ],
+          [
+            468,
+            "assign Fflags_SO = {NV_OP_S,Div_Zero_S,Exp_OF_S,Exp_UF_S,In_Exact_S}; //{NV,DZ,OF,UF,NX}"
+          ]
+        ]
+      }
+    ],
+    "matrix_case_count": 10,
+    "representative": {
+      "op": "fdiv.s",
+      "precision": "s",
+      "inputs": [
+        "0xffffffff00000001",
+        "0xffffffff3f800000"
+      ],
+      "rm": "rne",
+      "label": "sub",
+      "pc": "0x80000174",
+      "flags_pc": "0x80000178",
+      "test": "fdiv_s",
+      "status": "MISMATCH",
+      "rtl": {
+        "pc": "0x80000174",
+        "opcode": "0x18100153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744069414584321
+        }
+      },
+      "spike": {
+        "pc": "0x80000174",
+        "opcode": "0x18100153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744069414584321
+        }
+      },
+      "rtl_fflags": {
+        "pc": "0x80000178",
+        "opcode": "0x102ff3",
+        "privilege": 3,
+        "writes": {
+          "x31": 2
+        }
+      },
+      "spike_fflags": {
+        "pc": "0x80000178",
+        "opcode": "0x102ff3",
+        "privilege": 3,
+        "writes": {
+          "x31": 0
+        }
+      },
+      "failure_family": "SPURIOUS_UF_ON_EXACT_SUBNORMAL"
+    },
+    "isolated_test": "isolated_02_fdiv_s_rne",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/isolated_02_fdiv_s_rne/test.elf",
+    "elf_sha256": "4accd4ffd4f51d2dd54096c70739b2cf63b3e940e7956b4ad63210b2e033a4b5",
+    "strict_first_mismatch": {
+      "index": 15,
+      "rtl": {
+        "pc": "0x8000003c",
+        "opcode": "0x102ff3",
+        "privilege": 3,
+        "writes": {
+          "x31": 2
+        }
+      },
+      "spike": {
+        "pc": "0x8000003c",
+        "opcode": "0x102ff3",
+        "privilege": 3,
+        "writes": {
+          "x31": 0
+        }
+      }
+    },
+    "verified_by": "Whole ordered trace + result + explicit fflags read; independent one-operation ELF reproducer"
+  },
+  "NAN_BOXING_INPUT_IGNORED": {
+    "reason": "is_boxed_i is declared but unused in fpnew_divsqrt_multi; operand bits pass directly to the unit. Unboxed FP32 inputs with low32=0 produce +0 rather than canonical NaN. Both historical operands reproduce independently.",
+    "source": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpnew_divsqrt_multi.sv",
+        "sha256": "730dcc585a0f93542282708273ecb0355df7b9ccd4f16c214f680fcff07315f2",
+        "lines": [
+          [
+            29,
+            "  input  logic                        clk_i,"
+          ],
+          [
+            30,
+            "  input  logic                        rst_ni,"
+          ],
+          [
+            31,
+            "  // Input signals"
+          ],
+          [
+            32,
+            "  input  logic [1:0][WIDTH-1:0]       operands_i, // 2 operands"
+          ],
+          [
+            33,
+            "  input  logic [NUM_FORMATS-1:0][1:0] is_boxed_i, // 2 operands"
+          ],
+          [
+            34,
+            "  input  fpnew_pkg::roundmode_e       rnd_mode_i,"
+          ],
+          [
+            35,
+            "  input  fpnew_pkg::operation_e       op_i,"
+          ],
+          [
+            36,
+            "  input  fpnew_pkg::fp_format_e       dst_fmt_i,"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpnew_divsqrt_multi.sv",
+        "sha256": "730dcc585a0f93542282708273ecb0355df7b9ccd4f16c214f680fcff07315f2",
+        "lines": [
+          [
+            99,
+            "  // Input stage: First element of pipeline is taken from inputs"
+          ],
+          [
+            100,
+            "  assign inp_pipe_operands_q[0] = operands_i;"
+          ],
+          [
+            101,
+            "  assign inp_pipe_rnd_mode_q[0] = rnd_mode_i;"
+          ],
+          [
+            102,
+            "  assign inp_pipe_op_q[0]       = op_i;"
+          ],
+          [
+            103,
+            "  assign inp_pipe_dst_fmt_q[0]  = dst_fmt_i;"
+          ],
+          [
+            104,
+            "  assign inp_pipe_tag_q[0]      = tag_i;"
+          ],
+          [
+            105,
+            "  assign inp_pipe_mask_q[0]     = mask_i;"
+          ],
+          [
+            106,
+            "  assign inp_pipe_aux_q[0]      = aux_i;"
+          ],
+          [
+            107,
+            "  assign inp_pipe_valid_q[0]    = in_valid_i;"
+          ],
+          [
+            108,
+            "  // Input stage: Propagate pipeline ready signal to updtream circuitry"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpnew_divsqrt_multi.sv",
+        "sha256": "730dcc585a0f93542282708273ecb0355df7b9ccd4f16c214f680fcff07315f2",
+        "lines": [
+          [
+            154,
+            ""
+          ],
+          [
+            155,
+            "    // Only if FP8 is enabled"
+          ],
+          [
+            156,
+            "    input_is_fp8 = FpFmtConfig[fpnew_pkg::FP8] & (dst_fmt_q == fpnew_pkg::FP8);"
+          ],
+          [
+            157,
+            ""
+          ],
+          [
+            158,
+            "    // If FP8 is supported, map it to an FP16 value"
+          ],
+          [
+            159,
+            "    divsqrt_operands[0] = input_is_fp8 ? operands_q[0] << 8 : operands_q[0];"
+          ],
+          [
+            160,
+            "    divsqrt_operands[1] = input_is_fp8 ? operands_q[1] << 8 : operands_q[1];"
+          ],
+          [
+            161,
+            "  end"
+          ],
+          [
+            162,
+            ""
+          ],
+          [
+            163,
+            "  // ------------"
+          ],
+          [
+            164,
+            "  // Control FSM"
+          ],
+          [
+            165,
+            "  // ------------"
+          ]
+        ]
+      }
+    ],
+    "matrix_case_count": 2,
+    "representative": {
+      "op": "fsqrt.s",
+      "precision": "s",
+      "inputs": [
+        "0x7ff800000000"
+      ],
+      "rm": "rne",
+      "label": "original_seed5132",
+      "pc": "0x8000002c",
+      "flags_pc": "0x80000030",
+      "test": "repro_fsqrt_s_unboxed_5132",
+      "status": "MISMATCH",
+      "rtl": {
+        "pc": "0x8000002c",
+        "opcode": "0x58000153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744069414584320
+        }
+      },
+      "spike": {
+        "pc": "0x8000002c",
+        "opcode": "0x58000153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744071557873664
+        }
+      },
+      "rtl_fflags": {
+        "pc": "0x80000030",
+        "opcode": "0x102ff3",
+        "privilege": 3,
+        "writes": {
+          "x31": 0
+        }
+      },
+      "spike_fflags": {
+        "pc": "0x80000030",
+        "opcode": "0x102ff3",
+        "privilege": 3,
+        "writes": {
+          "x31": 0
+        }
+      },
+      "failure_family": "NAN_BOXING_INPUT_IGNORED"
+    },
+    "isolated_test": "isolated_54_fsqrt_s_rne",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/isolated_54_fsqrt_s_rne/test.elf",
+    "elf_sha256": "cfedf74b68a0d886b9eb1f7e0c3a110799d149333712638a049f12a938c3ed2e",
+    "strict_first_mismatch": {
+      "index": 11,
+      "rtl": {
+        "pc": "0x8000002c",
+        "opcode": "0x58000153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744069414584320
+        }
+      },
+      "spike": {
+        "pc": "0x8000002c",
+        "opcode": "0x58000153",
+        "privilege": 3,
+        "writes": {
+          "f2": 18446744071557873664
+        }
+      }
+    },
+    "verified_by": "Whole ordered trace + result + explicit fflags read; independent one-operation ELF reproducer"
+  }
+}

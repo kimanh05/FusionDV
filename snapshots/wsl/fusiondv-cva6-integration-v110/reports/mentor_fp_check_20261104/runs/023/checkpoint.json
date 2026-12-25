@@ -1,0 +1,174 @@
+{
+  "result": {
+    "name": "fmin_d",
+    "cases": [
+      {
+        "op": "fmin.d",
+        "precision": "d",
+        "inputs": [
+          "0x0",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "pz",
+        "pc": "0x80000030",
+        "flags_pc": "0x80000034"
+      },
+      {
+        "op": "fmin.d",
+        "precision": "d",
+        "inputs": [
+          "0x8000000000000000",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "nz",
+        "pc": "0x80000058",
+        "flags_pc": "0x8000005c"
+      },
+      {
+        "op": "fmin.d",
+        "precision": "d",
+        "inputs": [
+          "0x3ff0000000000000",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "one",
+        "pc": "0x80000080",
+        "flags_pc": "0x80000084"
+      },
+      {
+        "op": "fmin.d",
+        "precision": "d",
+        "inputs": [
+          "0xbff0000000000000",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "negone",
+        "pc": "0x800000a8",
+        "flags_pc": "0x800000ac"
+      },
+      {
+        "op": "fmin.d",
+        "precision": "d",
+        "inputs": [
+          "0x7ff0000000000000",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "pi",
+        "pc": "0x800000d0",
+        "flags_pc": "0x800000d4"
+      },
+      {
+        "op": "fmin.d",
+        "precision": "d",
+        "inputs": [
+          "0xfff0000000000000",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "ni",
+        "pc": "0x800000f8",
+        "flags_pc": "0x800000fc"
+      },
+      {
+        "op": "fmin.d",
+        "precision": "d",
+        "inputs": [
+          "0x7ff8000000000001",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "qn",
+        "pc": "0x80000128",
+        "flags_pc": "0x8000012c"
+      },
+      {
+        "op": "fmin.d",
+        "precision": "d",
+        "inputs": [
+          "0x7ff0000000000001",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "sn",
+        "pc": "0x80000154",
+        "flags_pc": "0x80000158"
+      },
+      {
+        "op": "fmin.d",
+        "precision": "d",
+        "inputs": [
+          "0x1",
+          "0x3ff0000000000000"
+        ],
+        "rm": null,
+        "label": "sub",
+        "pc": "0x80000178",
+        "flags_pc": "0x8000017c"
+      }
+    ],
+    "kind": "MISC_MATRIX",
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/fmin_d/test.elf",
+    "elf_sha256": "68b448737a89f24ebcc156c209e67854105066a0974707ef03f9009e65165e41",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/fmin_d/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "index": 23,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/023/attempt-1793783045456015474",
+    "validation": "MATCH_SCOPED",
+    "coverage_eligible": true,
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/fmin_d/test.elf",
+        "+tohost_addr=80004000",
+        "+time_out=200000"
+      ],
+      "returncode": 0,
+      "seconds": 0.377
+    },
+    "dut_completion": true,
+    "deviations": [],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/023/attempt-1793783045456015474/logs/round1b/coverage_smoke.dat",
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "-l",
+        "--log-commits",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/fmin_d/test.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.066
+    },
+    "trace_commits": [
+      102,
+      102
+    ],
+    "first_mismatch": null,
+    "validation_scope": "Ordered PC/opcode/privilege/GPR/FPR through tohost; no full memory/CSR/trap equivalence",
+    "validated_eligible": true
+  },
+  "evidence": {
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/023/attempt-1793783045456015474/dut.log": "972ba552f4a394d06fd1c4ef328d17686a6df74cb5a155f700ce3916cb58146f",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/023/attempt-1793783045456015474/spike.log": "29c37c7a1844ee591c571f61d1a8bca22ce2f4d7e721b431d67c21ad0e0fa85a",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/023/attempt-1793783045456015474/trace_rvfi_hart_00.dasm": "847c47d0d167f919e975634f639b9fcbfc5a6af0af4663fcc88cb19fc185548f",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/023/attempt-1793783045456015474/result.json": "295b6f7d8f99fc4f0fc787369c0d0a811c700a6d7cdb0ad6f9437c94fc5321e5",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/023/attempt-1793783045456015474/trace_hart_0.dasm": "7f470f8710fad5fd1e7a7b30e7a640ed93fe835bf57241a0be76d1ae40ca3cd7",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/023/attempt-1793783045456015474/normalized.json": "817acec854380be3bf5f7c0138ad27257b794c003184925d13e19011d972ed49",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/runs/023/attempt-1793783045456015474/logs/round1b/coverage_smoke.dat": "7c131072c4e2d09712c657b2b6f6c3ef69ab51b4e5918a86c114fe52469c83cb"
+  }
+}

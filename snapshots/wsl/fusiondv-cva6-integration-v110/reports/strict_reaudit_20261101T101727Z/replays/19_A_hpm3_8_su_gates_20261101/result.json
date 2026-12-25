@@ -1,0 +1,157 @@
+{
+  "kind": "A",
+  "original_run": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/hpm3_8_su_gates_20261101",
+  "run": "/home/kiman/fusiondv-cva6-integration-v110/reports/strict_reaudit_20261101T101727Z/replays/19_A_hpm3_8_su_gates_20261101",
+  "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/hpm3_8_su_gates.elf",
+  "elf_sha256": "23a6caccc76ca41c1739067ae3359598eea8a7ed132faa9def88ffa9326df08a",
+  "commands": [
+    [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc_zicntr_zihpm",
+      "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/hpm3_8_su_gates.elf"
+    ],
+    [
+      "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+      "--max-cycles=200000",
+      "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/hpm3_8_su_gates.elf",
+      "+tohost_addr=80004000",
+      "+debug_disable=1"
+    ]
+  ],
+  "return_codes": [
+    0,
+    0
+  ],
+  "durations_sec": [
+    0.46680209699843545,
+    31.749996229991666
+  ],
+  "checks": {
+    "same_elf_sha": true,
+    "both_exit0": true,
+    "first_tohost_pass": true,
+    "ordered_equal": true,
+    "rtl_success": true,
+    "zero_monitors": true,
+    "native_universe": true
+  },
+  "scoped_pass": true,
+  "first_tohost": [
+    1,
+    1
+  ],
+  "rtl_commits": 1223,
+  "spike_commits": 1223,
+  "low_commits": 0,
+  "first_mismatch": null,
+  "original": {
+    "first_mismatch": {
+      "index": 60,
+      "rtl": [
+        2048,
+        12583023,
+        2,
+        {}
+      ],
+      "spike": [
+        2147483840,
+        1049235,
+        3,
+        {
+          "x5": 1
+        }
+      ]
+    },
+    "first_rtl_low": 60,
+    "low_commits": 312,
+    "rtl_context": [
+      [
+        2147487088,
+        805478515,
+        3,
+        {}
+      ],
+      [
+        2147487092,
+        807403635,
+        3,
+        {}
+      ],
+      [
+        2048,
+        12583023,
+        2,
+        {}
+      ],
+      [
+        2060,
+        267386895,
+        2,
+        {}
+      ],
+      [
+        2064,
+        2065961075,
+        2,
+        {}
+      ],
+      [
+        2068,
+        2067075187,
+        2,
+        {}
+      ]
+    ],
+    "spike_context": [
+      [
+        2147487088,
+        805478515,
+        3,
+        {}
+      ],
+      [
+        2147487092,
+        807403635,
+        3,
+        {}
+      ],
+      [
+        2147483840,
+        1049235,
+        3,
+        {
+          "x5": 1
+        }
+      ],
+      [
+        2147483844,
+        1247616227,
+        3,
+        {}
+      ],
+      [
+        2147483848,
+        8389267,
+        3,
+        {
+          "x5": 8
+        }
+      ],
+      [
+        2147483852,
+        811765875,
+        3,
+        {}
+      ]
+    ],
+    "first_tohost": [
+      1,
+      1
+    ]
+  },
+  "native_hits": 190,
+  "new_unique_bins": 29,
+  "full_accepted": false
+}

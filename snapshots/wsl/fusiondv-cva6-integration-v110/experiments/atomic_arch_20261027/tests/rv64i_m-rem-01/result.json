@@ -1,0 +1,94 @@
+{
+  "name": "rv64i_m-rem-01",
+  "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/rem-01.S",
+  "group": "M",
+  "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+  "source_sha256": "57a093e889d2db62d6b1a783b23ccba2186bc3c6aaf20e42559fc63d8689f806",
+  "status": "PASS",
+  "seed": 20261026,
+  "coverage_merge": "INCLUDED",
+  "compile": {
+    "command": [
+      "riscv64-unknown-elf-gcc",
+      "-march=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+      "-mabi=lp64d",
+      "-DXLEN=64",
+      "-DTEST_CASE_1=True",
+      "-static",
+      "-mcmodel=medany",
+      "-fvisibility=hidden",
+      "-nostdlib",
+      "-nostartfiles",
+      "-I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/",
+      "-I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "-T",
+      "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/link.ld",
+      "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/rem-01.S",
+      "-o",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/tests/rv64i_m-rem-01/test.elf"
+    ],
+    "returncode": 0,
+    "seconds": 1.583
+  },
+  "elf_sha256": "6b3ca865ec5751e7e5c66f25e7295021218341eb1561e9b494e8959ca09bdf5d",
+  "symbols": {
+    "begin_signature": "0x8000b000",
+    "end_signature": "0x8000c4e0",
+    "tohost": "0x80009000"
+  },
+  "reference": {
+    "command": [
+      "timeout",
+      "-k",
+      "2s",
+      "30s",
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "--isa=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+      "+signature=/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/tests/rv64i_m-rem-01/spike.signature",
+      "+signature-granularity=4",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/tests/rv64i_m-rem-01/test.elf"
+    ],
+    "returncode": 0,
+    "seconds": 2.23
+  },
+  "dut": {
+    "command": [
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/Variane_native_signature",
+      "--seed=20261026",
+      "--max-cycles=200000",
+      "+debug_disable=1",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/tests/rv64i_m-rem-01/test.elf",
+      "+tohost_addr=80009000",
+      "+time_out=200000"
+    ],
+    "returncode": 0,
+    "seconds": 1.104
+  },
+  "retired": 8408,
+  "atomic_retired": 0,
+  "lr_retired": 0,
+  "sc_retired": 0,
+  "signature_stores": 666,
+  "unsafe_signature_stores": [],
+  "tohost_writes": [
+    1
+  ],
+  "trace_sha256": "afd243804ce16e59f8608e11809f10404117346637c3cfce0ae9e4ed922433e3",
+  "signature_source": "Direct simulated SRAM dump",
+  "cycles": 25172,
+  "signature_match": true,
+  "reason": "Post-reset retirement and complete signature equal Spike",
+  "new_bins_campaign": [
+    "cg_m_ext.cp_div_opcode.REM",
+    "cg_m_ext.cross_div_opcode_divisor_zero.REM_x_divisor_nonzero",
+    "cg_m_ext.cross_div_opcode_divisor_zero.REM_x_divisor_zero",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REM_x_no_overflow"
+  ],
+  "observed_deviations": [],
+  "elf_entry": "0x80000000",
+  "symbol_addresses": {
+    "begin_signature": "0x8000b000",
+    "end_signature": "0x8000c4e0",
+    "tohost": "0x80009000"
+  }
+}

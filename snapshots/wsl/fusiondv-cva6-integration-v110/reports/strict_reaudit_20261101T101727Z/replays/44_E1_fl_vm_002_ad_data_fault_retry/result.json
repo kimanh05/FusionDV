@@ -1,0 +1,167 @@
+{
+  "kind": "E1",
+  "original_run": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T173946_515543_seed20261033/fl_vm_002_ad_data_fault_retry",
+  "run": "/home/kiman/fusiondv-cva6-integration-v110/reports/strict_reaudit_20261101T101727Z/replays/44_E1_fl_vm_002_ad_data_fault_retry",
+  "elf": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T173946_515543_seed20261033/fl_vm_002_ad_data_fault_retry/fl_vm_002_ad_data_fault_retry.elf",
+  "elf_sha256": "980f8fe9f245e5a0763e35de1ae358bf03cb49ccc377a928779e075cf5410b52",
+  "commands": [
+    [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T173946_515543_seed20261033/fl_vm_002_ad_data_fault_retry/fl_vm_002_ad_data_fault_retry.elf"
+    ],
+    [
+      "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+      "--max-cycles=200000",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T173946_515543_seed20261033/fl_vm_002_ad_data_fault_retry/fl_vm_002_ad_data_fault_retry.elf",
+      "+tohost_addr=80004000",
+      "+debug_disable=1"
+    ]
+  ],
+  "return_codes": [
+    0,
+    0
+  ],
+  "durations_sec": [
+    0.1657280960062053,
+    33.315104163993965
+  ],
+  "checks": {
+    "same_elf_sha": true,
+    "both_exit0": true,
+    "first_tohost_pass": true,
+    "ordered_equal": true,
+    "rtl_success": true,
+    "zero_monitors": true,
+    "native_universe": true
+  },
+  "scoped_pass": true,
+  "first_tohost": [
+    1,
+    1
+  ],
+  "rtl_commits": 303,
+  "spike_commits": 303,
+  "low_commits": 0,
+  "first_mismatch": null,
+  "original": {
+    "first_mismatch": {
+      "index": 72,
+      "rtl": [
+        2048,
+        12583023,
+        2,
+        {}
+      ],
+      "spike": [
+        2147483936,
+        2327,
+        3,
+        {
+          "x18": 2147483936
+        }
+      ]
+    },
+    "first_rtl_low": 72,
+    "low_commits": 312,
+    "rtl_context": [
+      [
+        2147483928,
+        13633939,
+        3,
+        {
+          "x19": 13
+        }
+      ],
+      [
+        2147483932,
+        67111955,
+        3,
+        {
+          "x24": 64
+        }
+      ],
+      [
+        2048,
+        12583023,
+        2,
+        {}
+      ],
+      [
+        2060,
+        267386895,
+        2,
+        {}
+      ],
+      [
+        2064,
+        2065961075,
+        2,
+        {}
+      ],
+      [
+        2068,
+        2067075187,
+        2,
+        {}
+      ]
+    ],
+    "spike_context": [
+      [
+        2147483928,
+        13633939,
+        3,
+        {
+          "x19": 13
+        }
+      ],
+      [
+        2147483932,
+        67111955,
+        3,
+        {
+          "x24": 64
+        }
+      ],
+      [
+        2147483936,
+        2327,
+        3,
+        {
+          "x18": 2147483936
+        }
+      ],
+      [
+        2147483940,
+        42535187,
+        3,
+        {
+          "x18": 2147483976
+        }
+      ],
+      [
+        2147483944,
+        3223,
+        3,
+        {
+          "x25": 2147483944
+        }
+      ],
+      [
+        2147483948,
+        9211027,
+        3,
+        {
+          "x25": 2147483952
+        }
+      ]
+    ],
+    "first_tohost": [
+      1,
+      1
+    ]
+  },
+  "native_hits": 170,
+  "new_unique_bins": 8,
+  "full_accepted": false
+}

@@ -1,0 +1,66 @@
+{
+  "result": {
+    "origin": "POST_E0_DIRECTED",
+    "directed_family": "ARCHIVED_E1",
+    "name": "csr_001_csrrs",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/csr_001_csrrs/csr_001_csrrs.elf",
+    "elf_sha256": "5d9810cb6d9d56b1e5ffc7c1a5e8a09681171a75e6d998ce59a3489ff754d769",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/csr_001_csrrs/csr_001_csrrs.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "historical_status": "DUAL_SELFCHECK_OK_TRACE_DIFF_NOT_RUN",
+    "source_summary": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/summary.json",
+    "index": 1011,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1011/attempt-1793781453760922538",
+    "validation": "MATCH_SCOPED",
+    "coverage_eligible": true,
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/csr_001_csrrs/csr_001_csrrs.elf",
+        "+tohost_addr=80004000",
+        "+time_out=200000"
+      ],
+      "returncode": 0,
+      "seconds": 0.325
+    },
+    "dut_completion": true,
+    "deviations": [],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1011/attempt-1793781453760922538/logs/round1b/coverage_smoke.dat",
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "-l",
+        "--log-commits",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/csr_001_csrrs/csr_001_csrrs.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.036
+    },
+    "trace_commits": [
+      40,
+      40
+    ],
+    "first_mismatch": null,
+    "validation_scope": "Ordered PC/opcode/privilege/GPR/FPR through tohost; no full memory/CSR/trap equivalence",
+    "validated_eligible": true
+  },
+  "evidence": {
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1011/attempt-1793781453760922538/dut.log": "721fae2d3c64d2e49144f07a4a8c1daf89835e8635a3eac6e2a454b330a1bf7d",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1011/attempt-1793781453760922538/spike.log": "2e4edfbabde72ad5fc0127bb91c306b9c6969019ce7f68f924a734987e7501af",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1011/attempt-1793781453760922538/trace_rvfi_hart_00.dasm": "07d3b9d54050052af2946d413f8802aa8547370593faf3585c11acc24b53102a",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1011/attempt-1793781453760922538/result.json": "ef7cf0f57c0a498f32af4d31d68793e806377afe535966c4c98d85cdaa7ec37a",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1011/attempt-1793781453760922538/trace_hart_0.dasm": "af4983110d9e45dc2625d0d1c4e62432a69ce31e82f8890fcf926608ce4fa202",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1011/attempt-1793781453760922538/normalized.json": "d274e52675a531889c09755639cf7b3ebe35e3bf5b0d827d7ca8039cd8c89c04",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1011/attempt-1793781453760922538/logs/round1b/coverage_smoke.dat": "a15b0a5d275fd311a966ab42c50adac31605d9b108bccda0ea36305098001025"
+  }
+}

@@ -1,0 +1,642 @@
+{
+  "manifest": {
+    "campaign": "E1 License-Free Python Directed Generator",
+    "seed": 20261029,
+    "families": [
+      "csr",
+      "memory",
+      "illegal",
+      "atomic",
+      "branch"
+    ],
+    "cases_per_family": 2,
+    "executed": true,
+    "e0_baseline_path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1/e0_observed_plus_validated_arch.dat",
+    "spike_comparison": "Exit code / self-check only; NO instruction-by-instruction trace diff",
+    "e0_modified": false,
+    "verification_level": "RTL tohost and Spike exit; no instruction-trace diff",
+    "e0_baseline_sha256": "0689c9d26cdb4b234ee468c03f4b45881ba3530c3badafc4d0217c27c7057836"
+  },
+  "baseline_hit": 856,
+  "baseline_total": 2275,
+  "unique_observed_new_bins_all_runs": 11,
+  "unique_candidate_new_bins_dual_selfcheck_no_deviation": 11,
+  "candidate_total_if_accepted": 867,
+  "merged": false,
+  "trace_diff_performed": false,
+  "candidate_new_bin_names": [
+    "cg_csr.cp_csr_op.CSRRC",
+    "cg_csr.cp_csr_op.CSRRCI",
+    "cg_csr.cp_csr_op.CSRRSI",
+    "cg_csr.cp_id_csr.misa",
+    "cg_exception.cp_instruction_exception_cause.cause2_illegal_instruction",
+    "cg_exception.cp_tval_contract_scenario.illegal_instruction_faulting_encoding",
+    "cg_trap_context.cp_scratch_pattern.walking_1_each_writable_bit[0]",
+    "cg_trap_context.cp_scratch_pattern.walking_1_each_writable_bit[5]",
+    "cg_trap_context.cp_tval_payload_class.instruction_encoding",
+    "cg_trap_context.cross_scratch_csr_pattern.mscratch_x_walking_1_each_writable_bit[0]",
+    "cg_trap_context.cross_scratch_csr_pattern.mscratch_x_walking_1_each_writable_bit[5]"
+  ],
+  "e0_baseline_sha256_after": "0689c9d26cdb4b234ee468c03f4b45881ba3530c3badafc4d0217c27c7057836",
+  "e0_baseline_hash_unchanged": true,
+  "status_counts": {
+    "DUAL_SELFCHECK_OK_TRACE_DIFF_NOT_RUN": 10
+  },
+  "results": [
+    {
+      "test": "csr_000_csrrw",
+      "family": "csr",
+      "parameters": {
+        "op": "csrrw",
+        "before": "0x1",
+        "operand": "0x20",
+        "imm": 7,
+        "expected": "0x20",
+        "probe": "misa"
+      },
+      "asm_sha256": "f135e6d4a1070c067daed6c72f9c942e2190014fc5134a184e8e5b882e954a80",
+      "status": "DUAL_SELFCHECK_OK_TRACE_DIFF_NOT_RUN",
+      "rtl_self_check": "PASS",
+      "spike_self_check": "PASS_EXIT0",
+      "trace_diff": "NOT_RUN",
+      "coverage_merged": false,
+      "potential_new_bins": 8,
+      "deviations": [],
+      "gcc_command": [
+        "riscv64-unknown-elf-gcc",
+        "-march=rv64gc",
+        "-mabi=lp64d",
+        "-mcmodel=medany",
+        "-nostdlib",
+        "-nostartfiles",
+        "-static",
+        "-Wl,--build-id=none",
+        "-Wl,-T,/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/test.ld",
+        "-o",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/csr_000_csrrw/csr_000_csrrw.elf",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/csr_000_csrrw/csr_000_csrrw.S"
+      ],
+      "gcc_rc": 0,
+      "elf_sha256": "b68070b6cbf9f3c587885e56a1a849f2c28ed74d4d81f83b5da93b5771ac7037",
+      "tohost_addr": "0x80004000",
+      "spike_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/csr_000_csrrw/csr_000_csrrw.elf"
+      ],
+      "spike_rc": 0,
+      "rtl_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+        "--max-cycles=200000",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/csr_000_csrrw/csr_000_csrrw.elf",
+        "+tohost_addr=80004000"
+      ],
+      "rtl_rc": 0,
+      "coverage_files": [
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/csr_000_csrrw/rtl/logs/round1b/coverage_smoke.dat"
+      ],
+      "coverage_errors": [],
+      "rtl_hit_bins_in_run": 109,
+      "new_bin_names": [
+        "cg_csr.cp_csr_op.CSRRC",
+        "cg_csr.cp_csr_op.CSRRCI",
+        "cg_csr.cp_csr_op.CSRRSI",
+        "cg_csr.cp_id_csr.misa",
+        "cg_trap_context.cp_scratch_pattern.walking_1_each_writable_bit[0]",
+        "cg_trap_context.cp_scratch_pattern.walking_1_each_writable_bit[5]",
+        "cg_trap_context.cross_scratch_csr_pattern.mscratch_x_walking_1_each_writable_bit[0]",
+        "cg_trap_context.cross_scratch_csr_pattern.mscratch_x_walking_1_each_writable_bit[5]"
+      ],
+      "coverage_valid": true,
+      "eligible_dual_selfcheck_candidate": true,
+      "elapsed_seconds": 30.455
+    },
+    {
+      "test": "csr_001_csrrs",
+      "family": "csr",
+      "parameters": {
+        "op": "csrrs",
+        "before": "0x8000000000000001",
+        "operand": "0x755f459aaf5f4e1c",
+        "imm": 7,
+        "expected": "0xf55f459aaf5f4e1d",
+        "probe": "mhartid"
+      },
+      "asm_sha256": "7da7116d7ed505661786f9e86f15858222abfdd6cfe98b64507e84aef9a351aa",
+      "status": "DUAL_SELFCHECK_OK_TRACE_DIFF_NOT_RUN",
+      "rtl_self_check": "PASS",
+      "spike_self_check": "PASS_EXIT0",
+      "trace_diff": "NOT_RUN",
+      "coverage_merged": false,
+      "potential_new_bins": 3,
+      "deviations": [],
+      "gcc_command": [
+        "riscv64-unknown-elf-gcc",
+        "-march=rv64gc",
+        "-mabi=lp64d",
+        "-mcmodel=medany",
+        "-nostdlib",
+        "-nostartfiles",
+        "-static",
+        "-Wl,--build-id=none",
+        "-Wl,-T,/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/test.ld",
+        "-o",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/csr_001_csrrs/csr_001_csrrs.elf",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/csr_001_csrrs/csr_001_csrrs.S"
+      ],
+      "gcc_rc": 0,
+      "elf_sha256": "5d9810cb6d9d56b1e5ffc7c1a5e8a09681171a75e6d998ce59a3489ff754d769",
+      "tohost_addr": "0x80004000",
+      "spike_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/csr_001_csrrs/csr_001_csrrs.elf"
+      ],
+      "spike_rc": 0,
+      "rtl_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+        "--max-cycles=200000",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/csr_001_csrrs/csr_001_csrrs.elf",
+        "+tohost_addr=80004000"
+      ],
+      "rtl_rc": 0,
+      "coverage_files": [
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/csr_001_csrrs/rtl/logs/round1b/coverage_smoke.dat"
+      ],
+      "coverage_errors": [],
+      "rtl_hit_bins_in_run": 126,
+      "new_bin_names": [
+        "cg_csr.cp_csr_op.CSRRC",
+        "cg_csr.cp_csr_op.CSRRCI",
+        "cg_csr.cp_csr_op.CSRRSI"
+      ],
+      "coverage_valid": true,
+      "eligible_dual_selfcheck_candidate": true,
+      "elapsed_seconds": 30.621
+    },
+    {
+      "test": "memory_000_8b",
+      "family": "memory",
+      "parameters": {
+        "bits": 8,
+        "offset": 1,
+        "value": "0x0",
+        "signed": 0,
+        "unsigned": "0x0"
+      },
+      "asm_sha256": "2f33a441b2feacfca981e46a61218268f52bed6664e61ee8d9a82c33178b2a95",
+      "status": "DUAL_SELFCHECK_OK_TRACE_DIFF_NOT_RUN",
+      "rtl_self_check": "PASS",
+      "spike_self_check": "PASS_EXIT0",
+      "trace_diff": "NOT_RUN",
+      "coverage_merged": false,
+      "potential_new_bins": 0,
+      "deviations": [],
+      "gcc_command": [
+        "riscv64-unknown-elf-gcc",
+        "-march=rv64gc",
+        "-mabi=lp64d",
+        "-mcmodel=medany",
+        "-nostdlib",
+        "-nostartfiles",
+        "-static",
+        "-Wl,--build-id=none",
+        "-Wl,-T,/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/test.ld",
+        "-o",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/memory_000_8b/memory_000_8b.elf",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/memory_000_8b/memory_000_8b.S"
+      ],
+      "gcc_rc": 0,
+      "elf_sha256": "d356ebc3d4ac9765ce47e5957e1f70876ca1d8c9007627325c1bef26d259ed79",
+      "tohost_addr": "0x80004000",
+      "spike_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/memory_000_8b/memory_000_8b.elf"
+      ],
+      "spike_rc": 0,
+      "rtl_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+        "--max-cycles=200000",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/memory_000_8b/memory_000_8b.elf",
+        "+tohost_addr=80004000"
+      ],
+      "rtl_rc": 0,
+      "coverage_files": [
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/memory_000_8b/rtl/logs/round1b/coverage_smoke.dat"
+      ],
+      "coverage_errors": [],
+      "rtl_hit_bins_in_run": 98,
+      "new_bin_names": [],
+      "coverage_valid": true,
+      "eligible_dual_selfcheck_candidate": true,
+      "elapsed_seconds": 29.663
+    },
+    {
+      "test": "memory_001_16b",
+      "family": "memory",
+      "parameters": {
+        "bits": 16,
+        "offset": 4,
+        "value": "0x0",
+        "signed": 0,
+        "unsigned": "0x0"
+      },
+      "asm_sha256": "ff775ad9d948eb9739ed3ca9abf6d465488dd7350ce6a1554ab5727ff79373c9",
+      "status": "DUAL_SELFCHECK_OK_TRACE_DIFF_NOT_RUN",
+      "rtl_self_check": "PASS",
+      "spike_self_check": "PASS_EXIT0",
+      "trace_diff": "NOT_RUN",
+      "coverage_merged": false,
+      "potential_new_bins": 0,
+      "deviations": [],
+      "gcc_command": [
+        "riscv64-unknown-elf-gcc",
+        "-march=rv64gc",
+        "-mabi=lp64d",
+        "-mcmodel=medany",
+        "-nostdlib",
+        "-nostartfiles",
+        "-static",
+        "-Wl,--build-id=none",
+        "-Wl,-T,/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/test.ld",
+        "-o",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/memory_001_16b/memory_001_16b.elf",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/memory_001_16b/memory_001_16b.S"
+      ],
+      "gcc_rc": 0,
+      "elf_sha256": "eccbadd7daa8f1098c071f69f41e898ed495a89540903873dd4bf28748845527",
+      "tohost_addr": "0x80004000",
+      "spike_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/memory_001_16b/memory_001_16b.elf"
+      ],
+      "spike_rc": 0,
+      "rtl_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+        "--max-cycles=200000",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/memory_001_16b/memory_001_16b.elf",
+        "+tohost_addr=80004000"
+      ],
+      "rtl_rc": 0,
+      "coverage_files": [
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/memory_001_16b/rtl/logs/round1b/coverage_smoke.dat"
+      ],
+      "coverage_errors": [],
+      "rtl_hit_bins_in_run": 98,
+      "new_bin_names": [],
+      "coverage_valid": true,
+      "eligible_dual_selfcheck_candidate": true,
+      "elapsed_seconds": 32.498
+    },
+    {
+      "test": "illegal_000",
+      "family": "illegal",
+      "parameters": {
+        "encoding": "0xffffffff",
+        "expected_mcause": 2
+      },
+      "asm_sha256": "ca9839f40d6a42f3f3f73f077125bf824efd9b2b1a87b0a1dcbdedfbac81cc79",
+      "status": "DUAL_SELFCHECK_OK_TRACE_DIFF_NOT_RUN",
+      "rtl_self_check": "PASS",
+      "spike_self_check": "PASS_EXIT0",
+      "trace_diff": "NOT_RUN",
+      "coverage_merged": false,
+      "potential_new_bins": 3,
+      "deviations": [],
+      "gcc_command": [
+        "riscv64-unknown-elf-gcc",
+        "-march=rv64gc",
+        "-mabi=lp64d",
+        "-mcmodel=medany",
+        "-nostdlib",
+        "-nostartfiles",
+        "-static",
+        "-Wl,--build-id=none",
+        "-Wl,-T,/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/test.ld",
+        "-o",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/illegal_000/illegal_000.elf",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/illegal_000/illegal_000.S"
+      ],
+      "gcc_rc": 0,
+      "elf_sha256": "163b9b9ff576f145365cadb4b81b04a1339317efb895612d722961d24ac218c4",
+      "tohost_addr": "0x80004000",
+      "spike_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/illegal_000/illegal_000.elf"
+      ],
+      "spike_rc": 0,
+      "rtl_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+        "--max-cycles=200000",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/illegal_000/illegal_000.elf",
+        "+tohost_addr=80004000"
+      ],
+      "rtl_rc": 0,
+      "coverage_files": [
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/illegal_000/rtl/logs/round1b/coverage_smoke.dat"
+      ],
+      "coverage_errors": [],
+      "rtl_hit_bins_in_run": 125,
+      "new_bin_names": [
+        "cg_exception.cp_instruction_exception_cause.cause2_illegal_instruction",
+        "cg_exception.cp_tval_contract_scenario.illegal_instruction_faulting_encoding",
+        "cg_trap_context.cp_tval_payload_class.instruction_encoding"
+      ],
+      "coverage_valid": true,
+      "eligible_dual_selfcheck_candidate": true,
+      "elapsed_seconds": 36.446
+    },
+    {
+      "test": "illegal_001",
+      "family": "illegal",
+      "parameters": {
+        "encoding": "0x7f",
+        "expected_mcause": 2
+      },
+      "asm_sha256": "4ee0ecd54527dffdf1f2f4a227085fa8c63eeb9e94047dffc7dfe4e2dbdc24ef",
+      "status": "DUAL_SELFCHECK_OK_TRACE_DIFF_NOT_RUN",
+      "rtl_self_check": "PASS",
+      "spike_self_check": "PASS_EXIT0",
+      "trace_diff": "NOT_RUN",
+      "coverage_merged": false,
+      "potential_new_bins": 3,
+      "deviations": [],
+      "gcc_command": [
+        "riscv64-unknown-elf-gcc",
+        "-march=rv64gc",
+        "-mabi=lp64d",
+        "-mcmodel=medany",
+        "-nostdlib",
+        "-nostartfiles",
+        "-static",
+        "-Wl,--build-id=none",
+        "-Wl,-T,/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/test.ld",
+        "-o",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/illegal_001/illegal_001.elf",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/illegal_001/illegal_001.S"
+      ],
+      "gcc_rc": 0,
+      "elf_sha256": "95739a419adaea72e1f248ef44e101b3e698fae8511dfb9c57d62ada1d7e5823",
+      "tohost_addr": "0x80004000",
+      "spike_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/illegal_001/illegal_001.elf"
+      ],
+      "spike_rc": 0,
+      "rtl_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+        "--max-cycles=200000",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/illegal_001/illegal_001.elf",
+        "+tohost_addr=80004000"
+      ],
+      "rtl_rc": 0,
+      "coverage_files": [
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/illegal_001/rtl/logs/round1b/coverage_smoke.dat"
+      ],
+      "coverage_errors": [],
+      "rtl_hit_bins_in_run": 125,
+      "new_bin_names": [
+        "cg_exception.cp_instruction_exception_cause.cause2_illegal_instruction",
+        "cg_exception.cp_tval_contract_scenario.illegal_instruction_faulting_encoding",
+        "cg_trap_context.cp_tval_payload_class.instruction_encoding"
+      ],
+      "coverage_valid": true,
+      "eligible_dual_selfcheck_candidate": true,
+      "elapsed_seconds": 35.518
+    },
+    {
+      "test": "atomic_000_amoadd_32",
+      "family": "atomic",
+      "parameters": {
+        "op": "amoadd",
+        "bits": 32,
+        "before": "0x80000000",
+        "operand": "0xffffffff",
+        "expected": "0x7fffffff"
+      },
+      "asm_sha256": "ad06c9feef544f401d42627d38e7fb7a00e95cdffe576c9e7cd53bbd59e72529",
+      "status": "DUAL_SELFCHECK_OK_TRACE_DIFF_NOT_RUN",
+      "rtl_self_check": "PASS",
+      "spike_self_check": "PASS_EXIT0",
+      "trace_diff": "NOT_RUN",
+      "coverage_merged": false,
+      "potential_new_bins": 0,
+      "deviations": [],
+      "gcc_command": [
+        "riscv64-unknown-elf-gcc",
+        "-march=rv64gc",
+        "-mabi=lp64d",
+        "-mcmodel=medany",
+        "-nostdlib",
+        "-nostartfiles",
+        "-static",
+        "-Wl,--build-id=none",
+        "-Wl,-T,/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/test.ld",
+        "-o",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/atomic_000_amoadd_32/atomic_000_amoadd_32.elf",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/atomic_000_amoadd_32/atomic_000_amoadd_32.S"
+      ],
+      "gcc_rc": 0,
+      "elf_sha256": "f918b4b2bd2e6cd7e4efb4ee80a432df80f2015e38d35d31bee7eb4a197bf1fa",
+      "tohost_addr": "0x80004000",
+      "spike_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/atomic_000_amoadd_32/atomic_000_amoadd_32.elf"
+      ],
+      "spike_rc": 0,
+      "rtl_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+        "--max-cycles=200000",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/atomic_000_amoadd_32/atomic_000_amoadd_32.elf",
+        "+tohost_addr=80004000"
+      ],
+      "rtl_rc": 0,
+      "coverage_files": [
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/atomic_000_amoadd_32/rtl/logs/round1b/coverage_smoke.dat"
+      ],
+      "coverage_errors": [],
+      "rtl_hit_bins_in_run": 124,
+      "new_bin_names": [],
+      "coverage_valid": true,
+      "eligible_dual_selfcheck_candidate": true,
+      "elapsed_seconds": 34.651
+    },
+    {
+      "test": "atomic_001_amoxor_32",
+      "family": "atomic",
+      "parameters": {
+        "op": "amoxor",
+        "bits": 32,
+        "before": "0xffffffff",
+        "operand": "0x1",
+        "expected": "0xfffffffe"
+      },
+      "asm_sha256": "38e3637fb8b22ca1fee04c05245a540404088961b1952f31f222597746bdb1b6",
+      "status": "DUAL_SELFCHECK_OK_TRACE_DIFF_NOT_RUN",
+      "rtl_self_check": "PASS",
+      "spike_self_check": "PASS_EXIT0",
+      "trace_diff": "NOT_RUN",
+      "coverage_merged": false,
+      "potential_new_bins": 0,
+      "deviations": [],
+      "gcc_command": [
+        "riscv64-unknown-elf-gcc",
+        "-march=rv64gc",
+        "-mabi=lp64d",
+        "-mcmodel=medany",
+        "-nostdlib",
+        "-nostartfiles",
+        "-static",
+        "-Wl,--build-id=none",
+        "-Wl,-T,/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/test.ld",
+        "-o",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/atomic_001_amoxor_32/atomic_001_amoxor_32.elf",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/atomic_001_amoxor_32/atomic_001_amoxor_32.S"
+      ],
+      "gcc_rc": 0,
+      "elf_sha256": "be897d9a23e4d41c06fcf40260ef1a76ae882e3de13bb212bcb28deb324262fa",
+      "tohost_addr": "0x80004000",
+      "spike_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/atomic_001_amoxor_32/atomic_001_amoxor_32.elf"
+      ],
+      "spike_rc": 0,
+      "rtl_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+        "--max-cycles=200000",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/atomic_001_amoxor_32/atomic_001_amoxor_32.elf",
+        "+tohost_addr=80004000"
+      ],
+      "rtl_rc": 0,
+      "coverage_files": [
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/atomic_001_amoxor_32/rtl/logs/round1b/coverage_smoke.dat"
+      ],
+      "coverage_errors": [],
+      "rtl_hit_bins_in_run": 120,
+      "new_bin_names": [],
+      "coverage_valid": true,
+      "eligible_dual_selfcheck_candidate": true,
+      "elapsed_seconds": 35.605
+    },
+    {
+      "test": "branch_000_beq",
+      "family": "branch",
+      "parameters": {
+        "op": "beq",
+        "lhs": 9223372036854775807,
+        "rhs": -1,
+        "expected_taken": false
+      },
+      "asm_sha256": "2fbc679166d717bb4fbf6ff4f62a39d04be45ffbdc22e617de98f868ce0b8511",
+      "status": "DUAL_SELFCHECK_OK_TRACE_DIFF_NOT_RUN",
+      "rtl_self_check": "PASS",
+      "spike_self_check": "PASS_EXIT0",
+      "trace_diff": "NOT_RUN",
+      "coverage_merged": false,
+      "potential_new_bins": 0,
+      "deviations": [],
+      "gcc_command": [
+        "riscv64-unknown-elf-gcc",
+        "-march=rv64gc",
+        "-mabi=lp64d",
+        "-mcmodel=medany",
+        "-nostdlib",
+        "-nostartfiles",
+        "-static",
+        "-Wl,--build-id=none",
+        "-Wl,-T,/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/test.ld",
+        "-o",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/branch_000_beq/branch_000_beq.elf",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/branch_000_beq/branch_000_beq.S"
+      ],
+      "gcc_rc": 0,
+      "elf_sha256": "67b6fae98572440c698153ef3575cae07eb6c0a78c4b07cc5ce580c9ada4f1ac",
+      "tohost_addr": "0x80004000",
+      "spike_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/branch_000_beq/branch_000_beq.elf"
+      ],
+      "spike_rc": 0,
+      "rtl_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+        "--max-cycles=200000",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/branch_000_beq/branch_000_beq.elf",
+        "+tohost_addr=80004000"
+      ],
+      "rtl_rc": 0,
+      "coverage_files": [
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/branch_000_beq/rtl/logs/round1b/coverage_smoke.dat"
+      ],
+      "coverage_errors": [],
+      "rtl_hit_bins_in_run": 115,
+      "new_bin_names": [],
+      "coverage_valid": true,
+      "eligible_dual_selfcheck_candidate": true,
+      "elapsed_seconds": 36.685
+    },
+    {
+      "test": "branch_001_bne",
+      "family": "branch",
+      "parameters": {
+        "op": "bne",
+        "lhs": 1,
+        "rhs": 2,
+        "expected_taken": true
+      },
+      "asm_sha256": "fb2454ec9a6e58a20f16ea756dcbac49da61114b6b5c4d68984f26e1d8b05b11",
+      "status": "DUAL_SELFCHECK_OK_TRACE_DIFF_NOT_RUN",
+      "rtl_self_check": "PASS",
+      "spike_self_check": "PASS_EXIT0",
+      "trace_diff": "NOT_RUN",
+      "coverage_merged": false,
+      "potential_new_bins": 0,
+      "deviations": [],
+      "gcc_command": [
+        "riscv64-unknown-elf-gcc",
+        "-march=rv64gc",
+        "-mabi=lp64d",
+        "-mcmodel=medany",
+        "-nostdlib",
+        "-nostartfiles",
+        "-static",
+        "-Wl,--build-id=none",
+        "-Wl,-T,/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/test.ld",
+        "-o",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/branch_001_bne/branch_001_bne.elf",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/branch_001_bne/branch_001_bne.S"
+      ],
+      "gcc_rc": 0,
+      "elf_sha256": "e4472184330583be1b188340b918a3644fad4e4e27df92be3d78e7282fc55d06",
+      "tohost_addr": "0x80004000",
+      "spike_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/branch_001_bne/branch_001_bne.elf"
+      ],
+      "spike_rc": 0,
+      "rtl_command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+        "--max-cycles=200000",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/branch_001_bne/branch_001_bne.elf",
+        "+tohost_addr=80004000"
+      ],
+      "rtl_rc": 0,
+      "coverage_files": [
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/branch_001_bne/rtl/logs/round1b/coverage_smoke.dat"
+      ],
+      "coverage_errors": [],
+      "rtl_hit_bins_in_run": 95,
+      "new_bin_names": [],
+      "coverage_valid": true,
+      "eligible_dual_selfcheck_candidate": true,
+      "elapsed_seconds": 35.126
+    }
+  ]
+}

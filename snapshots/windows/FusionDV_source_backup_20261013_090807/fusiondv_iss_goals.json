@@ -1,0 +1,13 @@
+{
+  "dataset": "FusionDV public, directed ISS smoke goals (not DUT coverage bins)",
+  "goals": [
+    {"goal_id":"G001","kind":"DIV_OVERFLOW","reference_strategy":"DATA","description":"RV64 DIV signed overflow: rs1 = INT_MIN, rs2 = -1, quotient = INT_MIN; no overflow trap."},
+    {"goal_id":"G002","kind":"DIV_BY_ZERO","reference_strategy":"DATA","description":"RV64 signed DIV with nonzero dividend and divisor zero; quotient must be all ones."},
+    {"goal_id":"G003","kind":"REM_OVERFLOW","reference_strategy":"DATA","description":"RV64 REM signed overflow corner case INT_MIN remainder -1 must equal zero."},
+    {"goal_id":"G004","kind":"REM_BY_ZERO","reference_strategy":"DATA","description":"RV64 REM with negative dividend and divisor zero returns unchanged dividend."},
+    {"goal_id":"G005","kind":"SLT_SIGNED","reference_strategy":"DATA","description":"RV64 SLT comparing minimum signed number with maximum signed number."},
+    {"goal_id":"G006","kind":"SLTU_UNSIGNED","reference_strategy":"DATA","description":"RV64 SLTU with unsigned maximum against zero."},
+    {"goal_id":"G007","kind":"LW_ADD_RAW","reference_strategy":"SEQUENCE","description":"Execute LW immediately followed by ADD with true RAW dependence on LW destination; check loaded data and ADD result."},
+    {"goal_id":"G008","kind":"ADD_BEQ_TAKEN_RAW","reference_strategy":"SEQUENCE","description":"ADD immediately followed by BEQ consuming the ADD destination, with the branch taken and confirmed by control-flow trace."}
+  ]
+}

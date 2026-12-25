@@ -1,0 +1,47 @@
+{
+  "round": "round1g",
+  "source": "CVA6 RTL / Verilator functional coverage",
+  "generator": "RISCV-DV PyFlow",
+  "agent_selected": "SEQ_COMPRESSED_CONTROL",
+  "execution": "DUT_COMPLETED",
+  "verification_status": "KNOWN_DEVIATION_OBSERVED",
+  "architectural_equivalence": "NOT_CHECKED",
+  "baseline_bins": 489,
+  "result_bins": 506,
+  "new_bins": 17,
+  "lost_bins": [],
+  "target_bins": [
+    "cg_compressed.cp_branch_outcome.not_taken",
+    "cg_compressed.cp_branch_outcome.taken",
+    "cg_compressed.cp_c_ctrl_opcode.c_beqz",
+    "cg_compressed.cp_c_ctrl_opcode.c_bnez",
+    "cg_compressed.cp_c_ctrl_opcode.c_ebreak",
+    "cg_compressed.cp_c_ctrl_opcode.c_jalr",
+    "cg_compressed.cp_c_ctrl_opcode.c_jr"
+  ],
+  "new_target_hits": [
+    "cg_compressed.cp_branch_outcome.taken",
+    "cg_compressed.cp_c_ctrl_opcode.c_bnez"
+  ],
+  "remaining_target_bins": [
+    "cg_compressed.cp_branch_outcome.not_taken",
+    "cg_compressed.cp_c_ctrl_opcode.c_beqz",
+    "cg_compressed.cp_c_ctrl_opcode.c_ebreak",
+    "cg_compressed.cp_c_ctrl_opcode.c_jalr",
+    "cg_compressed.cp_c_ctrl_opcode.c_jr"
+  ],
+  "new_bins_by_group": {
+    "cg_compressed": 2,
+    "cg_m_ext": 1,
+    "cg_rv64i_ctrl": 14
+  },
+  "observed_deviations": [
+    {
+      "id": "DEV_074_ECALL_TVAL",
+      "cov_id": "COV-074",
+      "status": "KNOWN_ISSUE_MENTOR_REPORTED",
+      "log_path": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/logs/round1g/pyflow_dut.log"
+    }
+  ],
+  "closure_claim": "NOT_ESTABLISHED"
+}

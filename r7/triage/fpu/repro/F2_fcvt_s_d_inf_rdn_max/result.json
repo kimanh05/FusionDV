@@ -1,0 +1,28 @@
+{
+ "name": "F2_fcvt_s_d_inf_rdn_max",
+ "group": "FCVT_S_D:extra=NX:missing=-:result_ok=False",
+ "source": "r7/bench/runs/main1/R7/round_robin/seed4/round_069/attempt_1",
+ "source_pc": "0x800006e6",
+ "op": "fcvt.s.d",
+ "w": 32,
+ "rm": "rdn",
+ "operands": [
+  "0x7ff0000000000000"
+ ],
+ "gate": "PASS_SCOPED",
+ "oracle": {
+  "GPR_RESULT": "FAIL",
+  "FPR_RESULT": "FAIL",
+  "STORE_MEM": "FAIL",
+  "FFLAGS": "FAIL"
+ },
+ "dut_result": "0x7f7fffff",
+ "dut_flags": "NX",
+ "spike_result": "0x7f800000",
+ "spike_flags": "-",
+ "ieee_result": "0x7f800000",
+ "ieee_flags": "-",
+ "dut_matches_ieee": false,
+ "spike_matches_ieee": true,
+ "reproduced": true
+}

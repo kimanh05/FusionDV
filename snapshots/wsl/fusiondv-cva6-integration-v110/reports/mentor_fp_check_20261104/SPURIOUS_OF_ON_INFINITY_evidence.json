@@ -1,0 +1,229 @@
+{
+  "reason": "Infinity input special path sets Exp_OF_S=1; output flag wires Exp_OF_S straight into OF. FDIV(+/-inf,1) and FSQRT(+inf) return correct infinity but fflags=4 versus0.",
+  "source": [
+    {
+      "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv",
+      "sha256": "b96f2bebe6a2feb2af7e9b937cf980e6681f907c8da9bd7ecf569f15e73cfddf",
+      "lines": [
+        [
+          140,
+          "      else if(Inf_a_SI)"
+        ],
+        [
+          141,
+          "        begin"
+        ],
+        [
+          142,
+          "          if(Div_enable_SI&&Inf_b_SI)                     //Inf/Inf, retrurn NaN"
+        ],
+        [
+          143,
+          "            begin"
+        ],
+        [
+          144,
+          "              Div_Zero_S=1'b0;"
+        ],
+        [
+          145,
+          "              Exp_OF_S=1'b0;"
+        ],
+        [
+          146,
+          "              Exp_UF_S=1'b0;"
+        ],
+        [
+          147,
+          "              Mant_res_norm_D={1'b0,C_MANT_NAN_FP64};"
+        ],
+        [
+          148,
+          "              Exp_res_norm_D='1;"
+        ],
+        [
+          149,
+          "              Mant_forround_D='0;"
+        ],
+        [
+          150,
+          "              Sign_res_D=1'b0;"
+        ],
+        [
+          151,
+          "              NV_OP_S = 1'b1;"
+        ],
+        [
+          152,
+          "            end"
+        ],
+        [
+          153,
+          "          else if (Sqrt_enable_SI && Sign_in_DI) begin // catch sqrt(-inf)"
+        ],
+        [
+          154,
+          "            Div_Zero_S=1'b0;"
+        ],
+        [
+          155,
+          "            Exp_OF_S=1'b0;"
+        ],
+        [
+          156,
+          "            Exp_UF_S=1'b0;"
+        ],
+        [
+          157,
+          "            Mant_res_norm_D={1'b0,C_MANT_NAN_FP64};"
+        ],
+        [
+          158,
+          "            Exp_res_norm_D='1;"
+        ],
+        [
+          159,
+          "            Mant_forround_D='0;"
+        ],
+        [
+          160,
+          "            Sign_res_D=1'b0;"
+        ],
+        [
+          161,
+          "            NV_OP_S = 1'b1;"
+        ],
+        [
+          162,
+          "          end else begin"
+        ],
+        [
+          163,
+          "            Div_Zero_S=1'b0;"
+        ],
+        [
+          164,
+          "            Exp_OF_S=1'b1;"
+        ],
+        [
+          165,
+          "            Exp_UF_S=1'b0;"
+        ],
+        [
+          166,
+          "            Mant_res_norm_D= '0;"
+        ],
+        [
+          167,
+          "            Exp_res_norm_D='1;"
+        ],
+        [
+          168,
+          "            Mant_forround_D='0;"
+        ],
+        [
+          169,
+          "            Sign_res_D=Sign_in_DI;"
+        ],
+        [
+          170,
+          "            NV_OP_S = 1'b0;"
+        ],
+        [
+          171,
+          "          end"
+        ],
+        [
+          172,
+          "        end"
+        ]
+      ]
+    },
+    {
+      "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv",
+      "sha256": "b96f2bebe6a2feb2af7e9b937cf980e6681f907c8da9bd7ecf569f15e73cfddf",
+      "lines": [
+        [
+          467,
+          "assign In_Exact_S = (~Full_precision_SI) | Mant_rounded_S;"
+        ],
+        [
+          468,
+          "assign Fflags_SO = {NV_OP_S,Div_Zero_S,Exp_OF_S,Exp_UF_S,In_Exact_S}; //{NV,DZ,OF,UF,NX}"
+        ]
+      ]
+    }
+  ],
+  "matrix_case_count": 30,
+  "representative": {
+    "op": "fdiv.s",
+    "precision": "s",
+    "inputs": [
+      "0xffffffff7f800000",
+      "0xffffffff3f800000"
+    ],
+    "rm": "rne",
+    "label": "pi",
+    "pc": "0x800000cc",
+    "flags_pc": "0x800000d0",
+    "test": "fdiv_s",
+    "status": "MISMATCH",
+    "rtl": {
+      "pc": "0x800000cc",
+      "opcode": "0x18100153",
+      "privilege": 3,
+      "writes": {
+        "f2": 18446744071553679360
+      }
+    },
+    "spike": {
+      "pc": "0x800000cc",
+      "opcode": "0x18100153",
+      "privilege": 3,
+      "writes": {
+        "f2": 18446744071553679360
+      }
+    },
+    "rtl_fflags": {
+      "pc": "0x800000d0",
+      "opcode": "0x102ff3",
+      "privilege": 3,
+      "writes": {
+        "x31": 4
+      }
+    },
+    "spike_fflags": {
+      "pc": "0x800000d0",
+      "opcode": "0x102ff3",
+      "privilege": 3,
+      "writes": {
+        "x31": 0
+      }
+    },
+    "failure_family": "SPURIOUS_OF_ON_INFINITY"
+  },
+  "isolated_test": "isolated_00_fdiv_s_rne",
+  "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/isolated_00_fdiv_s_rne/test.elf",
+  "elf_sha256": "4295d2a6db270e7f7ae8681100f32267ad662c594e19b2644e7b859416b1def1",
+  "strict_first_mismatch": {
+    "index": 14,
+    "rtl": {
+      "pc": "0x80000038",
+      "opcode": "0x102ff3",
+      "privilege": 3,
+      "writes": {
+        "x31": 4
+      }
+    },
+    "spike": {
+      "pc": "0x80000038",
+      "opcode": "0x102ff3",
+      "privilege": 3,
+      "writes": {
+        "x31": 0
+      }
+    }
+  },
+  "verified_by": "Whole ordered trace + result + explicit fflags read; independent one-operation ELF reproducer",
+  "disassembly": "\n/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/isolated_00_fdiv_s_rne/test.elf:     file format elf64-littleriscv\n\n\nDisassembly of section .text:\n\n0000000080000000 <_start>:\n    80000000:\t00000297          \tauipc\tt0,0x0\n    80000004:\t04828293          \taddi\tt0,t0,72 # 80000048 <fail>\n    80000008:\t30529073          \tcsrw\tmtvec,t0\n    8000000c:\t000062b7          \tlui\tt0,0x6\n    80000010:\t3002a073          \tcsrs\tmstatus,t0\n    80000014:\t00301073          \tfscsr\tzero\n    80000018:\t00101073          \tfsflags\tzero\n    8000001c:\teff0029b          \taddiw\tt0,zero,-257\n    80000020:\t01729293          \tslli\tt0,t0,0x17\n    80000024:\tf2028053          \tfmv.d.x\tft0,t0\n    80000028:\te7f0029b          \taddiw\tt0,zero,-385\n    8000002c:\t01729293          \tslli\tt0,t0,0x17\n    80000030:\tf20280d3          \tfmv.d.x\tft1,t0\n\n0000000080000034 <case_0>:\n    80000034:\t18100153          \tfdiv.s\tft2,ft0,ft1,rne\n\n0000000080000038 <flags_0>:\n    80000038:\t00102ff3          \tfrflags\tt6\n    8000003c:\te2010e53          \tfmv.x.d\tt3,ft2\n    80000040:\t00100513          \tli\ta0,1\n    80000044:\t0080006f          \tj\t8000004c <finish>\n\n0000000080000048 <fail>:\n    80000048:\t00300513          \tli\ta0,3\n\n000000008000004c <finish>:\n    8000004c:\t00004297          \tauipc\tt0,0x4\n    80000050:\tfb428293          \taddi\tt0,t0,-76 # 80004000 <tohost>\n    80000054:\t00a2b023          \tsd\ta0,0(t0)\n    80000058:\t0330000f          \tfence\trw,rw\n\n000000008000005c <halt>:\n    8000005c:\t0000006f          \tj\t8000005c <halt>\n"
+}

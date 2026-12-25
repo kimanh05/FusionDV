@@ -1,0 +1,27 @@
+{
+ "name": "F1_fcvt_d_s_inf_nx",
+ "group": "FCVT_D_S_INF_NX",
+ "source": "r7/bench/runs/main1/E0/drvfuzz/seed2/round_214/attempt_1",
+ "source_pc": "0x8000040a",
+ "op": "fcvt.d.s",
+ "w": 64,
+ "rm": "rne",
+ "operands": [
+  "0xffffffffff800000"
+ ],
+ "gate": "PASS_SCOPED",
+ "oracle": {
+  "GPR_RESULT": "FAIL",
+  "STORE_MEM": "FAIL",
+  "FFLAGS": "FAIL"
+ },
+ "dut_result": "0xfff0000000000000",
+ "dut_flags": "NX",
+ "spike_result": "0xfff0000000000000",
+ "spike_flags": "-",
+ "ieee_result": "0xfff0000000000000",
+ "ieee_flags": "-",
+ "dut_matches_ieee": false,
+ "spike_matches_ieee": true,
+ "reproduced": true
+}

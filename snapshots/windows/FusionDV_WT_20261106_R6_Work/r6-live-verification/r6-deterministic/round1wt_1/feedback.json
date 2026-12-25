@@ -1,0 +1,93 @@
+{
+  "round": 1,
+  "status": "MEASURED",
+  "agent_plan": {
+    "target_id": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+    "status": "EXECUTABLE",
+    "backend": "DirectedFP",
+    "oracle": "WT_SPIKE_STRICT",
+    "constraints": [],
+    "citations": [
+      "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+      "src/cov/d_ext_cov.sv:97@5848b6e950cc",
+      "COV-029",
+      "FL-023",
+      "TP-014",
+      "RUN-c177c405285037e5"
+    ],
+    "interpretation": "Deterministic admission control.",
+    "strategy": "Replay pinned exact binding.",
+    "stimulus": "Use registered controls.",
+    "expected_hit": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+    "tradeoff": "Fixed baseline has no model interpretation."
+  },
+  "selected_by": "deterministic",
+  "action": "DIRECTED_WT_FP",
+  "reason": "Deterministic admission control.",
+  "state_target": null,
+  "dut_returncode": 0,
+  "dut_status": "EXITED",
+  "dut_completed": true,
+  "cycles": 371,
+  "gate": "PASS_SCOPED",
+  "directed_replay": {
+    "target": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+    "native_target_hit": true
+  },
+  "spike_returncode": 0,
+  "spike_status": "EXITED",
+  "commits": [
+    17,
+    17
+  ],
+  "first_tohost": [
+    1,
+    1
+  ],
+  "traps_reported": false,
+  "deviation": {
+    "deviation_lines": [
+      "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+    ],
+    "deviation_ids": [],
+    "deviation_event_count": 0,
+    "deviation_summary_counts": [
+      0
+    ],
+    "deviation_parse_issues": [],
+    "deviation_log_sha256": "a1ec31984673bcb0cb0e9b3f2cd1d4832fa2ca9c48cc2a4d8cd5e2e4a050c559",
+    "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+  },
+  "native_sha256": "a89e21e4541c289328de91c1c06ca63bacc6a9d4d22646dbb7295e11cab62165",
+  "elf_sha256": "04653eccd2cba6ae339013a738eea53b703f39e9b2f698376adde23462f3ef35",
+  "observed_delta": [],
+  "validated_delta": [
+    "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S"
+  ],
+  "cumulative": [
+    1664,
+    1622
+  ],
+  "seconds": 9.638,
+  "evidence_sha256": {
+    "decision_0.json": "2b68bf7e93afb40cf3c964dadf767920edba4ac995079954c56b1ae7a45496e7",
+    "decision_0_metrics.json": "c0e483bb2ce9e608c8b52e9a236de649b6986761cb0e8054d67f9487615d8f57",
+    "decision_0_unvalidated.json": "2b68bf7e93afb40cf3c964dadf767920edba4ac995079954c56b1ae7a45496e7",
+    "dut.log": "a1ec31984673bcb0cb0e9b3f2cd1d4832fa2ca9c48cc2a4d8cd5e2e4a050c559",
+    "generator/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "generator/elf_validation.json": "ea852b375342446a7757ee86218ddae564dc8159faf9a7c1a4045e96f89ebc37",
+    "generator/generated/link.ld": "eef2abbc5ee3341a4c16fadad765ac9a62f6c16451ecb43ce3562184c6ba05d4",
+    "generator/generated/program.S": "01d407f863ccddb3525856c15e748b2cd8a359d6f2c5dd33087f87df47f7dca1",
+    "generator/generated/program.elf": "04653eccd2cba6ae339013a738eea53b703f39e9b2f698376adde23462f3ef35",
+    "generator/generated/testcase.json": "0c893c3020da53867247dd821cf1632ef885e38ab2619e3dcc354da097c50618",
+    "logs/round1b/coverage_smoke.dat": "a89e21e4541c289328de91c1c06ca63bacc6a9d4d22646dbb7295e11cab62165",
+    "native_bins.json": "5acdb51d044d2be52fcf3261779bbcf0a84d36854b023e90c6bcf70dcc5e61bb",
+    "normalized.json": "5c241d8eab64d39373e273214e6e1694fc582e71ff1322dec100177cc7aab504",
+    "plan.json": "3969a344980bbefaf0f325194edbe2d1ff1cee4ce885105571db2f438a7d9ee2",
+    "replay_inputs.json": "f08cdaf93a92fa0f1e5ccac58337349dd1e6f9884e9e42fab309e8c219c77440",
+    "selector_context.json": "e1be9834c26172410013910249262f0a72eb6eb058589f7eef41fd8b8f3a85bf",
+    "spike.log": "822545e6a81fa92a3156773be2b0070faa3921928107b414195b4d2ed6ca4e33",
+    "trace_hart_0.dasm": "ad8b224eb078234b0013b2f08cde86f756dbc4222bf54bb569a8e3fd73ad4ce9",
+    "trace_rvfi_hart_00.dasm": "da6972b600f271dffb4013cf9c1961d75387bfe63a045283cabf825d303668d1"
+  }
+}

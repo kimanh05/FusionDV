@@ -1,0 +1,66 @@
+{
+  "candidates": [
+    {
+      "id": "EXPLORE_SEQUENCE_CASCADE",
+      "profile": "CASCADE_CVA6_HANDOFF_V117",
+      "strategy": "SEQUENCE",
+      "missing_bin_count": 18,
+      "unobserved_count": 10,
+      "attempts": 0,
+      "validated_gain": 0,
+      "stalled": false,
+      "last_gate": null,
+      "ranked_holes": [
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_LU_D_x_max_in_range",
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_L_D_x_max_in_range",
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_L_D_x_min_in_range",
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_W_D_x_min_in_range",
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_LU_S_x_max_in_range",
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_max_in_range",
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_min_in_range"
+      ]
+    },
+    {
+      "id": "EXPLORE_M_GENERATOR",
+      "profile": "DRVFUZZ_CVA6_RV64_PROVEN",
+      "strategy": "DATA",
+      "missing_bin_count": 16,
+      "unobserved_count": 10,
+      "attempts": 1,
+      "validated_gain": 0,
+      "stalled": false,
+      "last_gate": "PASS_SCOPED",
+      "ranked_holes": [
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_LU_D_x_max_in_range"
+      ]
+    }
+  ],
+  "backend_status": {
+    "EXPLORE_SEQUENCE_CASCADE": "AVAILABLE",
+    "EXPLORE_M_GENERATOR": "AVAILABLE",
+    "EXPLORE_STATE_BMC": "UNAVAILABLE"
+  },
+  "recent_outcomes": [
+    {
+      "round": 1,
+      "action": "EXPLORE_STATE_BMC",
+      "gate": "PASS_SCOPED",
+      "observed_delta": 0,
+      "validated_delta": 1
+    },
+    {
+      "round": 2,
+      "action": "EXPLORE_M_GENERATOR",
+      "gate": "PASS_SCOPED",
+      "observed_delta": 0,
+      "validated_delta": 0
+    }
+  ],
+  "deferred_after_no_gain": [],
+  "coverage": {
+    "observed": 1664,
+    "validated": 1620,
+    "total": 2020
+  },
+  "rules": "Ranked exact holes are hypotheses. DATA uses SDModel and Cascade explores generated programs. STATE supports registered RTL proxy predicates. Prefer new holes and use recent measured outcomes to decide whether another backend is better. Explain the choice briefly."
+}

@@ -1,0 +1,560 @@
+{
+ "generated_by": "r7/provenance/gen_oracle_classes.py",
+ "semantics": "Classes are the union over all sampler hit paths of a bin. A class whose event did not occur in the crediting run is vacuous. MICROARCH and SAMPLER_ONLY bins cannot be validated by RTL-vs-Spike compare alone. Source operands are checked transitively through write lockstep; FP_OPERAND_BOX is listed because the sampler reads [31:0] and so does not inherit that check.",
+ "counts": {
+  "applicable": 2020,
+  "observed": 1664,
+  "validated_stage_f": 1612,
+  "validated_r6": 1623
+ },
+ "per_class": {
+  "COMMIT_FLOW": {
+   "applicable": 1963,
+   "observed": 1654,
+   "validated_r6": 1613
+  },
+  "GPR_RESULT": {
+   "applicable": 772,
+   "observed": 709,
+   "validated_r6": 706
+  },
+  "FPR_RESULT": {
+   "applicable": 193,
+   "observed": 169,
+   "validated_r6": 165
+  },
+  "FFLAGS": {
+   "applicable": 212,
+   "observed": 186,
+   "validated_r6": 181
+  },
+  "FP_OPERAND_BOX": {
+   "applicable": 37,
+   "observed": 31,
+   "validated_r6": 30
+  },
+  "STORE_MEM": {
+   "applicable": 267,
+   "observed": 160,
+   "validated_r6": 156
+  },
+  "LOAD_MEM": {
+   "applicable": 254,
+   "observed": 149,
+   "validated_r6": 147
+  },
+  "CSR_STATE": {
+   "applicable": 863,
+   "observed": 787,
+   "validated_r6": 757
+  },
+  "TRAP": {
+   "applicable": 509,
+   "observed": 313,
+   "validated_r6": 300
+  },
+  "INTERRUPT": {
+   "applicable": 139,
+   "observed": 117,
+   "validated_r6": 109
+  },
+  "MICROARCH": {
+   "applicable": 354,
+   "observed": 130,
+   "validated_r6": 112
+  },
+  "SAMPLER_ONLY": {
+   "applicable": 11,
+   "observed": 0,
+   "validated_r6": 0
+  }
+ },
+ "per_group": {
+  "cg_atomic": {
+   "applicable": 65,
+   "validated_r6": 41,
+   "validated_needs_uncompared": 41
+  },
+  "cg_atomic_permission": {
+   "applicable": 22,
+   "validated_r6": 21,
+   "validated_needs_uncompared": 21
+  },
+  "cg_compressed": {
+   "applicable": 150,
+   "validated_r6": 119,
+   "validated_needs_uncompared": 12
+  },
+  "cg_core_config": {
+   "applicable": 6,
+   "validated_r6": 6,
+   "validated_needs_uncompared": 3
+  },
+  "cg_csr": {
+   "applicable": 114,
+   "validated_r6": 104,
+   "validated_needs_uncompared": 104
+  },
+  "cg_d_ext_arith": {
+   "applicable": 25,
+   "validated_r6": 25,
+   "validated_needs_uncompared": 25
+  },
+  "cg_d_ext_conv": {
+   "applicable": 71,
+   "validated_r6": 47,
+   "validated_needs_uncompared": 45
+  },
+  "cg_d_ext_fma": {
+   "applicable": 10,
+   "validated_r6": 10,
+   "validated_needs_uncompared": 10
+  },
+  "cg_d_ext_mem": {
+   "applicable": 10,
+   "validated_r6": 10,
+   "validated_needs_uncompared": 10
+  },
+  "cg_d_ext_misc": {
+   "applicable": 16,
+   "validated_r6": 16,
+   "validated_needs_uncompared": 12
+  },
+  "cg_exception": {
+   "applicable": 46,
+   "validated_r6": 32,
+   "validated_needs_uncompared": 32
+  },
+  "cg_extra_isa": {
+   "applicable": 72,
+   "validated_r6": 70,
+   "validated_needs_uncompared": 6
+  },
+  "cg_f_ext_arith": {
+   "applicable": 25,
+   "validated_r6": 25,
+   "validated_needs_uncompared": 25
+  },
+  "cg_f_ext_conv": {
+   "applicable": 61,
+   "validated_r6": 38,
+   "validated_needs_uncompared": 36
+  },
+  "cg_f_ext_fma": {
+   "applicable": 10,
+   "validated_r6": 10,
+   "validated_needs_uncompared": 10
+  },
+  "cg_f_ext_mem": {
+   "applicable": 11,
+   "validated_r6": 11,
+   "validated_needs_uncompared": 11
+  },
+  "cg_f_ext_misc": {
+   "applicable": 16,
+   "validated_r6": 16,
+   "validated_needs_uncompared": 12
+  },
+  "cg_fence": {
+   "applicable": 14,
+   "validated_r6": 14,
+   "validated_needs_uncompared": 2
+  },
+  "cg_fence_t": {
+   "applicable": 69,
+   "validated_r6": 1,
+   "validated_needs_uncompared": 1
+  },
+  "cg_fp_ctrl": {
+   "applicable": 33,
+   "validated_r6": 23,
+   "validated_needs_uncompared": 23
+  },
+  "cg_interrupt": {
+   "applicable": 73,
+   "validated_r6": 55,
+   "validated_needs_uncompared": 55
+  },
+  "cg_m_ext": {
+   "applicable": 47,
+   "validated_r6": 47,
+   "validated_needs_uncompared": 0
+  },
+  "cg_memory_map": {
+   "applicable": 189,
+   "validated_r6": 53,
+   "validated_needs_uncompared": 53
+  },
+  "cg_pa_width": {
+   "applicable": 5,
+   "validated_r6": 5,
+   "validated_needs_uncompared": 5
+  },
+  "cg_perf": {
+   "applicable": 132,
+   "validated_r6": 126,
+   "validated_needs_uncompared": 126
+  },
+  "cg_pmp": {
+   "applicable": 57,
+   "validated_r6": 49,
+   "validated_needs_uncompared": 49
+  },
+  "cg_privilege": {
+   "applicable": 18,
+   "validated_r6": 12,
+   "validated_needs_uncompared": 12
+  },
+  "cg_reset_boot": {
+   "applicable": 4,
+   "validated_r6": 4,
+   "validated_needs_uncompared": 4
+  },
+  "cg_rv64_width": {
+   "applicable": 14,
+   "validated_r6": 14,
+   "validated_needs_uncompared": 2
+  },
+  "cg_rv64i_alu": {
+   "applicable": 158,
+   "validated_r6": 158,
+   "validated_needs_uncompared": 0
+  },
+  "cg_rv64i_ctrl": {
+   "applicable": 47,
+   "validated_r6": 47,
+   "validated_needs_uncompared": 0
+  },
+  "cg_rv64i_mem": {
+   "applicable": 43,
+   "validated_r6": 43,
+   "validated_needs_uncompared": 43
+  },
+  "cg_superscalar": {
+   "applicable": 9,
+   "validated_r6": 9,
+   "validated_needs_uncompared": 9
+  },
+  "cg_sv39": {
+   "applicable": 109,
+   "validated_r6": 104,
+   "validated_needs_uncompared": 103
+  },
+  "cg_trap_context": {
+   "applicable": 220,
+   "validated_r6": 218,
+   "validated_needs_uncompared": 218
+  },
+  "cg_trap_vector": {
+   "applicable": 38,
+   "validated_r6": 29,
+   "validated_needs_uncompared": 29
+  },
+  "cg_wfi": {
+   "applicable": 11,
+   "validated_r6": 11,
+   "validated_needs_uncompared": 11
+  }
+ },
+ "gate": {
+  "sources": [
+   "tools/cva6_campaign_wt.py:334 read_commits",
+   "tools/cva6_campaign_wt.py:358 gate",
+   "tools/cva6_campaign_wt.py:419 apply_feedback"
+  ],
+  "identical_to_r6_install": "read_commits, gate, apply_feedback match /home/kiman/fusiondv-r6-20261106 byte for byte",
+  "compares": [
+   "pc",
+   "opcode",
+   "privilege",
+   "x writes",
+   "f writes",
+   "first tohost"
+  ],
+  "run_level_withhold": [
+   "any trap/exception/interrupt word in either trace (:396)",
+   "deviation REVIEW_REQUIRED (:399)"
+  ],
+  "not_compared": {
+   "FFLAGS": "Spike logs c1_fflags; rvfi_tracer.sv emits none (0 in sampled RTL trace).",
+   "CSR_STATE": "Spike logs cNNN_ writes; RTL trace has none. Only rd values of CSR reads are compared.",
+   "STORE_MEM": "Both traces print 'mem addr data'; read_commits uses it only to find tohost.",
+   "LOAD_MEM": "Both traces print 'mem addr'; address is dropped. Data is compared only through rd.",
+   "TRAP": "Both traces print cause and pc, parsed by nobody; Spike has tval, RTL trace does not. replay() withholds instead.",
+   "INTERRUPT": "No timing-aligned reference; Spike replay does not receive DUT interrupt timing.",
+   "FP_OPERAND_BOX": "Nothing checks src[63:32] of a .S operand.",
+   "MICROARCH": "No non-Spike oracle in the gate.",
+   "SAMPLER_ONLY": "Cannot be compared."
+  },
+  "bins_gate_can_fully_cover": 514,
+  "bins_needing_uncompared_class": 1506,
+  "validated_r6_needing_uncompared_class": 1160,
+  "validated_r6_missing_by_class": {
+   "CSR_STATE": 757,
+   "TRAP": 300,
+   "FFLAGS": 181,
+   "STORE_MEM": 156,
+   "LOAD_MEM": 147,
+   "MICROARCH": 112,
+   "INTERRUPT": 109,
+   "FP_OPERAND_BOX": 30
+  }
+ },
+ "credit_kinds_of_validated_beyond_gate": {
+  "note": "First-credit kind of validated bins that need a class gate() does not compare. These bins were mostly credited before gate() existed, so this is an audit queue, not a list of false credits.",
+  "source": "r7/provenance/credit_provenance.json",
+  "kinds": {
+   "strict_trace": 794,
+   "signature+strict_trace": 172,
+   "signature": 76,
+   "dual_selfcheck": 53,
+   "independent_rvfi": 27,
+   "dut_selfcheck": 26,
+   "campaign_gate": 11,
+   "manual_adjudication": 1
+  }
+ },
+ "ambiguous": [
+  {
+   "name": "custom_isa",
+   "reason": "Custom opcode 0x0B and CSRs 0x7C0/1/3/4/0x800 are outside the Spike --isa string. Spike was not run; none of the 113 retained Spike logs executes them. Report BAO_CAO_BAN_GIAO_VI.md:20 counts 68+3 out of scope, source gives 69 fence.t bins.",
+   "bins": 96,
+   "observed": 28,
+   "validated_r6": 15
+  },
+  {
+   "name": "reset_outside_window",
+   "reason": "Sampled at the first retire in the bootrom. read_commits opens at pc 0x80000000, so 6 boot commits (0x10000-0x10014, including csrr mhartid) are never compared. Same gap for any native hit from those commits, for example cp_id_csr.mhartid.",
+   "bins": 4,
+   "observed": 4,
+   "validated_r6": 4
+  },
+  {
+   "name": "platform_map",
+   "reason": "MICROARCH is a stretch for non-RAM regions: these are architectural accesses, but the bins use the matrix map and DUT and Spike platforms differ, so a platform model is needed rather than a microarchitectural probe. Only bins with MICROARCH apply.",
+   "bins": 163,
+   "observed": 31,
+   "validated_r6": 31
+  },
+  {
+   "name": "speculative_sampling",
+   "reason": "Sampled at ex-stage or PTW/TLB events with no commit qualifier, so wrong-path activity can hit. An architectural outcome exists, but it is not what the sampler observed.",
+   "bins": 20,
+   "observed": 20,
+   "validated_r6": 19
+  },
+  {
+   "name": "known_deviation",
+   "reason": "SPEC_STRICT is not defined in verilator_args.json, so these bins hit on the deviation itself (DEV_042/060/065/071/074). A correct Spike compare is expected to differ; each needs a reviewed waiver, not a looser compare.",
+   "bins": 15,
+   "observed": 3,
+   "validated_r6": 0
+  },
+  {
+   "name": "counter_values",
+   "reason": "Cycle and HPM values differ from Spike by construction, and they reach rd, so write lockstep cannot pass on a read. Only bins with MICROARCH apply.",
+   "bins": 39,
+   "observed": 39,
+   "validated_r6": 35
+  },
+  {
+   "name": "impl_defined_id",
+   "reason": "ID CSR values are implementation-defined. Needs a reference constant, not Spike. Kept as GPR_RESULT+CSR_STATE.",
+   "bins": 6,
+   "observed": 6,
+   "validated_r6": 6
+  },
+  {
+   "name": "constant_config",
+   "reason": "Hit from constant isa_code on every retire, not from misa.",
+   "bins": 1,
+   "observed": 1,
+   "validated_r6": 1
+  },
+  {
+   "name": "pmp_granularity",
+   "reason": "DUT drops NA4 writes (core/csr_regfile.sv:2578), comment says G=1. replay() passes no --pmpgranularity. Spike default was not verified.",
+   "bins": 6,
+   "observed": 6,
+   "validated_r6": 6
+  },
+  {
+   "name": "hook_declared",
+   "reason": "tb_fault_setup_* has no writer in tests/, corev_apu/tb/ or work-ver-wt/. Observed 0. Consider an applicability decision.",
+   "bins": 11,
+   "observed": 0,
+   "validated_r6": 0
+  },
+  {
+   "name": "aq_rl_encoding",
+   "reason": "Encoding only. Ordering semantics of aq/rl are not validated by any listed class.",
+   "bins": 8,
+   "observed": 8,
+   "validated_r6": 8
+  }
+ ],
+ "fp_operand_box_bins": [
+  "cg_f_ext_arith.cp_f32_value_class.neg_inf",
+  "cg_f_ext_arith.cp_f32_value_class.neg_one",
+  "cg_f_ext_arith.cp_f32_value_class.neg_zero",
+  "cg_f_ext_arith.cp_f32_value_class.pos_inf",
+  "cg_f_ext_arith.cp_f32_value_class.pos_one",
+  "cg_f_ext_arith.cp_f32_value_class.pos_zero",
+  "cg_f_ext_arith.cp_f32_value_class.qnan",
+  "cg_f_ext_arith.cp_f32_value_class.smallest_subnormal",
+  "cg_f_ext_arith.cp_f32_value_class.snan",
+  "cg_f_ext_conv.cp_boundary_class.just_below_min_or_above_max",
+  "cg_f_ext_conv.cp_boundary_class.max_in_range",
+  "cg_f_ext_conv.cp_boundary_class.min_in_range",
+  "cg_f_ext_conv.cp_boundary_class.zero",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_LU_S_x_just_below_min_or_above_max",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_LU_S_x_max_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_LU_S_x_min_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_LU_S_x_zero",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_just_below_min_or_above_max",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_max_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_min_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_zero",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_just_below_min_or_above_max",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_max_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_min_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_zero",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_just_below_min_or_above_max",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_max_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_min_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_zero",
+  "cg_f_ext_fma.cp_fused_discriminator.case_where_fused_result_differs_from_mul_then_add",
+  "cg_f_ext_misc.cp_f32_special_class.finite_nonzero",
+  "cg_f_ext_misc.cp_f32_special_class.neg_inf",
+  "cg_f_ext_misc.cp_f32_special_class.neg_zero",
+  "cg_f_ext_misc.cp_f32_special_class.pos_inf",
+  "cg_f_ext_misc.cp_f32_special_class.pos_zero",
+  "cg_f_ext_misc.cp_f32_special_class.qnan",
+  "cg_f_ext_misc.cp_f32_special_class.snan"
+ ],
+ "fp_operand_box_no_false_credit_path": [
+  "cg_f_ext_conv.cp_boundary_class.max_in_range",
+  "cg_f_ext_conv.cp_boundary_class.min_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_LU_S_x_max_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_LU_S_x_min_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_max_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_min_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_max_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_min_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_max_in_range",
+  "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_min_in_range",
+  "cg_f_ext_fma.cp_fused_discriminator.case_where_fused_result_differs_from_mul_then_add"
+ ],
+ "source_ignored_policy_included": {
+  "count": 99,
+  "observed": 4,
+  "validated_r6": 4,
+  "observed_ids": [
+   "cg_compressed.cross_c_alu_imm.c_nop_x_non_corner_legal",
+   "cg_compressed.cross_c_alu_imm.c_slli_x_zero",
+   "cg_compressed.cross_c_alu_imm.c_srai_x_zero",
+   "cg_compressed.cross_c_alu_imm.c_srli_x_zero"
+  ],
+  "bins": {
+   "cg_atomic.cross_aq_rl_main_ram.aqrl_00_x_BootROM_no_AMO_no_LRSC": "atomic_cov.sv:70",
+   "cg_atomic.cross_aq_rl_main_ram.aqrl_00_x_MMIO_AMO_no_LRSC": "atomic_cov.sv:70",
+   "cg_atomic.cross_aq_rl_main_ram.aqrl_00_x_cache_controlled_LRSC_AMO": "atomic_cov.sv:70",
+   "cg_atomic.cross_aq_rl_main_ram.aqrl_01_x_BootROM_no_AMO_no_LRSC": "atomic_cov.sv:70",
+   "cg_atomic.cross_aq_rl_main_ram.aqrl_01_x_MMIO_AMO_no_LRSC": "atomic_cov.sv:70",
+   "cg_atomic.cross_aq_rl_main_ram.aqrl_01_x_cache_controlled_LRSC_AMO": "atomic_cov.sv:70",
+   "cg_atomic.cross_aq_rl_main_ram.aqrl_10_x_BootROM_no_AMO_no_LRSC": "atomic_cov.sv:70",
+   "cg_atomic.cross_aq_rl_main_ram.aqrl_10_x_MMIO_AMO_no_LRSC": "atomic_cov.sv:70",
+   "cg_atomic.cross_aq_rl_main_ram.aqrl_10_x_cache_controlled_LRSC_AMO": "atomic_cov.sv:70",
+   "cg_atomic.cross_aq_rl_main_ram.aqrl_11_x_BootROM_no_AMO_no_LRSC": "atomic_cov.sv:70",
+   "cg_atomic.cross_aq_rl_main_ram.aqrl_11_x_MMIO_AMO_no_LRSC": "atomic_cov.sv:70",
+   "cg_atomic.cross_aq_rl_main_ram.aqrl_11_x_cache_controlled_LRSC_AMO": "atomic_cov.sv:70",
+   "cg_atomic.cross_atomic_kind_region.AMO_x_BootROM_no_AMO_no_LRSC": "atomic_cov.sv:65",
+   "cg_atomic.cross_atomic_kind_region.LR_x_BootROM_no_AMO_no_LRSC": "atomic_cov.sv:65",
+   "cg_atomic.cross_atomic_kind_region.SC_x_BootROM_no_AMO_no_LRSC": "atomic_cov.sv:65",
+   "cg_compressed.cross_c_alu_imm.c_addi16sp_x_zero": "compressed_cov.sv:48",
+   "cg_compressed.cross_c_alu_imm.c_addi4spn_x_zero": "compressed_cov.sv:48",
+   "cg_compressed.cross_c_alu_imm.c_lui_x_zero": "compressed_cov.sv:48",
+   "cg_compressed.cross_c_alu_imm.c_nop_x_max_legal": "compressed_cov.sv:50",
+   "cg_compressed.cross_c_alu_imm.c_nop_x_min_legal": "compressed_cov.sv:50",
+   "cg_compressed.cross_c_alu_imm.c_nop_x_non_corner_legal": "compressed_cov.sv:50",
+   "cg_compressed.cross_c_alu_imm.c_slli_x_zero": "compressed_cov.sv:48",
+   "cg_compressed.cross_c_alu_imm.c_srai_x_zero": "compressed_cov.sv:48",
+   "cg_compressed.cross_c_alu_imm.c_srli_x_zero": "compressed_cov.sv:48",
+   "cg_compressed.cross_c_alu_reg.c_addi16sp_x_compact_x8_to_x15": "compressed_cov.sv:57",
+   "cg_compressed.cross_c_alu_reg.c_addi16sp_x_other_legal_GPR": "compressed_cov.sv:57",
+   "cg_compressed.cross_c_alu_reg.c_addi4spn_x_SP_x2": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_addi4spn_x_other_legal_GPR": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_addw_x_SP_x2": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_addw_x_other_legal_GPR": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_and_x_SP_x2": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_and_x_other_legal_GPR": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_andi_x_SP_x2": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_andi_x_other_legal_GPR": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_lui_x_SP_x2": "compressed_cov.sv:61",
+   "cg_compressed.cross_c_alu_reg.c_nop_x_SP_x2": "compressed_cov.sv:59",
+   "cg_compressed.cross_c_alu_reg.c_nop_x_compact_x8_to_x15": "compressed_cov.sv:59",
+   "cg_compressed.cross_c_alu_reg.c_or_x_SP_x2": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_or_x_other_legal_GPR": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_srai_x_SP_x2": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_srai_x_other_legal_GPR": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_srli_x_SP_x2": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_srli_x_other_legal_GPR": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_sub_x_SP_x2": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_sub_x_other_legal_GPR": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_subw_x_SP_x2": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_subw_x_other_legal_GPR": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_xor_x_SP_x2": "compressed_cov.sv:54",
+   "cg_compressed.cross_c_alu_reg.c_xor_x_other_legal_GPR": "compressed_cov.sv:54",
+   "cg_csr.cross_csr_legality.WARL_noop_x_S_x_commit": "csr_cov.sv:66",
+   "cg_csr.cross_csr_legality.WARL_noop_x_U_x_commit": "csr_cov.sv:66",
+   "cg_csr.cross_csr_legality.unimplemented_x_M_x_commit": "csr_cov.sv:64",
+   "cg_csr.cross_csr_legality.unimplemented_x_S_x_commit": "csr_cov.sv:64",
+   "cg_csr.cross_csr_legality.unimplemented_x_U_x_commit": "csr_cov.sv:64",
+   "cg_csr.cross_status_field_value.MPP_x_value_2": "csr_cov.sv:85",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_LU_x_just_below_min_or_above_max": "d_ext_cov.sv:116",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_L_x_just_below_min_or_above_max": "d_ext_cov.sv:116",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_just_below_min_or_above_max": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_max_in_range": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_min_in_range": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_zero": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_WU_x_just_below_min_or_above_max": "d_ext_cov.sv:116",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_just_below_min_or_above_max": "d_ext_cov.sv:116",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_just_below_min_or_above_max": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_max_in_range": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_min_in_range": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_zero": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_D_X_x_just_below_min_or_above_max": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_D_X_x_max_in_range": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_D_X_x_min_in_range": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_D_X_x_zero": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_X_D_x_just_below_min_or_above_max": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_X_D_x_max_in_range": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_X_D_x_min_in_range": "d_ext_cov.sv:115",
+   "cg_d_ext_conv.cross_conv_opcode_boundary.FMV_X_D_x_zero": "d_ext_cov.sv:115",
+   "cg_exception.cross_ecall_source_target.M_x_S": "exception_cov.sv:75",
+   "cg_exception.cross_ecall_source_target.S_x_S": "exception_cov.sv:75",
+   "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_LU_x_just_below_min_or_above_max": "f_ext_cov.sv:131",
+   "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_L_x_just_below_min_or_above_max": "f_ext_cov.sv:131",
+   "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_just_below_min_or_above_max": "f_ext_cov.sv:131",
+   "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_just_below_min_or_above_max": "f_ext_cov.sv:131",
+   "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_W_X_x_just_below_min_or_above_max": "f_ext_cov.sv:130",
+   "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_W_X_x_max_in_range": "f_ext_cov.sv:130",
+   "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_W_X_x_min_in_range": "f_ext_cov.sv:130",
+   "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_W_X_x_zero": "f_ext_cov.sv:130",
+   "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_X_W_x_just_below_min_or_above_max": "f_ext_cov.sv:130",
+   "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_X_W_x_max_in_range": "f_ext_cov.sv:130",
+   "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_X_W_x_min_in_range": "f_ext_cov.sv:130",
+   "cg_f_ext_conv.cross_conv_opcode_boundary.FMV_X_W_x_zero": "f_ext_cov.sv:130",
+   "cg_interrupt.cross_irq_source_scenario.MEIP_x_delegated_pending_visible_via_sip_sie": "interrupt_cov.sv:76",
+   "cg_interrupt.cross_irq_source_scenario.MEIP_x_eligible_delegated_take_S": "interrupt_cov.sv:76",
+   "cg_interrupt.cross_irq_source_scenario.MSIP_x_delegated_pending_visible_via_sip_sie": "interrupt_cov.sv:76",
+   "cg_interrupt.cross_irq_source_scenario.MSIP_x_eligible_delegated_take_S": "interrupt_cov.sv:76",
+   "cg_interrupt.cross_irq_source_scenario.MTIP_x_delegated_pending_visible_via_sip_sie": "interrupt_cov.sv:76",
+   "cg_interrupt.cross_irq_source_scenario.MTIP_x_eligible_delegated_take_S": "interrupt_cov.sv:76",
+   "cg_privilege.cross_xret_mprv_clear.MRET_to_M_x_required_and_observed": "privilege_cov.sv:46",
+   "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MEIP_11": "trap_cov.sv:54",
+   "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MSIP_3": "trap_cov.sv:54",
+   "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MTIP_7": "trap_cov.sv:54"
+  }
+ }
+}

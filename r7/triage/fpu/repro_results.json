@@ -1,0 +1,339 @@
+[
+ {
+  "name": "A1_fdiv_s_rne_1ulp",
+  "group": "DIVSQRT_RNE_RESULT",
+  "source": "r7/bench/runs/main1/E0/drvfuzz/seed2/round_287/attempt_1",
+  "source_pc": "0x8000065c",
+  "op": "fdiv",
+  "w": 32,
+  "rm": "rne",
+  "operands": [
+   "0xffffffff01913f9f",
+   "0xffffffff0a7d9b31"
+  ],
+  "gate": "PASS_SCOPED",
+  "oracle": {
+   "GPR_RESULT": "FAIL",
+   "FPR_RESULT": "FAIL",
+   "STORE_MEM": "FAIL"
+  },
+  "dut_result": "0x36929e98",
+  "dut_flags": "NX",
+  "spike_result": "0x36929e99",
+  "spike_flags": "NX",
+  "ieee_result": "0x36929e99",
+  "ieee_flags": "NX",
+  "dut_matches_ieee": false,
+  "spike_matches_ieee": true,
+  "reproduced": true
+ },
+ {
+  "name": "A2_fdiv_d_rtz_nx_missing",
+  "group": "DIVSQRT_RTZ_FLAGS:extra=-:missing=NX",
+  "source": "r7/bench/runs/main1/E0/drvfuzz/seed2/round_171/attempt_1",
+  "source_pc": "0x80000454",
+  "op": "fdiv",
+  "w": 64,
+  "rm": "rtz",
+  "operands": [
+   "0xa56581a4ed630d8d",
+   "0x235bf0ca2748c314"
+  ],
+  "gate": "PASS_SCOPED",
+  "oracle": {
+   "GPR_RESULT": "FAIL",
+   "STORE_MEM": "FAIL",
+   "FFLAGS": "FAIL"
+  },
+  "dut_result": "0xc1f8a18b8a79c545",
+  "dut_flags": "-",
+  "spike_result": "0xc1f8a18b8a79c545",
+  "spike_flags": "NX",
+  "ieee_result": "0xc1f8a18b8a79c545",
+  "ieee_flags": "NX",
+  "dut_matches_ieee": false,
+  "spike_matches_ieee": true,
+  "reproduced": true
+ },
+ {
+  "name": "A3_fdiv_s_rne_nx_missing",
+  "group": "DIVSQRT_RNE_FLAGS:extra=-:missing=NX",
+  "source": "r7/bench/runs/main1/E0/claude/seed3/round_001/attempt_1",
+  "source_pc": "0x800005e6",
+  "op": "fdiv",
+  "w": 32,
+  "rm": "rne",
+  "operands": [
+   "0xffffffff4383d164",
+   "0xffffffff54fa0188"
+  ],
+  "gate": "PASS_SCOPED",
+  "oracle": {
+   "GPR_RESULT": "FAIL",
+   "STORE_MEM": "FAIL",
+   "FFLAGS": "FAIL"
+  },
+  "dut_result": "0x2e06fa74",
+  "dut_flags": "-",
+  "spike_result": "0x2e06fa74",
+  "spike_flags": "NX",
+  "ieee_result": "0x2e06fa74",
+  "ieee_flags": "NX",
+  "dut_matches_ieee": false,
+  "spike_matches_ieee": true,
+  "reproduced": true
+ },
+ {
+  "name": "B1_fdiv_s_rtz_overflow_inf",
+  "group": "DIVSQRT_OVERFLOW_BRANCH",
+  "source": "r7/bench/runs/main1/E0/claude/seed3/round_013/attempt_1",
+  "source_pc": "0x8000093a",
+  "op": "fdiv",
+  "w": 32,
+  "rm": "rtz",
+  "operands": [
+   "0xffffffff70bb63c3",
+   "0xffffffff1401cdc2"
+  ],
+  "gate": "PASS_SCOPED",
+  "oracle": {
+   "GPR_RESULT": "FAIL",
+   "FPR_RESULT": "FAIL",
+   "STORE_MEM": "FAIL",
+   "FFLAGS": "FAIL"
+  },
+  "dut_result": "0x7f800000",
+  "dut_flags": "OF",
+  "spike_result": "0x7f7fffff",
+  "spike_flags": "OF|NX",
+  "ieee_result": "0x7f7fffff",
+  "ieee_flags": "OF|NX",
+  "dut_matches_ieee": false,
+  "spike_matches_ieee": true,
+  "reproduced": true
+ },
+ {
+  "name": "B2_fdiv_d_rne_overflow_nx",
+  "group": "DIVSQRT_OVERFLOW_BRANCH",
+  "source": "r7/bench/runs/main1/E0/drvfuzz/seed4/round_069/attempt_1",
+  "source_pc": "0x800002e6",
+  "op": "fdiv",
+  "w": 64,
+  "rm": "rne",
+  "operands": [
+   "0xd9ed05d2a78b8b1d",
+   "0x8108dd4a4f0a2784"
+  ],
+  "gate": "PASS_SCOPED",
+  "oracle": {
+   "GPR_RESULT": "FAIL",
+   "STORE_MEM": "FAIL",
+   "FFLAGS": "FAIL"
+  },
+  "dut_result": "0x7ff0000000000000",
+  "dut_flags": "OF",
+  "spike_result": "0x7ff0000000000000",
+  "spike_flags": "OF|NX",
+  "ieee_result": "0x7ff0000000000000",
+  "ieee_flags": "OF|NX",
+  "dut_matches_ieee": false,
+  "spike_matches_ieee": true,
+  "reproduced": true
+ },
+ {
+  "name": "C_fdiv_0_div_0_dz",
+  "group": "FDIV_0_DIV_0_DZ",
+  "source": "r7/bench/runs/main1/E0/claude/seed3/round_003/attempt_3",
+  "source_pc": "0x80000bba",
+  "op": "fdiv",
+  "w": 32,
+  "rm": "rdn",
+  "operands": [
+   "0xffffffff80000000",
+   "0xffffffff00000000"
+  ],
+  "gate": "PASS_SCOPED",
+  "oracle": {
+   "GPR_RESULT": "FAIL",
+   "STORE_MEM": "FAIL",
+   "FFLAGS": "FAIL"
+  },
+  "dut_result": "0x7fc00000",
+  "dut_flags": "NV|DZ",
+  "spike_result": "0x7fc00000",
+  "spike_flags": "NV",
+  "ieee_result": "0x7fc00000",
+  "ieee_flags": "NV",
+  "dut_matches_ieee": false,
+  "spike_matches_ieee": true,
+  "reproduced": true
+ },
+ {
+  "name": "D_fdiv_x_div_inf_of",
+  "group": "SI-DIVSQRT-FLAGS:INF_OPERAND_OF",
+  "source": "r7/bench/runs/main1/E0/claude/seed4/round_001/attempt_3",
+  "source_pc": "0x8000070e",
+  "op": "fdiv",
+  "w": 64,
+  "rm": "rup",
+  "operands": [
+   "0x7fefffffffffffff",
+   "0x7ff0000000000000"
+  ],
+  "gate": "PASS_SCOPED",
+  "oracle": {
+   "GPR_RESULT": "FAIL",
+   "STORE_MEM": "FAIL",
+   "FFLAGS": "FAIL"
+  },
+  "dut_result": "0x0",
+  "dut_flags": "OF",
+  "spike_result": "0x0",
+  "spike_flags": "-",
+  "ieee_result": "0x0",
+  "ieee_flags": "-",
+  "dut_matches_ieee": false,
+  "spike_matches_ieee": true,
+  "reproduced": true
+ },
+ {
+  "name": "E_fdiv_d_underflow_nx_missing",
+  "group": "DIVSQRT_RTZ_FLAGS:extra=-:missing=NX",
+  "source": "r7/bench/runs/main1/E0/drvfuzz/seed2/round_006/attempt_1",
+  "source_pc": "0x800002dc",
+  "op": "fdiv",
+  "w": 64,
+  "rm": "rtz",
+  "operands": [
+   "0x81f0851a34dca851",
+   "0xcfad0eb0ad69b50c"
+  ],
+  "gate": "PASS_SCOPED",
+  "oracle": {
+   "GPR_RESULT": "FAIL",
+   "STORE_MEM": "FAIL",
+   "FFLAGS": "FAIL"
+  },
+  "dut_result": "0x0",
+  "dut_flags": "UF",
+  "spike_result": "0x0",
+  "spike_flags": "UF|NX",
+  "ieee_result": "0x0",
+  "ieee_flags": "UF|NX",
+  "dut_matches_ieee": false,
+  "spike_matches_ieee": true,
+  "reproduced": true
+ },
+ {
+  "name": "F1_fcvt_d_s_inf_nx",
+  "group": "FCVT_D_S_INF_NX",
+  "source": "r7/bench/runs/main1/E0/drvfuzz/seed2/round_214/attempt_1",
+  "source_pc": "0x8000040a",
+  "op": "fcvt.d.s",
+  "w": 64,
+  "rm": "rne",
+  "operands": [
+   "0xffffffffff800000"
+  ],
+  "gate": "PASS_SCOPED",
+  "oracle": {
+   "GPR_RESULT": "FAIL",
+   "STORE_MEM": "FAIL",
+   "FFLAGS": "FAIL"
+  },
+  "dut_result": "0xfff0000000000000",
+  "dut_flags": "NX",
+  "spike_result": "0xfff0000000000000",
+  "spike_flags": "-",
+  "ieee_result": "0xfff0000000000000",
+  "ieee_flags": "-",
+  "dut_matches_ieee": false,
+  "spike_matches_ieee": true,
+  "reproduced": true
+ },
+ {
+  "name": "F2_fcvt_s_d_inf_rdn_max",
+  "group": "FCVT_S_D:extra=NX:missing=-:result_ok=False",
+  "source": "r7/bench/runs/main1/R7/round_robin/seed4/round_069/attempt_1",
+  "source_pc": "0x800006e6",
+  "op": "fcvt.s.d",
+  "w": 32,
+  "rm": "rdn",
+  "operands": [
+   "0x7ff0000000000000"
+  ],
+  "gate": "PASS_SCOPED",
+  "oracle": {
+   "GPR_RESULT": "FAIL",
+   "FPR_RESULT": "FAIL",
+   "STORE_MEM": "FAIL",
+   "FFLAGS": "FAIL"
+  },
+  "dut_result": "0x7f7fffff",
+  "dut_flags": "NX",
+  "spike_result": "0x7f800000",
+  "spike_flags": "-",
+  "ieee_result": "0x7f800000",
+  "ieee_flags": "-",
+  "dut_matches_ieee": false,
+  "spike_matches_ieee": true,
+  "reproduced": true
+ },
+ {
+  "name": "K1_fdiv_d_rdn_ki_rm",
+  "group": "KI-DIVSQRT-RM",
+  "source": "r7/bench/runs/main1/E0/claude/seed2/round_001/attempt_3",
+  "source_pc": "0x80000882",
+  "op": "fdiv",
+  "w": 64,
+  "rm": "rdn",
+  "operands": [
+   "0xd325265edcb92ba",
+   "0xda7293c33dda678e"
+  ],
+  "gate": "PASS_SCOPED",
+  "oracle": {
+   "GPR_RESULT": "FAIL",
+   "FPR_RESULT": "FAIL",
+   "STORE_MEM": "FAIL",
+   "FFLAGS": "FAIL"
+  },
+  "dut_result": "0x8000000000000000",
+  "dut_flags": "UF",
+  "spike_result": "0x8000000000000001",
+  "spike_flags": "UF|NX",
+  "ieee_result": "0x8000000000000001",
+  "ieee_flags": "UF|NX",
+  "dut_matches_ieee": false,
+  "spike_matches_ieee": true,
+  "reproduced": true
+ },
+ {
+  "name": "K2_fsqrt_s_unboxed_ki_box",
+  "group": "KI-DIVSQRT-BOX",
+  "source": "r7/bench/runs/main1/E0/claude/seed2/round_010/attempt_4",
+  "source_pc": "0x8000063e",
+  "op": "fsqrt",
+  "w": 32,
+  "rm": "rmm",
+  "operands": [
+   "0x7ff0000000000001"
+  ],
+  "gate": "PASS_SCOPED",
+  "oracle": {
+   "GPR_RESULT": "FAIL",
+   "FPR_RESULT": "FAIL",
+   "STORE_MEM": "FAIL",
+   "FFLAGS": "FAIL"
+  },
+  "dut_result": "0x1a3504f3",
+  "dut_flags": "NX",
+  "spike_result": "0x7fc00000",
+  "spike_flags": "-",
+  "ieee_result": "0x7fc00000",
+  "ieee_flags": "-",
+  "dut_matches_ieee": false,
+  "spike_matches_ieee": true,
+  "reproduced": true
+ }
+]

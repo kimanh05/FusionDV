@@ -1,0 +1,9 @@
+- test: riscv_no_fence_test
+  description: 'Random instruction with FENCE disabled, used to test processor pipeline
+    with less stall/flush operations caused by FENCE instruction.
+
+    '
+  iterations: 1
+  gen_test: riscv_rand_instr_test
+  gen_opts: +no_fence=1 +instr_cnt=120 +num_of_sub_program=0 +boot_mode=m
+  rtl_test: core_base_test

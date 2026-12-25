@@ -1,0 +1,15 @@
+- test: riscv_amo_single_program_test
+  description: Pyflow AMO/LRSC profile without the unimplemented subprogram call-stack path
+  iterations: 1
+  gen_test: riscv_instr_base_test
+  gen_opts: >
+    +instr_cnt=5000
+    +num_of_sub_program=0
+    +boot_mode=m
+    +disable_compressed_instr=1
+    +no_csr_instr=1
+    +no_ebreak=1
+    +no_wfi=1
+    +no_fence=1
+    +directed_instr_0=riscv_lr_sc_instr_stream,20
+    +directed_instr_1=riscv_amo_instr_stream,20

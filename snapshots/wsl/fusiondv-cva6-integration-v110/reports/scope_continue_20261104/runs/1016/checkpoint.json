@@ -1,0 +1,66 @@
+{
+  "result": {
+    "origin": "POST_E0_DIRECTED",
+    "directed_family": "ARCHIVED_E1",
+    "name": "atomic_000_amoadd_32",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/atomic_000_amoadd_32/atomic_000_amoadd_32.elf",
+    "elf_sha256": "f918b4b2bd2e6cd7e4efb4ee80a432df80f2015e38d35d31bee7eb4a197bf1fa",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/atomic_000_amoadd_32/atomic_000_amoadd_32.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "historical_status": "DUAL_SELFCHECK_OK_TRACE_DIFF_NOT_RUN",
+    "source_summary": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/summary.json",
+    "index": 1016,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1016/attempt-1793781454846426784",
+    "validation": "MATCH_SCOPED",
+    "coverage_eligible": true,
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/atomic_000_amoadd_32/atomic_000_amoadd_32.elf",
+        "+tohost_addr=80004000",
+        "+time_out=200000"
+      ],
+      "returncode": 0,
+      "seconds": 0.43
+    },
+    "dut_completion": true,
+    "deviations": [],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1016/attempt-1793781454846426784/logs/round1b/coverage_smoke.dat",
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "-l",
+        "--log-commits",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/experiments/e1_python_directed/E1_20261029T163143_483105_seed20261029/atomic_000_amoadd_32/atomic_000_amoadd_32.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.068
+    },
+    "trace_commits": [
+      20,
+      20
+    ],
+    "first_mismatch": null,
+    "validation_scope": "Ordered PC/opcode/privilege/GPR/FPR through tohost; no full memory/CSR/trap equivalence",
+    "validated_eligible": true
+  },
+  "evidence": {
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1016/attempt-1793781454846426784/dut.log": "84c22368cd66f6f4d657c142d395de0aa9dbcda5d80385099f99a1f4c6000010",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1016/attempt-1793781454846426784/spike.log": "a3cd51b938293694864d0cfac10399ce0d1bad5e288f8bc763d5334c260475de",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1016/attempt-1793781454846426784/trace_rvfi_hart_00.dasm": "701ddf4c9211bafea59c04239ae35b65bc5435b3fdfc78de29467d7fc90081de",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1016/attempt-1793781454846426784/result.json": "f9d5fc657971a8d57dd1215c287f8b795e45fbae72a596819611c07e57500888",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1016/attempt-1793781454846426784/trace_hart_0.dasm": "94f65cd9ab36e7398b20ea83482271d1c89f965cdc8e95746d33dc88778f23ac",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1016/attempt-1793781454846426784/normalized.json": "53cf53d70fcbc1a804b3eadf66474873a47170abbbbe6041e2f5dba8ecfc0c6d",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/runs/1016/attempt-1793781454846426784/logs/round1b/coverage_smoke.dat": "014a30098797b281eb5869453761f929678dfd6e9ddef6d30c63159d96a9d5d4"
+  }
+}

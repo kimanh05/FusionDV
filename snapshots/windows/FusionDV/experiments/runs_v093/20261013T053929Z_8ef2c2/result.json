@@ -1,0 +1,70 @@
+{
+  "schema_version": "fusiondv.v093.iss.1",
+  "run_id": "20261013T053929Z_8ef2c2",
+  "goal_id": "LW_ADD_ADJACENT_RAW",
+  "strategy": "SEQUENCE",
+  "router": "DETERMINISTIC_GOAL_REGISTRY",
+  "policy": "fixed",
+  "status": "MISS",
+  "attempts_used": 1,
+  "budget": 1,
+  "total_seconds": 13.722,
+  "execution_scope": "ISS_ONLY",
+  "dut_functional_coverage_measured": false,
+  "simfuzz_integrated": false,
+  "bmc_integrated": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "MISS",
+      "seconds": 13.72,
+      "plan": {
+        "goal_id": "LW_ADD_ADJACENT_RAW",
+        "strategy": "SEQUENCE",
+        "backend": "RISCV-DV_PyFlow",
+        "profile": "hazard",
+        "note": "hazard profiles do not guarantee LW->ADD RAW"
+      },
+      "feedback": {
+        "goal_id": "LW_ADD_ADJACENT_RAW",
+        "status": "MISS",
+        "execution_mode": "SPIKE_ISS_TRACE_ONLY",
+        "dut_coverage_measured": false,
+        "validation_scope": "Register-data self-consistency within Spike commit trace, NOT independent DUT oracle",
+        "total_executed_instructions": 5239,
+        "retired_lw": 0,
+        "retired_add_after_lw": 0,
+        "observed_raw_pairs": 0,
+        "trace_consistent_pairs": 0,
+        "inconsistent_pairs": 0,
+        "examples": [],
+        "trace_file": "/home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.spike.trace",
+        "diagnostics_v093": {
+          "decoded_instruction_lines": 5239,
+          "commit_record_lines": 5237,
+          "trap_log_lines": 3,
+          "decoded_load_opcodes": {
+            "ld": 1,
+            "lhu": 1
+          },
+          "decoded_load_examples": [
+            "core   0: 0x000000000000100c (0x0182b283) ld      t0, 24(t0)",
+            "core   0: 0x0000000080000322 (0xd2d65803) lhu     a6, -723(a2)"
+          ],
+          "note": "Decoded instruction lines may include faulting instructions. Do not equate these counts with retired/committed instructions."
+        },
+        "pipeline_v093": {
+          "assembly": "/home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.S",
+          "elf": "/home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.elf",
+          "trace": "/home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.spike.trace",
+          "backend": "ORIGINAL_RISCV_DV_PYFLOW",
+          "oracle": "SPIKE_ISS_ONLY",
+          "simfuzz_integrated": false,
+          "dut_functional_coverage_measured": false
+        }
+      },
+      "feedback_path_wsl": "/home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/feedback/sequence_feedback_v093.json",
+      "pipeline_stdout_tail": "e_hazard_test --iterations 1 --steps gen --seed 43 --output /home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/pyflow --gen_timeout 240\nGenerator exit code: 0\nGenerated Assembly files: 1; elapsed 11.8s\n  /home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.S (91595 bytes)\nGENERATION_ONLY; no Spike execution, no goal HIT, no DUT coverage.\n$ /usr/bin/riscv64-unknown-elf-gcc -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -march=rv64imc_zicsr_zifencei -mabi=lp64 -Wl,--no-relax -I /home/kiman/riscv-tools/riscv-dv/user_extension -T /home/kiman/riscv-tools/riscv-dv/scripts/link.ld /home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.S -o /home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.elf\n  exit=0; elapsed=0.6s; log=/home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/feedback/gcc.log\n$ /home/kiman/riscv-tools/install/bin/spike --isa=rv64imc_zicsr_zifencei -l --log-commits --log=/home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.spike.trace /home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/pyflow/asm_test/fusiondv_sequence_hazard_test_0.elf\n  exit=0; elapsed=0.1s; log=/home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/feedback/spike.console.log\nGOAL LW_ADD_ADJACENT_RAW: MISS\n  retired_lw=0; raw_pairs=0; verified=0\n  decoded_load_opcodes={'ld': 1, 'lhu': 1}\nFEEDBACK /home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/feedback/sequence_feedback_v093.json\nFEEDBACK_JSON=/home/kiman/fusiondv-iss-v093/runs/20261013T053929Z_8ef2c2_a01/feedback/sequence_feedback_v093.json\n"
+    }
+  ]
+}

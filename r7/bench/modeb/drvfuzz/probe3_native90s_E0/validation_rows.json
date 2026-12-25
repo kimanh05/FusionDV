@@ -1,0 +1,6010 @@
+[
+ {
+  "index": 1,
+  "t": 0.603,
+  "in_budget": true,
+  "role": "PRIMARY",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.396,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165611668103785_15057",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165611_068537240_rv64_0_w00/iter_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 15,
+   "dropped_second_port_exception": 4
+  },
+  "new_validated": [
+   "cg_csr.cp_outcome.Illegal_Instruction",
+   "cg_csr.cross_csr_legality.implemented_RW_x_M_x_Illegal_Instruction",
+   "cg_exception.cp_instruction_exception_cause.cause2_illegal_instruction",
+   "cg_exception.cp_store_exception_scenario.store_cause6_misaligned",
+   "cg_f_ext_mem.cp_f_mem_opcode.FSW",
+   "cg_rv64i_mem.cp_addr_offset_class.half_off[3]"
+  ],
+  "new_observed": [
+   "cg_csr.cp_access_kind.clear",
+   "cg_csr.cp_csr_op.CSRRC",
+   "cg_csr.cp_outcome.Illegal_Instruction",
+   "cg_csr.cross_csr_legality.implemented_RW_x_M_x_Illegal_Instruction",
+   "cg_d_ext_arith.cp_fflag.OF",
+   "cg_exception.cp_instruction_exception_cause.cause2_illegal_instruction",
+   "cg_exception.cp_tval_contract_scenario.illegal_instruction_faulting_encoding",
+   "cg_f_ext_mem.cp_f_mem_opcode.FSW",
+   "cg_fp_ctrl.cp_alias_direction.fcsr_to_fflags",
+   "cg_fp_ctrl.cp_fflags.DZ",
+   "cg_fp_ctrl.cp_fflags.OF",
+   "cg_fp_ctrl.cp_fp_csr.fflags",
+   "cg_trap_context.cp_tval_payload_class.instruction_encoding"
+  ],
+  "tohost": 2147487744,
+  "native_observed_open": 95,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 42,
+   "FFLAGS": 42,
+   "FPR_RESULT": 39,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fdiv.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.324,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 592,
+     "pc": "0x8000058c",
+     "rtl": {
+      "f16": 9218868437227405312
+     },
+     "ref": {
+      "f16": 9218868437227405311
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00001"
+ },
+ {
+  "index": 2,
+  "t": 1.128,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.497,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165612193746114_15108",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165611_068537240_rv64_0_w00/iter_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 9,
+   "dropped_second_port_exception": 3
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 89,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 42,
+   "FFLAGS": 42,
+   "FPR_RESULT": 39,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fdiv.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.157,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 516,
+     "pc": "0x8000057c",
+     "rtl": {
+      "f16": 9218868437227405312
+     },
+     "ref": {
+      "f16": 9218868437227405311
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00002"
+ },
+ {
+  "index": 3,
+  "t": 2.435,
+  "in_budget": true,
+  "role": "REPLAY",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.427,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165613500021952_15149",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165611_068537240_rv64_0_w00/iter_001/write_replay_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 73
+  },
+  "new_validated": [
+   "cg_rv64i_mem.cp_store_byte_lane.SB_lane[4]",
+   "cg_rv64i_mem.cp_store_byte_lane.SB_lane[6]",
+   "cg_rv64i_mem.cp_store_byte_lane.SB_lane[7]"
+  ],
+  "new_observed": [
+   "cg_rv64i_mem.cp_store_byte_lane.SB_lane[4]",
+   "cg_rv64i_mem.cp_store_byte_lane.SB_lane[6]",
+   "cg_rv64i_mem.cp_store_byte_lane.SB_lane[7]"
+  ],
+  "tohost": 2147487744,
+  "native_observed_open": 39,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 3,
+   "CSR_STATE": 21,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FFLAGS:fdiv.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.006,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 611,
+     "pc": "0x800007ca",
+     "dut_op_flags": 4,
+     "ref_before": 0,
+     "ref_after": 5
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00003"
+ },
+ {
+  "index": 4,
+  "t": 3.806,
+  "in_budget": true,
+  "role": "REDUCTION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.689,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165614871345031_15159",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165611_068537240_rv64_0_w00/iter_001/write_history_min_001/candidate_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 4,
+   "dropped_second_port_exception": 3
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 80,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 39,
+   "FFLAGS": 36,
+   "FPR_RESULT": 33,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fdiv.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.02,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 516,
+     "pc": "0x8000057c",
+     "rtl": {
+      "f16": 9218868437227405312
+     },
+     "ref": {
+      "f16": 9218868437227405311
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00004"
+ },
+ {
+  "index": 5,
+  "t": 5.229,
+  "in_budget": true,
+  "role": "REDUCTION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.499,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165616293943172_15185",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165611_068537240_rv64_0_w00/iter_001/write_history_min_001/candidate_066/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 9,
+   "exceptions_annotated": 2,
+   "dropped_second_port_exception": 2
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 70,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 36,
+   "FFLAGS": 26,
+   "FPR_RESULT": 23,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fdiv.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 0.932,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 364,
+     "pc": "0x8000041c",
+     "rtl": {
+      "f16": 9218868437227405312
+     },
+     "ref": {
+      "f16": 9218868437227405311
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00005"
+ },
+ {
+  "index": 6,
+  "t": 6.406,
+  "in_budget": true,
+  "role": "REDUCTION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.475,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165617471352272_15232",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165611_068537240_rv64_0_w00/iter_001/write_history_min_001/candidate_099/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 9,
+   "exceptions_annotated": 2,
+   "dropped_second_port_exception": 2
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 54,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 13,
+   "FPR_RESULT": 10,
+   "CSR_STATE": 30,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fdiv.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.142,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 326,
+     "pc": "0x80000394",
+     "rtl": {
+      "f16": 9218868437227405312
+     },
+     "ref": {
+      "f16": 9218868437227405311
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00006"
+ },
+ {
+  "index": 7,
+  "t": 7.297,
+  "in_budget": true,
+  "role": "REDUCTION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.375,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165618362629319_15265",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165611_068537240_rv64_0_w00/iter_001/write_history_min_001/candidate_116/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 44,
+  "status": "MEASURED",
+  "gate": "WITHHELD",
+  "blockers": [
+   "COMMIT_FLOW_MISMATCH"
+  ],
+  "deviation_ids": [],
+  "withheld_reasons": {},
+  "signatures": [
+   "COMMIT_FLOW:c.li",
+   "GPR_RESULT:c.li",
+   "FPR_RESULT:fcvt.d.w",
+   "STORE_MEM:sd",
+   "FFLAGS:?",
+   "CSR_STATE:0x300",
+   "TRAP:causeNone:?"
+  ],
+  "validate_seconds": 1.002,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 223,
+     "rtl": "0x800002d0",
+     "ref": "0x80000350"
+    }
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 223,
+     "pc": "0x800002d0",
+     "rtl": {
+      "x17": 18446744073709551615
+     },
+     "ref": {
+      "x5": 2147484366
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 224,
+     "pc": "0x800002d2",
+     "rtl": {
+      "f14": 13830554455654793216
+     },
+     "ref": {}
+    }
+   },
+   "STORE_MEM": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 258,
+     "pc": "0x80000348",
+     "rtl": [
+      2147487744,
+      1
+     ],
+     "ref": null
+    }
+   },
+   "LOAD_MEM": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 223,
+     "alignment": [
+      "0x800002ce",
+      "0x80000350"
+     ]
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "dut_traps": 0,
+     "ref_traps": 1
+    }
+   },
+   "TRAP_TVAL": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00007"
+ },
+ {
+  "index": 8,
+  "t": 9.04,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.637,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165620105128825_15301",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165611_068537240_rv64_0_w00/iter_002/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 9,
+   "exceptions_annotated": 5,
+   "dropped_second_port_exception": 2
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 60,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 15,
+   "FPR_RESULT": 16,
+   "CSR_STATE": 31,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fsqrt.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 0.974,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 296,
+     "pc": "0x8000032e",
+     "rtl": {
+      "f18": 4365965951916152696
+     },
+     "ref": {
+      "f18": 4365965951916152695
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00008"
+ },
+ {
+  "index": 9,
+  "t": 10.398,
+  "in_budget": true,
+  "role": "REPLAY",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.407,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165621463283887_15342",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165611_068537240_rv64_0_w00/iter_002/write_replay_002/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 73
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 36,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FPR_RESULT": 3,
+   "CSR_STATE": 21,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fsqrt.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.108,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 647,
+     "pc": "0x8000084c",
+     "rtl": {
+      "f18": 4365965951916152696
+     },
+     "ref": {
+      "f18": 4365965951916152695
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00009"
+ },
+ {
+  "index": 10,
+  "t": 11.384,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.308,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165622449795673_15377",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165611_068537240_rv64_0_w00/iter_003/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 9,
+   "exceptions_annotated": 5,
+   "dropped_second_port_exception": 2
+  },
+  "new_validated": [
+   "cg_f_ext_conv.cp_f_conv_opcode.FMV_W_X",
+   "cg_f_ext_misc.cp_f_misc_opcode.FSGNJX_S"
+  ],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 58,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 13,
+   "CSR_STATE": 30,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 0.999,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00010"
+ },
+ {
+  "index": 11,
+  "t": 12.925,
+  "in_budget": true,
+  "role": "PRIMARY",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.513,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165623990483719_15403",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165622_630111004_rv64_1_w00/iter_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 13,
+   "exceptions_annotated": 24,
+   "dropped_second_port_exception": 8
+  },
+  "new_validated": [
+   "cg_csr.cp_csr_addr_class.unimplemented",
+   "cg_csr.cross_csr_legality.implemented_RO_x_M_x_Illegal_Instruction",
+   "cg_csr.cross_csr_legality.unimplemented_x_M_x_Illegal_Instruction",
+   "cg_exception.cp_instruction_exception_cause.cause3_breakpoint",
+   "cg_m_ext.cp_signed_overflow_case.signed_overflow",
+   "cg_m_ext.cross_div_opcode_signed_overflow.DIV_x_signed_overflow",
+   "cg_m_ext.cross_div_opcode_signed_overflow.REM_x_signed_overflow",
+   "cg_perf.cp_counter_scenario.instret_write_trap_or_spec_defined_illegal",
+   "cg_rv64i_mem.cp_store_byte_lane.SH_lane[3]"
+  ],
+  "new_observed": [
+   "cg_csr.cp_csr_addr_class.unimplemented",
+   "cg_csr.cp_csr_op.CSRRCI",
+   "cg_csr.cross_csr_legality.implemented_RO_x_M_x_Illegal_Instruction",
+   "cg_csr.cross_csr_legality.unimplemented_x_M_x_Illegal_Instruction",
+   "cg_exception.cp_instruction_exception_cause.cause3_breakpoint",
+   "cg_exception.cp_tval_contract_scenario.software_EBREAK_PC",
+   "cg_fp_ctrl.cp_fflags.UF",
+   "cg_m_ext.cp_signed_overflow_case.signed_overflow",
+   "cg_m_ext.cross_div_opcode_signed_overflow.DIV_x_signed_overflow",
+   "cg_m_ext.cross_div_opcode_signed_overflow.REM_x_signed_overflow",
+   "cg_perf.cp_counter_scenario.instret_write_trap_or_spec_defined_illegal"
+  ],
+  "tohost": 2147487744,
+  "native_observed_open": 92,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [
+   "DEV_074_EBREAK_TVAL"
+  ],
+  "withheld_reasons": {
+   "CSR_STATE": 43,
+   "FFLAGS": 37,
+   "FPR_RESULT": 33,
+   "TRAP_TVAL": 7,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "DEVIATION:DEV_074_EBREAK_TVAL",
+   "FPR_RESULT:fdiv.s",
+   "CSR_STATE:0x300",
+   "TRAP_TVAL:cause3"
+  ],
+  "validate_seconds": 1.192,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 722,
+     "pc": "0x80000510",
+     "rtl": {
+      "f13": 18446744072322555821
+     },
+     "ref": {
+      "f13": 18446744072322555820
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "event": 11,
+     "cause": 3,
+     "epc": "0x8000048c",
+     "dut": "0x9002",
+     "ref": "0x8000048c"
+    }
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00011"
+ },
+ {
+  "index": 12,
+  "t": 15.533,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.808,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165626598358106_15441",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165622_630111004_rv64_1_w00/iter_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 13,
+   "exceptions_annotated": 16,
+   "dropped_second_port_exception": 9
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 83,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [
+   "DEV_074_EBREAK_TVAL"
+  ],
+  "withheld_reasons": {
+   "CSR_STATE": 43,
+   "FFLAGS": 37,
+   "FPR_RESULT": 33,
+   "TRAP_TVAL": 7,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "DEVIATION:DEV_074_EBREAK_TVAL",
+   "FPR_RESULT:fdiv.s",
+   "CSR_STATE:0x300",
+   "TRAP_TVAL:cause3"
+  ],
+  "validate_seconds": 1.328,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 608,
+     "pc": "0x800004f8",
+     "rtl": {
+      "f13": 18446744072322555821
+     },
+     "ref": {
+      "f13": 18446744072322555820
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "event": 8,
+     "cause": 3,
+     "epc": "0x80000480",
+     "dut": "0x9002",
+     "ref": "0x80000480"
+    }
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00012"
+ },
+ {
+  "index": 13,
+  "t": 16.931,
+  "in_budget": true,
+  "role": "REPLAY",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.791,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165627996550509_15485",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165622_630111004_rv64_1_w00/iter_001/write_replay_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 73
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 36,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FPR_RESULT": 3,
+   "CSR_STATE": 21,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fdiv.s",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.11,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 611,
+     "pc": "0x800007d6",
+     "rtl": {
+      "f13": 18446744072322555821
+     },
+     "ref": {
+      "f13": 18446744072322555820
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00013"
+ },
+ {
+  "index": 14,
+  "t": 20.237,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.847,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165631302510125_15527",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165622_630111004_rv64_1_w00/iter_002/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 13,
+   "exceptions_annotated": 16,
+   "dropped_second_port_exception": 10
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 80,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [
+   "DEV_074_EBREAK_TVAL"
+  ],
+  "withheld_reasons": {
+   "CSR_STATE": 42,
+   "FFLAGS": 34,
+   "TRAP_TVAL": 7,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "DEVIATION:DEV_074_EBREAK_TVAL",
+   "CSR_STATE:0x300",
+   "TRAP_TVAL:cause3"
+  ],
+  "validate_seconds": 1.344,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "event": 8,
+     "cause": 3,
+     "epc": "0x80000480",
+     "dut": "0x9002",
+     "ref": "0x80000480"
+    }
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00014"
+ },
+ {
+  "index": 15,
+  "t": 22.087,
+  "in_budget": true,
+  "role": "PRIMARY",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.937,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165633152363800_15577",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165631_868714195_rv64_2_w00/iter_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 12,
+   "exceptions_annotated": 15,
+   "dropped_second_port_exception": 7
+  },
+  "new_validated": [
+   "cg_d_ext_misc.cp_d_misc_opcode.FSGNJ_D"
+  ],
+  "new_observed": [
+   "cg_csr.cp_csr_op.CSRRSI",
+   "cg_d_ext_misc.cp_f64_special_class.snan"
+  ],
+  "tohost": 2147487744,
+  "native_observed_open": 81,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 37,
+   "FFLAGS": 36,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.321,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00015"
+ },
+ {
+  "index": 16,
+  "t": 25.106,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.729,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165636171512884_15613",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165631_868714195_rv64_2_w00/iter_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 12,
+   "exceptions_annotated": 8,
+   "dropped_second_port_exception": 5
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 80,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 37,
+   "FFLAGS": 36,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.169,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00016"
+ },
+ {
+  "index": 17,
+  "t": 27.085,
+  "in_budget": true,
+  "role": "PRIMARY",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.599,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165638150888233_15673",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165636_582084963_rv64_3_w00/iter_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 19,
+   "dropped_second_port_exception": 10
+  },
+  "new_validated": [],
+  "new_observed": [
+   "cg_f_ext_arith.cp_f32_value_class.snan",
+   "cg_f_ext_fma.cp_fused_discriminator.case_where_fused_result_differs_from_mul_then_add",
+   "cg_f_ext_mem.cp_f_mem_opcode.FLW",
+   "cg_f_ext_mem.cp_flw_nanbox.upper32_all_ones"
+  ],
+  "tohost": 2147487744,
+  "native_observed_open": 82,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 36,
+   "FPR_RESULT": 34,
+   "CSR_STATE": 35,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fsqrt.s",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.08,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 303,
+     "pc": "0x80000322",
+     "rtl": {
+      "f20": 18446744069414584320
+     },
+     "ref": {
+      "f20": 18446744071557873664
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00017"
+ },
+ {
+  "index": 18,
+  "t": 29.12,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.708,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165640185410038_15706",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165636_582084963_rv64_3_w00/iter_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 11,
+   "dropped_second_port_exception": 7
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 82,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 36,
+   "FPR_RESULT": 34,
+   "CSR_STATE": 35,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fsqrt.s",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.079,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 265,
+     "pc": "0x8000031a",
+     "rtl": {
+      "f20": 18446744069414584320
+     },
+     "ref": {
+      "f20": 18446744071557873664
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00018"
+ },
+ {
+  "index": 19,
+  "t": 30.425,
+  "in_budget": true,
+  "role": "REPLAY",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.696,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165641490409191_15722",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165636_582084963_rv64_3_w00/iter_001/write_replay_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 73
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 37,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FPR_RESULT": 4,
+   "CSR_STATE": 21,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fsqrt.s",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.038,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 655,
+     "pc": "0x80000850",
+     "rtl": {
+      "f20": 18446744069414584320
+     },
+     "ref": {
+      "f20": 18446744071557873664
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00019"
+ },
+ {
+  "index": 20,
+  "t": 31.38,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": -0.515,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165642445549837_15782",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165636_582084963_rv64_3_w00/iter_002/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 11,
+   "dropped_second_port_exception": 6
+  },
+  "new_validated": [
+   "cg_d_ext_misc.cp_d_misc_opcode.FSGNJX_D",
+   "cg_f_ext_mem.cp_f_mem_opcode.FLW",
+   "cg_f_ext_mem.cp_flw_nanbox.upper32_all_ones"
+  ],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 82,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 36,
+   "CSR_STATE": 35,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.034,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00020"
+ },
+ {
+  "index": 21,
+  "t": 33.561,
+  "in_budget": true,
+  "role": "PRIMARY",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.437,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165644626745302_15818",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165643_403578238_rv64_4_w00/iter_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 12,
+   "exceptions_annotated": 18,
+   "dropped_second_port_exception": 7
+  },
+  "new_validated": [],
+  "new_observed": [
+   "cg_trap_context.cp_scratch_pattern.pattern_0x0",
+   "cg_trap_context.cross_scratch_csr_pattern.mscratch_x_pattern_0x0"
+  ],
+  "tohost": 2147487744,
+  "native_observed_open": 91,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 42,
+   "FFLAGS": 42,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.25,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00021"
+ },
+ {
+  "index": 22,
+  "t": 34.519,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.461,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165645584668852_15843",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165643_403578238_rv64_4_w00/iter_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 12,
+   "exceptions_annotated": 8,
+   "dropped_second_port_exception": 6
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 91,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 42,
+   "FFLAGS": 42,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.39,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00022"
+ },
+ {
+  "index": 23,
+  "t": 36.439,
+  "in_budget": true,
+  "role": "PRIMARY",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.671,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165647504648476_15884",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165646_583950815_rv64_5_w00/iter_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 11,
+   "exceptions_annotated": 18,
+   "dropped_second_port_exception": 7
+  },
+  "new_validated": [
+   "cg_f_ext_misc.cp_f_misc_opcode.FSGNJN_S"
+  ],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 92,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 41,
+   "FFLAGS": 47,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.253,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00023"
+ },
+ {
+  "index": 24,
+  "t": 39.002,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.656,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165650067106161_15920",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165646_583950815_rv64_5_w00/iter_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 11,
+   "exceptions_annotated": 10,
+   "dropped_second_port_exception": 6
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 91,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 41,
+   "FFLAGS": 47,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.236,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00024"
+ },
+ {
+  "index": 25,
+  "t": 40.808,
+  "in_budget": true,
+  "role": "PRIMARY",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.532,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165651873736165_15980",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165650_475998419_rv64_6_w00/iter_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 12,
+   "exceptions_annotated": 16,
+   "dropped_second_port_exception": 5
+  },
+  "new_validated": [
+   "cg_perf.cp_counter_scenario.cycle_write_trap_or_spec_defined_illegal"
+  ],
+  "new_observed": [
+   "cg_d_ext_arith.cp_f64_value_class.snan",
+   "cg_perf.cp_counter_scenario.cycle_write_trap_or_spec_defined_illegal"
+  ],
+  "tohost": 2147487744,
+  "native_observed_open": 91,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [
+   "DEV_074_EBREAK_TVAL"
+  ],
+  "withheld_reasons": {
+   "CSR_STATE": 37,
+   "GPR_RESULT": 35,
+   "FFLAGS": 45,
+   "FPR_RESULT": 39,
+   "TRAP_TVAL": 7,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17,
+   "STORE_MEM": 1
+  },
+  "signatures": [
+   "DEVIATION:DEV_074_EBREAK_TVAL",
+   "GPR_RESULT:csr_read_0x1",
+   "FPR_RESULT:fdiv.s",
+   "STORE_MEM:sb",
+   "FFLAGS:fdiv.s",
+   "CSR_STATE:0x300",
+   "TRAP_TVAL:cause3"
+  ],
+  "validate_seconds": 1.102,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 269,
+     "pc": "0x80000318",
+     "rtl": {
+      "x15": 1
+     },
+     "ref": {
+      "x15": 0
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 268,
+     "pc": "0x80000314",
+     "rtl": {
+      "f14": 18446744072646820190
+     },
+     "ref": {
+      "f14": 18446744071557873664
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 409,
+     "pc": "0x800003f0",
+     "rtl": [
+      2415919032,
+      17
+     ],
+     "ref": [
+      2415919032,
+      16
+     ]
+    }
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 268,
+     "pc": "0x80000314",
+     "dut_op_flags": 1,
+     "ref_before": 0,
+     "ref_after": 0
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "event": 6,
+     "cause": 3,
+     "epc": "0x80000416",
+     "dut": "0x9002",
+     "ref": "0x80000416"
+    }
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00025"
+ },
+ {
+  "index": 26,
+  "t": 42.588,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.676,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165653653266544_16006",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165650_475998419_rv64_6_w00/iter_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 12,
+   "exceptions_annotated": 9,
+   "dropped_second_port_exception": 4
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 90,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [
+   "DEV_074_EBREAK_TVAL"
+  ],
+  "withheld_reasons": {
+   "CSR_STATE": 37,
+   "GPR_RESULT": 35,
+   "FFLAGS": 45,
+   "FPR_RESULT": 39,
+   "TRAP_TVAL": 7,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17,
+   "STORE_MEM": 1
+  },
+  "signatures": [
+   "DEVIATION:DEV_074_EBREAK_TVAL",
+   "GPR_RESULT:csr_read_0x1",
+   "FPR_RESULT:fdiv.s",
+   "STORE_MEM:sb",
+   "FFLAGS:fdiv.s",
+   "CSR_STATE:0x300",
+   "TRAP_TVAL:cause3"
+  ],
+  "validate_seconds": 1.066,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 269,
+     "pc": "0x80000318",
+     "rtl": {
+      "x15": 1
+     },
+     "ref": {
+      "x15": 0
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 268,
+     "pc": "0x80000314",
+     "rtl": {
+      "f14": 18446744072646820190
+     },
+     "ref": {
+      "f14": 18446744071557873664
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 371,
+     "pc": "0x800003e8",
+     "rtl": [
+      2415919032,
+      17
+     ],
+     "ref": [
+      2415919032,
+      16
+     ]
+    }
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 268,
+     "pc": "0x80000314",
+     "dut_op_flags": 1,
+     "ref_before": 0,
+     "ref_after": 0
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "event": 3,
+     "cause": 3,
+     "epc": "0x8000040a",
+     "dut": "0x9002",
+     "ref": "0x8000040a"
+    }
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00026"
+ },
+ {
+  "index": 27,
+  "t": 44.445,
+  "in_budget": true,
+  "role": "REPLAY",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.575,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165655510085172_16047",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165650_475998419_rv64_6_w00/iter_001/write_replay_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 73
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 37,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 4,
+   "FPR_RESULT": 4,
+   "CSR_STATE": 21,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fdiv.s",
+   "FFLAGS:fdiv.s",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.005,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 664,
+     "pc": "0x80000870",
+     "rtl": {
+      "f14": 18446744072646820190
+     },
+     "ref": {
+      "f14": 18446744071557873664
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 664,
+     "pc": "0x80000870",
+     "dut_op_flags": 1,
+     "ref_before": 0,
+     "ref_after": 0
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00027"
+ },
+ {
+  "index": 28,
+  "t": 46.278,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.607,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165657343452983_16082",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165650_475998419_rv64_6_w00/iter_002/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 12,
+   "exceptions_annotated": 9,
+   "dropped_second_port_exception": 3
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 90,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [
+   "DEV_074_EBREAK_TVAL"
+  ],
+  "withheld_reasons": {
+   "CSR_STATE": 37,
+   "GPR_RESULT": 36,
+   "FFLAGS": 44,
+   "FPR_RESULT": 38,
+   "TRAP_TVAL": 7,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17,
+   "STORE_MEM": 1
+  },
+  "signatures": [
+   "DEVIATION:DEV_074_EBREAK_TVAL",
+   "GPR_RESULT:csr_read_0x1",
+   "FPR_RESULT:fsqrt.s",
+   "STORE_MEM:sb",
+   "FFLAGS:fsqrt.s",
+   "CSR_STATE:0x300",
+   "TRAP_TVAL:cause3"
+  ],
+  "validate_seconds": 1.033,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 340,
+     "pc": "0x80000384",
+     "rtl": {
+      "x13": 17
+     },
+     "ref": {
+      "x13": 16
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 339,
+     "pc": "0x80000380",
+     "rtl": {
+      "f14": 18446744069854266611
+     },
+     "ref": {
+      "f14": 18446744071557873664
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 370,
+     "pc": "0x800003e4",
+     "rtl": [
+      2415919032,
+      17
+     ],
+     "ref": [
+      2415919032,
+      16
+     ]
+    }
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 339,
+     "pc": "0x80000380",
+     "dut_op_flags": 1,
+     "ref_before": 16,
+     "ref_after": 16
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "event": 3,
+     "cause": 3,
+     "epc": "0x80000406",
+     "dut": "0x9002",
+     "ref": "0x80000406"
+    }
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00028"
+ },
+ {
+  "index": 29,
+  "t": 47.301,
+  "in_budget": true,
+  "role": "REPLAY",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.505,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165658366797384_16098",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165650_475998419_rv64_6_w00/iter_002/write_replay_002/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 73
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 37,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 4,
+   "FPR_RESULT": 4,
+   "CSR_STATE": 21,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fsqrt.s",
+   "FFLAGS:fsqrt.s",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.051,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 629,
+     "pc": "0x800007fa",
+     "rtl": {
+      "f14": 18446744069854266611
+     },
+     "ref": {
+      "f14": 18446744071557873664
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 629,
+     "pc": "0x800007fa",
+     "dut_op_flags": 1,
+     "ref_before": 0,
+     "ref_after": 0
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00029"
+ },
+ {
+  "index": 30,
+  "t": 49.377,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.546,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165660442600663_16149",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165650_475998419_rv64_6_w00/iter_003/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 12,
+   "exceptions_annotated": 9,
+   "dropped_second_port_exception": 3
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 89,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [
+   "DEV_074_EBREAK_TVAL"
+  ],
+  "withheld_reasons": {
+   "CSR_STATE": 37,
+   "FFLAGS": 43,
+   "TRAP_TVAL": 7,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "DEVIATION:DEV_074_EBREAK_TVAL",
+   "CSR_STATE:0x300",
+   "TRAP_TVAL:cause3"
+  ],
+  "validate_seconds": 0.987,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "event": 3,
+     "cause": 3,
+     "epc": "0x80000402",
+     "dut": "0x9002",
+     "ref": "0x80000402"
+    }
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00030"
+ },
+ {
+  "index": 31,
+  "t": 50.914,
+  "in_budget": true,
+  "role": "PRIMARY",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.535,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165661979837334_16190",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165660_703936888_rv64_7_w00/iter_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 17,
+   "dropped_second_port_exception": 3
+  },
+  "new_validated": [
+   "cg_fence.cp_fence_pred_set.RW",
+   "cg_fence.cp_fence_succ_set.RW"
+  ],
+  "new_observed": [
+   "cg_d_ext_arith.cp_f64_value_class.neg_inf",
+   "cg_d_ext_arith.cp_f64_value_class.pos_inf",
+   "cg_d_ext_misc.cp_f64_special_class.pos_inf",
+   "cg_fence.cp_fence_pred_set.RW",
+   "cg_fence.cp_fence_succ_set.RW"
+  ],
+  "tohost": 2147487744,
+  "native_observed_open": 90,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 39,
+   "GPR_RESULT": 33,
+   "FFLAGS": 41,
+   "FPR_RESULT": 39,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "GPR_RESULT:csr_read_0x1",
+   "FPR_RESULT:fcvt.d.lu",
+   "FFLAGS:fdiv.s",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.17,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 238,
+     "pc": "0x800002fe",
+     "rtl": {
+      "x18": 0
+     },
+     "ref": {
+      "x18": 1
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 487,
+     "pc": "0x8000047e",
+     "rtl": {
+      "f16": 4625196817309499392
+     },
+     "ref": {
+      "f16": 4625478292286210048
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 237,
+     "pc": "0x800002fa",
+     "dut_op_flags": 0,
+     "ref_before": 0,
+     "ref_after": 1
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00031"
+ },
+ {
+  "index": 32,
+  "t": 52.411,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.491,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165663476884279_16210",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165660_703936888_rv64_7_w00/iter_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 7,
+   "dropped_second_port_exception": 4
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 88,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 39,
+   "GPR_RESULT": 33,
+   "FFLAGS": 41,
+   "FPR_RESULT": 39,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "GPR_RESULT:csr_read_0x1",
+   "FPR_RESULT:fcvt.d.lu",
+   "FFLAGS:fdiv.s",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.05,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 238,
+     "pc": "0x800002fe",
+     "rtl": {
+      "x18": 0
+     },
+     "ref": {
+      "x18": 1
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 449,
+     "pc": "0x80000476",
+     "rtl": {
+      "f16": 4625196817309499392
+     },
+     "ref": {
+      "f16": 4625478292286210048
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 237,
+     "pc": "0x800002fa",
+     "dut_op_flags": 0,
+     "ref_before": 0,
+     "ref_after": 1
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00032"
+ },
+ {
+  "index": 33,
+  "t": 53.2,
+  "in_budget": true,
+  "role": "REPLAY",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.322,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165664265614896_16226",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165660_703936888_rv64_7_w00/iter_001/write_replay_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 73
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 35,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "CSR_STATE": 22,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.025,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00033"
+ },
+ {
+  "index": 34,
+  "t": 54.47,
+  "in_budget": true,
+  "role": "REDUCTION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.258,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165665535789478_16262",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165660_703936888_rv64_7_w00/iter_001/write_history_min_001/candidate_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 9
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 37,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 3,
+   "CSR_STATE": 22,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "GPR_RESULT": 18,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "GPR_RESULT:csr_read_0x1",
+   "FFLAGS:fdiv.s",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 0.924,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 238,
+     "pc": "0x800002fe",
+     "rtl": {
+      "x18": 0
+     },
+     "ref": {
+      "x18": 1
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 237,
+     "pc": "0x800002fa",
+     "dut_op_flags": 0,
+     "ref_before": 0,
+     "ref_after": 1
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00034"
+ },
+ {
+  "index": 35,
+  "t": 55.12,
+  "in_budget": true,
+  "role": "REDUCTION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.272,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165666185706397_16304",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165660_703936888_rv64_7_w00/iter_001/write_history_min_001/candidate_007/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 9
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 37,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 3,
+   "CSR_STATE": 22,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "GPR_RESULT": 18,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "GPR_RESULT:csr_read_0x1",
+   "FFLAGS:fdiv.s",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.026,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 231,
+     "pc": "0x800002ea",
+     "rtl": {
+      "x18": 0
+     },
+     "ref": {
+      "x18": 1
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 230,
+     "pc": "0x800002e6",
+     "dut_op_flags": 0,
+     "ref_before": 0,
+     "ref_after": 1
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00035"
+ },
+ {
+  "index": 36,
+  "t": 55.791,
+  "in_budget": true,
+  "role": "REDUCTION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.295,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165666856840192_16324",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165660_703936888_rv64_7_w00/iter_001/write_history_min_001/candidate_010/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 9
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 38,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 4,
+   "FPR_RESULT": 4,
+   "CSR_STATE": 22,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "GPR_RESULT": 18,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "GPR_RESULT:csr_read_0x1",
+   "FPR_RESULT:fdiv.s",
+   "FFLAGS:fdiv.s",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.202,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 227,
+     "pc": "0x800002da",
+     "rtl": {
+      "x18": 1
+     },
+     "ref": {
+      "x18": 0
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 226,
+     "pc": "0x800002d6",
+     "rtl": {
+      "f16": 18446744070452624632
+     },
+     "ref": {
+      "f16": 18446744071557873664
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 226,
+     "pc": "0x800002d6",
+     "dut_op_flags": 1,
+     "ref_before": 0,
+     "ref_after": 0
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00036"
+ },
+ {
+  "index": 37,
+  "t": 56.533,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.338,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165667598128792_16344",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165660_703936888_rv64_7_w00/iter_002/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 7,
+   "dropped_second_port_exception": 4
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 86,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 38,
+   "FFLAGS": 39,
+   "FPR_RESULT": 37,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fdiv.s",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.172,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 566,
+     "pc": "0x800005b4",
+     "rtl": {
+      "f16": 18446744071553679360
+     },
+     "ref": {
+      "f16": 18446744071553679359
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00037"
+ },
+ {
+  "index": 38,
+  "t": 57.946,
+  "in_budget": true,
+  "role": "REPLAY",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.461,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165669011250156_16370",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165660_703936888_rv64_7_w00/iter_002/write_replay_002/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 73
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 36,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 3,
+   "FPR_RESULT": 3,
+   "CSR_STATE": 21,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fdiv.s",
+   "FFLAGS:fdiv.s",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.019,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 597,
+     "pc": "0x80000788",
+     "rtl": {
+      "f16": 18446744071553679360
+     },
+     "ref": {
+      "f16": 18446744071553679359
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 597,
+     "pc": "0x80000788",
+     "dut_op_flags": 4,
+     "ref_before": 0,
+     "ref_after": 5
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00038"
+ },
+ {
+  "index": 39,
+  "t": 59.6,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.525,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165670665484615_16411",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165660_703936888_rv64_7_w00/iter_003/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 7,
+   "dropped_second_port_exception": 4
+  },
+  "new_validated": [
+   "cg_d_ext_misc.cp_d_misc_opcode.FSGNJN_D",
+   "cg_f_ext_misc.cp_f_misc_opcode.FSGNJ_S"
+  ],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 82,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 36,
+   "FFLAGS": 35,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.049,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00039"
+ },
+ {
+  "index": 40,
+  "t": 61.919,
+  "in_budget": true,
+  "role": "PRIMARY",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.493,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165672984293600_16462",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165671_644722807_rv64_8_w00/iter_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 15,
+   "exceptions_annotated": 15,
+   "dropped_second_port_exception": 4
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 82,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 37,
+   "FFLAGS": 36,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.119,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00040"
+ },
+ {
+  "index": 41,
+  "t": 63.332,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.435,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165674397860077_16482",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165671_644722807_rv64_8_w00/iter_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 15,
+   "exceptions_annotated": 9,
+   "dropped_second_port_exception": 4
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 82,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 37,
+   "FFLAGS": 36,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.118,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00041"
+ },
+ {
+  "index": 42,
+  "t": 63.544,
+  "in_budget": true,
+  "role": "PRIMARY",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.372,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165674609105157_16523",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165674_750581755_rv64_9_w00/iter_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 12,
+   "exceptions_annotated": 13,
+   "dropped_second_port_exception": 4
+  },
+  "new_validated": [
+   "cg_f_ext_mem.cp_f32_value_class.pos_zero"
+  ],
+  "new_observed": [
+   "cg_d_ext_misc.cp_f64_special_class.neg_inf",
+   "cg_f_ext_mem.cp_f32_value_class.pos_zero"
+  ],
+  "tohost": 2147487744,
+  "native_observed_open": 76,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 36,
+   "FFLAGS": 30,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.108,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00042"
+ },
+ {
+  "index": 43,
+  "t": 64.447,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.449,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165675512573167_16548",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165674_750581755_rv64_9_w00/iter_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 12,
+   "exceptions_annotated": 6,
+   "dropped_second_port_exception": 3
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 75,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 36,
+   "FFLAGS": 30,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.041,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00043"
+ },
+ {
+  "index": 44,
+  "t": 65.824,
+  "in_budget": true,
+  "role": "PRIMARY",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.415,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165676888947710_16574",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165676_263584525_rv64_10_w00/iter_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 11,
+   "exceptions_annotated": 18,
+   "dropped_second_port_exception": 6
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 81,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 37,
+   "FFLAGS": 38,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.143,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00044"
+ },
+ {
+  "index": 45,
+  "t": 67.413,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.509,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165678478415613_16600",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165676_263584525_rv64_10_w00/iter_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 11,
+   "exceptions_annotated": 10,
+   "dropped_second_port_exception": 5
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 81,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 37,
+   "FFLAGS": 38,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.135,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00045"
+ },
+ {
+  "index": 46,
+  "t": 69.339,
+  "in_budget": true,
+  "role": "PRIMARY",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.629,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165680404069112_16656",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165679_470824592_rv64_11_w00/iter_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 12,
+   "dropped_second_port_exception": 6
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 86,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 39,
+   "GPR_RESULT": 34,
+   "FFLAGS": 40,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "GPR_RESULT:csr_read_0x1",
+   "FFLAGS:fdiv.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.072,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 397,
+     "pc": "0x80000402",
+     "rtl": {
+      "x15": 4
+     },
+     "ref": {
+      "x15": 5
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 396,
+     "pc": "0x800003fe",
+     "dut_op_flags": 4,
+     "ref_before": 0,
+     "ref_after": 5
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00046"
+ },
+ {
+  "index": 47,
+  "t": 72.009,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.744,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165683074539869_16692",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165679_470824592_rv64_11_w00/iter_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 9,
+   "dropped_second_port_exception": 3
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 86,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 39,
+   "GPR_RESULT": 34,
+   "FFLAGS": 40,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "GPR_RESULT:csr_read_0x1",
+   "FFLAGS:fdiv.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.091,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 378,
+     "pc": "0x800003fe",
+     "rtl": {
+      "x15": 4
+     },
+     "ref": {
+      "x15": 5
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 377,
+     "pc": "0x800003fa",
+     "dut_op_flags": 4,
+     "ref_before": 0,
+     "ref_after": 5
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00047"
+ },
+ {
+  "index": 48,
+  "t": 72.77,
+  "in_budget": true,
+  "role": "REPLAY",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.333,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165683835896343_16719",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165679_470824592_rv64_11_w00/iter_001/write_replay_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 73
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 35,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "CSR_STATE": 22,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.058,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00048"
+ },
+ {
+  "index": 49,
+  "t": 75.485,
+  "in_budget": true,
+  "role": "REDUCTION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.663,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165686550786898_16789",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165679_470824592_rv64_11_w00/iter_001/write_history_min_001/candidate_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 9,
+   "exceptions_annotated": 3,
+   "dropped_second_port_exception": 1
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 56,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 13,
+   "CSR_STATE": 32,
+   "GPR_RESULT": 21,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "GPR_RESULT:csr_read_0x1",
+   "FFLAGS:fdiv.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 0.985,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 378,
+     "pc": "0x800003fe",
+     "rtl": {
+      "x15": 4
+     },
+     "ref": {
+      "x15": 5
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 377,
+     "pc": "0x800003fa",
+     "dut_op_flags": 4,
+     "ref_before": 0,
+     "ref_after": 5
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00049"
+ },
+ {
+  "index": 50,
+  "t": 76.061,
+  "in_budget": true,
+  "role": "REDUCTION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.295,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165687126240433_16805",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165679_470824592_rv64_11_w00/iter_001/write_history_min_001/candidate_026/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 9,
+   "exceptions_annotated": 1
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 46,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 5,
+   "CSR_STATE": 28,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "GPR_RESULT": 20,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "GPR_RESULT:csr_read_0x1",
+   "FFLAGS:fdiv.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 0.986,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 292,
+     "pc": "0x80000378",
+     "rtl": {
+      "x15": 4
+     },
+     "ref": {
+      "x15": 5
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 291,
+     "pc": "0x80000374",
+     "dut_op_flags": 4,
+     "ref_before": 0,
+     "ref_after": 5
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00050"
+ },
+ {
+  "index": 51,
+  "t": 76.76,
+  "in_budget": true,
+  "role": "REDUCTION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.302,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165687825324585_16825",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165679_470824592_rv64_11_w00/iter_001/write_history_min_001/candidate_039/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 9
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 38,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 4,
+   "CSR_STATE": 23,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 0.897,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00051"
+ },
+ {
+  "index": 52,
+  "t": 77.692,
+  "in_budget": true,
+  "role": "REDUCTION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.332,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165688757564889_16861",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165679_470824592_rv64_11_w00/iter_001/write_history_min_001/candidate_032/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 9,
+   "exceptions_annotated": 1
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 45,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 4,
+   "CSR_STATE": 28,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "GPR_RESULT": 20,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "GPR_RESULT:csr_read_0x1",
+   "FFLAGS:fdiv.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 0.95,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 284,
+     "pc": "0x80000362",
+     "rtl": {
+      "x15": 4
+     },
+     "ref": {
+      "x15": 5
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 283,
+     "pc": "0x8000035e",
+     "dut_op_flags": 4,
+     "ref_before": 0,
+     "ref_after": 5
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00052"
+ },
+ {
+  "index": 53,
+  "t": 78.456,
+  "in_budget": true,
+  "role": "REDUCTION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.344,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165689521893164_16898",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165679_470824592_rv64_11_w00/iter_001/write_history_min_001/candidate_035/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 9
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 39,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 4,
+   "CSR_STATE": 24,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "GPR_RESULT": 20,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "GPR_RESULT:csr_read_0x1",
+   "FFLAGS:fdiv.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 0.988,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 255,
+     "pc": "0x8000033c",
+     "rtl": {
+      "x15": 4
+     },
+     "ref": {
+      "x15": 5
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 254,
+     "pc": "0x80000338",
+     "dut_op_flags": 4,
+     "ref_before": 0,
+     "ref_after": 5
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00053"
+ },
+ {
+  "index": 54,
+  "t": 79.158,
+  "in_budget": true,
+  "role": "REDUCTION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.268,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165690223048173_16935",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165679_470824592_rv64_11_w00/iter_001/write_history_min_001/candidate_037/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 9
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 38,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 4,
+   "CSR_STATE": 23,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.062,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00054"
+ },
+ {
+  "index": 55,
+  "t": 79.823,
+  "in_budget": true,
+  "role": "REDUCTION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.244,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165690888935042_16961",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165679_470824592_rv64_11_w00/iter_001/write_history_min_001/candidate_036/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 9
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 39,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FFLAGS": 4,
+   "CSR_STATE": 24,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "GPR_RESULT": 20,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "GPR_RESULT:csr_read_0x1",
+   "FFLAGS:fdiv.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.106,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 254,
+     "pc": "0x80000338",
+     "rtl": {
+      "x15": 4
+     },
+     "ref": {
+      "x15": 5
+     }
+    }
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 253,
+     "pc": "0x80000334",
+     "dut_op_flags": 4,
+     "ref_before": 0,
+     "ref_after": 5
+    }
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00055"
+ },
+ {
+  "index": 56,
+  "t": 80.416,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.39,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165691481518179_16971",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165679_470824592_rv64_11_w00/iter_002/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 6,
+   "dropped_second_port_exception": 2
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 79,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "CSR_STATE": 36,
+   "FFLAGS": 33,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.04,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00056"
+ },
+ {
+  "index": 57,
+  "t": 82.702,
+  "in_budget": true,
+  "role": "PRIMARY",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.606,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165693767137841_17007",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165692_295411016_rv64_12_w00/iter_000/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 23,
+   "dropped_second_port_exception": 7
+  },
+  "new_validated": [
+   "cg_rv64i_mem.cp_addr_offset_class.byte_off[6]"
+  ],
+  "new_observed": [
+   "cg_rv64i_mem.cp_addr_offset_class.byte_off[6]"
+  ],
+  "tohost": 2147487744,
+  "native_observed_open": 79,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [
+   "DEV_074_EBREAK_TVAL"
+  ],
+  "withheld_reasons": {
+   "CSR_STATE": 38,
+   "FFLAGS": 32,
+   "FPR_RESULT": 28,
+   "TRAP_TVAL": 7,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "DEVIATION:DEV_074_EBREAK_TVAL",
+   "FPR_RESULT:fsqrt.d",
+   "CSR_STATE:0x300",
+   "TRAP_TVAL:cause3"
+  ],
+  "validate_seconds": 1.161,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 308,
+     "pc": "0x8000032c",
+     "rtl": {
+      "f14": 6805965785105743156
+     },
+     "ref": {
+      "f14": 6805965785105743155
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "event": 14,
+     "cause": 3,
+     "epc": "0x80000514",
+     "dut": "0x9002",
+     "ref": "0x80000514"
+    }
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00057"
+ },
+ {
+  "index": 58,
+  "t": 84.002,
+  "in_budget": true,
+  "role": "ITERATION",
+  "reported_by_drvfuzz": true,
+  "dut_returncode": 0,
+  "dut_seconds": 0.367,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165695067189361_17064",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165692_295411016_rv64_12_w00/iter_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 10,
+   "exceptions_annotated": 11,
+   "dropped_second_port_exception": 6
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 78,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [
+   "DEV_074_EBREAK_TVAL"
+  ],
+  "withheld_reasons": {
+   "CSR_STATE": 38,
+   "FFLAGS": 32,
+   "FPR_RESULT": 28,
+   "TRAP_TVAL": 7,
+   "MICROARCH": 15,
+   "OUTSIDE_COMPARE_WINDOW": 26,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "DEVIATION:DEV_074_EBREAK_TVAL",
+   "FPR_RESULT:fsqrt.d",
+   "CSR_STATE:0x300",
+   "TRAP_TVAL:cause3"
+  ],
+  "validate_seconds": 1.097,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 270,
+     "pc": "0x80000324",
+     "rtl": {
+      "f14": 6805965785105743156
+     },
+     "ref": {
+      "f14": 6805965785105743155
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PARTIAL",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "event": 5,
+     "cause": 3,
+     "epc": "0x800004f0",
+     "dut": "0x9002",
+     "ref": "0x800004f0"
+    }
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00058"
+ },
+ {
+  "index": 59,
+  "t": 85.256,
+  "in_budget": true,
+  "role": "REPLAY",
+  "reported_by_drvfuzz": false,
+  "dut_returncode": 0,
+  "dut_seconds": 0.438,
+  "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165696321889470_17087",
+  "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165692_295411016_rv64_12_w00/iter_001/write_replay_001/CVA6",
+  "adapter": {
+   "status": "OK",
+   "stores_with_lanes": 73
+  },
+  "new_validated": [],
+  "new_observed": [],
+  "tohost": 2147487744,
+  "native_observed_open": 36,
+  "status": "MEASURED",
+  "gate": "PASS_SCOPED",
+  "blockers": [],
+  "deviation_ids": [],
+  "withheld_reasons": {
+   "FPR_RESULT": 3,
+   "CSR_STATE": 21,
+   "MICROARCH": 13,
+   "OUTSIDE_COMPARE_WINDOW": 27,
+   "MIP_READ": 17
+  },
+  "signatures": [
+   "FPR_RESULT:fsqrt.d",
+   "CSR_STATE:0x300"
+  ],
+  "validate_seconds": 1.17,
+  "oracle": {
+   "COMMIT_FLOW": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "GPR_RESULT": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "FPR_RESULT": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 614,
+     "pc": "0x800007dc",
+     "rtl": {
+      "f14": 6805965785105743156
+     },
+     "ref": {
+      "f14": 6805965785105743155
+     }
+    }
+   },
+   "STORE_MEM": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "LOAD_MEM": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "FFLAGS": {
+    "status": "PASS",
+    "first_mismatch": null
+   },
+   "CSR_STATE": {
+    "status": "FAIL",
+    "first_mismatch": {
+     "index": 6,
+     "csr": "0x300",
+     "dut": "0xa00003000",
+     "ref": "0xa00002000"
+    }
+   },
+   "TRAP": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "TRAP_TVAL": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "INTERRUPT": {
+    "status": "VACUOUS",
+    "first_mismatch": null
+   },
+   "MIP_READ": {
+    "status": "UNAVAILABLE",
+    "first_mismatch": null
+   }
+  },
+  "validation_dir": "validation/run_00059"
+ }
+]

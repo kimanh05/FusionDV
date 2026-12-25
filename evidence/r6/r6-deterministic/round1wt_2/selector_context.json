@@ -1,0 +1,349 @@
+{
+  "version": "wt-evidence/1",
+  "round": 2,
+  "checkpoint": "WT_R3_FINAL",
+  "coverage": {
+    "total": 2020,
+    "observed": 1664,
+    "validated": 1622
+  },
+  "configuration": "VtCPU cv64a6_sc_imafdc_sv39_wb vs CVA6 PULP WT R3-final",
+  "targets": {
+    "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D": {
+      "rtl": "src/cov/d_ext_cov.sv:97@5848b6e950cc",
+      "status": "EXPERIMENTAL",
+      "observed": true,
+      "links": {
+        "COV-029": {
+          "mapping": "partial",
+          "linked": [
+            "FL-023",
+            "TP-014"
+          ]
+        }
+      },
+      "rtl_predicate": {
+        "point": "cp_d_conv_opcode : coverpoint mn",
+        "declaration": "bins FCVT_S_D  = {I_FCVT_S_D};  bins FCVT_D_S  = {I_FCVT_D_S};",
+        "resolved_terms": {
+          "FCVT_S_D": "{I_FCVT_S_D}"
+        },
+        "cross_constraints": [],
+        "sample_calls": [
+          {
+            "line": 197,
+            "sv": "cg_d_ext_conv_i.sample(r.mn, sgn, is_int, r.rm_eff, rm_s, 0, 1'b0);"
+          },
+          {
+            "line": 199,
+            "sv": "if (bm[k]) cg_d_ext_conv_i.sample(r.mn, sgn, is_int, r.rm_eff, rm_s, k, 1'b1);"
+          }
+        ],
+        "fp_mask": null
+      },
+      "r5_limits": "Pinned profile can explore this case. Exact operand steering and validated hit are unproven.",
+      "profile_routes": [
+        "EXPLORE_SEQUENCE_CASCADE"
+      ],
+      "binding": {
+        "backend": "DirectedFP",
+        "action": "DIRECTED_WT_FP",
+        "oracle": "WT_SPIKE_STRICT",
+        "stimulus": "Convert exact +1.5 between S and D, check raw result and zero fflags in assembly, then compare WT and Spike.",
+        "controls": {
+          "operand": "+1.5",
+          "rounding": "RNE",
+          "csr": [
+            "mstatus.FS",
+            "fflags"
+          ],
+          "sequence": "Enable FS, clear flags, convert, compare raw bits and flags."
+        }
+      }
+    },
+    "cg_exception.cp_store_exception_scenario.store_cause6_misaligned": {
+      "rtl": "src/cov/exception_cov.sv:53@2e846674cb3b",
+      "status": "NEEDS_ORACLE",
+      "observed": true,
+      "links": {
+        "COV-072": {
+          "mapping": "partial",
+          "linked": [
+            "FL-065",
+            "TP-035"
+          ]
+        }
+      },
+      "rtl_predicate": {
+        "point": "cp_store_exception_scenario : coverpoint se",
+        "declaration": "bins store_cause6_misaligned   = {SE_ST_6};  bins store_cause7_access_fault = {SE_ST_7};",
+        "resolved_terms": {
+          "store_cause6_misaligned": "{SE_ST_6}"
+        },
+        "cross_constraints": [],
+        "sample_calls": [
+          {
+            "line": 103,
+            "sv": "cg_exception_i.sample(icause, ie_v, le, se, sidefx, esrc, ecause, etgt, ec_v, tc, pr);"
+          }
+        ],
+        "fp_mask": null
+      },
+      "r5_limits": "Historical raw hit is recorded. Reproduce the exact event with an independent reference; commit equality alone does not validate trap or internal state.",
+      "profile_routes": [],
+      "binding": null
+    },
+    "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_max_in_range": {
+      "rtl": "src/cov/f_ext_cov.sv:129@91ebe3488126",
+      "status": "EXPERIMENTAL",
+      "observed": true,
+      "links": {
+        "COV-024": {
+          "mapping": "partial",
+          "linked": [
+            "FL-023",
+            "TP-014"
+          ]
+        }
+      },
+      "rtl_predicate": {
+        "point": "cross_conv_opcode_boundary : cross cp_f_conv_opcode, cp_boundary_class",
+        "declaration": "cross_conv_opcode_boundary : cross cp_f_conv_opcode, cp_boundary_class {",
+        "resolved_terms": {
+          "FCVT_S_WU": "{I_FCVT_S_WU}",
+          "max_in_range": "{2}"
+        },
+        "cross_constraints": [
+          {
+            "line": 130,
+            "sv": "ignore_bins fmv      = binsof(cp_f_conv_opcode) intersect {I_FMV_X_W, I_FMV_W_X};"
+          },
+          {
+            "line": 131,
+            "sv": "ignore_bins i2f_oor  = binsof(cp_f_conv_opcode) intersect {I_FCVT_S_W, I_FCVT_S_WU, I_FCVT_S_L, I_FCVT_S_LU} &&\n                             binsof(cp_boundary_class.just_below_min_or_above_max);"
+          }
+        ],
+        "sample_calls": [
+          {
+            "line": 214,
+            "sv": "cg_f_ext_conv_i.sample(r.mn, sgn, is_cvt, r.rm_eff, is_cvt, 0, 1'b0);"
+          },
+          {
+            "line": 216,
+            "sv": "if (bm[k]) cg_f_ext_conv_i.sample(r.mn, sgn, is_cvt, r.rm_eff, is_cvt, k, 1'b1);"
+          }
+        ],
+        "fp_mask": {
+          "can_emit": true,
+          "mask_bit": 2,
+          "opcode": "I_FCVT_S_WU",
+          "source_line": 158
+        }
+      },
+      "r5_limits": "Pinned profile can explore this case. Exact operand steering and validated hit are unproven.",
+      "profile_routes": [
+        "EXPLORE_M_GENERATOR",
+        "EXPLORE_SEQUENCE_CASCADE"
+      ],
+      "binding": null
+    }
+  },
+  "documents": {
+    "COV-029": {
+      "source": {
+        "file": "Pasted text(20261106-012445).txt",
+        "line": 30,
+        "sha256": "e130be1aad72cae2aed786448a0191ee6ba4cf603a77b62146c7c30dfc940740"
+      },
+      "fields": {
+        "Priority": "P0 - Must have",
+        "Bins / Values": "MANDATORY exact-op bins={FCVT.W.D,FCVT.WU.D,FCVT.L.D,FCVT.LU.D,FCVT.D.W,FCVT.D.WU,FCVT.D.L,FCVT.D.LU,FCVT.S.D, [excerpt]",
+        "Sampling Point (trigger)": "WHEN=RETIRE(i)=CORE.commit_stage_i.commit_ack_o[i] && !CORE.commit_stage_i.commit_drop_i[i] (i=0,1; port 0 old [excerpt]"
+      }
+    },
+    "FL-023": {
+      "source": {
+        "file": "Pasted markdown (2)(2).md",
+        "line": 25,
+        "sha256": "da5c818ce9256d8918c0abced9fa4687f808b964c35083d2dbdf981ddf87e03c"
+      },
+      "fields": {
+        "Feature": "FP conversion / register move",
+        "Description": "FCVT cung c\u1ea5p conversion gi\u1eefa FP32/FP64 v\u00e0 integer 32/64 bit signed ho\u1eb7c unsigned, c\u0169ng nh\u01b0 conversion gi\u1eefa S  [excerpt]"
+      }
+    },
+    "TP-014": {
+      "source": {
+        "file": "Pasted markdown (3).md",
+        "line": 16,
+        "sha256": "3d0d53c1c04964690f9a352480d3c8946cc514cb858f2a2b1c56f9b517e47881"
+      },
+      "fields": {
+        "Verification Goal": "X\u00e1c nh\u1eadn architectural result v\u00e0 flags v\u1edbi random FP value v\u00e0 directed special/boundary value.",
+        "Pass/Fail Criteria": "PASS khi result c\u1ee7a DUT kh\u1edbp ISA reference cho NaN/+0/-0 rules, FCVT boundary/rounding v\u00e0 FMV raw-bit preserva [excerpt]",
+        "Verification Method (oracle)": "DUT/Spike architectural trace comparison + targeted FP/int self-check"
+      }
+    },
+    "COV-072": {
+      "source": {
+        "file": "Pasted text(20261106-012445).txt",
+        "line": 73,
+        "sha256": "e130be1aad72cae2aed786448a0191ee6ba4cf603a77b62146c7c30dfc940740"
+      },
+      "fields": {
+        "Priority": "P0 - Must have",
+        "Bins / Values": "MANDATORY cause bins={6_misaligned,7_access_fault,15_page_fault}; operation_class={store,SC,AMO}; side_effect= [excerpt]",
+        "Sampling Point (trigger)": "WHEN=store_unit.ex_o.valid or TRAP=CORE.commit_stage_i.exception_o.valid (no normal retire for trapping instru [excerpt]"
+      }
+    },
+    "FL-065": {
+      "source": {
+        "file": "Pasted markdown (2)(2).md",
+        "line": 67,
+        "sha256": "da5c818ce9256d8918c0abced9fa4687f808b964c35083d2dbdf981ddf87e03c"
+      },
+      "fields": {
+        "Feature": "Store / AMO exceptions",
+        "Description": "Store/AMO operation s\u1eed d\u1ee5ng cause 6 cho misaligned address, cause 7 cho access fault v\u00e0 cause 15 cho page faul [excerpt]"
+      }
+    },
+    "TP-035": {
+      "source": {
+        "file": "Pasted markdown (3).md",
+        "line": 37,
+        "sha256": "3d0d53c1c04964690f9a352480d3c8946cc514cb858f2a2b1c56f9b517e47881"
+      },
+      "fields": {
+        "Verification Goal": "Generate broad exception stimulus khi c\u00f3 th\u1ec3 v\u00e0 d\u00f9ng directed cho t\u1eebng reachable fault class, LR/SC/AMO classi [excerpt]",
+        "Pass/Fail Criteria": "PASS khi cause, epc v\u00e0 tval \u0111\u00fang expected fault class, LR d\u00f9ng load-class cause, SC/AMO d\u00f9ng store-class cause [excerpt]",
+        "Verification Method (oracle)": "DUT/ISS comparison khi ph\u00f9 h\u1ee3p + trap-context self-check + memory scoreboard"
+      }
+    },
+    "COV-024": {
+      "source": {
+        "file": "Pasted text(20261106-012445).txt",
+        "line": 25,
+        "sha256": "e130be1aad72cae2aed786448a0191ee6ba4cf603a77b62146c7c30dfc940740"
+      },
+      "fields": {
+        "Priority": "P0 - Must have",
+        "Bins / Values": "MANDATORY exact-op bins={FCVT.W.S,FCVT.WU.S,FCVT.L.S,FCVT.LU.S,FCVT.S.W,FCVT.S.WU,FCVT.S.L,FCVT.S.LU,FMV.X.W,F [excerpt]",
+        "Sampling Point (trigger)": "WHEN=RETIRE(i)=CORE.commit_stage_i.commit_ack_o[i] && !CORE.commit_stage_i.commit_drop_i[i] (i=0,1; port 0 old [excerpt]"
+      }
+    }
+  },
+  "history": {
+    "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D": [
+      {
+        "run_id": "RUN-c177c405285037e5",
+        "relation": "backend_only",
+        "backend": "EXPLORE_SEQUENCE_CASCADE",
+        "gate": "PASS_SCOPED",
+        "exact_delta": false,
+        "observed_gain": 0,
+        "validated_gain": 0,
+        "seconds": 61.487,
+        "error": null,
+        "source": {
+          "config_sha256": "fcbdd139c2c240bd672ca4c507dae7ccebb279548299f6933ce422afc4422f14",
+          "origin": "fusiondv-r5-work-uka5m6",
+          "path": "evidence/r5-development/windows-ollama/round1wt_1/feedback.json",
+          "sha256": "b5321c47f2e40690bad2cc875243d0569acd5e7c83ec142210f6c0497c836072",
+          "summary_sha256": "69552c685a2e59b70abb43a66d7762e78659262323edbfd5ef8f6a57a392e20f"
+        }
+      }
+    ],
+    "cg_exception.cp_store_exception_scenario.store_cause6_misaligned": [],
+    "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_max_in_range": [
+      {
+        "run_id": "RUN-dba1994ea0410e6d",
+        "relation": "exact",
+        "backend": "EXPLORE_M_GENERATOR",
+        "gate": "PASS_SCOPED",
+        "exact_delta": true,
+        "observed_gain": 0,
+        "validated_gain": 1,
+        "seconds": 4.826,
+        "error": null,
+        "source": {
+          "config_sha256": "12262796e130ef8b0ef0ea08b8561f223c8cd31845c8759490c50c3f7c5c6d91",
+          "origin": "fusiondv-r5-work-uka5m6",
+          "path": "evidence/r5-development/deterministic/round1wt_4/feedback.json",
+          "sha256": "bd6405d92ce53b3283ae7756c49a422ca8d4b668df9edb103a6d4403f5c8c4a7",
+          "summary_sha256": "3575bcd8aef4ebcbd5e72f826c291c51b3a2af70abcd843e71461d5fa463ee66"
+        }
+      },
+      {
+        "run_id": "RUN-d989b6c323b43678",
+        "relation": "backend_only",
+        "backend": "EXPLORE_M_GENERATOR",
+        "gate": "PASS_SCOPED",
+        "exact_delta": false,
+        "observed_gain": 0,
+        "validated_gain": 0,
+        "seconds": 40.359,
+        "error": null,
+        "source": {
+          "config_sha256": "fcbdd139c2c240bd672ca4c507dae7ccebb279548299f6933ce422afc4422f14",
+          "origin": "fusiondv-r5-work-uka5m6",
+          "path": "evidence/r5-development/windows-ollama/round1wt_2/feedback.json",
+          "sha256": "656bb4bce16206ab2fccdc904cd29efcd99b3dcc18877c7a969e42197621cb51",
+          "summary_sha256": "69552c685a2e59b70abb43a66d7762e78659262323edbfd5ef8f6a57a392e20f"
+        }
+      },
+      {
+        "run_id": "RUN-c177c405285037e5",
+        "relation": "backend_only",
+        "backend": "EXPLORE_SEQUENCE_CASCADE",
+        "gate": "PASS_SCOPED",
+        "exact_delta": false,
+        "observed_gain": 0,
+        "validated_gain": 0,
+        "seconds": 61.487,
+        "error": null,
+        "source": {
+          "config_sha256": "fcbdd139c2c240bd672ca4c507dae7ccebb279548299f6933ce422afc4422f14",
+          "origin": "fusiondv-r5-work-uka5m6",
+          "path": "evidence/r5-development/windows-ollama/round1wt_1/feedback.json",
+          "sha256": "b5321c47f2e40690bad2cc875243d0569acd5e7c83ec142210f6c0497c836072",
+          "summary_sha256": "69552c685a2e59b70abb43a66d7762e78659262323edbfd5ef8f6a57a392e20f"
+        }
+      }
+    ]
+  },
+  "local_history": [
+    {
+      "round": 1,
+      "target": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+      "backend": "DIRECTED_WT_FP",
+      "gate": "PASS_SCOPED",
+      "status": "MEASURED",
+      "observed_delta": [],
+      "validated_delta": [
+        "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S"
+      ],
+      "error": null
+    }
+  ],
+  "backend_contracts": {
+    "EXPLORE_M_GENERATOR": {
+      "backend": "DRVFuzz",
+      "limits": "No per-bin operand steering and no machine/supervisor CSR generation in this profile",
+      "mode": "PROFILE_EXPLORATION",
+      "oracle": "ELF/manifest checks, WT versus Spike commit gate, exact native hit",
+      "relative_cost": 1,
+      "stimulus": "Pinned RV64 FP conversion profile and binary, SDModel, capture_fflags"
+    },
+    "EXPLORE_SEQUENCE_CASCADE": {
+      "backend": "Cascade",
+      "limits": "No per-bin operand steering, privilege/trap/MMIO contracts require separate evidence",
+      "mode": "PROFILE_EXPLORATION",
+      "oracle": "ELF/manifest checks, WT versus Spike commit gate, exact native hit",
+      "relative_cost": 1,
+      "stimulus": "Pinned Cascade program generator and its WT FP/sequence path"
+    }
+  },
+  "preflight_failures": {},
+  "index_sha256": "216cb074c0763b1bb1800161ed0b8f8d93007c163f5a5ef2370ccb31c6e8b52e",
+  "packet_sha256": "c3476f8eebfed3ab489fa304229887f19a9d984b301459fdafa0ffefeda9128c"
+}

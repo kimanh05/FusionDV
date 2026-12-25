@@ -1,0 +1,122 @@
+{
+  "name": "rv64i_m-fcvt.d.l_b25-01",
+  "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.d.l_b25-01.S",
+  "group": "D",
+  "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+  "source_sha256": "4ce5cd1ae9facfcac06b0dd013d82d94e8b50841456ff467b91def852acb02d9",
+  "status": "PASS",
+  "seed": 20261026,
+  "coverage_merge": "INCLUDED",
+  "compile": {
+    "command": [
+      "riscv64-unknown-elf-gcc",
+      "-march=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+      "-mabi=lp64d",
+      "-DXLEN=64",
+      "-DFLEN=64",
+      "-DTEST_CASE_1=True",
+      "-static",
+      "-mcmodel=medany",
+      "-fvisibility=hidden",
+      "-nostdlib",
+      "-nostartfiles",
+      "-I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/",
+      "-I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "-T",
+      "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/link.ld",
+      "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.d.l_b25-01.S",
+      "-o",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/tests/rv64i_m-fcvt.d.l_b25-01/test.elf"
+    ],
+    "returncode": 0,
+    "seconds": 0.377
+  },
+  "elf_sha256": "01be3b650fb045a4c83ac890a2f2634c3d633f30884731dc5d31f98c6d6fe711",
+  "symbols": {
+    "begin_signature": "0x80003000",
+    "end_signature": "0x80003220",
+    "tohost": "0x80001000"
+  },
+  "reference": {
+    "command": [
+      "timeout",
+      "-k",
+      "2s",
+      "30s",
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "--isa=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+      "+signature=/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/tests/rv64i_m-fcvt.d.l_b25-01/spike.signature",
+      "+signature-granularity=4",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/tests/rv64i_m-fcvt.d.l_b25-01/test.elf"
+    ],
+    "returncode": 0,
+    "seconds": 0.168
+  },
+  "dut": {
+    "command": [
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/Variane_native_signature",
+      "--seed=20261026",
+      "--max-cycles=200000",
+      "+debug_disable=1",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/atomic_arch_20261027/tests/rv64i_m-fcvt.d.l_b25-01/test.elf",
+      "+tohost_addr=80001000",
+      "+time_out=200000"
+    ],
+    "returncode": 0,
+    "seconds": 0.426
+  },
+  "retired": 539,
+  "atomic_retired": 0,
+  "lr_retired": 0,
+  "sc_retired": 0,
+  "signature_stores": 66,
+  "unsafe_signature_stores": [],
+  "tohost_writes": [
+    1
+  ],
+  "trace_sha256": "3b6696e00ddde2363f8d0ef345f5f59f11579fe46318281b09ffbaa06d3f2ab7",
+  "signature_source": "Direct simulated SRAM dump",
+  "cycles": 1847,
+  "signature_match": true,
+  "reason": "Post-reset retirement and complete signature equal Spike",
+  "new_bins_campaign": [
+    "cg_csr.cp_csr_op.CSRRW",
+    "cg_csr.cp_csr_op.CSRRWI",
+    "cg_csr.cp_access_class.RW",
+    "cg_csr.cp_zero_semantic.rd_x0",
+    "cg_csr.cp_csr_addr_class.implemented_RW",
+    "cg_csr.cp_access_kind.write",
+    "cg_csr.cp_access_kind.set",
+    "cg_csr.cross_csr_legality.implemented_RW_x_M_x_commit",
+    "cg_csr.cp_status_field.FS",
+    "cg_csr.cp_field_value.value_1",
+    "cg_csr.cp_field_value.value_3",
+    "cg_csr.cp_dependent_operation.FP_access",
+    "cg_csr.cross_status_field_value.FS_x_value_1",
+    "cg_csr.cross_status_field_value.FS_x_value_3",
+    "cg_d_ext_conv.cp_int_signedness.signed_int",
+    "cg_d_ext_conv.cp_rounding_mode.RNE",
+    "cg_d_ext_conv.cp_boundary_class.zero",
+    "cg_d_ext_conv.cp_boundary_class.max_in_range",
+    "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_L_x_max_in_range",
+    "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_L_x_zero",
+    "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_L",
+    "cg_d_ext_mem.cp_d_mem_opcode.FSD",
+    "cg_d_ext_mem.cp_f64_value_class.pos_zero",
+    "cg_d_ext_mem.cp_f64_value_class.pos_one",
+    "cg_d_ext_mem.cp_f64_value_class.neg_one",
+    "cg_fp_ctrl.cp_fs_state.Initial",
+    "cg_fp_ctrl.cp_fs_state.Dirty",
+    "cg_fp_ctrl.cp_fp_csr.fcsr",
+    "cg_fp_ctrl.cp_rm.RNE",
+    "cg_fp_ctrl.cp_fflags.NX",
+    "cg_fp_ctrl.cp_fflags.none"
+  ],
+  "observed_deviations": [],
+  "elf_entry": "0x80000000",
+  "symbol_addresses": {
+    "begin_signature": "0x80003000",
+    "end_signature": "0x80003220",
+    "tohost": "0x80001000"
+  }
+}

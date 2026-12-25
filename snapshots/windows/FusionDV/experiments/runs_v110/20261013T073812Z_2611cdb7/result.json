@@ -1,0 +1,34 @@
+{
+  "schema": "fusiondv.v110.three_backend.1",
+  "version": "1.1.0-research-prototype",
+  "run_id": "20261013T073812Z_2611cdb7",
+  "goal_id": "RTL_TOGGLE_COVERAGE",
+  "expected_strategy": "STATE",
+  "policy": "llm",
+  "status": "NOT_RUN",
+  "attempts": [
+    {
+      "attempt": 1,
+      "plan": {
+        "goal_id": "RTL_TOGGLE_COVERAGE",
+        "strategy": "STATE",
+        "backend": "BMCFuzz_ORIGINAL",
+        "sdmodel_probability": 0.5,
+        "profile": "combined",
+        "reason": "RTL signal toggle coverage is specifically tied to the native BMCFuzz environment and validated RTL coverage reports. While the STATE strategy targets this objective, the native BMCFuzz readiness is currently unknown and must be verified preflight. Thus, a moderate probability is assigned to ensure ",
+        "capability_match": true
+      },
+      "planning_seconds": 13.807,
+      "backend_executed": false,
+      "backend_seconds": 0.0,
+      "status": "NOT_RUN"
+    }
+  ],
+  "elapsed_seconds": 13.807,
+  "backend_executed": false,
+  "dut_functional_coverage_measured": false,
+  "native_bmcfuzz_integrated": true,
+  "native_bmcfuzz_coverage_proven": false,
+  "simfuzz_original_integrated": false,
+  "note": "DATA/SEQUENCE are Spike ISS checks. STATE requires native BMCFuzz and validated RTL coverage report."
+}

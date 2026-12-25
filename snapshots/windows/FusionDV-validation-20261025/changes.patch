@@ -1,0 +1,423 @@
+--- before/tools/cva6_orchestrator_v116.py
++++ after/tools/cva6_orchestrator_v116.py
+@@ -18,6 +18,12 @@
+ import cva6_dut_worker_v115 as worker
+ import cva6_feedback_plan_v115 as feedback_tool
+ 
++class PlannerRejected(ValueError):
++    pass
++
++class PlannerUnavailable(RuntimeError):
++    pass
++
+ def write(path, value):
+     p.write_new(path, value)
+ 
+@@ -44,12 +50,24 @@
+     chosen = runner.checked_plan(plan)
+     if chosen['id'] not in generators.PROFILES or chosen['profile'] != generators.PROFILES[chosen['id']]:
+         raise ValueError('unsupported/diagnostic/SEQUENCE action; no fallback')
+-    text = plan['decision']['first_check'].lower()
+-    # A negated history disclaimer is not a request for an inspection step.
+-    text = re.sub(r'ensuring no (?:prior execution or inspection has been performed|repeat of prior diagnostic or inspection steps)\.?', '', text)
+-    if re.search(r'diagnostic|standalone|inspect|disassembl|opcode presence|exact operand', text):
++    text = plan['decision']['first_check'].lower().strip()
++    # Remove only complete, narrowly scoped history disclaimers. Never erase
++    # following instructions, including adversarial inspection clauses.
++    activity = r'(?:prior\s+)?(?:diagnostics?|inspection|exact[- ]operand\s+chas(?:e|ing)|operand\s+chas(?:e|ing))(?:\s+steps)?'
++    activities = activity + r'(?:\s+(?:or|and)\s+' + activity + r')*'
++    history = (
++        r'ensuring no prior execution or inspection has been performed',
++        r'ensuring no repeat of ' + activities,
++        r'without repeating ' + activities,
++        r'ensuring no ' + activities + r' (?:is|are) repeated',
++    )
++    for disclaimer in history:
++        text = re.sub(r'(?:,\s*)?' + disclaimer + r'(?=\s*(?:[.;]|$))', '', text)
++    if re.search(r'diagnostic|standalone|inspect|disassembl|opcode presence|exact[- ]operand|operand chase', text):
+         raise ValueError('stale diagnostic/inspection action; request a new bounded generation round')
+-    if not re.search(r'\b(?:generate|generating|generation|testcase|elf)\b', text):
++    # An ELF mention alone does not establish a new generation request.
++    if not re.match(r'^(?:generate|generating)\b', text) or not re.search(
++            r'\bnew\s+(?:elf(?:/testcase)?|testcase)\b', text):
+         raise ValueError('action does not request new generation')
+     return chosen
+ 
+@@ -108,8 +126,13 @@
+     context_data['requested_round'] = (binding or {}).get('round','NEXT_PLAN_ONLY_NOT_BOUND')
+     context_data['first_check_requirement'] = 'A concrete sentence requesting generation of one NEW ELF/testcase for requested_round. Never return a previous round name or a diagnostic/inspection step.'
+     for attempt in range(2):
+-        raw = (dict(action_id=mock_action,reason='Explore one new bounded random testcase; coverage remains unmerged.',first_check='Generate one new ELF with the proven profile for this round.') if mock else
+-               compact.live_choose(context_data,out,stem+'_'+str(attempt),timeout,num_ctx,num_predict))
++        if mock:
++            raw = dict(action_id=mock_action,reason='Explore one new bounded random testcase; coverage remains unmerged.',first_check='Generate one new ELF with the proven profile for this round.')
++        else:
++            try:
++                raw = compact.live_choose(context_data,out,stem+'_'+str(attempt),timeout,num_ctx,num_predict)
++            except Exception as exc:
++                raise PlannerUnavailable(str(exc)) from exc
+         write(out/(stem+'_response_'+str(attempt)+'.json'),raw)
+         try:
+             plan['decision'] = p.validate_choice(raw, plan['candidates'])
+@@ -133,7 +156,7 @@
+         path = out/(stem+'.json')
+         write(path,plan)
+         return path
+-    raise ValueError('planner rejected; stopped without fallback')
++    raise PlannerRejected('planner rejected; stopped without fallback')
+ 
+ def resume(path, binding, report, execute=False):
+     plan = load(path)
+@@ -273,10 +296,24 @@
+             write(out/'memory_after.json',dict(legacy_context=str(after_context),previous_verified_round=prior,
+                   current_round_feedback=fb,pending_coverage=str(out/'pending_coverage_after.json'),backend_capabilities='DATA_AND_SEQUENCE_PINNED_V116',measured=bool(a.execute),official_cumulative='506/2275'))
+             result['stages'] += ['FEEDBACK_SAVED','MEMORY_UPDATED']
+-            next_plan = choose(report_path,after_context,fb,out,'next_plan_only',a.mock_qwen,a.llm_timeout,None,a.num_ctx,a.num_predict)
+-            result['stages'] += ['NEXT_PLAN_ONLY']
++            # Execution/feedback/baseline failures stay fatal. Only an advisory
++            # planner failure is separated from the completed round.
++            if a.execute:
++                if feedback_tool.verified_feedback(dut,cva6,report) != fb:
++                    raise ValueError('DUT feedback changed before next planning')
+             if p.sha(native)!=baseline_sha: raise ValueError('frozen baseline changed')
+-            result.update(status='ROUND_COMPLETED' if a.execute else 'DRY_RUN_PASS',next_plan=str(next_plan))
++            result['round_status'] = 'ROUND_COMPLETED' if a.execute else 'DRY_RUN_PASS'
++            try:
++                next_plan = choose(report_path,after_context,fb,out,'next_plan_only',a.mock_qwen,a.llm_timeout,None,a.num_ctx,a.num_predict)
++            except (PlannerRejected, PlannerUnavailable) as exc:
++                result.update(next_plan_status='FAILED',next_plan_error=str(exc))
++                write(out/'next_plan_only_error.json',dict(status='FAILED',error=str(exc),execution='NOT_RUN'))
++            else:
++                result.update(next_plan_status='VALIDATED_ADVISORY_ONLY',next_plan=str(next_plan))
++                result['stages'].append('NEXT_PLAN_ONLY')
++            if p.sha(native)!=baseline_sha: raise ValueError('frozen baseline changed')
++            result['status'] = result['round_status']
++
+     except Exception as exc:
+         result['error'] = str(exc)
+     write(out/'result.json',result)
+--- before/tools/cva6_campaign_v117.py
++++ after/tools/cva6_campaign_v117.py
+@@ -3,6 +3,7 @@
+ import argparse,json,subprocess,sys,uuid
+ from pathlib import Path
+ import cva6_coverage_plan_v114 as p
++import cva6_execution_runner_v114 as runner
+ 
+ def main():
+     ap=argparse.ArgumentParser(description=__doc__)
+@@ -10,8 +11,14 @@
+     ap.add_argument('--execute',action='store_true')
+     ap.add_argument('--mock-qwen',action='store_true')
+     ap.add_argument('--mock-backend',choices=['DATA','SEQUENCE'],default='SEQUENCE')
++    ap.add_argument('--timeout',type=int,default=120)
++    ap.add_argument('--llm-timeout',type=int,default=120)
++    ap.add_argument('--round-timeout',type=int,default=900)
++    ap.add_argument('--num-predict',type=int,default=160)
+     a=ap.parse_args()
+     if not 1<=a.budget<=20: ap.error('budget 1..20')
++    if not 1<=a.timeout<=180 or not 30<=a.llm_timeout<=900 or not 60<=a.round_timeout<=1800: ap.error('invalid time bounds')
++    if not 80<=a.num_predict<=300: ap.error('num-predict 80..300')
+     if a.execute and a.mock_qwen: ap.error('mock cannot execute')
+     key='campaign_'+uuid.uuid4().hex[:12]
+     out=p.ROOT/'experiments/cva6_closure'/key;out.mkdir()
+@@ -19,15 +26,18 @@
+     for i in range(a.budget):
+         cmd=[sys.executable,str(p.ROOT/'tools/cva6_orchestrator_v116.py'),
+              '--round',f'round1cascade_{key}_{i+1}','--run-id',f'{key}_{i+1}',
+-             '--execute' if a.execute else '--dry-run','--mock-backend',a.mock_backend]
++             '--execute' if a.execute else '--dry-run','--mock-backend',a.mock_backend,
++             '--timeout',str(a.timeout),'--llm-timeout',str(a.llm_timeout),'--num-predict',str(a.num_predict)]
+         if a.mock_qwen: cmd.append('--mock-qwen')
+-        with (out/f'round_{i+1}.log').open('x') as log:
+-            rc=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,timeout=1800).returncode
++        rc,state=runner.run_bounded(cmd,p.ROOT,out/f'round_{i+1}.log',a.round_timeout)
+         result=p.ROOT/'experiments/cva6_closure/orchestrator_v116'/f'{key}_{i+1}'/'result.json'
+-        record=json.loads(result.read_text())
+-        rows.append(dict(round=i+1,returncode=rc,result=str(result),status=record['status']))
++        record=json.loads(result.read_text()) if result.is_file() else dict(status='MISSING_RESULT')
++        # A failed advisory proposal cannot be executed. Each new invocation
++        # replans from reverified DUT feedback and freshly pinned evidence.
++        if state!='EXITED': record=dict(status='ROUND_TIMEOUT')
++        rows.append(dict(round=i+1,returncode=rc,result=str(result),status=record['status'],next_plan_status=record.get('next_plan_status'),process_state=state))
+         (out/'result.json').write_text(json.dumps(dict(rounds=rows,coverage_merge='NOT_RUN'),indent=2))
+         if rc or record['status'] not in ('ROUND_COMPLETED','DRY_RUN_PASS'): break
+     print(out/'result.json')
+-    return 0 if len(rows)==a.budget and all(x['returncode']==0 for x in rows) else 2
++    return 0 if len(rows)==a.budget and all(x['returncode']==0 and x['status'] in ('ROUND_COMPLETED','DRY_RUN_PASS') for x in rows) else 2
+ if __name__=='__main__': raise SystemExit(main())
+--- before/tools/cva6_generators_v116.py
++++ after/tools/cva6_generators_v116.py
+@@ -21,6 +21,13 @@
+     if action==DATA: runner.preflight(value)
+     else:
+         import cva6_cascade_backend_v117 as cascade
++        approved = Path.home()/'riscv-tools'
++        for field, expected in (
++                ('root', approved/'cascade-meta'),
++                ('python', approved/'cascade-venv/bin/python3'),
++                ('spike', approved/'install/bin/spike')):
++            if Path(value[field]).absolute() != expected:
++                raise ValueError('Cascade profile path outside proven installation: '+field)
+         cascade.preflight(value)
+     return path,value
+ 
+--- before/tools/cva6_coverage_plan_v114.py
++++ after/tools/cva6_coverage_plan_v114.py
+@@ -73,7 +73,10 @@
+         if not isinstance(raw[k],str) or not raw[k].strip() or len(raw[k])>500:raise ValueError('Invalid response text')
+     text=(raw['reason']+' '+raw['first_check']).lower()
+     # Remove explicit negations before detecting positive success claims.
+-    claims=re.sub(r'\b(?:not|never|no|cannot|can not|does not|do not)\b[^.;\n]{0,120}', '', text)
++    # A bounded denial of a guarantee is not a positive feasibility claim.
++    # Remove only the denied guarantee token, retaining later positive claims.
++    text_claims=re.sub(r'\bwithout\s+(?:any\s+)?guarantee(?:s|d)?\b', '', text)
++    claims=re.sub(r'\b(?:not|never|no|cannot|can not|does not|do not)\b[^.;\n]{0,120}', '', text_claims)
+     if any(x in text for x in ('divw','divisor','divide')) and chosen['id'] in ('DATA_M_MUL_MAX_SIGNED','EXPLORE_M_GENERATOR'):
+         raise ValueError('Stale divide justification for multiply target rejected')
+     if re.search(r'(equivalence.{0,20}(passed|proven)|closure.{0,15}(achieved|complete)|\bguarantee(?:s|d)?\b.{0,60}(operand|hit|max_signed))',claims):raise ValueError('Unsupported success/feasibility claim')
+--- before/tools/test_cva6_sequence_v116.py
++++ after/tools/test_cva6_sequence_v116.py
+@@ -25,13 +25,14 @@
+                 result=g.generate(g.SEQUENCE,out,plan,'round1j',10,False)
+                 self.assertEqual(result['status'],'DRY_RUN_VALIDATED');proc.assert_not_called()
+ 
+-    def test_command_gen_compile_only_unique_output(self):
++    def test_command_cascade_pinned_source_unique_output(self):
+         _,profile=g.preflight(g.SEQUENCE)
+-        cmd,cwd,env=g.command(g.SEQUENCE,Path('/tmp/unique-run'))
+-        self.assertEqual(cmd[cmd.index('--steps')+1],'gen,gcc_compile')
+-        self.assertEqual(cmd[cmd.index('--output')+1],'/tmp/unique-run/pyflow')
+-        self.assertEqual(cmd[cmd.index('--seed')+1],'12571')
+-        self.assertIn('dvvenv/bin',env['PATH']);self.assertEqual(cwd,Path(profile['root']))
++        cmd,cwd,env=g.command(g.SEQUENCE,Path('/tmp/unique-run'),seed=12572)
++        self.assertEqual(cmd,[profile['python'],str(o.p.ROOT/'tools/cascade_cva6_handoff_v1.py')])
++        self.assertEqual(env['CASCADE_DATADIR'],'/tmp/unique-run/cascade')
++        self.assertEqual(env['FUSIONDV_CASCADE_SEED'],'12572')
++        self.assertEqual(cwd,Path(profile['root']))
++        self.assertEqual(env['PYTHONPATH'],str(cwd/'fuzzer'))
+ 
+     def test_missing_and_tampered_pin_rejected(self):
+         _,profile=g.profile(g.SEQUENCE)
+@@ -41,8 +42,10 @@
+ 
+     def test_wrong_source_rejected(self):
+         _,profile=g.profile(g.SEQUENCE)
+-        with patch.object(g,'profile',return_value=(Path('/registry'),dict(profile,root='/fake/source'))):
+-            with self.assertRaises(ValueError):g.preflight(g.SEQUENCE)
++        for field in ('root','python','spike'):
++            altered=dict(profile);altered[field]='/fake/source'
++            with self.subTest(field=field),patch.object(g,'profile',return_value=(Path('/registry'),altered)):
++                with self.assertRaises(ValueError):g.preflight(g.SEQUENCE)
+ 
+     def test_fake_elf_rejected(self):
+         with tempfile.TemporaryDirectory() as d:
+@@ -63,10 +66,12 @@
+         import shutil,io
+         from contextlib import redirect_stdout
+         import cva6_dut_adapter_v116 as adapter
+-        fixture=sorted((o.p.ROOT/'experiments/cva6_closure/sequence_preflight_v116').glob('*/generator/generated/program.elf'))[-1].parent
++        fixture=max((o.p.ROOT/'experiments/cva6_closure').glob('cascade_smoke_*/spike_validation.json'),key=lambda x:x.stat().st_mtime).parent/'generated'
+         reportpath=o.p.DEFAULT_CVA6/'logs/round1g/bridge/round1g_coverage.json'
+         with tempfile.TemporaryDirectory() as d:
+             run=Path(d);shutil.copytree(fixture,run/'generated')
++            for name in ('spike.log','spike_validation.json'):
++                shutil.copy2(fixture.parent/name,run/name)
+             report,plan=o.p.build(reportpath)
+             plan.update(generator_interface='v116',executable_generator_actions=list(g.PROFILES),planner='WINDOWS_OLLAMA_QWEN',llm_model=compact.MODEL)
+             plan['candidates'].append(g.candidate(report))
+@@ -105,7 +110,7 @@
+                     out=root/name;out.mkdir();g.generate(g.SEQUENCE,out,plan,'round1j',1,False)
+                 plan.write_text('{"planner":"AUDIT_PREFLIGHT_NOT_AGENT"}')
+                 out=root/'audit';out.mkdir();g.generate(g.SEQUENCE,out,plan,'round1j',1,False)
+-            self.assertNotEqual(seen[0],seen[1]);self.assertEqual(seen[2],12571)
++            self.assertNotEqual(seen[0],seen[1]);self.assertEqual(seen[2],12572)
+             self.assertTrue(all(1<=x<=2147483647 for x in seen))
+ 
+     def test_sequence_visible_to_qwen(self):
+--- before/tools/test_cva6_orchestrator_regression.py
++++ after/tools/test_cva6_orchestrator_regression.py
+@@ -0,0 +1,134 @@
++import io,json,tempfile,unittest
++from pathlib import Path
++from types import SimpleNamespace
++from contextlib import ExitStack,redirect_stdout
++from unittest.mock import patch
++import cva6_orchestrator_v116 as o
++
++class Regression(unittest.TestCase):
++    def test_generation_and_bounded_negations(self):
++        texts=[
++            'Generate one NEW ELF testcase using bounded random CVA6 generation with pinned proven profile, targeting M instruction operands with max_signed corner, ensuring no repeat of diagnostic or operand chase.',
++            'Generate one NEW ELF, ensuring no prior execution or inspection has been performed.',
++            'Generate one NEW ELF, ensuring no repeat of prior diagnostic or inspection steps.',
++            'Generate one NEW testcase using pinned Cascade CVA6 handoff.',
++            'Generate one NEW ELF, ensuring no repeat of prior diagnostic or operand chase steps.',
++            'Generate one NEW ELF, without repeating prior diagnostics or exact-operand chase.',
++            'Generate one NEW ELF, ensuring no prior inspection or exact-operand chase is repeated.',
++        ]
++        for action,profile in o.generators.PROFILES.items():
++            for text in texts:
++                with self.subTest(action=action,text=text),patch.object(o.runner,'checked_plan',return_value=dict(id=action,profile=profile)):
++                    self.assertEqual(o.feasible(dict(decision=dict(first_check=text)))['id'],action)
++
++    def test_dangerous_and_ambiguous_requests(self):
++        texts=[
++            'Inspect assembly for a new ELF testcase',
++            'Generate one NEW ELF then inspect opcode presence',
++            'Generate one NEW ELF, ensuring no repeat of diagnostic or operand chase; inspect assembly.',
++            'Generate one NEW ELF, ensuring no repeat of diagnostic or operand chase and inspect assembly',
++            'Generate one NEW ELF with exact-operand constraints',
++            'Generate one NEW ELF with exact operand constraints',
++            'Generate one NEW ELF then run standalone diagnostic',
++            'Do not generate one NEW ELF; inspect the old one',
++            'Generation of an ELF', 'ELF testcase', 'Generate an existing ELF',
++            'Generate one NEW ELF then disassemble the output',
++            'Generate one NEW ELF, without repeating prior diagnostics or exact-operand chase; inspect assembly.',
++            'Generate one NEW ELF, without repeating prior diagnostics or exact-operand chase and inspect assembly',
++            'Generate one NEW ELF, ensuring no inspection is repeated; run a standalone diagnostic.',
++        ]
++        for text in texts:
++            with self.subTest(text=text),patch.object(o.runner,'checked_plan',return_value=dict(id=o.generators.DATA,profile=o.generators.PROFILES[o.generators.DATA])):
++                with self.assertRaises(ValueError):o.feasible(dict(decision=dict(first_check=text)))
++        for action,profile in [('fake',None),(o.generators.DATA,'CASCADE_CVA6_HANDOFF_V117'),(o.generators.SEQUENCE,'DRVFUZZ_CVA6_RV64_PROVEN')]:
++            with patch.object(o.runner,'checked_plan',return_value=dict(id=action,profile=profile)):
++                with self.assertRaises(ValueError):o.feasible(dict(decision=dict(first_check='Generate one NEW ELF.')))
++
++    def test_without_guarantee_retains_positive_claim_guard(self):
++        candidates=[dict(id=o.generators.DATA)]
++        for reason in ('Bounded exploration without guaranteed exact operand values.',
++                       'Bounded exploration without any guarantee of target hits.'):
++            raw=dict(action_id=o.generators.DATA,reason=reason,first_check='Generate one NEW ELF.')
++            self.assertEqual(o.p.validate_choice(raw,candidates)['action_id'],o.generators.DATA)
++            raw['reason'] += ' Guaranteed target hit.'
++            with self.assertRaises(ValueError):o.p.validate_choice(raw,candidates)
++        for reason in ('Guaranteed exact operand hits.', 'Equivalence proven.', 'Closure achieved.'):
++            with self.assertRaises(ValueError):
++                o.p.validate_choice(dict(action_id=o.generators.DATA,reason=reason,first_check='Generate one NEW ELF.'),candidates)
++
++    def run_main(self,root,next_error=None,feedback_error=None,baseline_drift=False,late_feedback_error=False):
++        native=root/'baseline.dat';native.write_text('frozen')
++        report=SimpleNamespace(model_id='model')
++        fb=dict(execution='DUT_COMPLETED',provenance={})
++        count=[0]
++        def choose(reportpath,context,feedback,out,stem,*args):
++            count[0]+=1
++            if stem=='next_plan_only':
++                if baseline_drift:native.write_text('drift')
++                if next_error:raise next_error
++            path=out/(stem+'.json')
++            o.write(path,dict(decision=dict(action_id=o.generators.DATA)))
++            return path
++        def bounded(cmd,out,*args):
++            dut=root/'dut';dut.mkdir()
++            (out/'dut_worker.log').write_text(json.dumps(dict(result=str(dut/'result.json')))+'\n')
++        verifications=[0]
++        def verified(*args):
++            verifications[0]+=1
++            if late_feedback_error and verifications[0]==3:raise ValueError('feedback changed after memory update')
++            if count[0] and feedback_error:raise feedback_error
++            return fb
++        with ExitStack() as stack:
++            for obj,name,value in [
++                (o.p,'ROOT',root),(o.p.old,'load_report',lambda _:report),
++                (o,'baseline_check',lambda *a:native),(o,'collect',lambda *a:root/'context'),
++                (o,'latest_feedback',lambda *a:fb),(o.ledger,'snapshot',lambda *a:{}),
++                (o.feedback_tool,'verified_feedback',verified),(o,'choose',choose),
++                (o,'resume',lambda *a:None),(o,'feasible',lambda *a:None),
++                (o.generators,'preflight',lambda *a:None),(o.generators,'generate',lambda *a,**kw:None),
++                (o,'bounded',bounded)]:
++                stack.enter_context(patch.object(obj,name,value))
++            stack.enter_context(patch('sys.argv',['o','--execute','--run-id','test','--round','round1test']))
++            with redirect_stdout(io.StringIO()): rc=o.main()
++        return rc,o.load(root/'experiments/cva6_closure/orchestrator_v116/test/result.json')
++
++    def test_advisory_rejection_and_transport_do_not_fail_completed_round(self):
++        for error in [o.PlannerRejected('rejected'),o.PlannerUnavailable('timeout')]:
++            with tempfile.TemporaryDirectory() as d:
++                root=Path(d);(root/'experiments/cva6_closure').mkdir(parents=True)
++                rc,result=self.run_main(root,next_error=error)
++                self.assertEqual(rc,0);self.assertEqual(result['status'],'ROUND_COMPLETED')
++                self.assertEqual(result['next_plan_status'],'FAILED')
++                self.assertNotIn('next_plan',result)
++                self.assertIn('MEMORY_UPDATED',result['stages'])
++
++    def test_bad_feedback_blocks_advisory_and_campaign(self):
++        with tempfile.TemporaryDirectory() as d:
++            root=Path(d);(root/'experiments/cva6_closure').mkdir(parents=True)
++            rc,result=self.run_main(root,feedback_error=ValueError('input provenance changed'))
++            self.assertEqual(rc,2);self.assertEqual(result['status'],'FAILED')
++            self.assertNotIn('next_plan_status',result)
++
++    def test_feedback_reverified_after_memory_before_next_plan(self):
++        with tempfile.TemporaryDirectory() as d:
++            root=Path(d);(root/'experiments/cva6_closure').mkdir(parents=True)
++            rc,result=self.run_main(root,late_feedback_error=True)
++            self.assertEqual(rc,2);self.assertEqual(result['status'],'FAILED')
++            self.assertIn('MEMORY_UPDATED',result['stages'])
++            self.assertNotIn('next_plan_status',result)
++            self.assertIn('feedback changed',result['error'])
++
++    def test_baseline_drift_is_fatal_even_after_advisory_failure(self):
++        with tempfile.TemporaryDirectory() as d:
++            root=Path(d);(root/'experiments/cva6_closure').mkdir(parents=True)
++            rc,result=self.run_main(root,next_error=o.PlannerRejected('rejected'),baseline_drift=True)
++            self.assertEqual(rc,2);self.assertEqual(result['status'],'FAILED')
++            self.assertIn('baseline changed',result['error'])
++
++    def test_nonplanner_error_not_hidden(self):
++        with tempfile.TemporaryDirectory() as d:
++            root=Path(d);(root/'experiments/cva6_closure').mkdir(parents=True)
++            rc,result=self.run_main(root,next_error=OSError('disk failure'))
++            self.assertEqual(rc,2);self.assertEqual(result['status'],'FAILED')
++
++if __name__=='__main__':unittest.main()
+--- before/tools/test_cva6_campaign_regression.py
++++ after/tools/test_cva6_campaign_regression.py
+@@ -0,0 +1,46 @@
++import io,tempfile,unittest,json
++from pathlib import Path
++from unittest.mock import patch
++from contextlib import redirect_stdout
++import cva6_campaign_v117 as c
++import cva6_orchestrator_v116 as o
++
++class CampaignRegression(unittest.TestCase):
++    def run_campaign(self,statuses):
++        with tempfile.TemporaryDirectory() as d:
++            root=Path(d);(root/'experiments/cva6_closure').mkdir(parents=True)
++            commands=[]
++            def run(cmd,cwd,log,timeout):
++                commands.append(cmd)
++                index=len(commands)-1
++                status,rc,state=statuses[min(index,len(statuses)-1)]
++                key=cmd[cmd.index('--run-id')+1]
++                out=root/'experiments/cva6_closure/orchestrator_v116'/key
++                out.mkdir(parents=True)
++                o.write(out/'result.json',dict(status=status,next_plan_status='FAILED',next_plan_error='planner rejected'))
++                return rc,state
++            with patch.object(c.p,'ROOT',root),patch.object(c.runner,'run_bounded',side_effect=run),patch('sys.argv',['campaign','--budget','3','--mock-qwen']):
++                with redirect_stdout(io.StringIO()):rc=c.main()
++            result=json.loads(next((root/'experiments/cva6_closure').glob('campaign_*/result.json')).read_text())
++            return rc,commands,result
++
++    def test_replans_three_distinct_rounds_after_advisory_failure(self):
++        rc,commands,result=self.run_campaign([('DRY_RUN_PASS',0,'EXITED')])
++        self.assertEqual(rc,0);self.assertEqual(len(commands),3)
++        rounds=[cmd[cmd.index('--round')+1] for cmd in commands]
++        self.assertEqual(len(set(rounds)),3)
++        for cmd in commands:
++            self.assertNotIn('--plan-file',cmd)
++            self.assertEqual(cmd[cmd.index('--num-predict')+1],'160')
++        self.assertEqual(result['coverage_merge'],'NOT_RUN')
++
++    def test_invalid_feedback_status_stops_even_on_zero_exit(self):
++        rc,commands,result=self.run_campaign([('FAILED',0,'EXITED')])
++        self.assertEqual(rc,2);self.assertEqual(len(commands),1)
++
++    def test_timeout_never_starts_next_round(self):
++        rc,commands,result=self.run_campaign([('ROUND_COMPLETED',0,'TIMEOUT')])
++        self.assertEqual(rc,2);self.assertEqual(len(commands),1)
++        self.assertEqual(result['rounds'][0]['status'],'ROUND_TIMEOUT')
++
++if __name__=='__main__':unittest.main()

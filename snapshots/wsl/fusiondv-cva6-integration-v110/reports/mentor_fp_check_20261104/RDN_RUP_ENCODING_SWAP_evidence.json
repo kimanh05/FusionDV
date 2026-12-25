@@ -1,0 +1,313 @@
+{
+  "reason": "fpnew RDN=2/RUP=3 passed unchanged to DIV/SQRT, whose constants PLUSINF=2/MINUSINF=3. Encodings are reversed; positive rounded results follow opposite direction.",
+  "source": [
+    {
+      "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpnew_pkg.sv",
+      "sha256": "6fb37b97f2c03aa99dae1ff971e04a809b219d19dd96a863315a55ba853e0409",
+      "lines": [
+        [
+          136,
+          "  // Rounding modes"
+        ],
+        [
+          137,
+          "  typedef enum logic [2:0] {"
+        ],
+        [
+          138,
+          "    RNE = 3'b000,"
+        ],
+        [
+          139,
+          "    RTZ = 3'b001,"
+        ],
+        [
+          140,
+          "    RDN = 3'b010,"
+        ],
+        [
+          141,
+          "    RUP = 3'b011,"
+        ],
+        [
+          142,
+          "    RMM = 3'b100,"
+        ],
+        [
+          143,
+          "    ROD = 3'b101,  // This mode is not defined in RISC-V FP-SPEC"
+        ],
+        [
+          144,
+          "    RSR = 3'b110,  // This mode is not defined in RISC-V FP-SPEC"
+        ],
+        [
+          145,
+          "    DYN = 3'b111"
+        ],
+        [
+          146,
+          "  } roundmode_e;"
+        ]
+      ]
+    },
+    {
+      "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpnew_divsqrt_multi.sv",
+      "sha256": "730dcc585a0f93542282708273ecb0355df7b9ccd4f16c214f680fcff07315f2",
+      "lines": [
+        [
+          277,
+          ""
+        ],
+        [
+          278,
+          "  div_sqrt_top_mvp i_divsqrt_lei ("
+        ],
+        [
+          279,
+          "   .Clk_CI           ( clk_i               ),"
+        ],
+        [
+          280,
+          "   .Rst_RBI          ( rst_ni              ),"
+        ],
+        [
+          281,
+          "   .Div_start_SI     ( div_valid           ),"
+        ],
+        [
+          282,
+          "   .Sqrt_start_SI    ( sqrt_valid          ),"
+        ],
+        [
+          283,
+          "   .Operand_a_DI     ( divsqrt_operands[0] ),"
+        ],
+        [
+          284,
+          "   .Operand_b_DI     ( divsqrt_operands[1] ),"
+        ],
+        [
+          285,
+          "   .RM_SI            ( rnd_mode_q          ),"
+        ],
+        [
+          286,
+          "   .Precision_ctl_SI ( '0                  ),"
+        ],
+        [
+          287,
+          "   .Format_sel_SI    ( divsqrt_fmt         ),"
+        ],
+        [
+          288,
+          "   .Kill_SI          ( flush_i             ),"
+        ],
+        [
+          289,
+          "   .Result_DO        ( unit_result         ),"
+        ],
+        [
+          290,
+          "   .Fflags_SO        ( unit_status         ),"
+        ],
+        [
+          291,
+          "   .Ready_SO         ( unit_ready          ),"
+        ],
+        [
+          292,
+          "   .Done_SO          ( unit_done           )"
+        ],
+        [
+          293,
+          "  );"
+        ]
+      ]
+    },
+    {
+      "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/defs_div_sqrt_mvp.sv",
+      "sha256": "14814817e16137d2ac1d4f0960dd47d7ce9b3bc289e02d4e041ac4c1da93c08f",
+      "lines": [
+        [
+          17,
+          "   localparam C_RM                  = 3;"
+        ],
+        [
+          18,
+          "   localparam C_RM_NEAREST          = 3'h0;"
+        ],
+        [
+          19,
+          "   localparam C_RM_TRUNC            = 3'h1;"
+        ],
+        [
+          20,
+          "   localparam C_RM_PLUSINF          = 3'h2;"
+        ],
+        [
+          21,
+          "   localparam C_RM_MINUSINF         = 3'h3;"
+        ]
+      ]
+    },
+    {
+      "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpu_div_sqrt_mvp/hdl/norm_div_sqrt_mvp.sv",
+      "sha256": "b96f2bebe6a2feb2af7e9b937cf980e6681f907c8da9bd7ecf569f15e73cfddf",
+      "lines": [
+        [
+          401,
+          ""
+        ],
+        [
+          402,
+          ""
+        ],
+        [
+          403,
+          "   always_comb //determine whether to round up or not"
+        ],
+        [
+          404,
+          "     begin"
+        ],
+        [
+          405,
+          "        Mant_roundUp_S = 1'b0;"
+        ],
+        [
+          406,
+          "        case (RM_SI)"
+        ],
+        [
+          407,
+          "          C_RM_NEAREST :"
+        ],
+        [
+          408,
+          "            Mant_roundUp_S = Mant_lower_D[1] && ((Mant_lower_D[0] | Mant_sticky_bit_D )| ( (FP32_SI&&Mant_upper_D[C_MANT_FP64-C_MANT_FP32]) | (FP64_SI&&Mant_upper_D[0]) | (FP16_SI&&Mant_upper_D[C_MANT_FP64-C_MANT_FP16]) | (FP16ALT_SI&&Mant_upper_D[C_MANT_FP64-C_MANT_FP16ALT]) ) );"
+        ],
+        [
+          409,
+          "          C_RM_TRUNC   :"
+        ],
+        [
+          410,
+          "            Mant_roundUp_S = 0;"
+        ],
+        [
+          411,
+          "          C_RM_PLUSINF :"
+        ],
+        [
+          412,
+          "            Mant_roundUp_S = Mant_rounded_S & ~Sign_in_DI;"
+        ],
+        [
+          413,
+          "          C_RM_MINUSINF:"
+        ],
+        [
+          414,
+          "            Mant_roundUp_S = Mant_rounded_S & Sign_in_DI;"
+        ],
+        [
+          415,
+          "          default          :"
+        ],
+        [
+          416,
+          "            Mant_roundUp_S = 0;"
+        ],
+        [
+          417,
+          "        endcase // case (RM_DI)"
+        ],
+        [
+          418,
+          "     end // always_comb begin"
+        ],
+        [
+          419,
+          ""
+        ],
+        [
+          420,
+          "  logic                                 Mant_renorm_S;"
+        ]
+      ]
+    }
+  ],
+  "matrix_case_count": 10,
+  "representative": {
+    "op": "fdiv.s",
+    "precision": "s",
+    "inputs": [
+      "0xffffffff00000001",
+      "0xffffffff40000000"
+    ],
+    "rm": "rdn",
+    "label": "underflow",
+    "pc": "0x80000518",
+    "flags_pc": "0x8000051c",
+    "test": "fdiv_s",
+    "status": "MISMATCH",
+    "rtl": {
+      "pc": "0x80000518",
+      "opcode": "0x18102153",
+      "privilege": 3,
+      "writes": {
+        "f2": 18446744069414584321
+      }
+    },
+    "spike": {
+      "pc": "0x80000518",
+      "opcode": "0x18102153",
+      "privilege": 3,
+      "writes": {
+        "f2": 18446744069414584320
+      }
+    },
+    "rtl_fflags": {
+      "pc": "0x8000051c",
+      "opcode": "0x102ff3",
+      "privilege": 3,
+      "writes": {
+        "x31": 3
+      }
+    },
+    "spike_fflags": {
+      "pc": "0x8000051c",
+      "opcode": "0x102ff3",
+      "privilege": 3,
+      "writes": {
+        "x31": 3
+      }
+    },
+    "failure_family": "RDN_RUP_ENCODING_SWAP"
+  },
+  "isolated_test": "isolated_09_fdiv_s_rdn",
+  "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/isolated_09_fdiv_s_rdn/test.elf",
+  "elf_sha256": "cd62da1d54871ce68439fa9bc9bce4d5a51262904f755efbbfc30f2ffd745174",
+  "strict_first_mismatch": {
+    "index": 14,
+    "rtl": {
+      "pc": "0x80000038",
+      "opcode": "0x18102153",
+      "privilege": 3,
+      "writes": {
+        "f2": 18446744069414584321
+      }
+    },
+    "spike": {
+      "pc": "0x80000038",
+      "opcode": "0x18102153",
+      "privilege": 3,
+      "writes": {
+        "f2": 18446744069414584320
+      }
+    }
+  },
+  "verified_by": "Whole ordered trace + result + explicit fflags read; independent one-operation ELF reproducer",
+  "disassembly": "\n/home/kiman/fusiondv-cva6-integration-v110/reports/mentor_fp_check_20261104/tests/isolated_09_fdiv_s_rdn/test.elf:     file format elf64-littleriscv\n\n\nDisassembly of section .text:\n\n0000000080000000 <_start>:\n    80000000:\t00000297          \tauipc\tt0,0x0\n    80000004:\t04c28293          \taddi\tt0,t0,76 # 8000004c <fail>\n    80000008:\t30529073          \tcsrw\tmtvec,t0\n    8000000c:\t000062b7          \tlui\tt0,0x6\n    80000010:\t3002a073          \tcsrs\tmstatus,t0\n    80000014:\t00301073          \tfscsr\tzero\n    80000018:\t00101073          \tfsflags\tzero\n    8000001c:\tfff0029b          \taddiw\tt0,zero,-1\n    80000020:\t02029293          \tslli\tt0,t0,0x20\n    80000024:\t00128293          \taddi\tt0,t0,1 # 6001 <_start-0x7fff9fff>\n    80000028:\tf2028053          \tfmv.d.x\tft0,t0\n    8000002c:\tffd0029b          \taddiw\tt0,zero,-3\n    80000030:\t01e29293          \tslli\tt0,t0,0x1e\n    80000034:\tf20280d3          \tfmv.d.x\tft1,t0\n\n0000000080000038 <case_0>:\n    80000038:\t18102153          \tfdiv.s\tft2,ft0,ft1,rdn\n\n000000008000003c <flags_0>:\n    8000003c:\t00102ff3          \tfrflags\tt6\n    80000040:\te2010e53          \tfmv.x.d\tt3,ft2\n    80000044:\t00100513          \tli\ta0,1\n    80000048:\t0080006f          \tj\t80000050 <finish>\n\n000000008000004c <fail>:\n    8000004c:\t00300513          \tli\ta0,3\n\n0000000080000050 <finish>:\n    80000050:\t00004297          \tauipc\tt0,0x4\n    80000054:\tfb028293          \taddi\tt0,t0,-80 # 80004000 <tohost>\n    80000058:\t00a2b023          \tsd\ta0,0(t0)\n    8000005c:\t0330000f          \tfence\trw,rw\n\n0000000080000060 <halt>:\n    80000060:\t0000006f          \tj\t80000060 <halt>\n"
+}

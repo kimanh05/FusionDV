@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-11-08T17:11:42" hostname="KimAnh" package="slang_sat" id="0" name="default" tests="1" errors="1" failures="0" time="0" skipped="0">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="ERROR"/>
+</properties>
+<testcase classname="default" name="default" time="0">
+<error type="ERROR"/>
+</testcase>
+<system-out>SBY 17:11:41 [slang_sat] Removing directory '/home/kiman/fusiondv-r7-wip/r7/bench/modeb_probe/bmc/native_like/slang_sat'.
+SBY 17:11:41 [slang_sat] Writing 'slang_sat/src/define.sv'.
+SBY 17:11:41 [slang_sat] Copy '/home/kiman/fusiondv-r7-wip/riscv-tools/cva6-pulp-v1.0.0/core/branch_unit.sv' to '/home/kiman/fusiondv-r7-wip/r7/bench/modeb_probe/bmc/native_like/slang_sat/src/branch_unit.sv'.
+SBY 17:11:41 [slang_sat] Copy '/home/kiman/fusiondv-r7-wip/r7/bench/modeb_probe/bmc/native_like/harness_assert.sv' to '/home/kiman/fusiondv-r7-wip/r7/bench/modeb_probe/bmc/native_like/slang_sat/src/harness_assert.sv'.
+SBY 17:11:41 [slang_sat] engine_0: aiger rIC3
+SBY 17:11:41 [slang_sat] base: starting process &quot;cd slang_sat/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 17:11:42 [slang_sat] base: finished (returncode=0)
+SBY 17:11:42 [slang_sat] prep: starting process &quot;cd slang_sat/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 17:11:42 [slang_sat] prep: finished (returncode=0)
+SBY 17:11:42 [slang_sat] aig: starting process &quot;cd slang_sat/model; yosys -ql design_aiger.log design_aiger.ys&quot;
+SBY 17:11:42 [slang_sat] aig: ERROR: Command syntax error: Unknown option or option in arguments.
+SBY 17:11:42 [slang_sat] aig: &gt; abc -g AND -fast
+SBY 17:11:42 [slang_sat] aig: &gt;            ^
+SBY 17:11:42 [slang_sat] aig: finished (returncode=1)
+SBY 17:11:42 [slang_sat] aig: task failed. ERROR.
+SBY 17:11:42 [slang_sat] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 17:11:42 [slang_sat] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 17:11:42 [slang_sat] summary: engine_0 (aiger rIC3) did not return a status
+SBY 17:11:42 [slang_sat] summary: engine_0 did not produce any traces
+SBY 17:11:42 [slang_sat] DONE (ERROR, rc=16)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

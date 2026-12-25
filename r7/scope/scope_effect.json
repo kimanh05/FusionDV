@@ -1,0 +1,124 @@
+{
+ "r6_released": {
+  "denominator": 2020,
+  "observed": 1664,
+  "validated": 1623,
+  "observed_pct": 82.38,
+  "validated_pct": 80.35
+ },
+ "r7_before_scope": {
+  "denominator": 2020,
+  "observed": 1664,
+  "proven": 1539,
+  "with_pending": 1624,
+  "observed_pct": 82.38,
+  "proven_pct": 76.19,
+  "with_pending_pct": 80.4,
+  "r6_validated_pct": 80.35
+ },
+ "r7_after_scope": {
+  "denominator": 1935,
+  "observed": 1664,
+  "proven": 1539,
+  "with_pending": 1624,
+  "observed_pct": 85.99,
+  "proven_pct": 79.53,
+  "with_pending_pct": 83.93,
+  "r6_validated_same_denominator_pct": 83.88
+ },
+ "excluded": 85,
+ "excluded_by_category": {
+  "CONFIRMED_IGNORE": 31,
+  "CONFIRMED_NA": 54
+ },
+ "excluded_observed": [],
+ "excluded_validated": [],
+ "excluded_pending": [],
+ "excluded_proven": [],
+ "kept_for_review": {
+  "cg_compressed.cross_c_alu_imm.c_nop_x_max_legal": {
+   "category": "PENDING_REVIEW",
+   "reason": "Conflict: ignore 'nop_imm' with comment 'only legal combinations counted' treats C.NOP imm!=0 as illegal, but the spec defines those code points as legal HINTs (RVC HINT table, C.NOP imm!=0, 63 code points). Additionally, the sampler as written cannot produce this bin: c_imm_range gives C_NOP mn=mx=0, so a nonzero imm can never equal mx; HINT imm=31 would be classified non_corner_legal. Un-ignoring alone would not make it hittable.",
+   "observed": false,
+   "validated": false
+  },
+  "cg_compressed.cross_c_alu_imm.c_nop_x_min_legal": {
+   "category": "PENDING_REVIEW",
+   "reason": "Conflict: ignore 'nop_imm' with comment 'only legal combinations counted' treats C.NOP imm!=0 as illegal, but the spec defines those code points as legal HINTs (RVC HINT table, C.NOP imm!=0, 63 code points). Additionally, the sampler as written cannot produce this bin: c_imm_range gives C_NOP mn=mx=0, so a nonzero imm can never equal mn (and imm 0 is caught first as CI_ZERO); HINT imm=-32 would be classified non_corner_legal. Un-ignoring alone would not make it hittable; a sampler range change (e.g. -32..31) would be needed.",
+   "observed": false,
+   "validated": false
+  },
+  "cg_compressed.cross_c_alu_imm.c_nop_x_non_corner_legal": {
+   "category": "PENDING_REVIEW",
+   "reason": "Conflict: ignore 'nop_imm' with comment 'only legal combinations counted' treats C.NOP imm!=0 as illegal, but the spec defines those code points as legal HINTs (RVC HINT table, C.NOP imm!=0, 63 code points). Observed retiring in stage F (C.NOP with imm!=0 HINT) and KEEP in R6/R7; CVA6 c.addi/c.nop path has no illegal check. Sampler: C_NOP range mn=mx=0, so every nonzero imm lands in CI_NONCORNER.",
+   "observed": true,
+   "validated": true
+  },
+  "cg_compressed.cross_c_alu_imm.c_slli_x_zero": {
+   "category": "PENDING_REVIEW",
+   "reason": "Conflict: ignore 'nz_imm' plus comment 'only legal opcode x class combinations counted' treats shamt=0 as illegal, but on RV64C the spec defines C.SLLI shamt=0 as a legal HINT (C.SLLI64 row in the RVC HINT table). CVA6 does not flag it illegal (expands to slli rd,rd,0) and it was actually observed retiring in stage F and KEEP-validated by R6/R7. Sampler c_imm_range marks zero_legal=0 for shifts, i.e. the model encodes the RV32-style 'non-zero' rule. Needs a coverage-model owner decision (count HINT or explicitly declare HINTs out of scope); not NA.",
+   "observed": true,
+   "validated": true
+  },
+  "cg_compressed.cross_c_alu_imm.c_srai_x_zero": {
+   "category": "PENDING_REVIEW",
+   "reason": "Conflict: ignore 'nz_imm' plus comment 'only legal opcode x class combinations counted' treats shamt=0 as illegal, but on RV64C the spec defines C.SRAI shamt=0 as a legal HINT (C.SRAI64 row in the RVC HINT table). CVA6 does not flag it illegal (expands to srai rd,rd,0) and it was actually observed retiring in stage F and KEEP-validated by R6/R7. Sampler c_imm_range marks zero_legal=0 for shifts, i.e. the model encodes the RV32-style 'non-zero' rule. Needs a coverage-model owner decision (count HINT or explicitly declare HINTs out of scope); not NA.",
+   "observed": true,
+   "validated": true
+  },
+  "cg_compressed.cross_c_alu_imm.c_srli_x_zero": {
+   "category": "PENDING_REVIEW",
+   "reason": "Conflict: ignore 'nz_imm' plus comment 'only legal opcode x class combinations counted' treats shamt=0 as illegal, but on RV64C the spec defines C.SRLI shamt=0 as a legal HINT (C.SRLI64 row in the RVC HINT table). CVA6 does not flag it illegal (expands to srli rd,rd,0) and it was actually observed retiring in stage F and KEEP-validated by R6/R7. Sampler c_imm_range marks zero_legal=0 for shifts, i.e. the model encodes the RV32-style 'non-zero' rule. Needs a coverage-model owner decision (count HINT or explicitly declare HINTs out of scope); not NA.",
+   "observed": true,
+   "validated": true
+  },
+  "cg_csr.cross_status_field_value.MPP_x_value_2": {
+   "category": "KNOWN_RTL_ISSUE",
+   "reason": "Ignore intent is spec-correct (MPP=2 is not a legal privilege for an M/S/U hart, MPP is WARL), but the DUT does not legalize MPP: a M-mode write of mstatus stores csr_wdata unmodified, MPP is only forced when RVU=0, and MRET restores priv from MPP. A csrw mstatus with MPP=2 followed by MRET makes the sampler see MPP=2 at MRET retire (mstatus_q pre-update). Reachable only because of this RTL WARL bug; already reported as an R7 finding. Not observed in stage F.",
+   "observed": false,
+   "validated": false
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_max_in_range": {
+   "category": "PENDING_REVIEW",
+   "reason": "Conflict / undefined applicability: ignore 'no_int' excludes FCVT.D.S because boundary_class is integer-defined. A +-0 source and +-FLT_MAX / smallest FP32 sources can occur and retire, so the bin is not NA by value; whether these are 'applicable boundary bins' (plan COV-029) is not defined. If boundary means destination extremes (FP64 min/max), min/max are unreachable from FP32 (would be NA) but zero is still reachable. Sampler bnd_mask returns 0 for FCVT_D_S. Needs owner decision.",
+   "observed": false,
+   "validated": false
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_min_in_range": {
+   "category": "PENDING_REVIEW",
+   "reason": "Conflict / undefined applicability: ignore 'no_int' excludes FCVT.D.S because boundary_class is integer-defined. A +-0 source and +-FLT_MAX / smallest FP32 sources can occur and retire, so the bin is not NA by value; whether these are 'applicable boundary bins' (plan COV-029) is not defined. If boundary means destination extremes (FP64 min/max), min/max are unreachable from FP32 (would be NA) but zero is still reachable. Sampler bnd_mask returns 0 for FCVT_D_S. Needs owner decision.",
+   "observed": false,
+   "validated": false
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_S_x_zero": {
+   "category": "PENDING_REVIEW",
+   "reason": "Conflict / undefined applicability: ignore 'no_int' excludes FCVT.D.S because boundary_class is integer-defined. A +-0 source and +-FLT_MAX / smallest FP32 sources can occur and retire, so the bin is not NA by value; whether these are 'applicable boundary bins' (plan COV-029) is not defined. If boundary means destination extremes (FP64 min/max), min/max are unreachable from FP32 (would be NA) but zero is still reachable. Sampler bnd_mask returns 0 for FCVT_D_S. Needs owner decision.",
+   "observed": false,
+   "validated": false
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_just_below_min_or_above_max": {
+   "category": "PENDING_REVIEW",
+   "reason": "Conflict: ignore 'no_int' excludes FCVT.S.D because boundary_class is defined only for integer conversions, but FCVT.S.D is a narrowing conversion that rounds per rm and has real FP32 range semantics (inputs above FLT_MAX overflow, zero/min/max-finite are meaningful boundaries); the plan says 'all applicable boundary bins' without defining applicability for S<->D. Not NA: values exist and FCVT.S.D retires. Sampler: bnd_mask has no FCVT_S_D case (default -> 0), so un-ignoring would also need sampler support. Needs owner decision.",
+   "observed": false,
+   "validated": false
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_max_in_range": {
+   "category": "PENDING_REVIEW",
+   "reason": "Conflict: ignore 'no_int' excludes FCVT.S.D because boundary_class is defined only for integer conversions, but FCVT.S.D is a narrowing conversion that rounds per rm and has real FP32 range semantics (inputs above FLT_MAX overflow, zero/min/max-finite are meaningful boundaries); the plan says 'all applicable boundary bins' without defining applicability for S<->D. Not NA: values exist and FCVT.S.D retires. Sampler: bnd_mask has no FCVT_S_D case (default -> 0), so un-ignoring would also need sampler support. Needs owner decision.",
+   "observed": false,
+   "validated": false
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_min_in_range": {
+   "category": "PENDING_REVIEW",
+   "reason": "Conflict: ignore 'no_int' excludes FCVT.S.D because boundary_class is defined only for integer conversions, but FCVT.S.D is a narrowing conversion that rounds per rm and has real FP32 range semantics (inputs above FLT_MAX overflow, zero/min/max-finite are meaningful boundaries); the plan says 'all applicable boundary bins' without defining applicability for S<->D. Not NA: values exist and FCVT.S.D retires. Sampler: bnd_mask has no FCVT_S_D case (default -> 0), so un-ignoring would also need sampler support. Needs owner decision.",
+   "observed": false,
+   "validated": false
+  },
+  "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_S_D_x_zero": {
+   "category": "PENDING_REVIEW",
+   "reason": "Conflict: ignore 'no_int' excludes FCVT.S.D because boundary_class is defined only for integer conversions, but FCVT.S.D is a narrowing conversion that rounds per rm and has real FP32 range semantics (inputs above FLT_MAX overflow, zero/min/max-finite are meaningful boundaries); the plan says 'all applicable boundary bins' without defining applicability for S<->D. Not NA: values exist and FCVT.S.D retires. Sampler: bnd_mask has no FCVT_S_D case (default -> 0), so un-ignoring would also need sampler support. Needs owner decision.",
+   "observed": false,
+   "validated": false
+  }
+ }
+}

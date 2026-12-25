@@ -1,0 +1,32 @@
+{
+  "agent_plan": {
+    "target_id": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D",
+    "status": "EXECUTABLE",
+    "backend": "DirectedFP",
+    "oracle": "WT_SPIKE_STRICT",
+    "constraints": [],
+    "citations": [
+      "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D",
+      "src/cov/d_ext_cov.sv:97@5848b6e950cc",
+      "COV-029",
+      "FL-023",
+      "TP-014",
+      "RUN-c177c405285037e5"
+    ],
+    "interpretation": "Deterministic admission control.",
+    "strategy": "Replay pinned exact binding.",
+    "stimulus": "Use registered controls.",
+    "expected_hit": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D",
+    "tradeoff": "Fixed baseline has no model interpretation."
+  },
+  "planner": "deterministic",
+  "resume_binding": {
+    "round": "round1wt_2"
+  },
+  "decision": {
+    "action_id": "DIRECTED_WT_FP",
+    "reason": "Deterministic admission control.",
+    "first_check": "Generate one new ELF testcase."
+  },
+  "requested_goal": "AUTO"
+}

@@ -1,0 +1,6 @@
+
+include Makefile
+
+override verilate_command := $(subst corev_apu/tb/ariane_tb.cpp,tests/round1/ariane_tb_cov.cpp,$(verilate_command))
+
+override verilate_command += -f src/cov/cva6_cov.f --coverage-user

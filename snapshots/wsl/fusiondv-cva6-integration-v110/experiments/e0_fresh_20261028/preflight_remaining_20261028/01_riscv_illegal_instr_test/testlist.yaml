@@ -1,0 +1,10 @@
+- test: riscv_illegal_instr_test
+  description: 'Illegal instruction test, verify the processor can detect illegal
+    instruction and handle corresponding exception properly. An exception handling
+    routine is designed to resume execution after illegal instruction exception.
+
+    '
+  iterations: 1
+  gen_test: riscv_rand_instr_test
+  gen_opts: +illegal_instr_ratio=5 +instr_cnt=120 +num_of_sub_program=0
+  rtl_test: core_base_test

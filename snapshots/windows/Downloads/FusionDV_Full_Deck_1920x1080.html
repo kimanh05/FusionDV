@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FusionDV Full Deck</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --red:#e31937;
+  --red2:#c9142f;
+  --red-soft:#fff3f5;
+  --ink:#151515;
+  --muted:#666b73;
+  --line:#e7e7ea;
+  --line2:#f0f0f2;
+  --panel:#ffffff;
+  --gray:#f7f7f8;
+  --green:#34a853;
+  --blue:#2878d8;
+  --orange:#f59e0b;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  background:#edf0f3;
+  color:var(--ink);
+  font-family:"Roboto Condensed", sans-serif;
+  overflow:hidden;
+}
+button{font:inherit}
+
+#stage{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#edf0f3;
+}
+#deck{
+  width:1920px;
+  height:1080px;
+  position:relative;
+  transform-origin:center center;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  width:1920px;
+  height:1080px;
+  background:#fff;
+  padding:70px 88px 66px;
+  overflow:hidden;
+  display:none;
+}
+.slide.active{display:block}
+.slide .corner{
+  position:absolute;
+  pointer-events:none;
+  opacity:.12;
+}
+.slide .corner.tr{right:58px; top:42px; width:300px; height:135px}
+.slide .corner.bl{left:30px; bottom:34px; width:260px; height:130px; transform:rotate(180deg)}
+
+.slide-title{
+  font-size:48px;
+  line-height:1.05;
+  color:var(--red);
+  font-weight:800;
+  margin:0;
+  letter-spacing:-.6px;
+}
+.title-rule{
+  width:100%;
+  height:2px;
+  margin-top:22px;
+  background:linear-gradient(90deg,var(--red) 0 72%, rgba(227,25,55,.10) 100%);
+}
+.small-note{
+  color:var(--muted);
+  font-size:21px;
+  line-height:1.25;
+}
+.footer-logo{
+  position:absolute;
+  right:82px;
+  bottom:52px;
+  font-size:31px;
+  font-weight:800;
+  color:var(--red);
+  letter-spacing:-1px;
+}
+.red{color:var(--red)}
+.muted{color:var(--muted)}
+.bold{font-weight:800}
+.mono{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+
+.card{
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 3px 14px rgba(0,0,0,.025);
+}
+.card.red-soft{
+  border-color:rgba(227,25,55,.45);
+  background:linear-gradient(180deg,#fff 0%, var(--red-soft) 100%);
+}
+.section-label{
+  font-size:24px;
+  color:var(--red);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.3px;
+}
+.arrow{
+  font-size:54px;
+  color:var(--red);
+  line-height:1;
+  font-weight:700;
+}
+
+/* cover */
+.cover{
+  padding:0;
+  background:
+    linear-gradient(90deg,#fff 0%,#fff 53%,rgba(255,255,255,.94) 63%,rgba(255,255,255,.72) 100%);
+}
+.cover .cover-left{
+  position:absolute; left:78px; top:132px; width:950px;
+}
+.cover .brand{
+  color:var(--red); font-size:96px; font-weight:900; line-height:.92; letter-spacing:-2px;
+}
+.cover .main-title{
+  margin-top:34px; font-size:46px; line-height:1.15; font-weight:800; width:1000px;
+}
+.cover .tagline{
+  margin-top:20px; font-size:28px; font-style:italic; color:#555;
+}
+.cover .speaker{
+  margin-top:120px; border-left:5px solid var(--red); padding-left:18px;
+  font-size:28px; line-height:1.4; font-weight:600;
+}
+.cover .cover-art{
+  position:absolute; right:0; top:0; width:900px; height:1080px;
+}
+.cover .chip{
+  position:absolute; width:310px; height:250px; right:250px; top:520px;
+  background:linear-gradient(145deg,#111,#272727 48%,#070707);
+  border-radius:22px;
+  transform:rotate(-14deg) skewX(-2deg);
+  box-shadow:0 28px 44px rgba(0,0,0,.22);
+}
+.cover .chip::before,.cover .chip::after{
+  content:""; position:absolute; left:-40px; right:-40px; height:18px;
+  background:repeating-linear-gradient(90deg,#777 0 8px,transparent 8px 18px);
+}
+.cover .chip::before{top:30px}
+.cover .chip::after{bottom:30px}
+.cover .chip .chip-text{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  color:#fff; font-weight:700; font-size:32px; transform:rotate(14deg);
+}
+.cover .trace{
+  position:absolute; inset:0; opacity:.30;
+}
+
+/* agenda */
+.agenda-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:72px;
+  margin-top:125px;
+  padding-left:24px;
+}
+.agenda-row{
+  display:grid;
+  grid-template-columns:160px 1fr;
+  align-items:start;
+}
+.agenda-num{
+  font-size:112px; color:var(--red); font-weight:900; line-height:.88;
+}
+.agenda-name{
+  font-size:44px; font-weight:800; margin-top:9px;
+}
+.agenda-sub{
+  font-size:24px; color:var(--muted); margin-top:15px;
+}
+
+/* divider */
+.divider{
+  padding:0 115px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.divider-num{
+  font-size:100px; color:var(--red); font-weight:900; line-height:1;
+}
+.divider-line{height:5px;background:var(--red);width:86%;margin:30px 0 38px}
+.divider-title{
+  font-size:62px; line-height:1.08; font-weight:800; max-width:1500px;
+}
+.divider-sub{
+  margin-top:22px; font-size:28px; color:var(--muted);
+}
+
+/* flow */
+.flow-wrap{
+  position:relative;
+  width:1440px;
+  height:785px;
+  margin:35px auto 0;
+}
+.flow-box{
+  position:absolute;
+  min-width:230px;
+  padding:17px 22px;
+  text-align:center;
+  border:1.7px solid #4b5563;
+  border-radius:10px;
+  background:#fff;
+  font-size:26px;
+  font-weight:600;
+  z-index:2;
+}
+.flow-box.redbox{border-color:var(--red); background:var(--red-soft); font-weight:800}
+.flow-svg{position:absolute; inset:0; width:100%; height:100%; z-index:1}
+.flow-caption{
+  position:absolute; left:120px; right:120px; bottom:75px; font-size:23px; color:var(--muted);
+}
+
+/* limitation */
+.limit-list{margin-top:75px; display:flex; flex-direction:column; gap:65px}
+.limit-row{display:grid; grid-template-columns:110px 1fr; align-items:start}
+.limit-num{font-size:48px; font-weight:800; color:var(--red)}
+.limit-head{font-size:40px; font-weight:800}
+.limit-desc{font-size:27px; color:#666; margin-top:13px}
+
+/* characteristic cards */
+.char-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:100px;
+}
+.char-card{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;min-height:520px}
+.char-head{background:var(--red);color:#fff;text-align:center;font-size:30px;font-weight:800;padding:22px}
+.char-body{padding:35px 32px}
+.char-label{font-size:20px;color:var(--red);font-weight:800;margin-bottom:10px}
+.char-main{font-size:30px;font-weight:800}
+.char-divider{height:2px;background:var(--line);margin:56px 0 26px}
+.char-challenge{font-size:26px;font-weight:700}
+
+/* related work */
+.research-grid{
+  display:grid; grid-template-columns:repeat(6,1fr); gap:24px; margin-top:70px;
+}
+.research-card{
+  min-height:320px; padding:30px 30px 28px; border:1.5px solid var(--line); border-radius:18px;
+}
+.research-card.r1{grid-column:1 / span 2}
+.research-card.r2{grid-column:3 / span 2}
+.research-card.r3{grid-column:5 / span 2}
+.research-card.r4{grid-column:2 / span 2; margin-top:15px}
+.research-card.r5{grid-column:4 / span 2; margin-top:15px}
+.paper{font-size:31px;font-weight:800;color:var(--red)}
+.method{font-size:26px;font-weight:800;margin-top:26px}
+.target{font-size:21px;color:var(--muted);margin-top:18px}
+.takeaway{
+  position:absolute; left:320px; right:320px; bottom:95px;
+  padding:19px 30px; text-align:center; border:1.5px solid rgba(227,25,55,.45);
+  border-radius:12px; font-size:27px; font-weight:800;
+}
+
+/* results */
+.results-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;margin-top:58px}
+.results-head{text-align:center;color:var(--red);font-size:28px;font-weight:800;text-transform:uppercase;margin-bottom:25px}
+.bug-list{padding:0 10px}
+.bug-row{
+  display:grid;grid-template-columns:190px 95px 1fr;align-items:center;
+  min-height:120px;border-bottom:2px solid var(--line2);
+}
+.bug-row:last-child{border-bottom:none}
+.bug-paper{color:var(--red);font-size:29px;font-weight:800}
+.bug-num{color:var(--red);font-size:42px;font-weight:900}
+.bug-text{font-size:23px;font-weight:700;line-height:1.12}
+.metric-stack{display:flex;flex-direction:column;gap:18px}
+.metric-card{
+  min-height:180px;border:1.5px solid var(--line);border-radius:16px;
+  display:grid;grid-template-columns:200px 1fr;align-items:center;padding:20px 28px;
+}
+.metric-paper{color:var(--red);font-size:29px;font-weight:800}
+.metric-center{text-align:center}
+.metric-num{font-size:57px;color:var(--red);font-weight:900;line-height:1}
+.metric-label{font-size:24px;font-weight:800;margin-top:12px}
+.metric-sub{font-size:21px;font-weight:700;margin-top:10px}
+.results-note{position:absolute;left:95px;bottom:80px;font-size:20px;color:var(--muted)}
+
+/* research gap */
+.gap-grid{
+  display:grid;grid-template-columns:1fr 100px 1fr 100px 1fr;align-items:center;
+  margin-top:85px;gap:12px;
+}
+.gap-card{min-height:610px;padding:42px 40px;border:1.5px solid var(--line);border-radius:20px}
+.gap-card.highlight{border-color:rgba(227,25,55,.55);background:linear-gradient(180deg,#fff 0,var(--red-soft) 100%)}
+.gap-icon{
+  width:90px;height:90px;border-radius:50%;margin:0 auto 28px;
+  border:2px solid rgba(227,25,55,.35);display:flex;align-items:center;justify-content:center;
+  color:var(--red);font-size:46px;font-weight:900;background:#fff;
+}
+.gap-card h3{font-size:37px;text-align:center;color:var(--red);margin:0 0 30px}
+.gap-body{font-size:25px;line-height:1.25}
+.gap-list{display:flex;flex-direction:column;gap:19px;margin-top:30px}
+.gap-pill{padding:15px 18px;background:#f5f5f6;border-radius:10px;font-size:22px}
+.gap-bullet{display:flex;gap:14px;font-size:25px;line-height:1.25;margin:24px 0}
+.gap-bullet::before{content:"";width:12px;height:12px;background:#f4a1ae;border-radius:50%;margin-top:10px;flex:0 0 auto}
+.gap-opportunity{
+  margin-top:85px;background:var(--red-soft);border-radius:16px;padding:42px 32px;text-align:center;
+  font-size:35px;line-height:1.22;color:var(--red);font-weight:800;
+}
+
+/* agent loop */
+.agent-loop{
+  display:grid;grid-template-columns:repeat(9,1fr);align-items:center;gap:12px;margin-top:150px;
+}
+.agent-stage{grid-column:span 1;text-align:center}
+.agent-circle{
+  width:165px;height:165px;margin:0 auto;border:3px solid var(--red);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:var(--red-soft);
+  font-size:32px;font-weight:900;color:var(--red);
+}
+.agent-stage h3{font-size:29px;margin:22px 0 8px}
+.agent-stage p{font-size:20px;color:var(--muted);line-height:1.2;margin:0}
+.agent-arr{font-size:50px;color:var(--red);text-align:center}
+.agent-feedback{
+  margin:80px auto 0;width:70%;height:70px;border-bottom:3px dashed #888;border-left:3px dashed #888;border-right:3px dashed #888;
+  position:relative;
+}
+.agent-feedback::before{content:"feedback-driven learning loop";position:absolute;left:50%;transform:translateX(-50%);bottom:-42px;font-size:21px;color:var(--muted)}
+
+/* research questions */
+.questions{margin-top:95px;display:flex;flex-direction:column;gap:70px}
+.qrow{display:grid;grid-template-columns:100px 1fr;align-items:start}
+.qnum{font-size:48px;color:var(--red);font-weight:900}
+.qhead{font-size:39px;font-weight:800}
+.qsub{font-size:25px;color:var(--muted);margin-top:14px}
+
+/* approach */
+.cap-grid{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;margin-top:150px;gap:15px}
+.cap{grid-column:span 1;text-align:center}
+.cap-icon{
+  width:155px;height:155px;border:3px solid var(--red);border-radius:50%;margin:0 auto 24px;
+  display:flex;align-items:center;justify-content:center;font-size:58px;background:#fff;
+}
+.cap h3{font-size:31px;margin:0 0 10px}
+.cap p{font-size:20px;color:var(--muted);line-height:1.25;margin:0}
+.cap-arr{font-size:50px;color:var(--red);text-align:center}
+.cap-tag{
+  position:absolute;left:520px;right:520px;bottom:110px;text-align:center;font-size:29px;font-weight:800;
+}
+
+/* architecture */
+.arch-wrap{position:relative;width:1510px;height:820px;margin:32px auto 0}
+.arch-box{
+  position:absolute;border:1.6px solid var(--red);border-radius:10px;background:#fff;
+  text-align:center;padding:12px 16px;font-size:21px;font-weight:700;z-index:3;
+}
+.arch-box.soft{background:var(--red-soft)}
+.arch-sub{font-size:17px;color:var(--muted);font-weight:500;margin-top:4px}
+.arch-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.arch-group{
+  position:absolute;border:1.6px solid var(--red);border-radius:12px;background:#fff;padding:18px;z-index:2;
+}
+.arch-group-title{font-size:20px;font-weight:800;text-align:center;margin-bottom:13px}
+
+/* zoom slides */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:55px}
+.panel{padding:32px;border:1.5px solid var(--line);border-radius:18px;background:#fff}
+.panel h3{margin:0 0 20px;color:var(--red);font-size:30px}
+.db-table{width:100%;border-collapse:collapse;font-size:21px}
+.db-table th,.db-table td{border:1px solid var(--line);padding:13px 14px;text-align:left}
+.db-table th{background:#fafafa;font-weight:800}
+.code-card{
+  background:#f6f6f7;border:1px solid var(--line);border-radius:12px;padding:24px;
+  font-size:20px;line-height:1.52;
+}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip-pill{padding:10px 16px;border-radius:999px;background:var(--red-soft);color:var(--red);font-size:20px;font-weight:700}
+.big-arrow{text-align:center;font-size:58px;color:var(--red);margin:25px 0}
+.analysis-pipeline{display:grid;grid-template-columns:1fr 90px 1.2fr 90px 1fr;align-items:center;gap:10px;margin-top:95px}
+.analysis-box{padding:34px;border:1.5px solid var(--line);border-radius:18px;text-align:center;min-height:470px}
+.analysis-box h3{font-size:31px;color:var(--red);margin:0 0 22px}
+.analysis-box p{font-size:23px;line-height:1.28}
+.feature-list{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.feature-item{background:#f7f7f8;border-radius:10px;padding:13px 15px;font-size:21px}
+
+/* decision */
+.decision-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;margin-top:62px}
+.rule-map{display:flex;flex-direction:column;gap:15px}
+.rule-row{display:grid;grid-template-columns:1fr 55px 1fr;align-items:center;border:1px solid var(--line);border-radius:12px;padding:16px}
+.rule-row div{font-size:22px;font-weight:700}
+.rank-card{border:1px solid var(--line);border-radius:18px;padding:28px}
+.bar-row{display:grid;grid-template-columns:210px 1fr 80px;align-items:center;gap:14px;margin:22px 0}
+.bar-label{font-size:22px;font-weight:700}
+.bar{height:22px;background:#f0f0f2;border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--red);border-radius:999px}
+.score{font-size:22px;font-weight:800;text-align:right}
+.budget-box{margin-top:25px;padding:20px;background:var(--red-soft);border-radius:12px;font-size:22px;font-weight:800;text-align:center}
+
+/* strategy pool */
+.strategy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:95px}
+.strategy-card{padding:30px;border:1.5px solid var(--line);border-radius:18px;min-height:475px}
+.strategy-no{font-size:22px;color:var(--red);font-weight:800}
+.strategy-title{font-size:31px;font-weight:800;margin:14px 0 18px}
+.strategy-use{font-size:20px;color:var(--muted);text-transform:uppercase;font-weight:800;margin-bottom:10px}
+.strategy-card p{font-size:23px;line-height:1.28}
+.strategy-output{margin-top:28px;padding-top:22px;border-top:2px solid var(--line);font-size:21px}
+
+/* handoff */
+.handoff-wrap{display:grid;grid-template-columns:1fr 100px 1.2fr 100px 1fr;align-items:center;gap:12px;margin-top:115px}
+.handoff-block{border:1.5px solid var(--line);border-radius:18px;padding:35px;text-align:center;min-height:420px}
+.handoff-block.highlight{border-color:rgba(227,25,55,.55);background:var(--red-soft)}
+.handoff-block h3{font-size:32px;margin:0 0 25px;color:var(--red)}
+.handoff-block p{font-size:23px;line-height:1.3}
+.artifact-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.artifact{padding:11px 16px;background:#fff;border:1px solid rgba(227,25,55,.35);border-radius:999px;font-size:19px;font-weight:700}
+.compare-note{position:absolute;left:250px;right:250px;bottom:90px;display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.compare-note div{padding:17px 20px;border-radius:12px;background:#f7f7f8;font-size:22px;text-align:center}
+
+/* execution */
+.exec-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;margin-top:60px}
+.exec-diagram{position:relative;height:640px;border:1.5px solid var(--line);border-radius:18px}
+.exec-box{position:absolute;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:18px 22px;text-align:center;font-size:23px;font-weight:700}
+.exec-svg{position:absolute;inset:0;width:100%;height:100%}
+.feedback-stack{display:flex;flex-direction:column;gap:20px}
+.feedback-card{padding:26px;border:1.5px solid var(--line);border-radius:16px}
+.feedback-card h3{font-size:28px;color:var(--red);margin:0 0 12px}
+.feedback-card p{font-size:22px;line-height:1.3;margin:0}
+.coverage-correctness{
+  margin-top:18px;padding:20px;border-radius:12px;background:var(--red-soft);text-align:center;
+  font-size:28px;font-weight:900;color:var(--red)
+}
+
+/* implementation */
+.impl-list{display:grid;grid-template-columns:1fr 1.45fr;gap:0;margin:55px 140px 0}
+.impl-left,.impl-right{border:1.5px solid var(--line);padding:0}
+.impl-row{
+  display:grid;grid-template-columns:1fr 1.35fr;min-height:85px;border-bottom:1.5px solid var(--line);align-items:center;
+}
+.impl-row:last-child{border-bottom:none}
+.impl-label{font-size:24px;font-weight:800;padding:0 22px;color:#222}
+.impl-value{font-size:22px;padding:0 22px;color:var(--muted);border-left:1.5px solid var(--line)}
+.impl-dot{display:inline-flex;width:38px;height:38px;background:var(--red);border-radius:9px;align-items:center;justify-content:center;color:#fff;margin-right:13px}
+
+/* roadmap */
+.roadmap{display:grid;grid-template-columns:repeat(11,1fr);align-items:center;gap:10px;margin-top:170px}
+.phase{grid-column:span 1;border:1.5px solid var(--line);border-radius:15px;padding:22px 14px;text-align:center;min-height:190px}
+.phase.ai{border-color:var(--red);background:var(--red-soft)}
+.phase .pno{font-size:21px;color:var(--red);font-weight:900}
+.phase .pname{font-size:22px;font-weight:800;margin-top:13px;line-height:1.15}
+.phase .pdesc{font-size:18px;color:var(--muted);margin-top:12px;line-height:1.2}
+.phase-arr{font-size:40px;color:#555;text-align:center}
+.road-note{margin:80px auto 0;text-align:center;font-size:23px;color:var(--muted)}
+
+/* evaluation */
+.eval-grid{display:grid;grid-template-columns:1fr 1fr;gap:110px;margin:75px 90px 0}
+.eval-col h3{font-size:34px;color:var(--red);margin:0 0 35px;display:flex;align-items:center;gap:15px}
+.eval-list{display:flex;flex-direction:column;gap:24px}
+.eval-item{font-size:27px;font-weight:700;display:flex;gap:16px}
+.eval-item::before{content:"•";color:#0c2530;font-size:30px}
+.eval-bottom{
+  position:absolute;left:310px;right:310px;bottom:100px;text-align:center;
+  font-size:29px;color:var(--red);font-weight:800
+}
+
+/* criteria */
+.criteria-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:85px}
+.criteria-card{border:1.5px solid var(--line);border-radius:18px;padding:30px;min-height:530px}
+.criteria-card h3{font-size:30px;color:var(--red);margin:0 0 22px}
+.criteria-score{font-size:21px;color:var(--muted);text-transform:uppercase;font-weight:800}
+.criteria-card p{font-size:22px;line-height:1.32;margin-top:18px}
+.criteria-evidence{margin-top:24px;padding-top:20px;border-top:2px solid var(--line);font-size:19px;color:var(--muted)}
+.criteria-note{position:absolute;left:95px;right:95px;bottom:75px;font-size:19px;color:var(--muted)}
+
+/* next steps */
+.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin-top:70px}
+.scope-panel{border:1.5px solid var(--line);border-radius:18px;padding:34px 40px;min-height:600px}
+.scope-panel h3{font-size:32px;color:var(--red);margin:0 0 27px}
+.scope-list{display:flex;flex-direction:column;gap:18px}
+.scope-item{font-size:24px;line-height:1.25;display:flex;gap:15px}
+.scope-item::before{content:"";width:10px;height:10px;background:var(--red);border-radius:50%;margin-top:10px;flex:0 0 auto}
+
+/* thank you */
+.thanks{display:flex;align-items:center;justify-content:center}
+.thanks h1{font-size:120px;color:var(--red);font-weight:900;letter-spacing:-2px}
+
+/* controls */
+#controls{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+  display:flex;gap:8px;align-items:center;z-index:1000;
+  padding:8px 12px;background:rgba(20,20,20,.72);border-radius:999px;
+  opacity:.12;transition:.2s;
+}
+#controls:hover{opacity:1}
+#controls button{
+  width:38px;height:32px;border:0;border-radius:16px;background:#fff;color:#111;font-weight:800;cursor:pointer
+}
+#counter{color:#fff;font-size:14px;min-width:58px;text-align:center}
+
+@media print{
+  html,body{overflow:visible;background:#fff}
+  #stage{display:block;position:static}
+  #deck{transform:none !important;width:1920px;height:auto}
+  .slide{display:block !important;position:relative;page-break-after:always}
+  #controls{display:none}
+}
+</style>
+</head>
+
+<body>
+<div id="stage">
+<div id="deck">
+
+<!-- 1 -->
+<section class="slide cover active" data-title="Cover">
+  <div class="cover-left">
+    <div class="brand">FusionDV</div>
+    <div class="main-title">Learning-Based Orchestration for Functional Coverage Closure<br>in RISC-V Processor Verification</div>
+    <div class="tagline">AI-Driven Adaptive Verification for RISC-V Regression</div>
+    <div class="speaker">
+      Speaker: Nguyen Thi Kim Anh<br>
+      <span style="font-weight:400">Design Verification Team<br>September 2026</span>
+    </div>
+  </div>
+
+  <div class="cover-art">
+    <svg class="trace" viewBox="0 0 900 1080">
+      <g fill="none" stroke="#d9dde2" stroke-width="3">
+        <path d="M55 170 H280 V250 H530 V360 H820"/>
+        <path d="M120 920 H270 V785 H490 V690 H760"/>
+        <path d="M380 60 V220 H650 V340"/>
+        <path d="M610 990 V820 H790 V660"/>
+      </g>
+      <g fill="none" stroke="#e31937" stroke-width="3" opacity=".7">
+        <path d="M15 460 H210 V540 H420 V620 H720"/>
+        <path d="M220 1020 V900 H440 V790 H870"/>
+      </g>
+      <g fill="#e31937">
+        <circle cx="210" cy="540" r="8"/><circle cx="420" cy="620" r="8"/>
+        <circle cx="440" cy="790" r="8"/><circle cx="650" cy="340" r="7"/>
+      </g>
+    </svg>
+    <div class="chip"><div class="chip-text">RISC-V</div></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="Agenda">
+  <h1 class="slide-title">Agenda</h1><div class="title-rule"></div>
+  <div class="agenda-grid">
+    <div class="agenda-row">
+      <div class="agenda-num">01</div>
+      <div>
+        <div class="agenda-name">Traditional Coverage Closure &amp; Research Gap</div>
+        <div class="agenda-sub">Flow · Limitations · Coverage Holes · Related Work · Research Gap</div>
+      </div>
+    </div>
+    <div class="agenda-row">
+      <div class="agenda-num">02</div>
+      <div>
+        <div class="agenda-name">FusionDV: AI-Driven Adaptive Verification</div>
+        <div class="agenda-sub">AI Agent · Architecture · Learning · Implementation · Evaluation</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 3 -->
+<section class="slide divider" data-title="Part I">
+  <div class="divider-num">01</div>
+  <div class="divider-line"></div>
+  <div class="divider-title">Traditional Coverage Closure &amp; Research Gap</div>
+  <div class="divider-sub">From coverage feedback to adaptive verification decision-making</div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Typical Flow">
+  <h1 class="slide-title">Typical Functional Coverage Closure Flow</h1><div class="title-rule"></div>
+  <div class="flow-wrap">
+    <div class="flow-box" style="left:605px;top:20px">Specification</div>
+    <div class="flow-box" style="left:605px;top:115px">Feature List</div>
+    <div class="flow-box" style="left:605px;top:210px">Test Plan</div>
+    <div class="flow-box" style="left:260px;top:340px">Test / Stimulus<br>Generation</div>
+    <div class="flow-box" style="left:945px;top:340px">Functional<br>Coverage Model</div>
+    <div class="flow-box" style="left:605px;top:340px">DUT Execution</div>
+    <div class="flow-box" style="left:605px;top:455px">Coverage Sampling</div>
+    <div class="flow-box redbox" style="left:595px;top:575px">Coverage Report<br>HIT / MISS</div>
+    <div class="flow-box" style="left:555px;top:690px;min-width:330px">Manual Analysis of MISS</div>
+    <div class="flow-box" style="left:485px;top:795px;min-width:470px">Constraint Tuning / Targeted Test</div>
+
+    <svg class="flow-svg" viewBox="0 0 1440 900">
+      <defs><marker id="fa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#4b5563"/></marker></defs>
+      <g stroke="#4b5563" stroke-width="3" fill="none" marker-end="url(#fa)">
+        <path d="M720 78 V115"/>
+        <path d="M720 173 V210"/>
+        <path d="M720 268 V340"/>
+        <path d="M720 268 H375 V340"/>
+        <path d="M720 268 H1060 V340"/>
+        <path d="M490 385 H605"/>
+        <path d="M1060 410 H980 V500 H835"/>
+        <path d="M720 398 V455"/>
+        <path d="M720 513 V575"/>
+        <path d="M720 633 V690"/>
+        <path d="M720 748 V795"/>
+        <path d="M485 830 H240 V410 H260"/>
+      </g>
+    </svg>
+  </div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Limitations">
+  <h1 class="slide-title">Limitations in Conventional Coverage Closure</h1><div class="title-rule"></div>
+  <div class="limit-list">
+    <div class="limit-row"><div class="limit-num">01 -</div><div><div class="limit-head">Limited Coverage-Hole Diagnosis</div><div class="limit-desc">A MISS identifies an uncovered goal, but not why it is difficult to reach.</div></div></div>
+    <div class="limit-row"><div class="limit-num">02 -</div><div><div class="limit-head">Manual / Fixed Strategy Selection</div><div class="limit-desc">The next verification action is often selected manually or by a fixed policy.</div></div></div>
+    <div class="limit-row"><div class="limit-num">03 -</div><div><div class="limit-head">Limited Cross-Run Information Reuse</div><div class="limit-desc">Useful information from previous runs is not always reused systematically.</div></div></div>
+  </div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Coverage Hole Characteristics">
+  <h1 class="slide-title">Representative Characteristics of Uncovered Functional Goals</h1><div class="title-rule"></div>
+  <div class="char-grid">
+    <div class="char-card">
+      <div class="char-head">DATA-SENSITIVE</div>
+      <div class="char-body">
+        <div class="char-label">EXAMPLE</div><div class="char-main">DIV × INT_MIN / -1</div>
+        <div class="char-divider"></div>
+        <div class="char-label">CHALLENGE</div><div class="char-challenge">Boundary operands</div>
+      </div>
+    </div>
+    <div class="char-card">
+      <div class="char-head">SEQUENCE-SENSITIVE</div>
+      <div class="char-body">
+        <div class="char-label">EXAMPLE</div><div class="char-main">LOAD → ADD (RAW)</div>
+        <div class="char-divider"></div>
+        <div class="char-label">CHALLENGE</div><div class="char-challenge">Instruction ordering</div>
+      </div>
+    </div>
+    <div class="char-card">
+      <div class="char-head">STATE-SENSITIVE</div>
+      <div class="char-body">
+        <div class="char-label">EXAMPLE</div><div class="char-main">S-mode + trap + interrupt + xRET</div>
+        <div class="char-divider"></div>
+        <div class="char-label">CHALLENGE</div><div class="char-challenge">Architectural state / precondition</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Related Work">
+  <h1 class="slide-title">Recent Research: Specialized Verification Strategies</h1><div class="title-rule"></div>
+  <div class="research-grid">
+    <div class="research-card r1"><div class="paper">DRVFuzz</div><div class="method">Data-Sensitive Generation</div><div class="target">Boundary / exception-triggering operands</div></div>
+    <div class="research-card r2"><div class="paper">SimFuzz</div><div class="method">Similarity-Guided Block Mutation</div><div class="target">Bug-seed / neighboring program exploration</div></div>
+    <div class="research-card r3"><div class="paper">HyPFuzz</div><div class="method">Fuzzing + Formal Verification</div><div class="target">Hard-to-reach targets</div></div>
+    <div class="research-card r4"><div class="paper">BMCFuzz</div><div class="method">Bidirectional BMC ↔ Fuzzing</div><div class="target">Hybrid reachability exploration</div></div>
+    <div class="research-card r5"><div class="paper">ReFuzz</div><div class="method">Contextual-Bandit Test Reuse</div><div class="target">Context-aware test selection and reuse</div></div>
+  </div>
+  <div class="takeaway">Different strategies address different verification challenges.</div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Reported Results">
+  <h1 class="slide-title">Reported Results from Prior Research</h1><div class="title-rule"></div>
+  <div class="results-grid">
+    <div>
+      <div class="results-head">Bug Discovery</div>
+      <div class="bug-list">
+        <div class="bug-row"><div class="bug-paper">DRVFuzz</div><div class="bug-num">22</div><div class="bug-text">previously unknown bugs · 19 CVEs</div></div>
+        <div class="bug-row"><div class="bug-paper">SimFuzz</div><div class="bug-num">14</div><div class="bug-text">previously unknown bugs · 7 CVEs</div></div>
+        <div class="bug-row"><div class="bug-paper">HyPFuzz</div><div class="bug-num">3</div><div class="bug-text">new vulnerabilities · 2 CVEs</div></div>
+        <div class="bug-row"><div class="bug-paper">BMCFuzz</div><div class="bug-num">3</div><div class="bug-text">previously unknown vulnerabilities</div></div>
+        <div class="bug-row"><div class="bug-paper">ReFuzz</div><div class="bug-num">3</div><div class="bug-text">new security vulnerabilities · 2&nbsp;new&nbsp;functional&nbsp;bugs</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="results-head">Coverage / Exploration Efficiency</div>
+      <div class="metric-stack">
+        <div class="metric-card"><div class="metric-paper">HyPFuzz</div><div class="metric-center"><div class="metric-num">11.68x</div><div class="metric-label">faster coverage</div></div></div>
+        <div class="metric-card"><div class="metric-paper">ReFuzz</div><div class="metric-center"><div class="metric-num">511.23x</div><div class="metric-label">average coverage speedup</div><div class="metric-sub">up to +9.33% total coverage</div></div></div>
+        <div class="metric-card"><div class="metric-paper">SimFuzz</div><div class="metric-center"><div class="metric-num">73.22%</div><div class="metric-label">multiplexer coverage</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="results-note">Reported by the original studies; not FusionDV results. Sources: DRVFuzz (USENIX Security 2026), SimFuzz (DATE 2026), HyPFuzz (USENIX Security 2023), BMCFuzz (ICCAD 2025), ReFuzz (NDSS 2026).</div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Research Gap">
+  <h1 class="slide-title">Research Gap: Adaptive Verification Orchestration</h1><div class="title-rule"></div>
+  <div class="gap-grid">
+    <div class="gap-card">
+      <div class="gap-icon">◎</div><h3>Existing Specialized Strategies</h3>
+      <div class="gap-body">Different methods address different verification challenges.</div>
+      <div class="gap-list">
+        <div class="gap-pill">Data-sensitive generation</div>
+        <div class="gap-pill">Similarity-guided mutation</div>
+        <div class="gap-pill">Formal-assisted exploration</div>
+        <div class="gap-pill">BMC ↔ Fuzzing</div>
+        <div class="gap-pill">Context-aware test reuse</div>
+      </div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="gap-card highlight">
+      <div class="gap-icon">!</div><h3>Research Gap</h3>
+      <div class="gap-bullet">Strategy selection is often manual or fixed.</div>
+      <div class="gap-bullet">Cross-strategy information reuse is limited.</div>
+      <div class="gap-bullet">Historical outcomes are not systematically used for adaptive decisions.</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="gap-card">
+      <div class="gap-icon">✦</div><h3>Opportunity</h3>
+      <div class="gap-opportunity">Adaptive, context-aware orchestration across verification strategies</div>
+    </div>
+  </div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 10 -->
+<section class="slide divider" data-title="Part II">
+  <div class="divider-num">02</div>
+  <div class="divider-line"></div>
+  <div class="divider-title">FusionDV: AI-Driven Adaptive Verification</div>
+  <div class="divider-sub">Closed-loop learning for adaptive regression and functional coverage closure</div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Learning Agent">
+  <h1 class="slide-title">FusionDV as a Learning Verification Agent</h1><div class="title-rule"></div>
+  <div class="agent-loop">
+    <div class="agent-stage"><div class="agent-circle">OBSERVE</div><h3>Observe</h3><p>Coverage · Regression · Trace · Runtime</p></div>
+    <div class="agent-arr">→</div>
+    <div class="agent-stage"><div class="agent-circle">UNDERSTAND</div><h3>Understand</h3><p>Semantic goal characterization</p></div>
+    <div class="agent-arr">→</div>
+    <div class="agent-stage"><div class="agent-circle">DECIDE</div><h3>Decide</h3><p>Rank / select next verification action</p></div>
+    <div class="agent-arr">→</div>
+    <div class="agent-stage"><div class="agent-circle">ACT</div><h3>Act</h3><p>Invoke verification strategy / tool</p></div>
+    <div class="agent-arr">→</div>
+    <div class="agent-stage"><div class="agent-circle">LEARN</div><h3>Learn</h3><p>Update experience from outcomes</p></div>
+  </div>
+  <div class="agent-feedback"></div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="Research Questions">
+  <h1 class="slide-title">Core Research Questions of FusionDV</h1><div class="title-rule"></div>
+  <div class="questions">
+    <div class="qrow"><div class="qnum">01 -</div><div><div class="qhead">Coverage-Hole Characterization</div><div class="qsub">Data · Sequence · State · Hard Reachability</div></div></div>
+    <div class="qrow"><div class="qnum">02 -</div><div><div class="qhead">Verification Strategy Selection</div><div class="qsub">Constrained-Random · Data-Sensitive · Sequence · BMC/Formal</div></div></div>
+    <div class="qrow"><div class="qnum">03 -</div><div><div class="qhead">Cross-Strategy Knowledge Preservation</div><div class="qsub">Test · Seed · State · Constraint · Counterexample</div></div></div>
+  </div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="Core Capabilities">
+  <h1 class="slide-title">FusionDV Core Capabilities</h1><div class="title-rule"></div>
+  <div class="cap-grid">
+    <div class="cap"><div class="cap-icon">⌕</div><h3>Diagnose</h3><p>Semantic analysis of uncovered goals</p></div>
+    <div class="cap-arr">→</div>
+    <div class="cap"><div class="cap-icon">✓</div><h3>Select</h3><p>Choose the most suitable verification strategy</p></div>
+    <div class="cap-arr">→</div>
+    <div class="cap"><div class="cap-icon">⇄</div><h3>Handoff</h3><p>Reuse useful artifacts across strategies</p></div>
+    <div class="cap-arr">→</div>
+    <div class="cap"><div class="cap-icon">↗</div><h3>Learn</h3><p>Improve routing from verification history</p></div>
+  </div>
+  <div class="cap-tag">Goal-Aware, Feedback-Driven Verification Orchestration</div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title="System Architecture">
+  <h1 class="slide-title">FusionDV System Architecture</h1><div class="title-rule"></div>
+  <div class="arch-wrap">
+    <div class="arch-box soft" style="left:545px;top:10px;width:420px">Coverage Goal Database<div class="arch-sub">functional goals · metadata · status</div></div>
+    <div class="arch-box" style="left:570px;top:90px;width:370px">Uncovered Functional Goal<div class="arch-sub">select next uncovered goal</div></div>
+    <div class="arch-box soft" style="left:545px;top:170px;width:420px">Semantic Goal Analyzer<div class="arch-sub">analyze goal semantics and features</div></div>
+    <div class="arch-box soft" style="left:520px;top:250px;width:470px">Learning-Based Strategy Router<div class="arch-sub">select / rank the most suitable verification strategy</div></div>
+
+    <div class="arch-group" style="left:300px;top:345px;width:910px;height:125px">
+      <div class="arch-group-title">Verification Strategy Pool</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+        <div class="arch-box" style="position:static">RISCV-DV</div>
+        <div class="arch-box" style="position:static">Data-Sensitive Generation</div>
+        <div class="arch-box" style="position:static">Sequence / Dependency Generation</div>
+        <div class="arch-box" style="position:static">BMC / Formal-Assisted</div>
+      </div>
+    </div>
+
+    <div class="arch-box soft" style="left:420px;top:505px;width:670px">Artifact / Handoff Manager<div class="arch-sub">test · seed · state · constraint · counterexample / witness</div></div>
+
+    <div class="arch-group" style="left:410px;top:605px;width:690px;height:105px">
+      <div class="arch-group-title">Verification Execution</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <div class="arch-box" style="position:static">DUT + Testbench</div>
+        <div class="arch-box" style="position:static">Spike / ISS</div>
+      </div>
+    </div>
+
+    <div class="arch-group" style="left:235px;top:750px;width:1040px;height:130px">
+      <div class="arch-group-title">Observation &amp; Feedback</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+        <div class="arch-box" style="position:static">Functional Coverage<div class="arch-sub">HIT / MISS from DUT</div></div>
+        <div class="arch-box" style="position:static">DUT / ISS Compare<div class="arch-sub">correctness check</div></div>
+        <div class="arch-box" style="position:static">Run History<div class="arch-sub">strategy · outcome · runtime · cost</div></div>
+      </div>
+    </div>
+
+    <svg class="arch-svg" viewBox="0 0 1510 900">
+      <defs>
+        <marker id="aa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#444"/></marker>
+        <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#34a853"/></marker>
+        <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2878d8"/></marker>
+        <marker id="ao" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#f59e0b"/></marker>
+      </defs>
+      <g stroke="#444" stroke-width="3" fill="none" marker-end="url(#aa)">
+        <path d="M755 70 V90"/><path d="M755 150 V170"/><path d="M755 230 V250"/>
+        <path d="M755 320 V345"/><path d="M755 470 V505"/><path d="M755 565 V605"/><path d="M755 710 V750"/>
+      </g>
+      <g stroke="#34a853" stroke-width="3" fill="none" stroke-dasharray="10 7" marker-end="url(#ag)">
+        <path d="M405 835 H130 V35 H545"/>
+      </g>
+      <g stroke="#2878d8" stroke-width="3" fill="none" stroke-dasharray="10 7" marker-end="url(#ab)">
+        <path d="M1100 835 H1390 V285 H990"/>
+      </g>
+      <g stroke="#f59e0b" stroke-width="3" fill="none" stroke-dasharray="10 7" marker-end="url(#ao)">
+        <path d="M755 750 H1330 V535 H1090"/>
+      </g>
+      <text x="140" y="420" fill="#34a853" font-size="21" font-family="Roboto Condensed">Update goal status (HIT / MISS)</text>
+      <text x="1190" y="330" fill="#2878d8" font-size="21" font-family="Roboto Condensed">Update router from run history</text>
+      <text x="1140" y="590" fill="#f59e0b" font-size="21" font-family="Roboto Condensed">Reusable artifacts</text>
+    </svg>
+  </div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="Goal Memory">
+  <h1 class="slide-title">Verification State &amp; Goal Memory</h1><div class="title-rule"></div>
+  <div class="two-col">
+    <div class="panel">
+      <h3>Coverage Goal Database</h3>
+      <table class="db-table">
+        <thead><tr><th>Goal</th><th>Feature</th><th>Status</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>G001</td><td>RV64M_DIV</td><td class="red bold">MISS</td><td>HIGH</td></tr>
+          <tr><td>G002</td><td>RAW_DEP</td><td>HIT</td><td>MED</td></tr>
+          <tr><td>G003</td><td>S_TRAP_INT</td><td class="red bold">MISS</td><td>HIGH</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:28px;font-size:22px;color:var(--muted);line-height:1.3">
+        Metadata is derived from the Feature List, Test Plan and Functional Coverage Model; HIT/MISS is updated from coverage results.
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Selected Uncovered Goal</h3>
+      <div class="code-card mono">
+Goal ID: DIV_INTMIN_NEG1<br>
+Feature: RV64M_DIV<br>
+Instruction: DIV<br>
+Operand condition:<br>
+&nbsp;&nbsp;rs1 = INT_MIN<br>
+&nbsp;&nbsp;rs2 = -1<br>
+Priority: HIGH<br>
+Status: MISS
+      </div>
+      <div class="chips" style="margin-top:25px">
+        <span class="chip-pill">Goal Metadata</span>
+        <span class="chip-pill">Coverage Status</span>
+        <span class="chip-pill">Run History</span>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:35px;font-size:27px;font-weight:800">Machine-readable verification state for the agent</div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-title="Semantic Analysis">
+  <h1 class="slide-title">Semantic Goal Analysis</h1><div class="title-rule"></div>
+  <div class="analysis-pipeline">
+    <div class="analysis-box">
+      <h3>Input</h3>
+      <p><b>Uncovered goal + metadata</b></p>
+      <div class="code-card mono" style="margin-top:32px;text-align:left">
+DIV<br>
+rs1 = INT_MIN<br>
+rs2 = -1<br>
+status = MISS
+      </div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="analysis-box">
+      <h3>Semantic Goal Analyzer</h3>
+      <div class="feature-list">
+        <div class="feature-item">Operand requirements</div>
+        <div class="feature-item">Instruction ordering / dependency</div>
+        <div class="feature-item">Privilege / CSR / trap state</div>
+        <div class="feature-item">Reachability characteristics</div>
+        <div class="feature-item">Previous run outcomes</div>
+      </div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="analysis-box">
+      <h3>Output</h3>
+      <p style="font-size:25px"><b>Goal Feature Representation</b></p>
+      <div class="chips" style="justify-content:center;margin-top:30px">
+        <span class="chip-pill">Data-Sensitive</span>
+      </div>
+      <div style="margin-top:35px;font-size:21px;color:var(--muted)">A goal may carry multiple characteristics; the router can consume a feature vector rather than a single label.</div>
+    </div>
+  </div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-title="Learning Decision">
+  <h1 class="slide-title">Learning-Based Decision &amp; Budget Allocation</h1><div class="title-rule"></div>
+  <div class="decision-grid">
+    <div class="panel">
+      <h3>Cold Start: Rule-Based Policy</h3>
+      <div class="rule-map">
+        <div class="rule-row"><div>Data-sensitive</div><div class="arrow" style="font-size:32px">→</div><div>Data-directed</div></div>
+        <div class="rule-row"><div>Sequence-sensitive</div><div class="arrow" style="font-size:32px">→</div><div>Targeted sequence</div></div>
+        <div class="rule-row"><div>Hard reachability</div><div class="arrow" style="font-size:32px">→</div><div>BMC / Formal</div></div>
+      </div>
+      <div style="margin-top:28px;font-size:22px;color:var(--muted)">Rule-based routing provides an explainable starting policy and generates the first experience dataset.</div>
+    </div>
+
+    <div class="rank-card">
+      <h3 style="font-size:30px;color:var(--red);margin:0 0 20px">Learned Strategy Ranking</h3>
+      <div class="bar-row"><div class="bar-label">RISCV-DV</div><div class="bar"><span style="width:18%"></span></div><div class="score">0.18</div></div>
+      <div class="bar-row"><div class="bar-label">Data-Sensitive</div><div class="bar"><span style="width:84%"></span></div><div class="score">0.84</div></div>
+      <div class="bar-row"><div class="bar-label">Sequence</div><div class="bar"><span style="width:63%"></span></div><div class="score">0.63</div></div>
+      <div class="bar-row"><div class="bar-label">BMC / Formal</div><div class="bar"><span style="width:35%"></span></div><div class="score">0.35</div></div>
+      <div class="budget-box">Selected action: Data-Sensitive Generation · Assigned budget: N tests / T seconds</div>
+      <div style="margin-top:24px;font-size:22px;color:var(--muted)">Goal: maximize expected coverage progress under a limited verification budget.</div>
+    </div>
+  </div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-title="Strategy Pool">
+  <h1 class="slide-title">Verification Strategy Pool</h1><div class="title-rule"></div>
+  <div class="strategy-grid">
+    <div class="strategy-card"><div class="strategy-no">S1</div><div class="strategy-title">RISCV-DV</div><div class="strategy-use">Best suited for</div><p>Default constrained-random exploration and targeted instruction streams.</p><div class="strategy-output"><b>Typical output:</b><br>test.S · seed · ELF</div></div>
+    <div class="strategy-card"><div class="strategy-no">S2</div><div class="strategy-title">Data-Sensitive Generation</div><div class="strategy-use">Best suited for</div><p>Boundary operands and exception-triggering data combinations.</p><div class="strategy-output"><b>Typical output:</b><br>directed operands · mutated tests</div></div>
+    <div class="strategy-card"><div class="strategy-no">S3</div><div class="strategy-title">Sequence / Dependency</div><div class="strategy-use">Best suited for</div><p>Ordering, RAW/WAR/WAW dependencies and multi-instruction conditions.</p><div class="strategy-output"><b>Typical output:</b><br>targeted stream · sequence mutation</div></div>
+    <div class="strategy-card"><div class="strategy-no">S4</div><div class="strategy-title">BMC / Formal-Assisted</div><div class="strategy-use">Best suited for</div><p>Hard-to-reach states and complex prerequisites that random exploration struggles to reach.</p><div class="strategy-output"><b>Typical output:</b><br>witness · counterexample · path hints</div></div>
+  </div>
+  <div style="text-align:center;margin-top:45px;font-size:25px;color:var(--muted)"><b>Tool-agnostic integration:</b> each strategy is invoked through an adapter and can be replaced independently.</div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-title="Artifact Handoff">
+  <h1 class="slide-title">Cross-Strategy Experience Memory</h1><div class="title-rule"></div>
+  <div class="handoff-wrap">
+    <div class="handoff-block"><h3>Strategy A</h3><p>Runs under an assigned budget.</p><p class="red bold" style="font-size:28px;margin-top:40px">MISS</p><p>Useful progress may still exist.</p></div>
+    <div class="arrow">→</div>
+    <div class="handoff-block highlight"><h3>Artifact / Handoff Manager</h3><p>Normalize and preserve reusable verification experience.</p><div class="artifact-grid"><span class="artifact">Test</span><span class="artifact">Seed</span><span class="artifact">State</span><span class="artifact">Constraint</span><span class="artifact">Witness</span><span class="artifact">Counterexample</span></div></div>
+    <div class="arrow">→</div>
+    <div class="handoff-block"><h3>Strategy B</h3><p>Starts from prior useful information instead of restarting from zero.</p><p class="red bold" style="font-size:28px;margin-top:40px">REUSE</p></div>
+  </div>
+  <div class="compare-note"><div><b>Without handoff:</b> cold-start after every strategy switch</div><div><b>With handoff:</b> preserve useful verification progress</div></div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-title="Execution and Feedback">
+  <h1 class="slide-title">Verification Execution &amp; Feedback</h1><div class="title-rule"></div>
+  <div class="exec-grid">
+    <div class="exec-diagram">
+      <div class="exec-box" style="left:125px;top:70px;width:300px">DUT + Testbench</div>
+      <div class="exec-box" style="left:560px;top:70px;width:300px">Spike / ISS</div>
+      <div class="exec-box" style="left:105px;top:280px;width:340px;border-color:var(--red)">Functional Coverage<br><span class="muted" style="font-size:19px">HIT / MISS</span></div>
+      <div class="exec-box" style="left:470px;top:280px;width:355px;border-color:var(--red)">DUT / ISS Compare<br><span class="muted" style="font-size:19px">MATCH / MISMATCH</span></div>
+      <div class="exec-box" style="left:280px;top:485px;width:370px">Run History<br><span class="muted" style="font-size:19px">goal · strategy · outcome · runtime · cost</span></div>
+      <svg class="exec-svg" viewBox="0 0 950 640">
+        <defs><marker id="ea" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#555"/></marker></defs>
+        <g stroke="#555" stroke-width="3" fill="none" marker-end="url(#ea)">
+          <path d="M275 120 V280"/>
+          <path d="M275 120 H650 V280"/>
+          <path d="M710 120 V280"/>
+          <path d="M275 360 V485"/>
+          <path d="M650 360 V485"/>
+        </g>
+      </svg>
+    </div>
+    <div class="feedback-stack">
+      <div class="feedback-card"><h3>Functional Coverage</h3><p>Answers: <b>Was the target behavior exercised on the DUT?</b></p></div>
+      <div class="feedback-card"><h3>DUT / ISS Compare</h3><p>Answers: <b>Did the DUT execute the behavior correctly relative to the reference model?</b></p></div>
+      <div class="feedback-card"><h3>Run History</h3><p>Provides experience for future decisions: strategy, outcome, runtime, test count and cost.</p></div>
+      <div class="coverage-correctness">Coverage ≠ Correctness</div>
+    </div>
+  </div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-title="Implementation Overview">
+  <h1 class="slide-title">Implementation Overview</h1><div class="title-rule"></div>
+  <div class="impl-list">
+    <div class="impl-row"><div class="impl-label"><span class="impl-dot">A</span>Controller / Router</div><div class="impl-value">Python</div></div>
+    <div class="impl-row"><div class="impl-label"><span class="impl-dot">G</span>Goal Metadata</div><div class="impl-value">YAML / JSON</div></div>
+    <div class="impl-row"><div class="impl-label"><span class="impl-dot">C</span>Functional Coverage</div><div class="impl-value">SystemVerilog / UVM</div></div>
+    <div class="impl-row"><div class="impl-label"><span class="impl-dot">S</span>Strategy Adapters</div><div class="impl-value">RISCV-DV · Data-Sensitive · Sequence · BMC/Formal</div></div>
+    <div class="impl-row"><div class="impl-label"><span class="impl-dot">B</span>Build / Execution</div><div class="impl-value">RISC-V GNU Toolchain</div></div>
+    <div class="impl-row"><div class="impl-label"><span class="impl-dot">R</span>Reference Model</div><div class="impl-value">Spike / compatible ISS</div></div>
+    <div class="impl-row"><div class="impl-label"><span class="impl-dot">H</span>Run History</div><div class="impl-value">SQLite / JSON / CSV</div></div>
+  </div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-title="Prototype Roadmap">
+  <h1 class="slide-title">Prototype Roadmap</h1><div class="title-rule"></div>
+  <div class="roadmap">
+    <div class="phase"><div class="pno">P0</div><div class="pname">Baseline</div><div class="pdesc">Regression + coverage + DUT/ISS compare</div></div>
+    <div class="phase-arr">→</div>
+    <div class="phase"><div class="pno">P1</div><div class="pname">Rule-Based Agent</div><div class="pdesc">Goal metadata + analyzer + router</div></div>
+    <div class="phase-arr">→</div>
+    <div class="phase"><div class="pno">P2</div><div class="pname">Multi-Strategy + Handoff</div><div class="pdesc">Adapters + artifact memory</div></div>
+    <div class="phase-arr">→</div>
+    <div class="phase"><div class="pno">P3</div><div class="pname">Experience Dataset</div><div class="pdesc">Structured run history</div></div>
+    <div class="phase-arr">→</div>
+    <div class="phase ai"><div class="pno">P4</div><div class="pname">Learning Policy</div><div class="pdesc">Rank actions from history</div></div>
+    <div class="phase-arr">→</div>
+    <div class="phase ai"><div class="pno">P5</div><div class="pname">Adaptive Regression</div><div class="pdesc">Prioritization + budget allocation</div></div>
+  </div>
+  <div class="road-note">Each phase provides a usable intermediate deliverable; full autonomous implementation is not required at the beginning.</div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-title="Evaluation">
+  <h1 class="slide-title">Evaluation Framework</h1><div class="title-rule"></div>
+  <div class="eval-grid">
+    <div class="eval-col">
+      <h3>◎ Baselines</h3>
+      <div class="eval-list">
+        <div class="eval-item">RISCV-DV Only</div>
+        <div class="eval-item">Specialized Strategy Only</div>
+        <div class="eval-item">Rule-Based FusionDV</div>
+        <div class="eval-item">Rule-Based FusionDV + Handoff</div>
+        <div class="eval-item">Learning-Based FusionDV + Handoff</div>
+      </div>
+    </div>
+    <div class="eval-col">
+      <h3>▥ Metrics</h3>
+      <div class="eval-list">
+        <div class="eval-item">Functional Goals Closed</div>
+        <div class="eval-item">Time-to-Goal</div>
+        <div class="eval-item">Tests-to-Goal</div>
+        <div class="eval-item">Hard-Goal Success Rate</div>
+        <div class="eval-item">Handoff Gain</div>
+        <div class="eval-item">Learning Gain</div>
+      </div>
+    </div>
+  </div>
+  <div class="eval-bottom">Evaluate coverage closure efficiency under the same verification budget.</div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-title="Expected Value">
+  <h1 class="slide-title">Expected Value &amp; Evaluation Criteria</h1><div class="title-rule"></div>
+  <div class="criteria-grid">
+    <div class="criteria-card"><div class="criteria-score">Expected impact</div><h3>Economic Efficiency</h3><p>Potential reduction in redundant regression, manual tuning effort and time-to-goal through adaptive budget allocation.</p><div class="criteria-evidence">External evidence shows that specialized strategies can materially accelerate coverage, but FusionDV savings must be measured separately.</div></div>
+    <div class="criteria-card"><div class="criteria-score">System-level contribution</div><h3>Novelty</h3><p>Integrates semantic diagnosis, adaptive strategy routing, cross-strategy handoff and learning into one closed-loop orchestration layer.</p><div class="criteria-evidence">Novelty lies in the orchestration framework rather than claiming to reinvent the individual verification strategies.</div></div>
+    <div class="criteria-card"><div class="criteria-score">Deployment path</div><h3>Applicability</h3><p>Sits above existing regression infrastructure and can be introduced incrementally through adapters and a phased roadmap.</p><div class="criteria-evidence">Tool-agnostic design reduces dependency on one generator, fuzzer or formal engine.</div></div>
+    <div class="criteria-card"><div class="criteria-score">Current stage</div><h3>Completeness</h3><p>Problem definition, architecture, operating flow, implementation roadmap, baselines and evaluation metrics are defined.</p><div class="criteria-evidence">Current work is an innovation proposal; prototype and internal quantitative validation are the next milestones.</div></div>
+  </div>
+  <div class="criteria-note">Prior-work results are supporting evidence for the feasibility of individual mechanisms; they are not FusionDV performance results.</div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-title="Scope and Next Steps">
+  <h1 class="slide-title">Current Scope &amp; Next Steps</h1><div class="title-rule"></div>
+  <div class="scope-grid">
+    <div class="scope-panel">
+      <h3>Current Scope</h3>
+      <div class="scope-list">
+        <div class="scope-item">Three representative goal characteristics: data, sequence/dependency and state/privilege.</div>
+        <div class="scope-item">Two to four representative strategy adapters.</div>
+        <div class="scope-item">Rule-based cold start and structured run history.</div>
+        <div class="scope-item">Artifact handoff between at least two strategies.</div>
+        <div class="scope-item">Learning-based routing as an upgrade once sufficient history exists.</div>
+      </div>
+    </div>
+    <div class="scope-panel">
+      <h3>Next Steps</h3>
+      <div class="scope-list">
+        <div class="scope-item">Build the baseline regression + coverage + DUT/ISS comparison flow.</div>
+        <div class="scope-item">Define goal metadata and implement semantic analysis.</div>
+        <div class="scope-item">Integrate strategy adapters and artifact handoff.</div>
+        <div class="scope-item">Collect a structured experience dataset.</div>
+        <div class="scope-item">Train / evaluate the learning policy under equal verification budgets.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-logo">viettel</div>
+</section>
+
+<!-- 26 -->
+<section class="slide thanks" data-title="Thank You">
+  <h1>Thank you!</h1>
+  <div class="footer-logo">viettel</div>
+</section>
+
+</div>
+</div>
+
+<div id="controls">
+  <button id="prev">‹</button>
+  <div id="counter">1 / 26</div>
+  <button id="next">›</button>
+</div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+let index = 0;
+
+function cornerSVG(cls){
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','corner '+cls);
+  svg.setAttribute('viewBox','0 0 300 135');
+  svg.innerHTML = `
+    <g fill="none" stroke="#e31937" stroke-width="2">
+      <path d="M10 100 H78 V58 H138 V25 H210 V80 H288"/>
+      <path d="M78 58 V122 H168 V100 H248"/>
+      <circle cx="78" cy="58" r="5" fill="#e31937"/>
+      <circle cx="138" cy="25" r="5" fill="#e31937"/>
+      <circle cx="210" cy="80" r="5" fill="#e31937"/>
+    </g>`;
+  return svg;
+}
+slides.forEach((s,i)=>{
+  if(!s.classList.contains('cover')){
+    s.appendChild(cornerSVG('tr'));
+    s.appendChild(cornerSVG('bl'));
+  }
+});
+
+function fit(){
+  const sx = window.innerWidth / 1920;
+  const sy = window.innerHeight / 1080;
+  const scale = Math.min(sx,sy);
+  document.getElementById('deck').style.transform = `scale(${scale})`;
+}
+function show(i){
+  index = (i + slides.length) % slides.length;
+  slides.forEach((s,k)=>s.classList.toggle('active',k===index));
+  document.getElementById('counter').textContent = `${index+1} / ${slides.length}`;
+  history.replaceState(null,'',`#${index+1}`);
+}
+document.getElementById('prev').onclick=()=>show(index-1);
+document.getElementById('next').onclick=()=>show(index+1);
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}
+  if(e.key==='Home') show(0);
+  if(e.key==='End') show(slides.length-1);
+});
+window.addEventListener('resize',fit);
+const hash = parseInt(location.hash.replace('#',''),10);
+if(hash && hash>=1 && hash<=slides.length) index=hash-1;
+show(index); fit();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "decision": {
+    "action_id": "EXPLORE_STATE_BMC",
+    "first_check": "Generate one new ELF testcase.",
+    "reason": "It has the fewest missing bins and no unobserved holes, indicating minimal coverage gap.",
+    "execution_ready": false
+  },
+  "planner": "windows-ollama",
+  "requested_goal": "AUTO",
+  "resume_binding": {
+    "round": "round1wt_1"
+  },
+  "candidates": [
+    {
+      "id": "EXPLORE_STATE_BMC",
+      "target": "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_min_in_range",
+      "backend": "CVA6 bounded module RTL",
+      "strategy": "STATE",
+      "profile": "CVA6_JALR_PROXY_BMC_V120",
+      "capability": "BOUNDED_PROXY_FORMAL_WITNESS_TO_NATIVE_DUT",
+      "execution_ready": false,
+      "missing_bin_count": 1,
+      "example_bin_ids": [
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_min_in_range"
+      ],
+      "exact_bin_to_cov": {
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_min_in_range": null
+      },
+      "mapping_status": "PINNED_NATIVE_SAMPLER_REQUIRES_REPLAY",
+      "sampling_predicate": "Signed FCVT.D.W with input INT32_MIN produces exact FP64 -2147483648 and fflags=0",
+      "preflight": "Fresh solver witness -> synthesized ELF -> isolated full DUT -> RVFI and native target HIT required. RTL_FPNEW_CAST_MODULE_ONLY; combinational signed W to D; CPU replay checks actual FP pipeline"
+    }
+  ],
+  "state_binding": {
+    "profile": "CVA6_JALR_PROXY_BMC_V120",
+    "target": "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_D_W_x_min_in_range",
+    "profile_sha256": "f5198d5f9067b3ca970b8e11c4658257e1f71d130aa55795c6a9b70a27f771f6",
+    "scope": "RTL_FPNEW_CAST_MODULE_ONLY; combinational signed W to D; CPU replay checks actual FP pipeline",
+    "coverage_universe": "WT_NATIVE"
+  }
+}

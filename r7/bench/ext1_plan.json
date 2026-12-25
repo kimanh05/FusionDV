@@ -1,0 +1,25 @@
+{
+ "schema": "fusiondv.bench_plan.v1",
+ "phase": "ext1",
+ "written": "2026-11-08 ~20:00, before any ext1 campaign ran (pilot2 still running)",
+ "seeds": [5, 6, 7, 8, 9],
+ "seeds_note": "fresh seeds; seed 1 = pilots (development), seeds 2-4 = main1 (used to fix the Hybrid trigger)",
+ "checkpoints": ["E0", "R7"],
+ "budget_seconds": 1800,
+ "arms": ["claude", "hybrid", "ucb", "round_robin", "drvfuzz", "cascade", "bmc", "drvfuzz_native_guided"],
+ "arm_notes": {
+  "claude": "Claude Agent every round (claude-opus-5-5, effort high, claude -p)",
+  "hybrid": "discounted UCB; Claude on plateau 10 / cooldown 10 doubling to 160 (fusiondv_orchestrate.HYBRID_*), fixed from main1 UCB data",
+  "drvfuzz_native_guided": "Mode B: DRVFuzz diff-spike --sdmodel p=0.5 --transition-guided (upstream defaults pool 64 / window 16); chosen by principle (full native workflow incl. internal feedback) before pilot2 results; the unguided variant is a pilot-only ablation",
+  "bmc": "stops when its registered targets are exhausted (E0: 3 targets; R7: none)"
+ },
+ "execution": "r7/bench/run_queue.py --max-parallel 2, 2 cores per job, seed-major order; resumable",
+ "unchanged_from_main1": "DUT/Spike pins, scope 1935, oracle tables, checkpoints, UCB/RR/fixed planners, Claude system prompt except the Hybrid invocation field",
+ "primary_metrics": ["new validated bins at the budget (per seed)", "validated vs wall time (milestones +50/+100/+150)",
+                     "validated at equal testcase count", "bins per wall second", "agent seconds and USD",
+                     "distinct verified known issues + first-hit time (triage_bench rules)", "CPU seconds, peak tree RSS"],
+ "comparisons": ["hybrid vs ucb", "hybrid vs claude", "hybrid vs round_robin", "claude vs ucb", "claude vs round_robin",
+                 "drvfuzz_native_guided vs drvfuzz (Mode B vs Mode A)", "best scheduler vs best single backend"],
+ "statistics": "per-seed paired differences, mean and sd, wins/losses, exact two-sided sign test (n=5: the smallest possible p is 0.0625, so no comparison can reach p<0.05; report the dispersion and do not claim significance)",
+ "stop_rules": "if a correctness or resource problem appears, stop the queue, fix it, and rerun the affected jobs; report every rerun"
+}

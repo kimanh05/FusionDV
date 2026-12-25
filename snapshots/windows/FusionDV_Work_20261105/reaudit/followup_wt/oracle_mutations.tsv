@@ -1,0 +1,23 @@
+stage	test	oracle	mutation	expected	tampered_readbacks	tampered_privileges	checker_verdict
+wt_followup_20261105_b	clint_alias	independent_rvfi_mmio_readback	corrupt_readback_0	[[1], [0], [1], [0]]	[[0], [0], [1], [0]]	null	REJECT
+wt_followup_20261105_b	clint_alias	independent_rvfi_mmio_readback	corrupt_readback_1	[[1], [0], [1], [0]]	[[1], [1], [1], [0]]	null	REJECT
+wt_followup_20261105_b	clint_alias	independent_rvfi_mmio_readback	corrupt_readback_2	[[1], [0], [1], [0]]	[[1], [0], [0], [0]]	null	REJECT
+wt_followup_20261105_b	clint_alias	independent_rvfi_mmio_readback	corrupt_readback_3	[[1], [0], [1], [0]]	[[1], [0], [1], [1]]	null	REJECT
+wt_followup_20261105_b	plic_priority	independent_rvfi_mmio_readback	corrupt_readback_0	[[5], [0], [5], [0]]	[[4], [0], [5], [0]]	null	REJECT
+wt_followup_20261105_b	plic_priority	independent_rvfi_mmio_readback	corrupt_readback_1	[[5], [0], [5], [0]]	[[5], [1], [5], [0]]	null	REJECT
+wt_followup_20261105_b	plic_priority	independent_rvfi_mmio_readback	corrupt_readback_2	[[5], [0], [5], [0]]	[[5], [0], [4], [0]]	null	REJECT
+wt_followup_20261105_b	plic_priority	independent_rvfi_mmio_readback	corrupt_readback_3	[[5], [0], [5], [0]]	[[5], [0], [5], [1]]	null	REJECT
+wt_followup_20261105_e	m_ecall_cause_epc	independent_rvfi_trap_cause_epc	corrupt_readback_0	[[11], [2147483684]]	[[10], [2147483684]]	[[3], [3]]	REJECT
+wt_followup_20261105_e	m_ecall_cause_epc	independent_rvfi_trap_cause_epc	corrupt_readback_1	[[11], [2147483684]]	[[11], [2147483685]]	[[3], [3]]	REJECT
+wt_followup_20261105_e	m_ecall_cause_epc	independent_rvfi_trap_cause_epc	corrupt_privilege_0	[[11], [2147483684]]	[[11], [2147483684]]	[[1], [3]]	REJECT
+wt_followup_20261105_e	m_ecall_cause_epc	independent_rvfi_trap_cause_epc	corrupt_privilege_1	[[11], [2147483684]]	[[11], [2147483684]]	[[3], [1]]	REJECT
+wt_followup_20261105_e	misa_fixed_wt	independent_rvfi_warl_readback	corrupt_readback_0	"{""required_bits"": ""0x800000000014112f"", ""readback_unchanged"": true}"	[[9223372036856090926], [9223372036856090927]]	null	REJECT
+wt_followup_20261105_e	misa_fixed_wt	independent_rvfi_warl_readback	corrupt_readback_1	"{""required_bits"": ""0x800000000014112f"", ""readback_unchanged"": true}"	[[9223372036856090927], [9223372036856090926]]	null	REJECT
+wt_followup_20261105_e	misa_fixed_wt	independent_rvfi_warl_readback	clear_C_both	"{""required_bits"": ""0x800000000014112f"", ""readback_unchanged"": true}"	[[9223372036856090923], [9223372036856090923]]	null	REJECT
+wt_followup_20261105_e	misa_fixed_wt	independent_rvfi_warl_readback	corrupt_MXL_both	"{""required_bits"": ""0x800000000014112f"", ""readback_unchanged"": true}"	[[13835058055283478831], [13835058055283478831]]	null	REJECT
+wt_followup_20261105_f	clint_reserved_middle	independent_rvfi_mmio_readback	corrupt_readback_0	[[0], [1], [0]]	[[1], [1], [0]]	null	REJECT
+wt_followup_20261105_f	clint_reserved_middle	independent_rvfi_mmio_readback	corrupt_readback_1	[[0], [1], [0]]	[[0], [0], [0]]	null	REJECT
+wt_followup_20261105_f	clint_reserved_middle	independent_rvfi_mmio_readback	corrupt_readback_2	[[0], [1], [0]]	[[0], [1], [1]]	null	REJECT
+wt_followup_20261105_f	clint_reserved_end_minus_1	independent_rvfi_mmio_readback	corrupt_readback_0	[[0], [1], [0]]	[[1], [1], [0]]	null	REJECT
+wt_followup_20261105_f	clint_reserved_end_minus_1	independent_rvfi_mmio_readback	corrupt_readback_1	[[0], [1], [0]]	[[0], [0], [0]]	null	REJECT
+wt_followup_20261105_f	clint_reserved_end_minus_1	independent_rvfi_mmio_readback	corrupt_readback_2	[[0], [1], [0]]	[[0], [1], [1]]	null	REJECT

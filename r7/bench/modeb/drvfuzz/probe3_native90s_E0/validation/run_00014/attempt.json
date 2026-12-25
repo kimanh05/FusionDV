@@ -1,0 +1,100 @@
+{
+ "index": 14,
+ "t": 20.237,
+ "in_budget": true,
+ "role": "ITERATION",
+ "reported_by_drvfuzz": false,
+ "dut_returncode": 0,
+ "dut_seconds": 0.847,
+ "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165631302510125_15527",
+ "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165622_630111004_rv64_1_w00/iter_002/CVA6",
+ "adapter": {
+  "status": "OK",
+  "stores_with_lanes": 13,
+  "exceptions_annotated": 16,
+  "dropped_second_port_exception": 10
+ },
+ "new_validated": [],
+ "new_observed": [],
+ "tohost": 2147487744,
+ "native_observed_open": 80,
+ "status": "MEASURED",
+ "gate": "PASS_SCOPED",
+ "blockers": [],
+ "deviation_ids": [
+  "DEV_074_EBREAK_TVAL"
+ ],
+ "withheld_reasons": {
+  "CSR_STATE": 42,
+  "FFLAGS": 34,
+  "TRAP_TVAL": 7,
+  "MICROARCH": 15,
+  "OUTSIDE_COMPARE_WINDOW": 26,
+  "MIP_READ": 17
+ },
+ "signatures": [
+  "DEVIATION:DEV_074_EBREAK_TVAL",
+  "CSR_STATE:0x300",
+  "TRAP_TVAL:cause3"
+ ],
+ "validate_seconds": 1.344,
+ "oracle": {
+  "COMMIT_FLOW": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "GPR_RESULT": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "FPR_RESULT": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "STORE_MEM": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "LOAD_MEM": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "FFLAGS": {
+   "status": "PARTIAL",
+   "first_mismatch": null
+  },
+  "CSR_STATE": {
+   "status": "FAIL",
+   "first_mismatch": {
+    "index": 6,
+    "csr": "0x300",
+    "dut": "0xa00003000",
+    "ref": "0xa00002000"
+   }
+  },
+  "TRAP": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "TRAP_TVAL": {
+   "status": "FAIL",
+   "first_mismatch": {
+    "event": 8,
+    "cause": 3,
+    "epc": "0x80000480",
+    "dut": "0x9002",
+    "ref": "0x80000480"
+   }
+  },
+  "INTERRUPT": {
+   "status": "VACUOUS",
+   "first_mismatch": null
+  },
+  "MIP_READ": {
+   "status": "UNAVAILABLE",
+   "first_mismatch": null
+  }
+ },
+ "validation_dir": "validation/run_00014",
+ "backend": "DRVFUZZ"
+}

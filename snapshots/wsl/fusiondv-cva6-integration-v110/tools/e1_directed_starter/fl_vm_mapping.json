@@ -1,0 +1,492 @@
+{
+  "sources": [
+    {
+      "path": "/mnt/c/Users/kiman/Downloads/CVA6_FeatureList_v2.1 (1)=.xlsx",
+      "sha256": "f9e566ab55e608092f283e7b6fc0abf80127d452334bde064a05065a58e5e1f4",
+      "mtime": 1789724846.5690167
+    },
+    {
+      "path": "/mnt/c/Users/kiman/Downloads/CVA6_Testplan_v2.1_KimAnh.xlsx",
+      "sha256": "b272cc9f5298646297522668d9a1b4f428b2f9ce8552abfdbaf1a55071862723",
+      "mtime": 1791008354.9141212
+    },
+    {
+      "path": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "sha256": "e9501f655f5d3ccd5dc9722713bee2c7ab16596b69c5eb75ba0f7bd43c2764a7",
+      "mtime": 1793153398.5805533
+    }
+  ],
+  "requirements": [
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_FeatureList_v2.1 (1)=.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "57",
+      "cells": {
+        "A57": "FL-056",
+        "B57": "I. Sv39 MMU",
+        "C57": "satp / translation mode",
+        "D57": "satp.MODE=Bare(0) và Sv39; PPN[43:0]; ASID[15:0]; reset satp=0",
+        "E57": "satp điều khiển address-translation mode và root page-table context. MODE hỗ trợ Bare và Sv39; satp chứa PPN[43:0] và ASID[15:0] và reset về 0/Bare.",
+        "F57": "Functional Spec §5; CSR Spec 0x180"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_FeatureList_v2.1 (1)=.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "58",
+      "cells": {
+        "A58": "FL-057",
+        "B58": "I. Sv39 MMU",
+        "C58": "Sv39 page-table walk",
+        "D58": "3 levels; 39-bit canonical VA; 4 KiB pages; leaf at valid Sv39 levels",
+        "E58": "Sv39 sử dụng virtual address 39 bit và page-table walk ba cấp. PTE leaf có thể xuất hiện tại các level hợp lệ để tạo normal page hoặc superpage; non-canonical virtual address gây page fault.",
+        "F58": "Functional Spec §5; RISC-V Privileged Sv39"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_FeatureList_v2.1 (1)=.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "59",
+      "cells": {
+        "A59": "FL-058",
+        "B59": "I. Sv39 MMU",
+        "C59": "Unsupported satp.MODE WARL",
+        "D59": "Unsupported MODE write drops entire satp write; MODE/ASID/PPN unchanged; no exception",
+        "E59": "Nếu satp.MODE được ghi bằng mode không hỗ trợ, toàn bộ satp write bị bỏ qua, bao gồm MODE, ASID và PPN, và không phát sinh exception.",
+        "F59": "Functional Spec §5"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_FeatureList_v2.1 (1)=.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "60",
+      "cells": {
+        "A60": "FL-059",
+        "B60": "I. Sv39 MMU",
+        "C60": "PTE A/D bits",
+        "D60": "A=0 on fetch/load/store -> page fault; D=0 on store -> page fault; walker does not update A/D",
+        "E60": "Sv39 sử dụng software-managed Accessed/Dirty bits. PTE có A=0 gây page fault cho access; store với D=0 gây page fault. Hardware page-table walker không tự cập nhật A hoặc D.",
+        "F60": "Functional Spec §5"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_FeatureList_v2.1 (1)=.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "62",
+      "cells": {
+        "A62": "FL-061",
+        "B62": "I. Sv39 MMU",
+        "C62": "SFENCE.VMA / TLB invalidation",
+        "D62": "rs1=vaddr hoặc x0; rs2=ASID hoặc x0; address/ASID scoped invalidation",
+        "E62": "SFENCE.VMA đồng bộ page-table updates với address translation và hỗ trợ invalidation theo virtual address, ASID, cả hai hoặc toàn bộ translation tùy giá trị rs1/rs2.",
+        "F62": "Functional Spec §2, §5"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_FeatureList_v2.1 (1)=.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "65",
+      "cells": {
+        "A65": "FL-064",
+        "B65": "J. Exceptions & traps",
+        "C65": "Load exceptions",
+        "D65": "cause4 Load address misaligned; cause5 Load access fault; cause13 Load page fault; LR uses load-class causes",
+        "E65": "Load operation sử dụng cause 4 cho misaligned address, cause 5 cho access fault và cause 13 cho page fault. LR thuộc load operation class và sử dụng các load-class exception tương ứng; tval chứa faulting virtual address cho các fault class được quy định.",
+        "F65": "Functional Spec §4, §5, §6.2-§6.3, §8"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_FeatureList_v2.1 (1)=.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "66",
+      "cells": {
+        "A66": "FL-065",
+        "B66": "J. Exceptions & traps",
+        "C66": "Store / AMO exceptions",
+        "D66": "cause6 Store/AMO address misaligned; cause7 Store/AMO access fault; cause15 Store/AMO page fault; SC/AMO store-class",
+        "E66": "Store/AMO operation sử dụng cause 6 cho misaligned address, cause 7 cho access fault và cause 15 cho page fault. SC và AMO thuộc store-class exception semantics và faulting operation không được commit memory side effect.",
+        "F66": "Functional Spec §4, §5, §6.2-§6.3, §8"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_FeatureList_v2.1 (1)=.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "68",
+      "cells": {
+        "A68": "FL-067",
+        "B68": "J. Exceptions & traps",
+        "C68": "tval contract",
+        "D68": "access/page/misaligned: faulting VA; illegal: instruction encoding; software EBREAK: PC; ECALL/interrupt: 0",
+        "E68": "mtval/stval payload phụ thuộc trap class: faulting virtual address cho access/page/misaligned fault, instruction encoding cho Illegal Instruction, PC cho software EBREAK và 0 cho ECALL hoặc interrupt.",
+        "F68": "Functional Spec §0, §8.1"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Testplan_v2.1_KimAnh.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "33",
+      "cells": {
+        "A33": "TP-032",
+        "B33": "FL-056; FL-058",
+        "C33": "satp mode / WARL",
+        "D33": "Bare/Sv39; PPN[43:0]; ASID[15:0]; reset=0; unsupported MODE drops entire write",
+        "E33": "satp chọn address-translation mode/root context; unsupported MODE write bị ignore toàn bộ và không tạo exception.",
+        "F33": "Ghi/đọc các Bare/Sv39 field pattern hợp lệ và directed unsupported MODE với ASID/PPN payload khác nhau.",
+        "G33": "PASS khi reset state là Bare, supported MODE/PPN/ASID behavior đúng và unsupported MODE giữ nguyên toàn bộ satp cũ mà không trap; FAIL nếu khác.",
+        "H33": "Constrained-random + directed / self-check",
+        "I33": "CSR pre/post-state self-check + translation smoke check",
+        "J33": "riscv-dv privileged/CSR stimulus khi phù hợp + directed satp WARL sequences",
+        "K33": "MODE x PPN pattern x ASID pattern x supported/unsupported",
+        "L33": "High",
+        "N33": "Planned",
+        "O33": "Functional Spec §5; CSR Spec 0x180",
+        "P33": "Reference satp tests phải adapt sang RV64/Sv39 field layout và project-specific WARL behavior."
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Testplan_v2.1_KimAnh.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "34",
+      "cells": {
+        "A34": "TP-033",
+        "B34": "FL-057; FL-059; FL-060",
+        "C34": "Sv39 translation / PTE permissions",
+        "D34": "3-level walk; canonical VA; leaf levels; A/D software-managed; U/R/W/X; SUM; MXR",
+        "E34": "Sv39 sử dụng three-level page-table walk; PTE validity/A-D/permission cùng SUM/MXR quyết định translation success hoặc page-fault behavior.",
+        "F34": "Xác nhận valid translation tại các supported leaf level và directed corner case cho non-canonical VA, misaligned superpage, invalid/reserved PTE permission, A=0, D=0, U/R/W/X, SUM và MXR.",
+        "G34": "PASS khi valid mapping tạo đúng PA/data; non-canonical VA, misaligned superpage, invalid/reserved PTE và permission case tạo đúng page fault; A=0 fault access tương ứng; D=0 fault store; walker không tự update A/D và SUM/MXR behavior đúng spec; FAIL nếu khác.",
+        "H34": "Constrained-random + directed / self-check",
+        "I34": "Page-table model + DUT self-check + trap/PTE-memory checker",
+        "J34": "riscv-dv MMU/privileged random streams khi hỗ trợ + riscv-arch-test-derived directed cases adapt sang Sv39",
+        "K34": "Leaf level x VA class x superpage alignment x access type x privilege x V/R/W/X/U/A/D x SUM x MXR",
+        "L34": "High",
+        "N34": "Planned",
+        "O34": "Functional Spec §0, §5; RISC-V Privileged Sv39",
+        "P34": "Dùng constrained-random để stress translation rộng, sau đó dùng directed architectural case để close các PTE permission corner. Các SV32 reference test phải viết lại cho RV64/Sv39 và DUT PMP/memory setting."
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Testplan_v2.1_KimAnh.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "35",
+      "cells": {
+        "A35": "TP-034",
+        "B35": "FL-061; FL-062",
+        "C35": "SFENCE.VMA / TVM",
+        "D35": "SFENCE.VMA address/ASID scope; legal over-fencing; mstatus.TVM gates S-mode satp/SFENCE.VMA",
+        "E35": "SFENCE.VMA đảm bảo translation synchronization cho scope được chỉ định bởi rs1/rs2; implementation được phép over-fence; TVM gate S-mode virtual-memory management.",
+        "F35": "Tạo old/new page mapping và thực hiện các SFENCE.VMA variant; riêng TVM thì access satp/SFENCE.VMA ở S-mode với TVM=0/1.",
+        "G35": "PASS khi translation thuộc required SFENCE scope quan sát mapping mới, legal over-fencing không bị coi là FAIL, TVM=1 làm gated S-mode operation gây Illegal Instruction và TVM=0 cho phép normal behavior; FAIL nếu khác.",
+        "H35": "Constrained-random + directed / self-check",
+        "I35": "TLB/page-table observable self-check + trap checker",
+        "J35": "MMU random traffic khi hỗ trợ + directed old/new mapping, SFENCE scope và TVM scenarios",
+        "K35": "rs1 scope x rs2 scope x TVM x privilege x operation",
+        "L35": "High",
+        "N35": "Planned",
+        "O35": "Functional Spec §2, §5; CSR Spec 0x180; RISC-V Privileged §4.2.1",
+        "P35": "Không yêu cầu non-target translation phải còn cached vì architecture cho phép over-fence, kể cả global fence."
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Testplan_v2.1_KimAnh.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "36",
+      "cells": {
+        "A36": "TP-035",
+        "B36": "FL-063; FL-064; FL-065",
+        "C36": "Instruction / data exceptions",
+        "D36": "Instruction causes 0/1/2/3/12; load 4/5/13; store/AMO 6/7/15; LR load-class; SC/AMO store-class",
+        "E36": "Instruction, load và store/AMO report các exception class khác nhau cho alignment, access và translation fault.",
+        "F36": "Generate broad exception stimulus khi có thể và dùng directed cho từng reachable fault class, LR/SC/AMO classification và side-effect suppression.",
+        "G36": "PASS khi cause, epc và tval đúng expected fault class, LR dùng load-class cause, SC/AMO dùng store-class cause và faulting store/AMO không cập nhật memory; FAIL nếu khác.",
+        "H36": "Constrained-random + directed / self-check",
+        "I36": "DUT/ISS comparison khi phù hợp + trap-context self-check + memory scoreboard",
+        "J36": "riscv-dv exception/illegal/memory streams + directed fault scenarios",
+        "K36": "Operation class x fault class x alignment x LR/SC/AMO",
+        "L36": "High",
+        "N36": "Planned",
+        "O36": "Functional Spec §2, §4, §5, §6.2-§6.3, §8",
+        "P36": "Instruction-address-misaligned cause0 có thể unreachable do IALIGN=16; không yêu cầu normal-flow testcase cho case không thể tạo."
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Testplan_v2.1_KimAnh.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet1.xml",
+      "row": "37",
+      "cells": {
+        "A37": "TP-036",
+        "B37": "FL-066; FL-067",
+        "C37": "ECALL / tval contract",
+        "D37": "ECALL causes 8/9/11; S-ECALL non-delegable; tval payload by trap class",
+        "E37": "ECALL cause phụ thuộc source privilege và xtval payload phụ thuộc trap class.",
+        "F37": "Thực hiện ECALL từ U/S/M và representative trap class có tval dạng address/encoding/zero để kiểm contract.",
+        "G37": "PASS khi U/S/M ECALL tạo cause 8/9/11, S-mode ECALL tuân project non-delegable behavior, ECALL/interrupt tval=0 và các trap class đại diện khác chứa đúng payload; FAIL nếu khác.",
+        "H37": "Constrained-random + directed / self-check",
+        "I37": "Trap-context self-check",
+        "J37": "riscv-dv privilege/exception streams + directed ECALL/tval cases",
+        "K37": "Source privilege x ECALL cause; trap class x expected tval type",
+        "L37": "High",
+        "N37": "Planned",
+        "O37": "Functional Spec §0, §8.1; CSR Spec 0x302, 0x143, 0x343",
+        "P37": "Directed dùng để đảm bảo từng tval payload class được quan sát rõ."
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet2.xml",
+      "row": "64",
+      "cells": {
+        "A64": "COV-063",
+        "B64": "FL-056",
+        "C64": "TP-032",
+        "D64": "VtCPU_csr_regfile [CORE.csr_regfile_i]",
+        "E64": "[SV39] satp mode / fields",
+        "F64": "Bao phủ satp Bare/Sv39, PPN/ASID representative patterns và reset state.",
+        "G64": "Functional",
+        "H64": "P0 - Must have",
+        "I64": "Constrained Random",
+        "J64": "cg_sv39",
+        "K64": "cp_satp_mode; cp_ppn_pattern; cp_asid_pattern",
+        "L64": "MANDATORY mode={Bare,Sv39}; PPN pattern={0x0,all_ones_44bit,walking_1_each_of_44_bits}; ASID pattern={0x0000,0xFFFF,walking_1_each_of_16_bits}. HIT: satp write/readback commits or reset observed. CLOSE: both modes + all explicit pattern families hit; every walking bit must be observed at least once.",
+        "M64": "WHEN=CSR retire on port0: CORE.commit_stage_i.commit_ack_o[0] && !CORE.commit_stage_i.commit_drop_i[0] && CORE.commit_stage_i.commit_instr_i[0].fu==CSR; SAMPLE=CORE.commit_stage_i.csr_op_o, CORE.csr_regfile_i.csr_addr_i, CORE.commit_stage_i.csr_wdata_o/csr_rdata_i; CSR readback/snapshots at CORE.csr_regfile_i.*_q / CORE.rvfi_csr. SAMPLE=CORE.csr_regfile_i.satp_q pre/post reset/write/readback (MODE/PPN/ASID).",
+        "N64": "src/cov/sv39_cov.sv : TBD",
+        "O64": "Privileged/CSR streams + directed satp",
+        "P64": "Not Started",
+        "Q64": "66",
+        "R64": "1",
+        "S64": "0.015151515151515152",
+        "T64": "46323",
+        "U64": "Partial",
+        "W64": "anhntk50",
+        "X64": "MAP=TRACE (Design CPU-TRACE-SIGNALS-v2.2.4, hart0; CORE relative). LIMITATION: Verify ASID width supported by target config before making all bits mandatory.",
+        "Y64": "KHỚP TÊN COVERPOINT",
+        "Z64": "Bin Details 2275: cg_sv39 | cp_satp_mode; cp_ppn_pattern; cp_asid_pattern"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet2.xml",
+      "row": "65",
+      "cells": {
+        "A65": "COV-064",
+        "B65": "FL-058",
+        "C65": "TP-032",
+        "D65": "VtCPU_csr_regfile [CORE.csr_regfile_i]",
+        "E65": "[SV39] Unsupported satp.MODE WARL",
+        "F65": "Bao phủ unsupported satp.MODE write với payload ASID/PPN khác nhau và nghĩa vụ drop toàn bộ write.",
+        "G65": "Functional",
+        "H65": "P0 - Must have",
+        "I65": "Constrained Random",
+        "J65": "cg_sv39",
+        "K65": "cp_satp_write_scenario",
+        "L65": "MANDATORY scenarios={supported_Bare_write_accepted,supported_Sv39_write_accepted,unsupported_MODE_with_ASID_change_whole_write_dropped,unsupported_MODE_with_PPN_change_whole_write_dropped,unsupported_MODE_with_ASID_and_PPN_change_whole_write_dropped}. HIT: satp write then readback. CLOSE: all five scenarios hit and unsupported writes leave entire prior satp unchanged without trap.",
+        "M65": "WHEN=CSR retire on port0: CORE.commit_stage_i.commit_ack_o[0] && !CORE.commit_stage_i.commit_drop_i[0] && CORE.commit_stage_i.commit_instr_i[0].fu==CSR; SAMPLE=CORE.commit_stage_i.csr_op_o, CORE.csr_regfile_i.csr_addr_i, CORE.commit_stage_i.csr_wdata_o/csr_rdata_i; CSR readback/snapshots at CORE.csr_regfile_i.*_q / CORE.rvfi_csr. SAMPLE=CORE.csr_regfile_i.satp_q before and after supported/unsupported MODE writes, compare entire CSR.",
+        "N65": "src/cov/sv39_cov.sv : TBD",
+        "O65": "Directed unsupported-MODE sequences",
+        "P65": "Not Started",
+        "Q65": "5",
+        "R65": "0",
+        "S65": "0",
+        "T65": "46323",
+        "U65": "Open",
+        "W65": "anhntk50",
+        "X65": "MAP=TRACE (Design CPU-TRACE-SIGNALS-v2.2.4, hart0; CORE relative). LIMITATION: Mask WARL fields only as specified by project; no modification to DUT.",
+        "Y65": "KHỚP TÊN COVERPOINT",
+        "Z65": "Bin Details 2275: cg_sv39 | cp_satp_write_scenario"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet2.xml",
+      "row": "66",
+      "cells": {
+        "A66": "COV-065",
+        "B66": "FL-057",
+        "C66": "TP-033",
+        "D66": "VtCPU_csr_regfile [CORE.csr_regfile_i]; VtCPU_load_unit [CORE.ex_stage_i.lsu_i.i_load_unit]; VtCPU_store_unit [CORE.ex_stage_i.lsu_i.i_store_unit]; VtCPU_commit_stage [CORE.commit_stage_i]",
+        "E66": "[SV39] Sv39 page-table walk",
+        "F66": "Bao phủ Sv39 leaf level, canonical/non-canonical VA và superpage alignment class.",
+        "G66": "Functional",
+        "H66": "P0 - Must have",
+        "I66": "Constrained Random",
+        "J66": "cg_sv39",
+        "K66": "cp_sv39_translation_scenario",
+        "L66": "MANDATORY scenarios={L0_4KiB_leaf_success,L1_superpage_aligned_success,L2_superpage_aligned_success,L1_superpage_misaligned_fault,L2_superpage_misaligned_fault,noncanonical_VA_fault}; access_type={fetch,load,store} must each be seen on at least one valid translation. HIT: translation completes/faults. CLOSE: all six scenario bins + all three access-type bins hit.",
+        "M66": "WHEN=Sv39-directed memory access (load_unit vaddr/paddr; store_unit vaddr and store_buffer paddr) or TRAP=CORE.commit_stage_i.exception_o.valid (no normal retire for trapping instruction); SAMPLE=satp_q, exception_o and testbench-maintained page table level/PTE; fetch access needs additional tap.",
+        "N66": "src/cov/sv39_cov.sv : TBD",
+        "O66": "MMU random + directed Sv39 mappings",
+        "P66": "Not Started",
+        "Q66": "6",
+        "R66": "0",
+        "S66": "0",
+        "T66": "46323",
+        "U66": "Open",
+        "W66": "anhntk50",
+        "X66": "Cho phép legal over-fencing khi đánh giá các testcase SFENCE liên quan; leaf/superpage phải theo Sv39. MAP=GAP (Design CPU-TRACE-SIGNALS-v2.2.4, hart0; CORE relative). LIMITATION: PTW level, leaf type and I-side translation not in trace sheet; current signals alone do not prove L0/L1/L2 leaf bins.",
+        "Y66": "KHỚP TÊN COVERPOINT",
+        "Z66": "Bin Details 2275: cg_sv39 | cp_sv39_translation_scenario"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet2.xml",
+      "row": "67",
+      "cells": {
+        "A67": "COV-066",
+        "B67": "FL-059",
+        "C67": "TP-033",
+        "D67": "VtCPU_csr_regfile [CORE.csr_regfile_i]; VtCPU_load_unit [CORE.ex_stage_i.lsu_i.i_load_unit]; VtCPU_store_unit [CORE.ex_stage_i.lsu_i.i_store_unit]; VtCPU_commit_stage [CORE.commit_stage_i]",
+        "E67": "[SV39] PTE A/D bits",
+        "F67": "Bao phủ PTE A/D state, access class, software-fix-and-retry và việc walker không tự update A/D.",
+        "G67": "Functional",
+        "H67": "P0 - Must have",
+        "I67": "Constrained Random",
+        "J67": "cg_sv39",
+        "K67": "cp_ad_access_scenario; cp_walker_update",
+        "L67": "MANDATORY scenarios={A0_fetch_fault,A0_load_fault,A0_store_fault,D0_store_fault,SW_set_A_retry_success,SW_set_D_retry_success}; walker_update={PTE_A_unchanged_by_HW,PTE_D_unchanged_by_HW}. HIT: page walk/access completes/faults and PTE memory is checked. CLOSE: all six access/retry scenarios + both no-HW-update bins hit.",
+        "M67": "WHEN=directed A/D=0 access and retry, with LSU valid and TRAP=CORE.commit_stage_i.exception_o.valid (no normal retire for trapping instruction); SAMPLE=satp_q, exception_o, page-table image in TB before/after and post-SW fix result.",
+        "N67": "src/cov/sv39_cov.sv : TBD",
+        "O67": "MMU random + directed A/D cases",
+        "P67": "Not Started",
+        "Q67": "8",
+        "R67": "0",
+        "S67": "0",
+        "T67": "46323",
+        "U67": "Open",
+        "W67": "anhntk50",
+        "X67": "MAP=GAP (Design CPU-TRACE-SIGNALS-v2.2.4, hart0; CORE relative). LIMITATION: PTE memory reads/writes need independent memory access; no PTW A/D signals in Design sheet.",
+        "Y67": "KHỚP TÊN COVERPOINT",
+        "Z67": "Bin Details 2275: cg_sv39 | cp_ad_access_scenario; cp_walker_update"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet2.xml",
+      "row": "69",
+      "cells": {
+        "A69": "COV-068",
+        "B69": "FL-061",
+        "C69": "TP-034",
+        "D69": "VtCPU_csr_regfile [CORE.csr_regfile_i]; VtCPU_commit_stage [CORE.commit_stage_i]; VtCPU_load_unit [CORE.ex_stage_i.lsu_i.i_load_unit]; VtCPU_store_unit [CORE.ex_stage_i.lsu_i.i_store_unit]",
+        "E69": "[SV39] SFENCE.VMA / TLB invalidation",
+        "F69": "Bao phủ các scope rs1/rs2 của SFENCE.VMA và khả năng thấy mapping mới sau fence, cho phép over-fence hợp lệ.",
+        "G69": "Functional",
+        "H69": "P0 - Must have",
+        "I69": "Constrained Random",
+        "J69": "cg_sv39",
+        "K69": "cp_sfence_scope; cp_mapping_visibility",
+        "L69": "MANDATORY SFENCE scope bins={rs1=x0_rs2=x0(global),rs1=vaddr_rs2=x0(address),rs1=x0_rs2=ASID(asid),rs1=vaddr_rs2=ASID(address+asid)}; visibility={old_mapping_seen_before_fence,new_mapping_seen_after_fence}. HIT: SFENCE retires followed by target access. CLOSE: all four scope bins + both visibility bins hit. Over-fencing is allowed and is NOT a mandatory coverage bin.",
+        "M69": "WHEN=RETIRE(i)=CORE.commit_stage_i.commit_ack_o[i] && !CORE.commit_stage_i.commit_drop_i[i] (i=0,1; port 0 older). WHERE=SFENCE.VMA operation via decoded op/raw word; SAMPLE=rs1/rs2 values from operand model, satp_q/ASID, subsequent memory translation result vs TB mapping oracle.",
+        "N69": "src/cov/sv39_cov.sv : TBD",
+        "O69": "Directed old/new mapping + MMU traffic",
+        "P69": "Not Started",
+        "Q69": "6",
+        "R69": "0",
+        "S69": "0",
+        "T69": "46323",
+        "U69": "Open",
+        "W69": "anhntk50",
+        "X69": "Architecture cho phép over-fence; không yêu cầu non-target translation bắt buộc còn cached. MAP=GAP (Design CPU-TRACE-SIGNALS-v2.2.4, hart0; CORE relative). LIMITATION: rs1/rs2 operand values and TLB invalidation internal events not provided; over-fencing allowed.",
+        "Y69": "KHỚP TÊN COVERPOINT",
+        "Z69": "Bin Details 2275: cg_sv39 | cp_sfence_scope; cp_mapping_visibility"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet2.xml",
+      "row": "72",
+      "cells": {
+        "A72": "COV-071",
+        "B72": "FL-064",
+        "C72": "TP-035",
+        "D72": "VtCPU_commit_stage [CORE.commit_stage_i]; VtCPU_load_unit [CORE.ex_stage_i.lsu_i.i_load_unit]; VtCPU_csr_regfile [CORE.csr_regfile_i]",
+        "E72": "[EXC] Load exceptions",
+        "F72": "Bao phủ load/LR misaligned, access-fault và page-fault class.",
+        "G72": "Functional",
+        "H72": "P0 - Must have",
+        "I72": "Constrained Random",
+        "J72": "cg_exception",
+        "K72": "cp_load_exception_scenario",
+        "L72": "MANDATORY scenarios={normal_load_cause4_misaligned,normal_load_cause5_access_fault,normal_load_cause13_page_fault,LR_cause4_misaligned,LR_cause5_access_fault,LR_cause13_page_fault_where_translation_applies}. HIT: load-class trap entry. CLOSE: every architecturally reachable listed scenario hit; unreachable LR/page combinations must be explicitly excluded, not silently omitted.",
+        "M72": "WHEN=load_unit.ex_o.valid or TRAP=CORE.commit_stage_i.exception_o.valid (no normal retire for trapping instruction); SAMPLE=load_unit.lsu_ctrl_i.operation/.vaddr/.trans_id + exception_o.cause/.tval; cross-check directed LR vs normal load source.",
+        "N72": "src/cov/exception_cov.sv : TBD",
+        "O72": "Exception streams + directed load faults",
+        "P72": "Not Started",
+        "Q72": "6",
+        "R72": "1",
+        "S72": "0.16666666666666666",
+        "T72": "46323",
+        "U72": "Partial",
+        "W72": "anhntk50",
+        "X72": "MAP=TRACE (Design CPU-TRACE-SIGNALS-v2.2.4, hart0; CORE relative). LIMITATION: Use ex_o.valid for faults, avoid sampling on load valid_o alone for failed requests.",
+        "Y72": "KHỚP TÊN COVERPOINT",
+        "Z72": "Bin Details 2275: cg_exception | cp_load_exception_scenario"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet2.xml",
+      "row": "73",
+      "cells": {
+        "A73": "COV-072",
+        "B73": "FL-065",
+        "C73": "TP-035",
+        "D73": "VtCPU_commit_stage [CORE.commit_stage_i]; VtCPU_store_unit [CORE.ex_stage_i.lsu_i.i_store_unit]; VtCPU_store_buffer [CORE.ex_stage_i.lsu_i.i_store_unit.store_buffer_i]; VtCPU_csr_regfile [CORE.csr_regfile_i]",
+        "E73": "[EXC] Store / AMO exceptions",
+        "F73": "Bao phủ store/SC/AMO misaligned, access-fault, page-fault và suppression của memory side effect khi trap.",
+        "G73": "Functional",
+        "H73": "P0 - Must have",
+        "I73": "Constrained Random",
+        "J73": "cg_exception",
+        "K73": "cp_store_exception_scenario; cp_mem_side_effect",
+        "L73": "MANDATORY cause bins={6_misaligned,7_access_fault,15_page_fault}; operation_class={store,SC,AMO}; side_effect={memory_unchanged_on_fault}. HIT: store-class trap entry and memory state checked. CLOSE: each cause hit by every applicable operation class + side_effect bin hit for each faulting store/SC/AMO scenario; impossible combinations ignored.",
+        "M73": "WHEN=store_unit.ex_o.valid or TRAP=CORE.commit_stage_i.exception_o.valid (no normal retire for trapping instruction); SAMPLE=store_unit.lsu_ctrl_i.operation/.trans_id/.vaddr, exception_o cause; verify no later store_buffer.req_port_o.data_req/data_we for faulting tag and memory remains unchanged.",
+        "N73": "src/cov/exception_cov.sv : TBD",
+        "O73": "Exception streams + directed store/atomic faults",
+        "P73": "Not Started",
+        "Q73": "10",
+        "R73": "2",
+        "S73": "0.2",
+        "T73": "46323",
+        "U73": "Partial",
+        "W73": "anhntk50",
+        "X73": "MAP=PARTIAL (Design CPU-TRACE-SIGNALS-v2.2.4, hart0; CORE relative). LIMITATION: Store buffer may continue older unrelated writes; suppress only faulting store/SC/AMO, not all memory traffic.",
+        "Y73": "KHỚP TÊN COVERPOINT",
+        "Z73": "Bin Details 2275: cg_exception | cp_store_exception_scenario; cp_mem_side_effect"
+      }
+    },
+    {
+      "source": "/mnt/c/Users/kiman/Downloads/CVA6_Coverage_Matrix_v2.1_KimAnh_updated_20261028.xlsx",
+      "worksheet_xml": "xl/worksheets/sheet2.xml",
+      "row": "75",
+      "cells": {
+        "A75": "COV-074",
+        "B75": "FL-067",
+        "C75": "TP-036",
+        "D75": "VtCPU_commit_stage [CORE.commit_stage_i]; VtCPU_csr_regfile [CORE.csr_regfile_i]; VtCPU_load_unit [CORE.ex_stage_i.lsu_i.i_load_unit]; VtCPU_store_unit [CORE.ex_stage_i.lsu_i.i_store_unit]",
+        "E75": "[EXC] tval contract",
+        "F75": "Bao phủ mỗi loại payload xtval bằng representative trap class.",
+        "G75": "Functional",
+        "H75": "P0 - Must have",
+        "I75": "Constrained Random",
+        "J75": "cg_exception",
+        "K75": "cp_tval_contract_scenario",
+        "L75": "MANDATORY one-to-one scenarios={access_fault->faulting_VA,page_fault->faulting_VA,misaligned->faulting_VA,illegal_instruction->faulting_encoding,software_EBREAK->PC,ECALL->0,interrupt->0}. HIT: trap entry and xtval readback. CLOSE: every listed mapping hit; no full trap_class×tval Cartesian cross.",
+        "M75": "WHEN=TRAP=CORE.commit_stage_i.exception_o.valid (no normal retire for trapping instruction). SAMPLE=exception_o.cause/.tval and CSR mtval_q/stval_q post trap, compare with directed faulting address/encoding/PC depending cause.",
+        "N75": "src/cov/exception_cov.sv : TBD",
+        "O75": "Directed tval representative cases",
+        "P75": "Not Started",
+        "Q75": "7",
+        "R75": "3",
+        "S75": "0.42857142857142855",
+        "T75": "46323",
+        "U75": "Partial",
+        "W75": "anhntk50",
+        "X75": "MAP=TRACE (Design CPU-TRACE-SIGNALS-v2.2.4, hart0; CORE relative). LIMITATION: Some tval payload semantics depend on project spec; do not infer same payload for all exception classes.",
+        "Y75": "KHỚP TÊN COVERPOINT",
+        "Z75": "Bin Details 2275: cg_exception | cp_tval_contract_scenario"
+      }
+    }
+  ],
+  "selection": "FL-056/057/058/059/061 plus trap checker FL064/065/067; no FL060/062 closure claim"
+}

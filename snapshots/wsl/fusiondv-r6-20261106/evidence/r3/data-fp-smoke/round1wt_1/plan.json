@@ -1,0 +1,37 @@
+{
+  "decision": {
+    "action_id": "EXPLORE_M_GENERATOR",
+    "reason": "Selected the highest-ranked available coverage candidate.",
+    "first_check": "Generate one new ELF testcase.",
+    "execution_ready": false
+  },
+  "planner": "deterministic",
+  "requested_goal": "DATA",
+  "resume_binding": {
+    "round": "round1wt_1"
+  },
+  "candidates": [
+    {
+      "id": "EXPLORE_M_GENERATOR",
+      "profile": "DRVFUZZ_CVA6_RV64_PROVEN",
+      "strategy": "DATA",
+      "missing_bin_count": 23,
+      "unobserved_count": 10,
+      "attempts": 0,
+      "validated_gain": 0,
+      "stalled": false,
+      "last_gate": null,
+      "ranked_holes": [
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_LU_D_x_max_in_range",
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_L_D_x_max_in_range",
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_L_D_x_min_in_range",
+        "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_W_D_x_min_in_range",
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_LU_S_x_max_in_range",
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_max_in_range",
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_min_in_range",
+        "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_max_in_range"
+      ]
+    }
+  ],
+  "data_mode": "WT_FP_CONVERSIONS"
+}

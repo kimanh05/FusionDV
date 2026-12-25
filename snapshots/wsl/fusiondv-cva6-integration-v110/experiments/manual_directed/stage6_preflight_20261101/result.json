@@ -1,0 +1,98 @@
+[
+  {
+    "case": "amo_misaligned",
+    "folder": "atomic_directed",
+    "profile": "spike_pmp8.json",
+    "returncode": 0,
+    "command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "--param",
+      "/top/core/0/pmpregions_max:uint64_t=8",
+      "--param",
+      "/top/core/0/pmpregions_writable:uint64_t=8",
+      "--param",
+      "/top/core/0/pmp_granularity:uint64_t=8",
+      "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/amo_misaligned.elf"
+    ]
+  },
+  {
+    "case": "sc_misaligned",
+    "folder": "atomic_directed",
+    "profile": "spike_pmp8.json",
+    "returncode": 0,
+    "command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "--param",
+      "/top/core/0/pmpregions_max:uint64_t=8",
+      "--param",
+      "/top/core/0/pmpregions_writable:uint64_t=8",
+      "--param",
+      "/top/core/0/pmp_granularity:uint64_t=8",
+      "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/sc_misaligned.elf"
+    ]
+  },
+  {
+    "case": "sc_page_write_denied",
+    "folder": "atomic_directed",
+    "profile": "spike_pmp8.json",
+    "returncode": 0,
+    "command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "--param",
+      "/top/core/0/pmpregions_max:uint64_t=8",
+      "--param",
+      "/top/core/0/pmpregions_writable:uint64_t=8",
+      "--param",
+      "/top/core/0/pmp_granularity:uint64_t=8",
+      "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/atomic_directed/sc_page_write_denied.elf"
+    ]
+  },
+  {
+    "case": "fence_sd_patch",
+    "folder": "fence_directed",
+    "profile": null,
+    "returncode": 0,
+    "command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fence_directed/fence_sd_patch.elf"
+    ]
+  },
+  {
+    "case": "cache_control_csrs",
+    "folder": "csr_directed",
+    "profile": null,
+    "returncode": 1,
+    "command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/csr_directed/cache_control_csrs.elf"
+    ]
+  },
+  {
+    "case": "ftran_patterns",
+    "folder": "fp_directed",
+    "profile": null,
+    "returncode": 1,
+    "command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/ftran_patterns.elf"
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+{
+ "name": "A2_fdiv_d_rtz_nx_missing",
+ "group": "DIVSQRT_RTZ_FLAGS:extra=-:missing=NX",
+ "source": "r7/bench/runs/main1/E0/drvfuzz/seed2/round_171/attempt_1",
+ "source_pc": "0x80000454",
+ "op": "fdiv",
+ "w": 64,
+ "rm": "rtz",
+ "operands": [
+  "0xa56581a4ed630d8d",
+  "0x235bf0ca2748c314"
+ ],
+ "gate": "PASS_SCOPED",
+ "oracle": {
+  "GPR_RESULT": "FAIL",
+  "STORE_MEM": "FAIL",
+  "FFLAGS": "FAIL"
+ },
+ "dut_result": "0xc1f8a18b8a79c545",
+ "dut_flags": "-",
+ "spike_result": "0xc1f8a18b8a79c545",
+ "spike_flags": "NX",
+ "ieee_result": "0xc1f8a18b8a79c545",
+ "ieee_flags": "NX",
+ "dut_matches_ieee": false,
+ "spike_matches_ieee": true,
+ "reproduced": true
+}

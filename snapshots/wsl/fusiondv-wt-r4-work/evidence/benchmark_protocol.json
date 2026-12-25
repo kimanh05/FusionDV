@@ -1,0 +1,29 @@
+{
+  "status": "INPUTS_PREPARED_COMPARATIVE_RUN_PENDING",
+  "checkpoint_sha256": "424154eaf2ba02e9466ee815d4e4a8f76ef90d72d49d4f21ff059d27f821bafc",
+  "native_universe": 2219,
+  "applicable_universe": 2213,
+  "start_hits": {"observed": 1554, "validated": 1189},
+  "seeds": [12572, 12573, 12574],
+  "simulator_seed": 20261028,
+  "arms": {
+    "traditional": "Continue conventional riscv-dv and human-directed generation from the blind baseline. Freeze strategy before execution.",
+    "fusiondv": "Allowlisted online planning and generator routing using only the blind baseline and its own arm feedback."
+  },
+  "pilot_budget_per_arm_trial": {
+    "wall_seconds_including_planning_and_validation": 3600,
+    "attempts_including_generation_failure": 30,
+    "max_dut_cycles_per_attempt": 200000,
+    "max_dut_cycles_total": 6000000,
+    "simulator_workers": 1,
+    "llm_prompt_tokens_max": 120000,
+    "llm_output_tokens_max": 4800,
+    "llm_calls_max": 30
+  },
+  "isolation": "Each trial starts from a fresh copy of blind_c70_inputs.zip. Start cold with empty experience, cache and previous feedback. Make only preflight-approved backend code and dependencies available to the arm. Keep the handover, C70 provenance archive, FP and directed results outside both runners.",
+  "compute_accounting": "Use same machine and fixed allocation, run sequentially, counterbalance arm order by seed. Log actual DUT cycles, timeout, CPU/GPU allocation and time, model digest/options, input/output tokens, operator planning minutes and each attempt including failures. Traditional token use is zero. Archive generated ELF when a backend has no seed option.",
+  "gate": "Exact same native metadata, pass-gated coverage separated from observed. Apply the same Spike trace/signature policy to both arms. No cross-ignore candidate is active.",
+  "primary_endpoint": "Unique validated native applicable bin gain over C70 at common budget. Also report observed gain, coverage vs actual cycles/time/test count, and acceptance/failure counts.",
+  "plateau_evidence": "Pre-register a candidate plateau criterion before running, e.g. <=1 new applicable observed bin in each of the last three 10-attempt traditional batches, and report validated marginal separately. A single trial is a pilot; C70 replay history alone cannot establish saturation.",
+  "blocked": "v127 assumes 2275 bins and measures observation without architectural gate. A scoped 2219-bin adapter and cycle-budget enforcement are required for fair end-to-end comparison. STATE v120 preflight currently rejects the changed bridge hash."
+}

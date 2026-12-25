@@ -1,0 +1,105 @@
+{
+ "index": 17,
+ "t": 27.085,
+ "in_budget": true,
+ "role": "PRIMARY",
+ "reported_by_drvfuzz": true,
+ "dut_returncode": 0,
+ "dut_seconds": 0.599,
+ "dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/dut_archive/1794165638150888233_15673",
+ "drvfuzz_run_dir": "/tmp/claude-1000/-home-kiman-fusiondv-r7-wip/a856a164-f1f1-4593-a53b-979e2ee41c8d/scratchpad/mb1/native/spike_cva6_rv64/1794165636_582084963_rv64_3_w00/iter_000/CVA6",
+ "adapter": {
+  "status": "OK",
+  "stores_with_lanes": 10,
+  "exceptions_annotated": 19,
+  "dropped_second_port_exception": 10
+ },
+ "new_validated": [],
+ "new_observed": [
+  "cg_f_ext_arith.cp_f32_value_class.snan",
+  "cg_f_ext_fma.cp_fused_discriminator.case_where_fused_result_differs_from_mul_then_add",
+  "cg_f_ext_mem.cp_f_mem_opcode.FLW",
+  "cg_f_ext_mem.cp_flw_nanbox.upper32_all_ones"
+ ],
+ "tohost": 2147487744,
+ "native_observed_open": 82,
+ "status": "MEASURED",
+ "gate": "PASS_SCOPED",
+ "blockers": [],
+ "deviation_ids": [],
+ "withheld_reasons": {
+  "FFLAGS": 36,
+  "FPR_RESULT": 34,
+  "CSR_STATE": 35,
+  "MICROARCH": 15,
+  "OUTSIDE_COMPARE_WINDOW": 26,
+  "MIP_READ": 17
+ },
+ "signatures": [
+  "FPR_RESULT:fsqrt.s",
+  "CSR_STATE:0x300"
+ ],
+ "validate_seconds": 1.08,
+ "oracle": {
+  "COMMIT_FLOW": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "GPR_RESULT": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "FPR_RESULT": {
+   "status": "FAIL",
+   "first_mismatch": {
+    "index": 303,
+    "pc": "0x80000322",
+    "rtl": {
+     "f20": 18446744069414584320
+    },
+    "ref": {
+     "f20": 18446744071557873664
+    }
+   }
+  },
+  "STORE_MEM": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "LOAD_MEM": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "FFLAGS": {
+   "status": "PARTIAL",
+   "first_mismatch": null
+  },
+  "CSR_STATE": {
+   "status": "FAIL",
+   "first_mismatch": {
+    "index": 6,
+    "csr": "0x300",
+    "dut": "0xa00003000",
+    "ref": "0xa00002000"
+   }
+  },
+  "TRAP": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "TRAP_TVAL": {
+   "status": "PASS",
+   "first_mismatch": null
+  },
+  "INTERRUPT": {
+   "status": "VACUOUS",
+   "first_mismatch": null
+  },
+  "MIP_READ": {
+   "status": "UNAVAILABLE",
+   "first_mismatch": null
+  }
+ },
+ "validation_dir": "validation/run_00017",
+ "backend": "DRVFUZZ"
+}

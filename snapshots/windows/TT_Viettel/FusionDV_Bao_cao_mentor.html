@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FusionDV · Báo cáo tiến độ CVA6</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef8f4;color:#183b35;font:16px/1.5 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:24px}header,section{background:white;border:1px solid #cee6dc;border-radius:14px;padding:24px;margin-bottom:16px}header{background:#d5eee2;color:#183b35}h1,h2,h3,p{margin:0 0 .65em}h1{line-height:1.15}h2{font-size:1.35rem}h3{font-size:1rem}small,.note{color:#42655b}header p{color:#315a50;margin-bottom:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}figure{margin:0;min-width:0}figcaption{font-weight:700;margin-bottom:8px}.row{display:grid;grid-template-columns:5.5rem 1fr 3.4rem;align-items:center;gap:8px;margin:5px 0;font-size:.9rem}.row.wide{grid-template-columns:2.5rem 1fr 6rem}.row b{text-align:right;font-variant-numeric:tabular-nums}.track{height:.65rem;background:#e8f3ef;border-radius:5px;overflow:hidden}.fill{display:block;height:100%;width:var(--w);background:#79c7ab}.blue .fill{background:#83bcd4}.group{margin-top:16px}dl{margin:12px 0 0}dt{font-weight:700}dd{margin:0 0 8px}ul,ol{margin:6px 0 0;padding-left:22px}li+li{margin-top:5px}.triage{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.triage div{padding:8px;background:#e7f5ed;border-radius:6px}.triage strong{display:block;font-size:1.4rem}.note{font-size:.88rem;margin-top:8px}
+@media(max-width:650px){main{padding:12px}header,section{padding:16px}.grid{grid-template-columns:1fr}}
+@page{size:A4;margin:13mm}
+@media print{body{background:white;font-size:10pt}main{padding:0;max-width:none}header,section{padding:12px;margin-bottom:10px;border-radius:6px}header{background:white;color:#183b35}header p{color:#183b35}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h2,h3{break-after:avoid}figure,.triage,li{break-inside:avoid}.track,.fill,.triage div{print-color-adjust:exact;-webkit-print-color-adjust:exact}.fill{border-bottom:5px solid #79c7ab}.blue .fill{border-color:#83bcd4}}
+</style>
+<main>
+<header>
+<h1>FusionDV · Báo cáo tiến độ CVA6</h1>
+<p>So sánh cách sinh và chọn test, tiến độ mở rộng thí nghiệm và kế hoạch điều phối backend theo coverage.</p>
+</header>
+<section>
+<h2>1. Các thí nghiệm đã thực hiện</h2>
+<p><strong>main1</strong> so sánh các cách sinh và điều phối test trên E0. Bảng kết quả bên dưới dùng trung bình của seed 5 và 6 để so sánh số bin tăng thêm.</p>
+<p><strong>ext1</strong> mở rộng thực nghiệm để kiểm tra độ lặp lại của kết quả. Tại lần kiểm tra cuối, tiến độ ghi nhận là <strong>35/80 lượt</strong>.</p>
+<dl class="grid">
+<div><dt>Claude-only</dt><dd>Claude đề xuất test có chủ đích từ thông tin về các bin còn thiếu.</dd></div>
+<div><dt>Hybrid</dt><dd>Kết hợp đề xuất của Claude với UCB để điều phối backend.</dd></div>
+<div><dt>UCB</dt><dd>Ưu tiên backend có kết quả tốt và vẫn dành lượt thử cho backend còn ít dữ liệu.</dd></div>
+<div><dt>Round-robin (RR)</dt><dd>Luân phiên backend theo thứ tự cố định.</dd></div>
+<div><dt>DRVFuzz</dt><dd>Sinh và biến đổi test RISC-V bằng fuzzing.</dd></div>
+<div><dt>Cascade</dt><dd>Sinh chương trình RISC-V ngẫu nhiên để kiểm thử core.</dd></div>
+<div><dt>BMC</dt><dd>Dùng kiểm tra mô hình có giới hạn để tìm chuỗi thực thi chạm mục tiêu.</dd></div>
+<div><dt>Mode B</dt><dd>Cấu hình thực nghiệm riêng với cách tính chi phí khác. Báo cáo giữ số bin tăng thêm và tách cấu hình này khỏi so sánh theo lượt thử.</dd></div>
+</dl>
+</section>
+<section>
+<h2>2. Kết quả chính</h2>
+<div class="grid">
+<figure>
+<figcaption>E0 · Số bin tăng thêm trung bình</figcaption>
+<small>Seed 5 và 6 · thang 0–200 bin</small>
+<div class="row"><span>Hybrid</span><span class="track" aria-hidden="true"><i class="fill" style="--w:98.75%"></i></span><b>197,5</b></div>
+<div class="row"><span>UCB</span><span class="track" aria-hidden="true"><i class="fill" style="--w:97.5%"></i></span><b>195</b></div>
+<div class="row"><span>RR</span><span class="track" aria-hidden="true"><i class="fill" style="--w:96.5%"></i></span><b>193</b></div>
+<div class="row"><span>Claude</span><span class="track" aria-hidden="true"><i class="fill" style="--w:96%"></i></span><b>192</b></div>
+<div class="row"><span>Cascade</span><span class="track" aria-hidden="true"><i class="fill" style="--w:80.75%"></i></span><b>161,5</b></div>
+<div class="row"><span>Mode B</span><span class="track" aria-hidden="true"><i class="fill" style="--w:58.75%"></i></span><b>117,5</b></div>
+<div class="row"><span>DRVFuzz</span><span class="track" aria-hidden="true"><i class="fill" style="--w:57%"></i></span><b>114</b></div>
+<div class="row"><span>BMC</span><span class="track" aria-hidden="true"><i class="fill" style="--w:10.5%"></i></span><b>21</b></div>
+</figure>
+<figure class="blue">
+<figcaption>Hiệu suất · Số bin trên mỗi lượt thử</figcaption>
+<small>Bin/attempt · thang 0–0,60</small>
+<div class="row"><span>Claude</span><span class="track" aria-hidden="true"><i class="fill" style="--w:96.67%"></i></span><b>0,58</b></div>
+<div class="row"><span>Hybrid</span><span class="track" aria-hidden="true"><i class="fill" style="--w:65.00%"></i></span><b>0,39</b></div>
+<div class="row"><span>Cascade</span><span class="track" aria-hidden="true"><i class="fill" style="--w:65.00%"></i></span><b>0,39</b></div>
+<div class="row"><span>RR</span><span class="track" aria-hidden="true"><i class="fill" style="--w:56.67%"></i></span><b>0,34</b></div>
+<div class="row"><span>UCB</span><span class="track" aria-hidden="true"><i class="fill" style="--w:50.00%"></i></span><b>0,30</b></div>
+<div class="row"><span>DRVFuzz</span><span class="track" aria-hidden="true"><i class="fill" style="--w:18.33%"></i></span><b>0,11</b></div>
+<p class="note">Mẫu số là lượt thử. Mode B có cách tính chi phí khác. Bảng chỉ hiển thị các tỷ lệ đã xác nhận.</p>
+</figure>
+</div>
+<div class="grid group">
+<figure>
+<figcaption>Coverage ghi nhận tại E0 và R7</figcaption>
+<div class="row wide"><span>E0</span><span class="track" aria-hidden="true"><i class="fill" style="--w:32.09%"></i></span><b>621/1935</b></div>
+<div class="row wide"><span>R7</span><span class="track" aria-hidden="true"><i class="fill" style="--w:79.53%"></i></span><b>1539/1935</b></div>
+<p class="note">Hai mốc dùng cùng mẫu số coverage. Biểu đồ không quy mức tăng cho riêng một backend.</p>
+</figure>
+<figure>
+<figcaption>Phân loại lỗi sau triage</figcaption>
+<div class="triage"><div><strong>7</strong>Lỗi đã biết được phát hiện lại</div><div><strong>1</strong>Lỗi mới đã xác nhận trong phạm vi dự án</div><div><strong>1</strong>Ứng viên cần xác minh</div></div>
+</figure>
+</div>
+</section>
+<section>
+<h2>3. Đánh giá hiện tại</h2>
+<ul>
+<li>Hybrid có mức tăng bin trung bình cao nhất trong hai seed đã báo cáo. UCB, RR và Claude bám sát. Hai seed và ext1 đang chạy dở chưa đủ để kết luận AI vượt UCB ổn định.</li>
+<li>Claude-only có tỷ lệ bin/attempt cao nhất trong nhóm có số liệu xác nhận. Chỉ số này đo hiệu suất theo lượt thử. So sánh chi phí tổng thể cần thêm thời gian chạy và tài nguyên sử dụng, đặc biệt khi đưa Mode B vào đối chiếu.</li>
+<li>Kết quả R7 cho thấy coverage cao hơn mốc E0. Dữ liệu hiện tại chưa xác định được thời điểm tối ưu để chuyển từ test ngẫu nhiên sang test có chủ đích cho từng core.</li>
+</ul>
+</section>
+<section>
+<h2>4. Hướng tiếp theo</h2>
+<ol>
+<li><strong>Hoàn thành ext1.</strong> Tổng hợp theo từng seed và backend để đánh giá độ biến động của coverage gain và bin/attempt.</li>
+<li><strong>Tích hợp backend RISC-V DV PyFlow.</strong> Đưa backend vào cùng luồng sinh test, chạy test và ghi nhận coverage để đo trên cùng điều kiện.</li>
+<li><strong>Xây bộ điều khiển với hai quyết định.</strong> Ước lượng điểm chuyển cho từng core từ xu hướng bin mới theo lượt thử và ngân sách còn lại. Khi đến điểm chuyển, chọn backend phù hợp với nhóm bin còn thiếu dựa trên hiệu suất quan sát được và chi phí chạy.</li>
+<li><strong>Kiểm chứng end-to-end.</strong> Chạy từ sinh test đến replay, đo coverage và triage. So sánh bộ điều khiển với các baseline trên seed chưa dùng để hiệu chỉnh, giữ cùng ngân sách và đánh giá khả năng áp dụng sang core khác khi có dữ liệu.</li>
+</ol>
+</section>
+</main>
+</html>

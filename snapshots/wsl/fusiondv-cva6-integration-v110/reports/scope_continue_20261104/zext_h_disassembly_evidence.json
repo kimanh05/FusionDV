@@ -1,0 +1,23 @@
+{
+  "command": [
+    "riscv64-unknown-elf-objdump",
+    "-d",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/excluded_arch_retry/rv64i_m-zext.h_64-01/test.elf"
+  ],
+  "elf_sha256": "ebc0374c12d04f10c2e65be5562928a44fcc95933a7d2bc18914093c3472a82e",
+  "sample_disassembly": [
+    "    80000400:\t00000f13          \tli\tt5,0",
+    "    80000404:\t080f4fbb          \tzext.h\tt6,t5",
+    "    80000408:\t01f0b023          \tsd\tt6,0(ra)",
+    "    80000410:\t001ede93          \tsrli\tt4,t4,0x1",
+    "    80000414:\t080ecebb          \tzext.h\tt4,t4",
+    "    80000418:\t01d0b423          \tsd\tt4,8(ra)",
+    "    80000424:\tffffcf93          \tnot\tt6,t6",
+    "    80000428:\t080fcf3b          \tzext.h\tt5,t6",
+    "    8000042c:\t01e0b823          \tsd\tt5,16(ra)",
+    "    80000438:\tfffdcd93          \tnot\ts11,s11",
+    "    8000043c:\t080dce3b          \tzext.h\tt3,s11",
+    "    80000440:\t01c0bc23          \tsd\tt3,24(ra)"
+  ],
+  "candidate": "Op32 decode table gap; preserve failed result and inspect waveform before signoff"
+}

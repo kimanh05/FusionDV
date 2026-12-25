@@ -1,0 +1,58 @@
+{
+ "target": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_zero",
+ "verdict": "NEW_EVIDENCE_VALID",
+ "checks": {
+  "positive_self_check": true,
+  "positive_per_instr": true,
+  "positive_classes": true,
+  "positive_count": true,
+  "negative_self_check": true,
+  "negative_per_instr": true,
+  "r7_silent_on_unboxed": true,
+  "r6_false_hit_reproduced": true
+ },
+ "positive": {
+  "instructions": 10,
+  "first_tohost": [
+   1,
+   1
+  ],
+  "per_instr_ok": true,
+  "classes": {
+   "COMMIT_FLOW": "PASS",
+   "GPR_RESULT": "PASS",
+   "FPR_RESULT": "PASS",
+   "STORE_MEM": "PASS",
+   "LOAD_MEM": "VACUOUS",
+   "FFLAGS": "PASS",
+   "CSR_STATE": "PASS",
+   "TRAP": "VACUOUS",
+   "TRAP_TVAL": "VACUOUS",
+   "INTERRUPT": "VACUOUS"
+  },
+  "r7_count": 10,
+  "r6_count": 10
+ },
+ "negative": {
+  "instructions": 15,
+  "first_tohost": [
+   1,
+   1
+  ],
+  "per_instr_ok": true,
+  "classes": {
+   "COMMIT_FLOW": "PASS",
+   "GPR_RESULT": "PASS",
+   "FPR_RESULT": "PASS",
+   "STORE_MEM": "PASS",
+   "LOAD_MEM": "VACUOUS",
+   "FFLAGS": "PASS",
+   "CSR_STATE": "PASS",
+   "TRAP": "VACUOUS",
+   "TRAP_TVAL": "VACUOUS",
+   "INTERRUPT": "VACUOUS"
+  },
+  "r7_count": 0,
+  "r6_count": 15
+ }
+}

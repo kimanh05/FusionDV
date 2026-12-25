@@ -1,0 +1,184 @@
+{
+  "schema": "fusiondv.v110.integration_smoke.1",
+  "unit_test_mock_scope": true,
+  "with_llm": true,
+  "with_real_iss": true,
+  "with_native_bmcfuzz": false,
+  "rtl_dut_coverage_measured": false,
+  "steps": [
+    {
+      "name": "UNIT_TESTS",
+      "args": [],
+      "returncode": 0,
+      "seconds": 0.708,
+      "stdout_tail": "PLAN 1/1 policy=registry strategy=STATE match=True planner=0.0s\n=== FusionDV v1.1 NOT_RUN goal=RTL_TOGGLE_COVERAGE ===\nRESULT_JSON=C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073722Z_8dab3e83\\result.json\n",
+      "stderr_tail": "robability) ... ok\ntest_mock_llm_choice_state (test_v110.TestThreeStrategy.test_mock_llm_choice_state) ... ok\ntest_native_never_executes_without_optin (test_v110.TestThreeStrategy.test_native_never_executes_without_optin) ... ok\ntest_noop_required (test_v110.TestThreeStrategy.test_noop_required) ... ok\ntest_plan_does_not_execute_bmc (test_v110.TestThreeStrategy.test_plan_does_not_execute_bmc) ... ok\ntest_probe_missing_files (test_v110.TestThreeStrategy.test_probe_missing_files) ... ok\ntest_real_exit0_not_hit (test_v110.TestThreeStrategy.test_real_exit0_not_hit) ... ok\ntest_registry_all (test_v110.TestThreeStrategy.test_registry_all) ... ok\ntest_six_goals (test_v110.TestThreeStrategy.test_six_goals) ... ok\ntest_timeout_not_hit (test_v110.TestThreeStrategy.test_timeout_not_hit) ... ok\ntest_wrong_state_route_is_rejected (test_v110.TestThreeStrategy.test_wrong_state_route_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.021s\n\nOK\n",
+      "reported_status": "NOT_RUN",
+      "result_json": "C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073722Z_8dab3e83\\result.json",
+      "strategy": "STATE",
+      "passed": true
+    },
+    {
+      "name": "agent-v11",
+      "args": [
+        "--goal",
+        "DIV_OVERFLOW",
+        "--policy",
+        "registry",
+        "--plan-only"
+      ],
+      "returncode": 0,
+      "seconds": 0.477,
+      "stdout_tail": "PLAN 1/1 policy=registry strategy=DATA match=True planner=0.0s\n=== FusionDV v1.1 NOT_RUN goal=DIV_OVERFLOW ===\nRESULT_JSON=C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073723Z_a522f614\\result.json\n",
+      "stderr_tail": "",
+      "reported_status": "NOT_RUN",
+      "result_json": "C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073723Z_a522f614\\result.json",
+      "strategy": "DATA",
+      "passed": true
+    },
+    {
+      "name": "agent-v11",
+      "args": [
+        "--goal",
+        "LW_ADD_ADJACENT_RAW",
+        "--policy",
+        "registry",
+        "--plan-only"
+      ],
+      "returncode": 0,
+      "seconds": 0.379,
+      "stdout_tail": "PLAN 1/1 policy=registry strategy=SEQUENCE match=True planner=0.0s\n=== FusionDV v1.1 NOT_RUN goal=LW_ADD_ADJACENT_RAW ===\nRESULT_JSON=C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073723Z_9d63c7f2\\result.json\n",
+      "stderr_tail": "",
+      "reported_status": "NOT_RUN",
+      "result_json": "C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073723Z_9d63c7f2\\result.json",
+      "strategy": "SEQUENCE",
+      "passed": true
+    },
+    {
+      "name": "agent-v11",
+      "args": [
+        "--goal",
+        "RTL_TOGGLE_COVERAGE",
+        "--policy",
+        "registry",
+        "--plan-only"
+      ],
+      "returncode": 0,
+      "seconds": 0.37,
+      "stdout_tail": "PLAN 1/1 policy=registry strategy=STATE match=True planner=0.0s\n=== FusionDV v1.1 NOT_RUN goal=RTL_TOGGLE_COVERAGE ===\nRESULT_JSON=C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073724Z_74bd877c\\result.json\n",
+      "stderr_tail": "",
+      "reported_status": "NOT_RUN",
+      "result_json": "C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073724Z_74bd877c\\result.json",
+      "strategy": "STATE",
+      "passed": true
+    },
+    {
+      "name": "bmc",
+      "args": [
+        "doctor"
+      ],
+      "returncode": 2,
+      "seconds": 0.321,
+      "stdout_tail": "{\n  \"ready\": false,\n  \"status\": \"NOT_CONFIGURED\",\n  \"missing\": [\n    \"--noop-home\"\n  ],\n  \"note\": \"NOOP_HOME is mandatory for native BMCFuzz; no command executed\"\n}\n",
+      "stderr_tail": "",
+      "expected_if_unconfigured": "returncode=2, status=NOT_CONFIGURED",
+      "reported_status": "NOT_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "agent-v11",
+      "args": [
+        "--goal",
+        "DIV_OVERFLOW",
+        "--policy",
+        "llm",
+        "--plan-only"
+      ],
+      "returncode": 0,
+      "seconds": 30.439,
+      "stdout_tail": "PLAN 1/1 policy=llm strategy=DATA match=True planner=30.035s\n=== FusionDV v1.1 NOT_RUN goal=DIV_OVERFLOW ===\nRESULT_JSON=C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073725Z_a052babc\\result.json\n",
+      "stderr_tail": "",
+      "reported_status": "NOT_RUN",
+      "result_json": "C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073725Z_a052babc\\result.json",
+      "strategy": "DATA",
+      "passed": true
+    },
+    {
+      "name": "agent-v11",
+      "args": [
+        "--goal",
+        "LW_ADD_ADJACENT_RAW",
+        "--policy",
+        "llm",
+        "--plan-only"
+      ],
+      "returncode": 0,
+      "seconds": 16.89,
+      "stdout_tail": "PLAN 1/1 policy=llm strategy=SEQUENCE match=True planner=16.365s\n=== FusionDV v1.1 NOT_RUN goal=LW_ADD_ADJACENT_RAW ===\nRESULT_JSON=C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073755Z_1302a822\\result.json\n",
+      "stderr_tail": "",
+      "reported_status": "NOT_RUN",
+      "result_json": "C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073755Z_1302a822\\result.json",
+      "strategy": "SEQUENCE",
+      "passed": true
+    },
+    {
+      "name": "agent-v11",
+      "args": [
+        "--goal",
+        "RTL_TOGGLE_COVERAGE",
+        "--policy",
+        "llm",
+        "--plan-only"
+      ],
+      "returncode": 0,
+      "seconds": 14.242,
+      "stdout_tail": "PLAN 1/1 policy=llm strategy=STATE match=True planner=13.807s\n=== FusionDV v1.1 NOT_RUN goal=RTL_TOGGLE_COVERAGE ===\nRESULT_JSON=C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073812Z_2611cdb7\\result.json\n",
+      "stderr_tail": "",
+      "reported_status": "NOT_RUN",
+      "result_json": "C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073812Z_2611cdb7\\result.json",
+      "strategy": "STATE",
+      "passed": true
+    },
+    {
+      "name": "agent-v11",
+      "args": [
+        "--goal",
+        "DIV_OVERFLOW",
+        "--policy",
+        "registry",
+        "--budget",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 4.753,
+      "stdout_tail": "PLAN 1/1 policy=registry strategy=DATA match=True planner=0.0s\n -> HIT backend=4.335s\n=== FusionDV v1.1 HIT goal=DIV_OVERFLOW ===\nRESULT_JSON=C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073826Z_be4d0abd\\result.json\n",
+      "stderr_tail": "",
+      "reported_status": "HIT",
+      "result_json": "C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073826Z_be4d0abd\\result.json",
+      "strategy": "DATA",
+      "passed": true
+    },
+    {
+      "name": "agent-v11",
+      "args": [
+        "--goal",
+        "LW_ADD_ADJACENT_RAW",
+        "--policy",
+        "registry",
+        "--budget",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 12.648,
+      "stdout_tail": "PLAN 1/1 policy=registry strategy=SEQUENCE match=True planner=0.0s\n -> MISS backend=12.175s\n=== FusionDV v1.1 MISS goal=LW_ADD_ADJACENT_RAW ===\nRESULT_JSON=C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073831Z_f982d994\\result.json\n",
+      "stderr_tail": "",
+      "reported_status": "MISS",
+      "result_json": "C:\\Users\\kiman\\FusionDV\\experiments\\runs_v110\\20261013T073831Z_f982d994\\result.json",
+      "strategy": "SEQUENCE",
+      "passed": true
+    }
+  ],
+  "passed_steps": 10,
+  "total_steps": 10,
+  "warning": "This integration smoke never launches native BMCFuzz; doctor checks readiness only."
+}

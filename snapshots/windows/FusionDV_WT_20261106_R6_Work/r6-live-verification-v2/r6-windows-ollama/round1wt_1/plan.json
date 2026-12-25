@@ -1,0 +1,32 @@
+{
+  "agent_plan": {
+    "constraints": [],
+    "backend": "DirectedFP",
+    "citations": [
+      "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+      "src/cov/d_ext_cov.sv:97@5848b6e950cc",
+      "COV-029",
+      "FL-023",
+      "TP-014",
+      "RUN-c177c405285037e5"
+    ],
+    "expected_hit": "Convert +1.5 S to D with RNE, verify raw bits and zero fflags in assembly",
+    "interpretation": "Hole persists due to no validated raw bit comparison or flag zeroing in assembly; backend-only run with zero gain indicates no execution of exact predicate.",
+    "oracle": "WT_SPIKE_STRICT",
+    "status": "EXECUTABLE",
+    "stimulus": "Pinned operand +1.5, RNE rounding, enable FS, clear fflags, convert, compare raw bits and flags to Spike reference",
+    "strategy": "Run directed FP conversion with pinned operand and CSR controls to achieve exact predicate hit and architectural validation",
+    "target_id": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+    "tradeoff": "High precision required; execution time increases with raw bit comparison and spike trace alignment"
+  },
+  "planner": "windows-ollama",
+  "resume_binding": {
+    "round": "round1wt_1"
+  },
+  "decision": {
+    "action_id": "DIRECTED_WT_FP",
+    "reason": "Hole persists due to no validated raw bit comparison or flag zeroing in assembly; backend-only run with zero gain indicates no execution of exact predicate.",
+    "first_check": "Generate one new ELF testcase."
+  },
+  "requested_goal": "AUTO"
+}

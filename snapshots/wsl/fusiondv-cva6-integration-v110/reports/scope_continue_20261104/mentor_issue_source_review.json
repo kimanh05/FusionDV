@@ -1,0 +1,5399 @@
+[
+  {
+    "issue_id": "KNOWN_COV-042",
+    "classification": "RTL_SUPPORTS_REPORTED_BUG",
+    "review": "MRET clears MPRV inside RVH guard; RVH=0 retains MPRV. Preserve diagnostic ignore and bug evidence, no waiver.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            2020,
+            "    if (mret) begin"
+          ],
+          [
+            2021,
+            "      // return from exception, IF doesn't care from where we are returning"
+          ],
+          [
+            2022,
+            "      eret_o        = 1'b1;"
+          ],
+          [
+            2023,
+            "      // return to the previous privilege level and restore all enable flags"
+          ],
+          [
+            2024,
+            "      // get the previous machine interrupt enable flag"
+          ],
+          [
+            2025,
+            "      mstatus_d.mie = mstatus_q.mpie;"
+          ],
+          [
+            2026,
+            "      // restore the previous privilege level"
+          ],
+          [
+            2027,
+            "      priv_lvl_d    = mstatus_q.mpp;"
+          ],
+          [
+            2028,
+            "      mstatus_d.mpp = riscv::PRIV_LVL_M;"
+          ],
+          [
+            2029,
+            "      if (CVA6Cfg.RVU) begin"
+          ],
+          [
+            2030,
+            "        // set mpp to user mode"
+          ],
+          [
+            2031,
+            "        mstatus_d.mpp = riscv::PRIV_LVL_U;"
+          ],
+          [
+            2032,
+            "      end"
+          ],
+          [
+            2033,
+            "      // set mpie to 1"
+          ],
+          [
+            2034,
+            "      mstatus_d.mpie = 1'b1;"
+          ],
+          [
+            2035,
+            "      if (CVA6Cfg.RVH) begin"
+          ],
+          [
+            2036,
+            "        // set virtualization mode"
+          ],
+          [
+            2037,
+            "        v_d           = mstatus_q.mpv;"
+          ],
+          [
+            2038,
+            "        //set mstatus mpv to false"
+          ],
+          [
+            2039,
+            "        mstatus_d.mpv = 1'b0;"
+          ],
+          [
+            2040,
+            "        if (mstatus_q.mpp != riscv::PRIV_LVL_M) mstatus_d.mprv = 1'b0;"
+          ],
+          [
+            2041,
+            "      end"
+          ],
+          [
+            2042,
+            "      // restore mintstatus"
+          ],
+          [
+            2043,
+            "      if (CVA6Cfg.RVSCLIC && clic_mode_o && mcause_q[riscv::XLEN-1])"
+          ],
+          [
+            2044,
+            "        mintstatus_d.mil = mcause_q[23:16];"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [],
+    "original_register": {
+      "issue_id": "KNOWN_COV-042",
+      "feature": "COV-042: MRET không clear MPRV khi RVH=0.",
+      "observed": "Known issue do người dùng cung cấp; không giả nhận đã tái hiện trong lượt hiện tại",
+      "expected": "MRET về privilege thấp hơn M phải clear MPRV; cần kiểm revision ISA/RVH.",
+      "evidence_status": "Mentor-reported; chưa có reproducer trong register; chưa xác nhận mismatch ở lượt này",
+      "evidence_files": "Không có run evidence trong register",
+      "source": "",
+      "recommendation": "Giữ OPEN; tạo directed reproducer, lưu cause/tval/CSR trước-sau và pin config/spec; chưa waiver.",
+      "note": "Không quy toàn bộ bin cùng COV ID là bất khả thi; không tự miễn trừ hoặc xóa denominator."
+    }
+  },
+  {
+    "issue_id": "KNOWN_COV-017_071",
+    "classification": "RTL_SUPPORTS_REPORTED_BUG",
+    "review": "OpcodeAmo sets fu=STORE including LR; MMU selects write permission and store fault causes by lsu_is_store. Keep correct-load-cause targets open.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/decoder.sv",
+        "sha256": "487149e0396a829ea5274d961c1ac2ff36f732bf431990a8609c0cada52a25ed",
+        "lines": [
+          [
+            1260,
+            "        // ----------------------------------"
+          ],
+          [
+            1261,
+            "        // Atomic Operations"
+          ],
+          [
+            1262,
+            "        // ----------------------------------"
+          ],
+          [
+            1263,
+            "        riscv::OpcodeAmo: begin"
+          ],
+          [
+            1264,
+            "          // we are going to use the load unit for AMOs"
+          ],
+          [
+            1265,
+            "          instruction_o.fu = STORE;"
+          ],
+          [
+            1266,
+            "          instruction_o.rs1[4:0] = instr.atype.rs1;"
+          ],
+          [
+            1267,
+            "          instruction_o.rs2[4:0] = instr.atype.rs2;"
+          ],
+          [
+            1268,
+            "          instruction_o.rd[4:0] = instr.atype.rd;"
+          ],
+          [
+            1269,
+            "          // TODO(zarubaf): Ordering"
+          ],
+          [
+            1270,
+            "          // words"
+          ],
+          [
+            1271,
+            "          if (CVA6Cfg.RVA && instr.stype.funct3 == 3'h2) begin"
+          ],
+          [
+            1272,
+            "            unique case (instr.instr[31:27])"
+          ],
+          [
+            1273,
+            "              5'h0: instruction_o.op = ariane_pkg::AMO_ADDW;"
+          ],
+          [
+            1274,
+            "              5'h1: instruction_o.op = ariane_pkg::AMO_SWAPW;"
+          ],
+          [
+            1275,
+            "              5'h2: begin"
+          ],
+          [
+            1276,
+            "                instruction_o.op = ariane_pkg::AMO_LRW;"
+          ],
+          [
+            1277,
+            "                if (instr.atype.rs2 != 0) illegal_instr = 1'b1;"
+          ],
+          [
+            1278,
+            "              end"
+          ],
+          [
+            1279,
+            "              5'h3: instruction_o.op = ariane_pkg::AMO_SCW;"
+          ],
+          [
+            1280,
+            "              5'h4: instruction_o.op = ariane_pkg::AMO_XORW;"
+          ],
+          [
+            1281,
+            "              5'h8: instruction_o.op = ariane_pkg::AMO_ORW;"
+          ],
+          [
+            1282,
+            "              5'hC: instruction_o.op = ariane_pkg::AMO_ANDW;"
+          ],
+          [
+            1283,
+            "              5'h10: instruction_o.op = ariane_pkg::AMO_MINW;"
+          ],
+          [
+            1284,
+            "              5'h14: instruction_o.op = ariane_pkg::AMO_MAXW;"
+          ],
+          [
+            1285,
+            "              5'h18: instruction_o.op = ariane_pkg::AMO_MINWU;"
+          ],
+          [
+            1286,
+            "              5'h1C: instruction_o.op = ariane_pkg::AMO_MAXWU;"
+          ],
+          [
+            1287,
+            "              default: illegal_instr = 1'b1;"
+          ],
+          [
+            1288,
+            "            endcase"
+          ],
+          [
+            1289,
+            "            // double words"
+          ],
+          [
+            1290,
+            "          end else if (riscv::IS_XLEN64 && CVA6Cfg.RVA && instr.stype.funct3 == 3'h3) begin"
+          ],
+          [
+            1291,
+            "            unique case (instr.instr[31:27])"
+          ],
+          [
+            1292,
+            "              5'h0: instruction_o.op = ariane_pkg::AMO_ADDD;"
+          ],
+          [
+            1293,
+            "              5'h1: instruction_o.op = ariane_pkg::AMO_SWAPD;"
+          ],
+          [
+            1294,
+            "              5'h2: begin"
+          ],
+          [
+            1295,
+            "                instruction_o.op = ariane_pkg::AMO_LRD;"
+          ],
+          [
+            1296,
+            "                if (instr.atype.rs2 != 0) illegal_instr = 1'b1;"
+          ],
+          [
+            1297,
+            "              end"
+          ],
+          [
+            1298,
+            "              5'h3: instruction_o.op = ariane_pkg::AMO_SCD;"
+          ],
+          [
+            1299,
+            "              5'h4: instruction_o.op = ariane_pkg::AMO_XORD;"
+          ],
+          [
+            1300,
+            "              5'h8: instruction_o.op = ariane_pkg::AMO_ORD;"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/mmu_sv39/mmu.sv",
+        "sha256": "02568ccf0a75d236ce531ca4d9985c841f7440ccbe2861f7d409c53a3899d6bd",
+        "lines": [
+          [
+            350,
+            "    lsu_is_store_n = lsu_is_store_i;"
+          ],
+          [
+            351,
+            "    dtlb_is_2M_n = dtlb_is_2M;"
+          ],
+          [
+            352,
+            "    dtlb_is_1G_n = dtlb_is_1G;"
+          ],
+          [
+            353,
+            ""
+          ],
+          [
+            354,
+            "    lsu_paddr_o = lsu_vaddr_q[riscv::PLEN-1:0];"
+          ],
+          [
+            355,
+            "    lsu_dtlb_ppn_o = lsu_vaddr_n[riscv::PLEN-1:12];"
+          ],
+          [
+            356,
+            "    lsu_valid_o = lsu_req_q;"
+          ],
+          [
+            357,
+            "    lsu_exception_o = misaligned_ex_q;"
+          ],
+          [
+            358,
+            "    pmp_access_type = lsu_is_store_q ? riscv::ACCESS_WRITE : riscv::ACCESS_READ;"
+          ],
+          [
+            359,
+            ""
+          ],
+          [
+            360,
+            "    // mute misaligned exceptions if there is no request otherwise they will throw accidental exceptions"
+          ],
+          [
+            361,
+            "    misaligned_ex_n.valid = misaligned_ex_i.valid & lsu_req_i;"
+          ],
+          [
+            362,
+            ""
+          ],
+          [
+            363,
+            "    // Check if the User flag is set, then we may only access it in supervisor mode"
+          ],
+          [
+            364,
+            "    // if SUM is enabled"
+          ],
+          [
+            365,
+            "    daccess_err = en_ld_st_translation_i && ((ld_st_priv_lvl_i == riscv::PRIV_LVL_S && !sum_i && dtlb_pte_q.u) || // SUM is not set and we are trying to access a user page in supervisor mode"
+          ],
+          [
+            366,
+            "    (ld_st_priv_lvl_i == riscv::PRIV_LVL_U && !dtlb_pte_q.u));            // this is not a user page but we are in user mode and trying to access it"
+          ],
+          [
+            367,
+            "    // translation is enabled and no misaligned exception occurred"
+          ],
+          [
+            368,
+            "    if (en_ld_st_translation_i && !misaligned_ex_q.valid) begin"
+          ],
+          [
+            369,
+            "      lsu_valid_o = 1'b0;"
+          ],
+          [
+            370,
+            "      // 4K page"
+          ],
+          [
+            371,
+            "      lsu_paddr_o = {dtlb_pte_q.ppn, lsu_vaddr_q[11:0]};"
+          ],
+          [
+            372,
+            "      lsu_dtlb_ppn_o = dtlb_content.ppn;"
+          ],
+          [
+            373,
+            "      // Mega page"
+          ],
+          [
+            374,
+            "      if (dtlb_is_2M_q) begin"
+          ],
+          [
+            375,
+            "        lsu_paddr_o[20:12] = lsu_vaddr_q[20:12];"
+          ],
+          [
+            376,
+            "        lsu_dtlb_ppn_o[20:12] = lsu_vaddr_n[20:12];"
+          ],
+          [
+            377,
+            "      end"
+          ],
+          [
+            378,
+            "      // Giga page"
+          ],
+          [
+            379,
+            "      if (dtlb_is_1G_q) begin"
+          ],
+          [
+            380,
+            "        lsu_paddr_o[PPNWMin:12] = lsu_vaddr_q[PPNWMin:12];"
+          ],
+          [
+            381,
+            "        lsu_dtlb_ppn_o[PPNWMin:12] = lsu_vaddr_n[PPNWMin:12];"
+          ],
+          [
+            382,
+            "      end"
+          ],
+          [
+            383,
+            "      // ---------"
+          ],
+          [
+            384,
+            "      // DTLB Hit"
+          ],
+          [
+            385,
+            "      // --------"
+          ],
+          [
+            386,
+            "      if (dtlb_hit_q && lsu_req_q) begin"
+          ],
+          [
+            387,
+            "        lsu_valid_o = 1'b1;"
+          ],
+          [
+            388,
+            "        // exception priority:"
+          ],
+          [
+            389,
+            "        // PAGE_FAULTS have higher priority than ACCESS_FAULTS"
+          ],
+          [
+            390,
+            "        // virtual memory based exceptions are PAGE_FAULTS"
+          ],
+          [
+            391,
+            "        // physical memory based exceptions are ACCESS_FAULTS (PMA/PMP)"
+          ],
+          [
+            392,
+            ""
+          ],
+          [
+            393,
+            "        // this is a store"
+          ],
+          [
+            394,
+            "        if (lsu_is_store_q) begin"
+          ],
+          [
+            395,
+            "          // check if the page is write-able and we are not violating privileges"
+          ],
+          [
+            396,
+            "          // also check if the dirty flag is set"
+          ],
+          [
+            397,
+            "          if (!dtlb_pte_q.w || daccess_err || !dtlb_pte_q.d) begin"
+          ],
+          [
+            398,
+            "            lsu_exception_o.cause = riscv::STORE_PAGE_FAULT;"
+          ],
+          [
+            399,
+            "            lsu_exception_o.valid = 1'b1;"
+          ],
+          [
+            400,
+            "            if (CVA6Cfg.TvalEn)"
+          ],
+          [
+            401,
+            "              lsu_exception_o.tval = {"
+          ],
+          [
+            402,
+            "                {riscv::XLEN - riscv::VLEN{lsu_vaddr_q[riscv::VLEN-1]}}, lsu_vaddr_q"
+          ],
+          [
+            403,
+            "              };"
+          ],
+          [
+            404,
+            "            // Check if any PMPs are violated"
+          ],
+          [
+            405,
+            "          end else if (!pmp_data_allow) begin"
+          ],
+          [
+            406,
+            "            lsu_exception_o.cause = riscv::ST_ACCESS_FAULT;"
+          ],
+          [
+            407,
+            "            lsu_exception_o.valid = 1'b1;"
+          ],
+          [
+            408,
+            "            if (CVA6Cfg.TvalEn)"
+          ],
+          [
+            409,
+            "              lsu_exception_o.tval = {"
+          ],
+          [
+            410,
+            "                {riscv::XLEN - riscv::VLEN{lsu_vaddr_q[riscv::VLEN-1]}}, lsu_vaddr_q"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [],
+    "original_register": {
+      "issue_id": "KNOWN_COV-017_071",
+      "feature": "COV-017/071: lỗi của LR báo cause 6/7/15 thay vì 4/5/13.",
+      "observed": "Known issue do người dùng cung cấp; không giả nhận đã tái hiện trong lượt hiện tại",
+      "expected": "LR là load: misaligned/access/page fault tương ứng cause 4/5/13.",
+      "evidence_status": "Mentor-reported; chưa có reproducer trong register; chưa xác nhận mismatch ở lượt này",
+      "evidence_files": "Không có run evidence trong register",
+      "source": "",
+      "recommendation": "Giữ OPEN; tạo directed reproducer, lưu cause/tval/CSR trước-sau và pin config/spec; chưa waiver.",
+      "note": "Không quy toàn bộ bin cùng COV ID là bất khả thi; không tự miễn trừ hoặc xóa denominator."
+    }
+  },
+  {
+    "issue_id": "KNOWN_COV-060",
+    "classification": "RTL_SUPPORTS_REPORTED_BUG",
+    "review": "LR routed STORE; MMU pmp_access_type uses lsu_is_store_q. Not unreachable by architecture; implementation deviation.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/decoder.sv",
+        "sha256": "487149e0396a829ea5274d961c1ac2ff36f732bf431990a8609c0cada52a25ed",
+        "lines": [
+          [
+            1260,
+            "        // ----------------------------------"
+          ],
+          [
+            1261,
+            "        // Atomic Operations"
+          ],
+          [
+            1262,
+            "        // ----------------------------------"
+          ],
+          [
+            1263,
+            "        riscv::OpcodeAmo: begin"
+          ],
+          [
+            1264,
+            "          // we are going to use the load unit for AMOs"
+          ],
+          [
+            1265,
+            "          instruction_o.fu = STORE;"
+          ],
+          [
+            1266,
+            "          instruction_o.rs1[4:0] = instr.atype.rs1;"
+          ],
+          [
+            1267,
+            "          instruction_o.rs2[4:0] = instr.atype.rs2;"
+          ],
+          [
+            1268,
+            "          instruction_o.rd[4:0] = instr.atype.rd;"
+          ],
+          [
+            1269,
+            "          // TODO(zarubaf): Ordering"
+          ],
+          [
+            1270,
+            "          // words"
+          ],
+          [
+            1271,
+            "          if (CVA6Cfg.RVA && instr.stype.funct3 == 3'h2) begin"
+          ],
+          [
+            1272,
+            "            unique case (instr.instr[31:27])"
+          ],
+          [
+            1273,
+            "              5'h0: instruction_o.op = ariane_pkg::AMO_ADDW;"
+          ],
+          [
+            1274,
+            "              5'h1: instruction_o.op = ariane_pkg::AMO_SWAPW;"
+          ],
+          [
+            1275,
+            "              5'h2: begin"
+          ],
+          [
+            1276,
+            "                instruction_o.op = ariane_pkg::AMO_LRW;"
+          ],
+          [
+            1277,
+            "                if (instr.atype.rs2 != 0) illegal_instr = 1'b1;"
+          ],
+          [
+            1278,
+            "              end"
+          ],
+          [
+            1279,
+            "              5'h3: instruction_o.op = ariane_pkg::AMO_SCW;"
+          ],
+          [
+            1280,
+            "              5'h4: instruction_o.op = ariane_pkg::AMO_XORW;"
+          ],
+          [
+            1281,
+            "              5'h8: instruction_o.op = ariane_pkg::AMO_ORW;"
+          ],
+          [
+            1282,
+            "              5'hC: instruction_o.op = ariane_pkg::AMO_ANDW;"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/mmu_sv39/mmu.sv",
+        "sha256": "02568ccf0a75d236ce531ca4d9985c841f7440ccbe2861f7d409c53a3899d6bd",
+        "lines": [
+          [
+            350,
+            "    lsu_is_store_n = lsu_is_store_i;"
+          ],
+          [
+            351,
+            "    dtlb_is_2M_n = dtlb_is_2M;"
+          ],
+          [
+            352,
+            "    dtlb_is_1G_n = dtlb_is_1G;"
+          ],
+          [
+            353,
+            ""
+          ],
+          [
+            354,
+            "    lsu_paddr_o = lsu_vaddr_q[riscv::PLEN-1:0];"
+          ],
+          [
+            355,
+            "    lsu_dtlb_ppn_o = lsu_vaddr_n[riscv::PLEN-1:12];"
+          ],
+          [
+            356,
+            "    lsu_valid_o = lsu_req_q;"
+          ],
+          [
+            357,
+            "    lsu_exception_o = misaligned_ex_q;"
+          ],
+          [
+            358,
+            "    pmp_access_type = lsu_is_store_q ? riscv::ACCESS_WRITE : riscv::ACCESS_READ;"
+          ],
+          [
+            359,
+            ""
+          ],
+          [
+            360,
+            "    // mute misaligned exceptions if there is no request otherwise they will throw accidental exceptions"
+          ],
+          [
+            361,
+            "    misaligned_ex_n.valid = misaligned_ex_i.valid & lsu_req_i;"
+          ],
+          [
+            362,
+            ""
+          ],
+          [
+            363,
+            "    // Check if the User flag is set, then we may only access it in supervisor mode"
+          ],
+          [
+            364,
+            "    // if SUM is enabled"
+          ],
+          [
+            365,
+            "    daccess_err = en_ld_st_translation_i && ((ld_st_priv_lvl_i == riscv::PRIV_LVL_S && !sum_i && dtlb_pte_q.u) || // SUM is not set and we are trying to access a user page in supervisor mode"
+          ],
+          [
+            366,
+            "    (ld_st_priv_lvl_i == riscv::PRIV_LVL_U && !dtlb_pte_q.u));            // this is not a user page but we are in user mode and trying to access it"
+          ],
+          [
+            367,
+            "    // translation is enabled and no misaligned exception occurred"
+          ],
+          [
+            368,
+            "    if (en_ld_st_translation_i && !misaligned_ex_q.valid) begin"
+          ],
+          [
+            369,
+            "      lsu_valid_o = 1'b0;"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [],
+    "original_register": {
+      "issue_id": "KNOWN_COV-060",
+      "feature": "COV-060: LR bị PMP kiểm như lệnh ghi.",
+      "observed": "Known issue do người dùng cung cấp; không giả nhận đã tái hiện trong lượt hiện tại",
+      "expected": "LR kiểm quyền đọc; SC/AMO kiểm quyền tương ứng store/AMO.",
+      "evidence_status": "Mentor-reported; chưa có reproducer trong register; chưa xác nhận mismatch ở lượt này",
+      "evidence_files": "Không có run evidence trong register",
+      "source": "",
+      "recommendation": "Giữ OPEN; tạo directed reproducer, lưu cause/tval/CSR trước-sau và pin config/spec; chưa waiver.",
+      "note": "Không quy toàn bộ bin cùng COV ID là bất khả thi; không tự miễn trừ hoặc xóa denominator."
+    }
+  },
+  {
+    "issue_id": "KNOWN_COV-074",
+    "classification": "REPRODUCED_ECALL_MONITOR_DEVIATION",
+    "review": "ECALL tval=0x73 appears in fresh native replay logs. CSR tval zeroing is conditional on ZERO_TVAL. Illegal-instruction bits alone are not sufficient bug evidence.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            1833,
+            "        // set mtval or stval"
+          ],
+          [
+            1834,
+            "        if (CVA6Cfg.TvalEn) begin"
+          ],
+          [
+            1835,
+            "          mtval_d        = (ariane_pkg::ZERO_TVAL"
+          ],
+          [
+            1836,
+            "                                    && (ex_i.cause inside {"
+          ],
+          [
+            1837,
+            "                                      riscv::ILLEGAL_INSTR,"
+          ],
+          [
+            1838,
+            "                                      riscv::BREAKPOINT,"
+          ],
+          [
+            1839,
+            "                                      riscv::ENV_CALL_UMODE,"
+          ],
+          [
+            1840,
+            "                                      riscv::ENV_CALL_SMODE,"
+          ],
+          [
+            1841,
+            "                                      riscv::ENV_CALL_MMODE"
+          ],
+          [
+            1842,
+            "                                    } || ex_i.cause[riscv::XLEN-1])) ? '0 : ex_i.tval;"
+          ],
+          [
+            1843,
+            "        end else begin"
+          ],
+          [
+            1844,
+            "          mtval_d = '0;"
+          ],
+          [
+            1845,
+            "        end"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/include/ariane_pkg.sv",
+        "sha256": "4eb093188bc6c41fab44ab7e93c35abf6cc1bc3dea84b5d662128d0490a77e95",
+        "lines": [
+          [
+            30,
+            ""
+          ],
+          [
+            31,
+            "  // TODO: Slowly move those parameters to the new system."
+          ],
+          [
+            32,
+            "  localparam NR_SB_ENTRIES = cva6_config_pkg::CVA6ConfigNrScoreboardEntries; // number of scoreboard entries"
+          ],
+          [
+            33,
+            "  localparam TRANS_ID_BITS = $clog2("
+          ],
+          [
+            34,
+            "      NR_SB_ENTRIES"
+          ],
+          [
+            35,
+            "  );  // depending on the number of scoreboard entries we need that many bits"
+          ],
+          [
+            36,
+            "      // to uniquely identify the entry in the scoreboard"
+          ],
+          [
+            37,
+            "  localparam ASID_WIDTH = (riscv::XLEN == 64) ? 16 : 1;"
+          ],
+          [
+            38,
+            "  localparam VMID_WIDTH = (riscv::XLEN == 64) ? 14 : 1;"
+          ],
+          [
+            39,
+            "  localparam BITS_SATURATION_COUNTER = 2;"
+          ],
+          [
+            40,
+            ""
+          ],
+          [
+            41,
+            "  localparam ISSUE_WIDTH = 1;"
+          ],
+          [
+            42,
+            ""
+          ],
+          [
+            43,
+            "  // depth of store-buffers, this needs to be a power of two"
+          ],
+          [
+            44,
+            "  localparam logic [2:0] DEPTH_SPEC = 'd4;"
+          ],
+          [
+            45,
+            ""
+          ],
+          [
+            46,
+            "  localparam int unsigned DCACHE_TYPE = int'(cva6_config_pkg::CVA6ConfigDcacheType);"
+          ],
+          [
+            47,
+            "  // if DCACHE_TYPE = cva6_config_pkg::WT"
+          ],
+          [
+            48,
+            "  // we can use a small commit queue since we have a write buffer in the dcache"
+          ],
+          [
+            49,
+            "  // we could in principle do without the commit queue in this case, but the timing degrades if we do that due"
+          ],
+          [
+            50,
+            "  // to longer paths into the commit stage"
+          ],
+          [
+            51,
+            "  // if DCACHE_TYPE = cva6_config_pkg::WB"
+          ],
+          [
+            52,
+            "  // allocate more space for the commit buffer to be on the save side, this needs to be a power of two"
+          ],
+          [
+            53,
+            "  localparam logic [2:0] DEPTH_COMMIT = 'd4;"
+          ],
+          [
+            54,
+            ""
+          ],
+          [
+            55,
+            "  localparam bit FPGA_EN = cva6_config_pkg::CVA6ConfigFPGAEn;  // Is FPGA optimization of CV32A6"
+          ],
+          [
+            56,
+            ""
+          ],
+          [
+            57,
+            "  localparam bit RVC = cva6_config_pkg::CVA6ConfigCExtEn;  // Is C extension configuration"
+          ],
+          [
+            58,
+            ""
+          ],
+          [
+            59,
+            "  // Transprecision float unit"
+          ],
+          [
+            60,
+            "  localparam int unsigned LAT_COMP_FP32 = 'd2;"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [],
+    "original_register": {
+      "issue_id": "KNOWN_COV-074",
+      "feature": "COV-074: xtval chứa mã lệnh thay vì 0.",
+      "observed": "Known issue do người dùng cung cấp; không giả nhận đã tái hiện trong lượt hiện tại",
+      "expected": "xtval phụ thuộc loại trap và implementation; illegal instruction có thể chứa instruction bits hoặc 0. Cần xác định trap cụ thể trước khi gọi sai ISA.",
+      "evidence_status": "Mentor-reported; chưa có reproducer trong register; chưa xác nhận mismatch ở lượt này",
+      "evidence_files": "Không có run evidence trong register",
+      "source": "",
+      "recommendation": "Giữ OPEN; tạo directed reproducer, lưu cause/tval/CSR trước-sau và pin config/spec; chưa waiver.",
+      "note": "Không quy toàn bộ bin cùng COV ID là bất khả thi; không tự miễn trừ hoặc xóa denominator."
+    }
+  },
+  {
+    "issue_id": "KNOWN_COV-082",
+    "classification": "RTL_SUPPORTS_REPORTED_ENTRY_PRIORITY_GAP_NO_NEW_REPRODUCER",
+    "review": "Exception CSR update when !debug_mode_q precedes EBREAK debug-entry decision; entry from normal mode can take both paths. Current debug0 coverage and debug-disabled replay do not reproduce debug entry; keep reported bug OPEN.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            1709,
+            "    // we got an exception update cause, pc and stval register"
+          ],
+          [
+            1710,
+            "    trap_to_priv_lvl = riscv::PRIV_LVL_M;"
+          ],
+          [
+            1711,
+            "    trap_to_v = 1'b0;"
+          ],
+          [
+            1712,
+            "    // Exception is taken and we are not in debug mode"
+          ],
+          [
+            1713,
+            "    // exceptions in debug mode don't update any fields"
+          ],
+          [
+            1714,
+            "    if ((CVA6Cfg.DebugEn && !debug_mode_q && ex_i.cause != riscv::DEBUG_REQUEST && ex_i.valid) || (!CVA6Cfg.DebugEn && ex_i.valid)) begin"
+          ],
+          [
+            1715,
+            "      // do not flush, flush is reserved for CSR writes with side effects"
+          ],
+          [
+            1716,
+            "      flush_o = 1'b0;"
+          ],
+          [
+            1717,
+            "      // figure out where to trap to"
+          ],
+          [
+            1718,
+            "      // a m-mode trap might be delegated if we are taking it in S mode"
+          ],
+          [
+            1719,
+            "      // first figure out if this was an exception or an interrupt e.g.: look at bit (XLEN-1)"
+          ],
+          [
+            1720,
+            "      // the cause register can only be $clog2(riscv::XLEN) bits long (as we only support XLEN exceptions)"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            1818,
+            "        // trap to machine mode"
+          ],
+          [
+            1819,
+            "      end else begin"
+          ],
+          [
+            1820,
+            "        // update mstatus"
+          ],
+          [
+            1821,
+            "        mstatus_d.mie = 1'b0;"
+          ],
+          [
+            1822,
+            "        mstatus_d.mpie = mstatus_q.mie;"
+          ],
+          [
+            1823,
+            "        // save the previous privilege mode"
+          ],
+          [
+            1824,
+            "        mstatus_d.mpp = priv_lvl_q;"
+          ],
+          [
+            1825,
+            "        mcause_d = ex_i.cause;"
+          ],
+          [
+            1826,
+            "        // update the current and previous interrupt level"
+          ],
+          [
+            1827,
+            "        if (CVA6Cfg.RVSCLIC && clic_mode_o && ex_i.cause[riscv::XLEN-1]) begin"
+          ],
+          [
+            1828,
+            "          mintstatus_d.mil = ex_i.cause[23:16];"
+          ],
+          [
+            1829,
+            "          mcause_d[23:16]  = mintstatus_q.mil;"
+          ],
+          [
+            1830,
+            "        end"
+          ],
+          [
+            1831,
+            "        // set epc"
+          ],
+          [
+            1832,
+            "        mepc_d = {{riscv::XLEN - riscv::VLEN{pc_i[riscv::VLEN-1]}}, pc_i};"
+          ],
+          [
+            1833,
+            "        // set mtval or stval"
+          ],
+          [
+            1834,
+            "        if (CVA6Cfg.TvalEn) begin"
+          ],
+          [
+            1835,
+            "          mtval_d        = (ariane_pkg::ZERO_TVAL"
+          ],
+          [
+            1836,
+            "                                    && (ex_i.cause inside {"
+          ],
+          [
+            1837,
+            "                                      riscv::ILLEGAL_INSTR,"
+          ],
+          [
+            1838,
+            "                                      riscv::BREAKPOINT,"
+          ],
+          [
+            1839,
+            "                                      riscv::ENV_CALL_UMODE,"
+          ],
+          [
+            1840,
+            "                                      riscv::ENV_CALL_SMODE,"
+          ],
+          [
+            1841,
+            "                                      riscv::ENV_CALL_MMODE"
+          ],
+          [
+            1842,
+            "                                    } || ex_i.cause[riscv::XLEN-1])) ? '0 : ex_i.tval;"
+          ],
+          [
+            1843,
+            "        end else begin"
+          ],
+          [
+            1844,
+            "          mtval_d = '0;"
+          ],
+          [
+            1845,
+            "        end"
+          ],
+          [
+            1846,
+            ""
+          ],
+          [
+            1847,
+            "        if (CVA6Cfg.RVH) begin"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            1880,
+            "    // 2: The Trigger Module caused a breakpoint exception. (priority 4)"
+          ],
+          [
+            1881,
+            "    // 3: The debugger requested entry to Debug Mode. (priority 2)"
+          ],
+          [
+            1882,
+            "    // 4: The hart single stepped because step was set. (priority 1)"
+          ],
+          [
+            1883,
+            "    // we are currently not in debug mode and could potentially enter"
+          ],
+          [
+            1884,
+            "    if (!debug_mode_q) begin"
+          ],
+          [
+            1885,
+            "      dcsr_d.prv = priv_lvl_o;"
+          ],
+          [
+            1886,
+            "      // save virtualization mode bit"
+          ],
+          [
+            1887,
+            "      dcsr_d.v   = (!CVA6Cfg.RVH) ? 1'b0 : v_q;"
+          ],
+          [
+            1888,
+            "      // trigger module fired"
+          ],
+          [
+            1889,
+            ""
+          ],
+          [
+            1890,
+            "      // caused by a breakpoint"
+          ],
+          [
+            1891,
+            "      if (CVA6Cfg.DebugEn && ex_i.valid && ex_i.cause == riscv::BREAKPOINT) begin"
+          ],
+          [
+            1892,
+            "        dcsr_d.prv = priv_lvl_o;"
+          ],
+          [
+            1893,
+            "        // save virtualization mode bit"
+          ],
+          [
+            1894,
+            "        dcsr_d.v   = (!CVA6Cfg.RVH) ? 1'b0 : v_q;"
+          ],
+          [
+            1895,
+            "        // check that we actually want to enter debug depending on the privilege level we are currently in"
+          ],
+          [
+            1896,
+            "        unique case (priv_lvl_o)"
+          ],
+          [
+            1897,
+            "          riscv::PRIV_LVL_M: begin"
+          ],
+          [
+            1898,
+            "            debug_mode_d   = dcsr_q.ebreakm;"
+          ],
+          [
+            1899,
+            "            set_debug_pc_o = dcsr_q.ebreakm;"
+          ],
+          [
+            1900,
+            "          end"
+          ],
+          [
+            1901,
+            "          riscv::PRIV_LVL_S: begin"
+          ],
+          [
+            1902,
+            "            if (CVA6Cfg.RVS) begin"
+          ],
+          [
+            1903,
+            "              debug_mode_d   = (CVA6Cfg.RVH && v_q) ? dcsr_q.ebreakvs : dcsr_q.ebreaks;"
+          ],
+          [
+            1904,
+            "              set_debug_pc_o = (CVA6Cfg.RVH && v_q) ? dcsr_q.ebreakvs : dcsr_q.ebreaks;"
+          ],
+          [
+            1905,
+            "            end"
+          ],
+          [
+            1906,
+            "          end"
+          ],
+          [
+            1907,
+            "          riscv::PRIV_LVL_U: begin"
+          ],
+          [
+            1908,
+            "            if (CVA6Cfg.RVU) begin"
+          ],
+          [
+            1909,
+            "              debug_mode_d   = (CVA6Cfg.RVH && v_q) ? dcsr_q.ebreakvu : dcsr_q.ebreaku;"
+          ],
+          [
+            1910,
+            "              set_debug_pc_o = (CVA6Cfg.RVH && v_q) ? dcsr_q.ebreakvu : dcsr_q.ebreaku;"
+          ],
+          [
+            1911,
+            "            end"
+          ],
+          [
+            1912,
+            "          end"
+          ],
+          [
+            1913,
+            "          default: ;"
+          ],
+          [
+            1914,
+            "        endcase"
+          ],
+          [
+            1915,
+            "        // save PC of next this instruction e.g.: the next one to be executed"
+          ],
+          [
+            1916,
+            "        dpc_d = {{riscv::XLEN - riscv::VLEN{pc_i[riscv::VLEN-1]}}, pc_i};"
+          ],
+          [
+            1917,
+            "        dcsr_d.cause = ariane_pkg::CauseBreakpoint;"
+          ],
+          [
+            1918,
+            "      end"
+          ],
+          [
+            1919,
+            ""
+          ],
+          [
+            1920,
+            "      // we've got a debug request"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [],
+    "original_register": {
+      "issue_id": "KNOWN_COV-082",
+      "feature": "COV-082: EBREAK vào Debug vẫn ghi mepc/mcause.",
+      "observed": "Known issue do người dùng cung cấp; không giả nhận đã tái hiện trong lượt hiện tại",
+      "expected": "Debug entry không phải machine trap; kiểm mepc/mcause không bị cập nhật bởi chính debug entry.",
+      "evidence_status": "Mentor-reported; chưa có reproducer trong register; chưa xác nhận mismatch ở lượt này",
+      "evidence_files": "Không có run evidence trong register",
+      "source": "",
+      "recommendation": "Giữ OPEN; tạo directed reproducer, lưu cause/tval/CSR trước-sau và pin config/spec; chưa waiver.",
+      "note": "Không quy toàn bộ bin cùng COV ID là bất khả thi; không tự miễn trừ hoặc xóa denominator."
+    }
+  },
+  {
+    "issue_id": "KNOWN_COV-083",
+    "classification": "RTL_SUPPORTS_REPORTED_WARL_GAP",
+    "review": "CSR_DCSR copies csr_wdata and forces a few fields, with no prv=2 legalization in this write branch; debug access is outside active test scope.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            1020,
+            "        // debug CSR"
+          ],
+          [
+            1021,
+            "        riscv::CSR_DCSR: begin"
+          ],
+          [
+            1022,
+            "          if (CVA6Cfg.DebugEn) begin"
+          ],
+          [
+            1023,
+            "            dcsr_d           = csr_wdata[31:0];"
+          ],
+          [
+            1024,
+            "            // debug is implemented"
+          ],
+          [
+            1025,
+            "            dcsr_d.xdebugver = 4'h4;"
+          ],
+          [
+            1026,
+            "            // currently not supported"
+          ],
+          [
+            1027,
+            "            dcsr_d.nmip      = 1'b0;"
+          ],
+          [
+            1028,
+            "            dcsr_d.stopcount = 1'b0;"
+          ],
+          [
+            1029,
+            "            dcsr_d.stoptime  = 1'b0;"
+          ],
+          [
+            1030,
+            "          end else begin"
+          ],
+          [
+            1031,
+            "            update_access_exception = 1'b1;"
+          ],
+          [
+            1032,
+            "          end"
+          ],
+          [
+            1033,
+            "        end"
+          ],
+          [
+            1034,
+            "        riscv::CSR_DPC:"
+          ],
+          [
+            1035,
+            "        if (CVA6Cfg.DebugEn) dpc_d = csr_wdata;"
+          ],
+          [
+            1036,
+            "        else update_access_exception = 1'b1;"
+          ],
+          [
+            1037,
+            "        riscv::CSR_DSCRATCH0:"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [],
+    "original_register": {
+      "issue_id": "KNOWN_COV-083",
+      "feature": "COV-083: ghi dcsr.prv=2 vẫn được giữ nguyên.",
+      "observed": "Known issue do người dùng cung cấp; không giả nhận đã tái hiện trong lượt hiện tại",
+      "expected": "dcsr.prv là WARL; giá trị 2 reserved trên M/S/U, cần đọc lại giá trị hợp lệ.",
+      "evidence_status": "Mentor-reported; chưa có reproducer trong register; chưa xác nhận mismatch ở lượt này",
+      "evidence_files": "Không có run evidence trong register",
+      "source": "",
+      "recommendation": "Giữ OPEN; tạo directed reproducer, lưu cause/tval/CSR trước-sau và pin config/spec; chưa waiver.",
+      "note": "Không quy toàn bộ bin cùng COV ID là bất khả thi; không tự miễn trừ hoặc xóa denominator."
+    }
+  },
+  {
+    "issue_id": "KNOWN_COV-084",
+    "classification": "PLATFORM_CONTRACT_REQUIRED",
+    "review": "Debug address protection is a platform/Debug/PMP contract. No blanket ISA bug/unreachable conclusion from absent memory-map enforcement.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/mmu_sv39/mmu.sv",
+        "sha256": "02568ccf0a75d236ce531ca4d9985c841f7440ccbe2861f7d409c53a3899d6bd",
+        "lines": [
+          [
+            350,
+            "    lsu_is_store_n = lsu_is_store_i;"
+          ],
+          [
+            351,
+            "    dtlb_is_2M_n = dtlb_is_2M;"
+          ],
+          [
+            352,
+            "    dtlb_is_1G_n = dtlb_is_1G;"
+          ],
+          [
+            353,
+            ""
+          ],
+          [
+            354,
+            "    lsu_paddr_o = lsu_vaddr_q[riscv::PLEN-1:0];"
+          ],
+          [
+            355,
+            "    lsu_dtlb_ppn_o = lsu_vaddr_n[riscv::PLEN-1:12];"
+          ],
+          [
+            356,
+            "    lsu_valid_o = lsu_req_q;"
+          ],
+          [
+            357,
+            "    lsu_exception_o = misaligned_ex_q;"
+          ],
+          [
+            358,
+            "    pmp_access_type = lsu_is_store_q ? riscv::ACCESS_WRITE : riscv::ACCESS_READ;"
+          ],
+          [
+            359,
+            ""
+          ],
+          [
+            360,
+            "    // mute misaligned exceptions if there is no request otherwise they will throw accidental exceptions"
+          ],
+          [
+            361,
+            "    misaligned_ex_n.valid = misaligned_ex_i.valid & lsu_req_i;"
+          ],
+          [
+            362,
+            ""
+          ],
+          [
+            363,
+            "    // Check if the User flag is set, then we may only access it in supervisor mode"
+          ],
+          [
+            364,
+            "    // if SUM is enabled"
+          ],
+          [
+            365,
+            "    daccess_err = en_ld_st_translation_i && ((ld_st_priv_lvl_i == riscv::PRIV_LVL_S && !sum_i && dtlb_pte_q.u) || // SUM is not set and we are trying to access a user page in supervisor mode"
+          ],
+          [
+            366,
+            "    (ld_st_priv_lvl_i == riscv::PRIV_LVL_U && !dtlb_pte_q.u));            // this is not a user page but we are in user mode and trying to access it"
+          ],
+          [
+            367,
+            "    // translation is enabled and no misaligned exception occurred"
+          ],
+          [
+            368,
+            "    if (en_ld_st_translation_i && !misaligned_ex_q.valid) begin"
+          ],
+          [
+            369,
+            "      lsu_valid_o = 1'b0;"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/mmu_sv39/mmu.sv",
+        "sha256": "02568ccf0a75d236ce531ca4d9985c841f7440ccbe2861f7d409c53a3899d6bd",
+        "lines": [
+          [
+            478,
+            "        end"
+          ],
+          [
+            479,
+            "      end"
+          ],
+          [
+            480,
+            "    end  // If translation is not enabled, check the paddr immediately against PMPs"
+          ],
+          [
+            481,
+            "    else if (lsu_req_q && !misaligned_ex_q.valid && !pmp_data_allow) begin"
+          ],
+          [
+            482,
+            "      if (lsu_is_store_q) begin"
+          ],
+          [
+            483,
+            "        lsu_exception_o.cause = riscv::ST_ACCESS_FAULT;"
+          ],
+          [
+            484,
+            "        lsu_exception_o.valid = 1'b1;"
+          ],
+          [
+            485,
+            "        if (CVA6Cfg.TvalEn) lsu_exception_o.tval = {{riscv::XLEN - riscv::PLEN{1'b0}}, lsu_paddr_o};"
+          ],
+          [
+            486,
+            "      end else begin"
+          ],
+          [
+            487,
+            "        lsu_exception_o.cause = riscv::LD_ACCESS_FAULT;"
+          ],
+          [
+            488,
+            "        lsu_exception_o.valid = 1'b1;"
+          ],
+          [
+            489,
+            "        if (CVA6Cfg.TvalEn) lsu_exception_o.tval = {{riscv::XLEN - riscv::PLEN{1'b0}}, lsu_paddr_o};"
+          ],
+          [
+            490,
+            "      end"
+          ],
+          [
+            491,
+            "    end"
+          ],
+          [
+            492,
+            "  end"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [],
+    "original_register": {
+      "issue_id": "KNOWN_COV-084",
+      "feature": "COV-084: không có bảo vệ debug region ở normal mode.",
+      "observed": "Known issue do người dùng cung cấp; không giả nhận đã tái hiện trong lượt hiện tại",
+      "expected": "Quyền truy cập debug region phụ thuộc Debug Spec/platform map/PMP; chưa đủ để kết luận bằng base ISA.",
+      "evidence_status": "Mentor-reported; chưa có reproducer trong register; chưa xác nhận mismatch ở lượt này",
+      "evidence_files": "Không có run evidence trong register",
+      "source": "",
+      "recommendation": "Giữ OPEN; tạo directed reproducer, lưu cause/tval/CSR trước-sau và pin config/spec; chưa waiver.",
+      "note": "Không quy toàn bộ bin cùng COV ID là bất khả thi; không tự miễn trừ hoặc xóa denominator."
+    }
+  },
+  {
+    "issue_id": "KNOWN_COV-044",
+    "classification": "CONTRACT_REVIEW_NOT_GENERIC_ISA_BUG",
+    "review": "STVEC preserves BASE bits above bit1 and mode bit0; 256-byte alignment is not enforced by this write path. Project requirement must be located.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            1155,
+            "            end"
+          ],
+          [
+            1156,
+            "          end else begin"
+          ],
+          [
+            1157,
+            "            update_access_exception = 1'b1;"
+          ],
+          [
+            1158,
+            "          end"
+          ],
+          [
+            1159,
+            "        end"
+          ],
+          [
+            1160,
+            ""
+          ],
+          [
+            1161,
+            "        riscv::CSR_STVEC:"
+          ],
+          [
+            1162,
+            "        if (CVA6Cfg.RVS)"
+          ],
+          [
+            1163,
+            "          stvec_d = clic_mode_o ? {csr_wdata[riscv::XLEN-1:2], 2'b11} : {csr_wdata[riscv::XLEN-1:2], 1'b0, csr_wdata[0]};"
+          ],
+          [
+            1164,
+            "        else update_access_exception = 1'b1;"
+          ],
+          [
+            1165,
+            "        riscv::CSR_SCOUNTEREN:"
+          ],
+          [
+            1166,
+            "        if (CVA6Cfg.RVS) scounteren_d = {{riscv::XLEN - 32{1'b0}}, csr_wdata[31:0]};"
+          ],
+          [
+            1167,
+            "        else update_access_exception = 1'b1;"
+          ],
+          [
+            1168,
+            "        riscv::CSR_STVT: begin"
+          ],
+          [
+            1169,
+            "          if (CVA6Cfg.RVS && CVA6Cfg.RVSCLIC) begin"
+          ],
+          [
+            1170,
+            "            // Writes are legal but ignored in CLINT mode"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [],
+    "original_register": {
+      "issue_id": "KNOWN_COV-044",
+      "feature": "COV-044: stvec vectored không bị căn 256B.",
+      "observed": "Known issue do người dùng cung cấp; không giả nhận đã tái hiện trong lượt hiện tại",
+      "expected": "ISA cho phép vectored BASE có ràng buộc alignment chặt hơn; không bắt buộc mọi implementation căn 256B. Cần contract dự án.",
+      "evidence_status": "Mentor-reported; chưa có reproducer trong register; chưa xác nhận mismatch ở lượt này",
+      "evidence_files": "Không có run evidence trong register",
+      "source": "",
+      "recommendation": "Giữ OPEN; tạo directed reproducer, lưu cause/tval/CSR trước-sau và pin config/spec; chưa waiver.",
+      "note": "Không quy toàn bộ bin cùng COV ID là bất khả thi; không tự miễn trừ hoặc xóa denominator."
+    }
+  },
+  {
+    "issue_id": "KNOWN_COV-065",
+    "classification": "RTL_SUPPORTS_REPORTED_GAP_REPRODUCER_PENDING",
+    "review": "Fetch explicit canonical-address check exists; corresponding data path displayed here checks translation/PTE/PMP without the same explicit check. Absence in excerpt is not exhaustive proof.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/mmu_sv39/mmu.sv",
+        "sha256": "02568ccf0a75d236ce531ca4d9985c841f7440ccbe2861f7d409c53a3899d6bd",
+        "lines": [
+          [
+            210,
+            "    // 1. HPTW threw an exception -> signal with a page fault exception"
+          ],
+          [
+            211,
+            "    // 2. We got an access error because of insufficient permissions -> throw an access exception"
+          ],
+          [
+            212,
+            "    icache_areq_o.fetch_exception = '0;"
+          ],
+          [
+            213,
+            "    // Check whether we are allowed to access this memory region from a fetch perspective"
+          ],
+          [
+            214,
+            "    iaccess_err   = icache_areq_i.fetch_req && enable_translation_i"
+          ],
+          [
+            215,
+            "                                                 && (((priv_lvl_i == riscv::PRIV_LVL_U) && ~itlb_content.u)"
+          ],
+          [
+            216,
+            "                                                 || ((priv_lvl_i == riscv::PRIV_LVL_S) && itlb_content.u));"
+          ],
+          [
+            217,
+            ""
+          ],
+          [
+            218,
+            "    // MMU enabled: address from TLB, request delayed until hit. Error when TLB"
+          ],
+          [
+            219,
+            "    // hit and no access right or TLB hit and translated address not valid (e.g."
+          ],
+          [
+            220,
+            "    // AXI decode error), or when PTW performs walk due to ITLB miss and raises"
+          ],
+          [
+            221,
+            "    // an error."
+          ],
+          [
+            222,
+            "    if (enable_translation_i) begin"
+          ],
+          [
+            223,
+            "      // we work with SV39 or SV32, so if VM is enabled, check that all bits [riscv::VLEN-1:riscv::SV-1] are equal"
+          ],
+          [
+            224,
+            "      if (icache_areq_i.fetch_req && !((&icache_areq_i.fetch_vaddr[riscv::VLEN-1:riscv::SV-1]) == 1'b1 || (|icache_areq_i.fetch_vaddr[riscv::VLEN-1:riscv::SV-1]) == 1'b0)) begin"
+          ],
+          [
+            225,
+            "        icache_areq_o.fetch_exception.cause = riscv::INSTR_ACCESS_FAULT;"
+          ],
+          [
+            226,
+            "        icache_areq_o.fetch_exception.valid = 1'b1;"
+          ],
+          [
+            227,
+            "        if (CVA6Cfg.TvalEn)"
+          ],
+          [
+            228,
+            "          icache_areq_o.fetch_exception.tval = {"
+          ],
+          [
+            229,
+            "            {riscv::XLEN - riscv::VLEN{1'b0}}, icache_areq_i.fetch_vaddr"
+          ],
+          [
+            230,
+            "          };"
+          ],
+          [
+            231,
+            "      end"
+          ],
+          [
+            232,
+            ""
+          ],
+          [
+            233,
+            "      icache_areq_o.fetch_valid = 1'b0;"
+          ],
+          [
+            234,
+            ""
+          ],
+          [
+            235,
+            "      // 4K page"
+          ],
+          [
+            236,
+            "      icache_areq_o.fetch_paddr = {itlb_content.ppn, icache_areq_i.fetch_vaddr[11:0]};"
+          ],
+          [
+            237,
+            "      // Mega page"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/mmu_sv39/mmu.sv",
+        "sha256": "02568ccf0a75d236ce531ca4d9985c841f7440ccbe2861f7d409c53a3899d6bd",
+        "lines": [
+          [
+            350,
+            "    lsu_is_store_n = lsu_is_store_i;"
+          ],
+          [
+            351,
+            "    dtlb_is_2M_n = dtlb_is_2M;"
+          ],
+          [
+            352,
+            "    dtlb_is_1G_n = dtlb_is_1G;"
+          ],
+          [
+            353,
+            ""
+          ],
+          [
+            354,
+            "    lsu_paddr_o = lsu_vaddr_q[riscv::PLEN-1:0];"
+          ],
+          [
+            355,
+            "    lsu_dtlb_ppn_o = lsu_vaddr_n[riscv::PLEN-1:12];"
+          ],
+          [
+            356,
+            "    lsu_valid_o = lsu_req_q;"
+          ],
+          [
+            357,
+            "    lsu_exception_o = misaligned_ex_q;"
+          ],
+          [
+            358,
+            "    pmp_access_type = lsu_is_store_q ? riscv::ACCESS_WRITE : riscv::ACCESS_READ;"
+          ],
+          [
+            359,
+            ""
+          ],
+          [
+            360,
+            "    // mute misaligned exceptions if there is no request otherwise they will throw accidental exceptions"
+          ],
+          [
+            361,
+            "    misaligned_ex_n.valid = misaligned_ex_i.valid & lsu_req_i;"
+          ],
+          [
+            362,
+            ""
+          ],
+          [
+            363,
+            "    // Check if the User flag is set, then we may only access it in supervisor mode"
+          ],
+          [
+            364,
+            "    // if SUM is enabled"
+          ],
+          [
+            365,
+            "    daccess_err = en_ld_st_translation_i && ((ld_st_priv_lvl_i == riscv::PRIV_LVL_S && !sum_i && dtlb_pte_q.u) || // SUM is not set and we are trying to access a user page in supervisor mode"
+          ],
+          [
+            366,
+            "    (ld_st_priv_lvl_i == riscv::PRIV_LVL_U && !dtlb_pte_q.u));            // this is not a user page but we are in user mode and trying to access it"
+          ],
+          [
+            367,
+            "    // translation is enabled and no misaligned exception occurred"
+          ],
+          [
+            368,
+            "    if (en_ld_st_translation_i && !misaligned_ex_q.valid) begin"
+          ],
+          [
+            369,
+            "      lsu_valid_o = 1'b0;"
+          ],
+          [
+            370,
+            "      // 4K page"
+          ],
+          [
+            371,
+            "      lsu_paddr_o = {dtlb_pte_q.ppn, lsu_vaddr_q[11:0]};"
+          ],
+          [
+            372,
+            "      lsu_dtlb_ppn_o = dtlb_content.ppn;"
+          ],
+          [
+            373,
+            "      // Mega page"
+          ],
+          [
+            374,
+            "      if (dtlb_is_2M_q) begin"
+          ],
+          [
+            375,
+            "        lsu_paddr_o[20:12] = lsu_vaddr_q[20:12];"
+          ],
+          [
+            376,
+            "        lsu_dtlb_ppn_o[20:12] = lsu_vaddr_n[20:12];"
+          ],
+          [
+            377,
+            "      end"
+          ],
+          [
+            378,
+            "      // Giga page"
+          ],
+          [
+            379,
+            "      if (dtlb_is_1G_q) begin"
+          ],
+          [
+            380,
+            "        lsu_paddr_o[PPNWMin:12] = lsu_vaddr_q[PPNWMin:12];"
+          ],
+          [
+            381,
+            "        lsu_dtlb_ppn_o[PPNWMin:12] = lsu_vaddr_n[PPNWMin:12];"
+          ],
+          [
+            382,
+            "      end"
+          ],
+          [
+            383,
+            "      // ---------"
+          ],
+          [
+            384,
+            "      // DTLB Hit"
+          ],
+          [
+            385,
+            "      // --------"
+          ],
+          [
+            386,
+            "      if (dtlb_hit_q && lsu_req_q) begin"
+          ],
+          [
+            387,
+            "        lsu_valid_o = 1'b1;"
+          ],
+          [
+            388,
+            "        // exception priority:"
+          ],
+          [
+            389,
+            "        // PAGE_FAULTS have higher priority than ACCESS_FAULTS"
+          ],
+          [
+            390,
+            "        // virtual memory based exceptions are PAGE_FAULTS"
+          ],
+          [
+            391,
+            "        // physical memory based exceptions are ACCESS_FAULTS (PMA/PMP)"
+          ],
+          [
+            392,
+            ""
+          ],
+          [
+            393,
+            "        // this is a store"
+          ],
+          [
+            394,
+            "        if (lsu_is_store_q) begin"
+          ],
+          [
+            395,
+            "          // check if the page is write-able and we are not violating privileges"
+          ],
+          [
+            396,
+            "          // also check if the dirty flag is set"
+          ],
+          [
+            397,
+            "          if (!dtlb_pte_q.w || daccess_err || !dtlb_pte_q.d) begin"
+          ],
+          [
+            398,
+            "            lsu_exception_o.cause = riscv::STORE_PAGE_FAULT;"
+          ],
+          [
+            399,
+            "            lsu_exception_o.valid = 1'b1;"
+          ],
+          [
+            400,
+            "            if (CVA6Cfg.TvalEn)"
+          ],
+          [
+            401,
+            "              lsu_exception_o.tval = {"
+          ],
+          [
+            402,
+            "                {riscv::XLEN - riscv::VLEN{lsu_vaddr_q[riscv::VLEN-1]}}, lsu_vaddr_q"
+          ],
+          [
+            403,
+            "              };"
+          ],
+          [
+            404,
+            "            // Check if any PMPs are violated"
+          ],
+          [
+            405,
+            "          end else if (!pmp_data_allow) begin"
+          ],
+          [
+            406,
+            "            lsu_exception_o.cause = riscv::ST_ACCESS_FAULT;"
+          ],
+          [
+            407,
+            "            lsu_exception_o.valid = 1'b1;"
+          ],
+          [
+            408,
+            "            if (CVA6Cfg.TvalEn)"
+          ],
+          [
+            409,
+            "              lsu_exception_o.tval = {"
+          ],
+          [
+            410,
+            "                {riscv::XLEN - riscv::VLEN{lsu_vaddr_q[riscv::VLEN-1]}}, lsu_vaddr_q"
+          ],
+          [
+            411,
+            "              };"
+          ],
+          [
+            412,
+            "          end"
+          ],
+          [
+            413,
+            ""
+          ],
+          [
+            414,
+            "          // this is a load"
+          ],
+          [
+            415,
+            "        end else begin"
+          ],
+          [
+            416,
+            "          // check for sufficient access privileges - throw a page fault if necessary"
+          ],
+          [
+            417,
+            "          if (daccess_err) begin"
+          ],
+          [
+            418,
+            "            lsu_exception_o.cause = riscv::LOAD_PAGE_FAULT;"
+          ],
+          [
+            419,
+            "            lsu_exception_o.valid = 1'b1;"
+          ],
+          [
+            420,
+            "            if (CVA6Cfg.TvalEn)"
+          ],
+          [
+            421,
+            "              lsu_exception_o.tval = {"
+          ],
+          [
+            422,
+            "                {riscv::XLEN - riscv::VLEN{lsu_vaddr_q[riscv::VLEN-1]}}, lsu_vaddr_q"
+          ],
+          [
+            423,
+            "              };"
+          ],
+          [
+            424,
+            "            // Check if any PMPs are violated"
+          ],
+          [
+            425,
+            "          end else if (!pmp_data_allow) begin"
+          ],
+          [
+            426,
+            "            lsu_exception_o.cause = riscv::LD_ACCESS_FAULT;"
+          ],
+          [
+            427,
+            "            lsu_exception_o.valid = 1'b1;"
+          ],
+          [
+            428,
+            "            if (CVA6Cfg.TvalEn)"
+          ],
+          [
+            429,
+            "              lsu_exception_o.tval = {"
+          ],
+          [
+            430,
+            "                {riscv::XLEN - riscv::VLEN{lsu_vaddr_q[riscv::VLEN-1]}}, lsu_vaddr_q"
+          ],
+          [
+            431,
+            "              };"
+          ],
+          [
+            432,
+            "          end"
+          ],
+          [
+            433,
+            "        end"
+          ],
+          [
+            434,
+            "      end else"
+          ],
+          [
+            435,
+            ""
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [],
+    "original_register": {
+      "issue_id": "KNOWN_COV-065",
+      "feature": "COV-065: VA non-canonical chỉ gây fault ở phía fetch.",
+      "observed": "Known issue do người dùng cung cấp; không giả nhận đã tái hiện trong lượt hiện tại",
+      "expected": "Sv39 noncanonical VA phải gây page fault cho loại access tương ứng; kiểm đường load/store và privilege/satp.",
+      "evidence_status": "Mentor-reported; chưa có reproducer trong register; chưa xác nhận mismatch ở lượt này",
+      "evidence_files": "Không có run evidence trong register",
+      "source": "",
+      "recommendation": "Giữ OPEN; tạo directed reproducer, lưu cause/tval/CSR trước-sau và pin config/spec; chưa waiver.",
+      "note": "Không quy toàn bộ bin cùng COV ID là bất khả thi; không tự miễn trừ hoặc xóa denominator."
+    }
+  },
+  {
+    "issue_id": "CAND_PMP_TOR_LOWER_LOCK",
+    "classification": "RTL_CANDIDATE_WITH_PRIOR_MISMATCH",
+    "review": "pmpaddr write guard checks next.locked but current.addr_mode==TOR; expected next.addr_mode. Prior preserved trace mismatch remains candidate, no RTL fix performed.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            1630,
+            "                riscv::CSR_PMPADDR7,"
+          ],
+          [
+            1631,
+            "                riscv::CSR_PMPADDR8,"
+          ],
+          [
+            1632,
+            "                riscv::CSR_PMPADDR9,"
+          ],
+          [
+            1633,
+            "                riscv::CSR_PMPADDR10,"
+          ],
+          [
+            1634,
+            "                riscv::CSR_PMPADDR11,"
+          ],
+          [
+            1635,
+            "                riscv::CSR_PMPADDR12,"
+          ],
+          [
+            1636,
+            "                riscv::CSR_PMPADDR13,"
+          ],
+          [
+            1637,
+            "                riscv::CSR_PMPADDR14,"
+          ],
+          [
+            1638,
+            "                riscv::CSR_PMPADDR15:  begin"
+          ],
+          [
+            1639,
+            "          // index is specified by the last byte in the address"
+          ],
+          [
+            1640,
+            "          automatic logic [3:0] index = csr_addr.csr_decode.address[3:0];"
+          ],
+          [
+            1641,
+            "          // check if the entry or the entry above is locked"
+          ],
+          [
+            1642,
+            "          if (!pmpcfg_q[index].locked && !(pmpcfg_q[index+1].locked && pmpcfg_q[index].addr_mode == riscv::TOR)) begin"
+          ],
+          [
+            1643,
+            "            pmpaddr_d[index] = csr_wdata[riscv::PLEN-3:0];"
+          ],
+          [
+            1644,
+            "          end"
+          ],
+          [
+            1645,
+            "        end"
+          ],
+          [
+            1646,
+            "        default: update_access_exception = 1'b1;"
+          ],
+          [
+            1647,
+            "      endcase"
+          ],
+          [
+            1648,
+            "    end"
+          ],
+          [
+            1649,
+            ""
+          ],
+          [
+            1650,
+            "    mstatus_d.sxl = riscv::XLEN_64;"
+          ],
+          [
+            1651,
+            "    mstatus_d.uxl = riscv::XLEN_64;"
+          ],
+          [
+            1652,
+            "    if (!CVA6Cfg.RVU) begin"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [
+      {
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/pmp_tor_lower_bound_20261101/comparison.json",
+        "sha256": "f5e1c8686eccda7b58d07fe1e6fa6b0b66b68ca59e5f28f29d3a9556278d055f",
+        "comparison": {
+          "status": "MISMATCH_OR_RUN_FAILURE",
+          "rtl_commits": 26,
+          "spike_commits": 26,
+          "first_mismatch": {
+            "index": 19,
+            "rtl": {
+              "pc": "0x8000004c",
+              "opcode": "0x3b502373",
+              "privilege": 3,
+              "writes": {
+                "x6": 536870952
+              }
+            },
+            "spike": {
+              "pc": "0x8000004c",
+              "opcode": "0x3b502373",
+              "privilege": 3,
+              "writes": {
+                "x6": 536870944
+              }
+            }
+          },
+          "return_codes": [
+            0,
+            2
+          ],
+          "complete_through_tohost": false,
+          "commands": [
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+              "-l",
+              "--log-commits",
+              "--isa=rv64gc",
+              "--param",
+              "/top/core/0/pmpregions_max:uint64_t=8",
+              "--param",
+              "/top/core/0/pmpregions_writable:uint64_t=8",
+              "--param",
+              "/top/core/0/pmp_granularity:uint64_t=8",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_tor_lower_bound.elf"
+            ],
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+              "--max-cycles=200000",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_tor_lower_bound.elf",
+              "+tohost_addr=80004000"
+            ]
+          ],
+          "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_tor_lower_bound.elf",
+          "elf_sha256": "60bbad78e8fddaf1770732f21b6f22a9998d3a6c8835fb4fdae2d030ce1b4a2c",
+          "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+        }
+      },
+      {
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/pmp_tor_lower_bound_confirm_20261101/comparison.json",
+        "sha256": "b260de831b6ad2fd14f086ee32efd47481a954c32ed42af95fb0ef9b7d99fabf",
+        "comparison": {
+          "status": "MISMATCH_OR_RUN_FAILURE",
+          "rtl_commits": 32,
+          "spike_commits": 32,
+          "first_mismatch": {
+            "index": 25,
+            "rtl": {
+              "pc": "0x80000064",
+              "opcode": "0x3b502373",
+              "privilege": 3,
+              "writes": {
+                "x6": 536870968
+              }
+            },
+            "spike": {
+              "pc": "0x80000064",
+              "opcode": "0x3b502373",
+              "privilege": 3,
+              "writes": {
+                "x6": 536870960
+              }
+            }
+          },
+          "return_codes": [
+            0,
+            2
+          ],
+          "complete_through_tohost": false,
+          "commands": [
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+              "-l",
+              "--log-commits",
+              "--isa=rv64gc",
+              "--param",
+              "/top/core/0/pmpregions_max:uint64_t=8",
+              "--param",
+              "/top/core/0/pmpregions_writable:uint64_t=8",
+              "--param",
+              "/top/core/0/pmp_granularity:uint64_t=8",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_tor_lower_bound_confirm.elf"
+            ],
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+              "--max-cycles=200000",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_tor_lower_bound_confirm.elf",
+              "+tohost_addr=80004000"
+            ]
+          ],
+          "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_tor_lower_bound_confirm.elf",
+          "elf_sha256": "fb7cfe288c0c1eb60ea5082c4151225e3591e689aa8e5773ae9d27240473c661",
+          "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+        }
+      }
+    ],
+    "original_register": {
+      "issue_id": "CAND_PMP_TOR_LOWER_LOCK",
+      "feature": "Locked TOR cho đổi lower bound khi entry trước OFF",
+      "observed": "Bản confirm kiểm lock/cfg/upper bound rồi thấy RTL đổi PMPADDR5, Spike giữ nguyên",
+      "expected": "Entry6 locked TOR phải khóa PMPADDR5 dù entry5 OFF",
+      "evidence_status": "Có mismatch/run failure lưu trên đĩa; nghi vấn RTL/config, chưa xác nhận root cause",
+      "evidence_files": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/pmp_tor_lower_bound_20261101/comparison.json; /home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/pmp_tor_lower_bound_confirm_20261101/comparison.json",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv:1642",
+      "recommendation": "Giữ REVIEW_REQUIRED; cô lập reproducer, kiểm config/reference và waveform trước khi chốt RTL bug.",
+      "note": "FL-054/COV-061/TP-030. Guard dùng addr_mode của entry hiện tại; đây là nghi vấn nguyên nhân từ source, không sửa RTL hoặc tự coi mentor đã xác nhận."
+    }
+  },
+  {
+    "issue_id": "CAND_FCVT_SIGNED_MIN_NV",
+    "classification": "RTL_FP_CANDIDATE_WITH_PRIOR_MISMATCH",
+    "review": "Exponent >= int_width-1 marks overflow before rounding, special integer result sets NV; exact negative minimum requires directed repro and datapath review.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpnew_cast_multi.sv",
+        "sha256": "a3bc0a50bf94bf5db43dec015a5f0cf21b9fa4fb31b11b311803436c1b461bb8",
+        "lines": [
+          [
+            435,
+            "    // Place mantissa to the left of the shifter"
+          ],
+          [
+            436,
+            "    preshift_mant = input_mant_q << (INT_MAN_WIDTH + 1);"
+          ],
+          [
+            437,
+            ""
+          ],
+          [
+            438,
+            "    // Handle INT casts"
+          ],
+          [
+            439,
+            "    if (dst_is_int_q) begin"
+          ],
+          [
+            440,
+            "      // By default right shift mantissa to be an integer"
+          ],
+          [
+            441,
+            "      denorm_shamt = unsigned'(MAX_INT_WIDTH - 1 - input_exp_q);"
+          ],
+          [
+            442,
+            "      // overflow: when converting to unsigned the range is larger by one"
+          ],
+          [
+            443,
+            "      if (input_exp_q >= signed'(fpnew_pkg::int_width(int_fmt_q2) - 1 + op_mod_q2)) begin"
+          ],
+          [
+            444,
+            "        denorm_shamt    = '0; // prevent shifting"
+          ],
+          [
+            445,
+            "        of_before_round = 1'b1;"
+          ],
+          [
+            446,
+            "      // underflow"
+          ],
+          [
+            447,
+            "      end else if (input_exp_q < -1) begin"
+          ],
+          [
+            448,
+            "        denorm_shamt    = MAX_INT_WIDTH + 1; // all bits go to the sticky"
+          ],
+          [
+            449,
+            "        uf_before_round = 1'b1;"
+          ],
+          [
+            450,
+            "      end"
+          ],
+          [
+            451,
+            "    // Handle FP over-/underflows"
+          ],
+          [
+            452,
+            "    end else begin"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpnew_cast_multi.sv",
+        "sha256": "a3bc0a50bf94bf5db43dec015a5f0cf21b9fa4fb31b11b311803436c1b461bb8",
+        "lines": [
+          [
+            700,
+            ""
+          ],
+          [
+            701,
+            "  // Detect special case from source format (inf, nan, overflow, nan-boxing or negative unsigned)"
+          ],
+          [
+            702,
+            "  assign int_result_is_special = info_q.is_nan | info_q.is_inf |"
+          ],
+          [
+            703,
+            "                                 of_before_round | of_after_round | ~info_q.is_boxed |"
+          ],
+          [
+            704,
+            "                                 (input_sign_q & op_mod_q2 & ~rounded_int_res_zero);"
+          ],
+          [
+            705,
+            ""
+          ],
+          [
+            706,
+            "  // All integer special cases are invalid"
+          ],
+          [
+            707,
+            "  assign int_special_status = '{NV: 1'b1, default: 1'b0};"
+          ],
+          [
+            708,
+            ""
+          ],
+          [
+            709,
+            "  // Assemble result according to destination format"
+          ],
+          [
+            710,
+            "  assign int_special_result = ifmt_special_result[int_fmt_q2]; // destination format"
+          ],
+          [
+            711,
+            ""
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [
+      {
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/fp_exact_boundaries_20261101/comparison.json",
+        "sha256": "060c16391ff3b020ae91b531672e6da2a0365ae2045060489bdf33cbaced72fa",
+        "comparison": {
+          "status": "MISMATCH_OR_RUN_FAILURE",
+          "rtl_commits": 17,
+          "spike_commits": 131,
+          "first_mismatch": {
+            "index": 10,
+            "rtl": {
+              "pc": "0x80000028",
+              "opcode": "0x102373",
+              "privilege": 3,
+              "writes": {
+                "x6": 16
+              }
+            },
+            "spike": {
+              "pc": "0x80000028",
+              "opcode": "0x102373",
+              "privilege": 3,
+              "writes": {
+                "x6": 0
+              }
+            }
+          },
+          "return_codes": [
+            0,
+            1
+          ],
+          "complete_through_tohost": false,
+          "commands": [
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+              "-l",
+              "--log-commits",
+              "--isa=rv64gc",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/fp_exact_boundaries.elf"
+            ],
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+              "--max-cycles=200000",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/fp_exact_boundaries.elf",
+              "+tohost_addr=80004000"
+            ]
+          ],
+          "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/fp_exact_boundaries.elf",
+          "elf_sha256": "f88121549d21e729e0b52a4889a8bed1e56fc4d0137a8a0d56b6bff07f0136f7",
+          "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+        }
+      }
+    ],
+    "original_register": {
+      "issue_id": "CAND_FCVT_SIGNED_MIN_NV",
+      "feature": "FCVT.W.D(-2^31) đặt NV trên RTL",
+      "observed": "Numeric result khớp, RTL fflags=0x10, Spike=0",
+      "expected": "Kết quả -2^31 và fflags=0 với input biểu diễn chính xác và trong range",
+      "evidence_status": "Có mismatch/run failure lưu trên đĩa; nghi vấn RTL/config, chưa xác nhận root cause",
+      "evidence_files": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/fp_exact_boundaries_20261101/comparison.json",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpnew_cast_multi.sv:443; /home/kiman/riscv-tools/cva6-pulp-v1.0.0/vendor/openhwgroup/cvfpu/src/fpnew_cast_multi.sv:702",
+      "recommendation": "Giữ REVIEW_REQUIRED; cô lập reproducer, kiểm config/reference và waveform trước khi chốt RTL bug.",
+      "note": "Ngưỡng overflow exp>=INT_WIDTH-1 rồi special-case NV là nghi vấn cần review; chưa chứng minh bằng waveform/root-cause fix."
+    }
+  },
+  {
+    "issue_id": "CAND_ZEXT_H_SUPPORT",
+    "classification": "FRESH_REPRODUCED_ENCODING_DECODE_GAP_CANDIDATE",
+    "review": "Fresh arch ELF disassembly contains zext.h 0x080f4fbb (low opcode0x3b/Op32). ZEXTH decode exists under Op, while RV64 Op32 bitmanip table lacks funct7=0x04/funct3=4. C.ZEXT.H expands to Op32, so inspect same gap. RVB config=1. Strong source candidate, no RTL change or waveform/root-cause signoff claimed.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/decoder.sv",
+        "sha256": "487149e0396a829ea5274d961c1ac2ff36f732bf431990a8609c0cada52a25ed",
+        "lines": [
+          [
+            710,
+            "              {7'b010_0000, 3'b101} : instruction_o.op = ariane_pkg::SRA;  // Shift Right Arithmetic"
+          ],
+          [
+            711,
+            "              // Multiplications"
+          ],
+          [
+            712,
+            "              {7'b000_0001, 3'b000} : instruction_o.op = ariane_pkg::MUL;"
+          ],
+          [
+            713,
+            "              {7'b000_0001, 3'b001} : instruction_o.op = ariane_pkg::MULH;"
+          ],
+          [
+            714,
+            "              {7'b000_0001, 3'b010} : instruction_o.op = ariane_pkg::MULHSU;"
+          ],
+          [
+            715,
+            "              {7'b000_0001, 3'b011} : instruction_o.op = ariane_pkg::MULHU;"
+          ],
+          [
+            716,
+            "              {7'b000_0001, 3'b100} : instruction_o.op = ariane_pkg::DIV;"
+          ],
+          [
+            717,
+            "              {7'b000_0001, 3'b101} : instruction_o.op = ariane_pkg::DIVU;"
+          ],
+          [
+            718,
+            "              {7'b000_0001, 3'b110} : instruction_o.op = ariane_pkg::REM;"
+          ],
+          [
+            719,
+            "              {7'b000_0001, 3'b111} : instruction_o.op = ariane_pkg::REMU;"
+          ],
+          [
+            720,
+            "              default: begin"
+          ],
+          [
+            721,
+            "                illegal_instr_non_bm = 1'b1;"
+          ],
+          [
+            722,
+            "              end"
+          ],
+          [
+            723,
+            "            endcase"
+          ],
+          [
+            724,
+            "            if (CVA6Cfg.RVB) begin"
+          ],
+          [
+            725,
+            "              unique case ({"
+          ],
+          [
+            726,
+            "                instr.rtype.funct7, instr.rtype.funct3"
+          ],
+          [
+            727,
+            "              })"
+          ],
+          [
+            728,
+            "                //Logical with Negate"
+          ],
+          [
+            729,
+            "                {7'b010_0000, 3'b111} : instruction_o.op = ariane_pkg::ANDN;  // Andn"
+          ],
+          [
+            730,
+            "                {7'b010_0000, 3'b110} : instruction_o.op = ariane_pkg::ORN;  // Orn"
+          ],
+          [
+            731,
+            "                {7'b010_0000, 3'b100} : instruction_o.op = ariane_pkg::XNOR;  // Xnor"
+          ],
+          [
+            732,
+            "                //Shift and Add (Bitmanip)"
+          ],
+          [
+            733,
+            "                {7'b001_0000, 3'b010} : instruction_o.op = ariane_pkg::SH1ADD;  // Sh1add"
+          ],
+          [
+            734,
+            "                {7'b001_0000, 3'b100} : instruction_o.op = ariane_pkg::SH2ADD;  // Sh2add"
+          ],
+          [
+            735,
+            "                {7'b001_0000, 3'b110} : instruction_o.op = ariane_pkg::SH3ADD;  // Sh3add"
+          ],
+          [
+            736,
+            "                // Integer maximum/minimum"
+          ],
+          [
+            737,
+            "                {7'b000_0101, 3'b110} : instruction_o.op = ariane_pkg::MAX;  // max"
+          ],
+          [
+            738,
+            "                {7'b000_0101, 3'b111} : instruction_o.op = ariane_pkg::MAXU;  // maxu"
+          ],
+          [
+            739,
+            "                {7'b000_0101, 3'b100} : instruction_o.op = ariane_pkg::MIN;  // min"
+          ],
+          [
+            740,
+            "                {7'b000_0101, 3'b101} : instruction_o.op = ariane_pkg::MINU;  // minu"
+          ],
+          [
+            741,
+            "                // Single bit instructions"
+          ],
+          [
+            742,
+            "                {7'b010_0100, 3'b001} : instruction_o.op = ariane_pkg::BCLR;  // bclr"
+          ],
+          [
+            743,
+            "                {7'b010_0100, 3'b101} : instruction_o.op = ariane_pkg::BEXT;  // bext"
+          ],
+          [
+            744,
+            "                {7'b011_0100, 3'b001} : instruction_o.op = ariane_pkg::BINV;  // binv"
+          ],
+          [
+            745,
+            "                {7'b001_0100, 3'b001} : instruction_o.op = ariane_pkg::BSET;  // bset"
+          ],
+          [
+            746,
+            "                // Carry-Less-Multiplication (clmul, clmulh, clmulr)"
+          ],
+          [
+            747,
+            "                {7'b000_0101, 3'b001} : instruction_o.op = ariane_pkg::CLMUL;  // clmul"
+          ],
+          [
+            748,
+            "                {7'b000_0101, 3'b011} : instruction_o.op = ariane_pkg::CLMULH;  // clmulh"
+          ],
+          [
+            749,
+            "                {7'b000_0101, 3'b010} : instruction_o.op = ariane_pkg::CLMULR;  // clmulr"
+          ],
+          [
+            750,
+            "                // Bitwise Shifting"
+          ],
+          [
+            751,
+            "                {7'b011_0000, 3'b001} : instruction_o.op = ariane_pkg::ROL;  // rol"
+          ],
+          [
+            752,
+            "                {7'b011_0000, 3'b101} : instruction_o.op = ariane_pkg::ROR;  // ror"
+          ],
+          [
+            753,
+            "                // Zero Extend Op"
+          ],
+          [
+            754,
+            "                {7'b000_0100, 3'b100} : instruction_o.op = ariane_pkg::ZEXTH;"
+          ],
+          [
+            755,
+            "                default: begin"
+          ],
+          [
+            756,
+            "                  illegal_instr_bm = 1'b1;"
+          ],
+          [
+            757,
+            "                end"
+          ],
+          [
+            758,
+            "              endcase"
+          ],
+          [
+            759,
+            "            end"
+          ],
+          [
+            760,
+            "            if (CVA6Cfg.ZiCondExtEn) begin"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/decoder.sv",
+        "sha256": "487149e0396a829ea5274d961c1ac2ff36f732bf431990a8609c0cada52a25ed",
+        "lines": [
+          [
+            785,
+            "        // 32bit Reg-Reg Operations"
+          ],
+          [
+            786,
+            "        // --------------------------"
+          ],
+          [
+            787,
+            "        riscv::OpcodeOp32: begin"
+          ],
+          [
+            788,
+            "          instruction_o.fu = (instr.rtype.funct7 == 7'b000_0001) ? MULT : ALU;"
+          ],
+          [
+            789,
+            "          instruction_o.rs1[4:0] = instr.rtype.rs1;"
+          ],
+          [
+            790,
+            "          instruction_o.rs2[4:0] = instr.rtype.rs2;"
+          ],
+          [
+            791,
+            "          instruction_o.rd[4:0] = instr.rtype.rd;"
+          ],
+          [
+            792,
+            "          if (riscv::IS_XLEN64) begin"
+          ],
+          [
+            793,
+            "            unique case ({"
+          ],
+          [
+            794,
+            "              instr.rtype.funct7, instr.rtype.funct3"
+          ],
+          [
+            795,
+            "            })"
+          ],
+          [
+            796,
+            "              {7'b000_0000, 3'b000} : instruction_o.op = ariane_pkg::ADDW;  // addw"
+          ],
+          [
+            797,
+            "              {7'b010_0000, 3'b000} : instruction_o.op = ariane_pkg::SUBW;  // subw"
+          ],
+          [
+            798,
+            "              {7'b000_0000, 3'b001} : instruction_o.op = ariane_pkg::SLLW;  // sllw"
+          ],
+          [
+            799,
+            "              {7'b000_0000, 3'b101} : instruction_o.op = ariane_pkg::SRLW;  // srlw"
+          ],
+          [
+            800,
+            "              {7'b010_0000, 3'b101} : instruction_o.op = ariane_pkg::SRAW;  // sraw"
+          ],
+          [
+            801,
+            "              // Multiplications"
+          ],
+          [
+            802,
+            "              {7'b000_0001, 3'b000} : instruction_o.op = ariane_pkg::MULW;"
+          ],
+          [
+            803,
+            "              {7'b000_0001, 3'b100} : instruction_o.op = ariane_pkg::DIVW;"
+          ],
+          [
+            804,
+            "              {7'b000_0001, 3'b101} : instruction_o.op = ariane_pkg::DIVUW;"
+          ],
+          [
+            805,
+            "              {7'b000_0001, 3'b110} : instruction_o.op = ariane_pkg::REMW;"
+          ],
+          [
+            806,
+            "              {7'b000_0001, 3'b111} : instruction_o.op = ariane_pkg::REMUW;"
+          ],
+          [
+            807,
+            "              default: illegal_instr_non_bm = 1'b1;"
+          ],
+          [
+            808,
+            "            endcase"
+          ],
+          [
+            809,
+            "            if (CVA6Cfg.RVB) begin"
+          ],
+          [
+            810,
+            "              unique case ({"
+          ],
+          [
+            811,
+            "                instr.rtype.funct7, instr.rtype.funct3"
+          ],
+          [
+            812,
+            "              })"
+          ],
+          [
+            813,
+            "                // Shift with Add (Unsigned Word)"
+          ],
+          [
+            814,
+            "                {7'b001_0000, 3'b010}: instruction_o.op = ariane_pkg::SH1ADDUW; // sh1add.uw"
+          ],
+          [
+            815,
+            "                {7'b001_0000, 3'b100}: instruction_o.op = ariane_pkg::SH2ADDUW; // sh2add.uw"
+          ],
+          [
+            816,
+            "                {7'b001_0000, 3'b110}: instruction_o.op = ariane_pkg::SH3ADDUW; // sh3add.uw"
+          ],
+          [
+            817,
+            "                // Unsigned word Op's"
+          ],
+          [
+            818,
+            "                {7'b000_0100, 3'b000}: instruction_o.op = ariane_pkg::ADDUW;    // add.uw"
+          ],
+          [
+            819,
+            "                // Bitwise Shifting"
+          ],
+          [
+            820,
+            "                {7'b011_0000, 3'b001}: instruction_o.op = ariane_pkg::ROLW;     // rolw"
+          ],
+          [
+            821,
+            "                {7'b011_0000, 3'b101}: instruction_o.op = ariane_pkg::RORW;     // rorw"
+          ],
+          [
+            822,
+            "                default: illegal_instr_bm = 1'b1;"
+          ],
+          [
+            823,
+            "              endcase"
+          ],
+          [
+            824,
+            "              illegal_instr = illegal_instr_non_bm & illegal_instr_bm;"
+          ],
+          [
+            825,
+            "            end else begin"
+          ],
+          [
+            826,
+            "              illegal_instr = illegal_instr_non_bm;"
+          ],
+          [
+            827,
+            "            end"
+          ],
+          [
+            828,
+            "          end else illegal_instr = 1'b1;"
+          ],
+          [
+            829,
+            "        end"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/compressed_decoder.sv",
+        "sha256": "3f25f27d2e8a91381774cc71cde71d8575d6b2d3e70af34279aa32f22155a260",
+        "lines": [
+          [
+            608,
+            "                        end"
+          ],
+          [
+            609,
+            ""
+          ],
+          [
+            610,
+            "                        3'b010: begin"
+          ],
+          [
+            611,
+            "                          if (CVA6Cfg.RVB) begin"
+          ],
+          [
+            612,
+            "                            // c.zext.h -> zext.h rd', rd'"
+          ],
+          [
+            613,
+            "                            if (riscv::IS_XLEN64) begin"
+          ],
+          [
+            614,
+            "                              instr_o = {"
+          ],
+          [
+            615,
+            "                                7'h4,"
+          ],
+          [
+            616,
+            "                                5'h0,"
+          ],
+          [
+            617,
+            "                                2'b01,"
+          ],
+          [
+            618,
+            "                                instr_i[9:7],"
+          ],
+          [
+            619,
+            "                                3'b100,"
+          ],
+          [
+            620,
+            "                                2'b01,"
+          ],
+          [
+            621,
+            "                                instr_i[9:7],"
+          ],
+          [
+            622,
+            "                                riscv::OpcodeOp32"
+          ],
+          [
+            623,
+            "                              };"
+          ],
+          [
+            624,
+            "                            end else begin"
+          ],
+          [
+            625,
+            "                              instr_o = {"
+          ],
+          [
+            626,
+            "                                7'h4,"
+          ],
+          [
+            627,
+            "                                5'h0,"
+          ],
+          [
+            628,
+            "                                2'b01,"
+          ],
+          [
+            629,
+            "                                instr_i[9:7],"
+          ],
+          [
+            630,
+            "                                3'b100,"
+          ],
+          [
+            631,
+            "                                2'b01,"
+          ],
+          [
+            632,
+            "                                instr_i[9:7],"
+          ],
+          [
+            633,
+            "                                riscv::OpcodeOp"
+          ],
+          [
+            634,
+            "                              };"
+          ],
+          [
+            635,
+            "                            end"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/include/cv64a6_imafdc_sv39_config_pkg.sv",
+        "sha256": "50547651c5c80932eea966b206ef541331c6b0f404d44b96a646375b19ded718",
+        "lines": [
+          [
+            24,
+            "  localparam CVA6ConfigZcbExtEn = 1;"
+          ],
+          [
+            25,
+            "  localparam CVA6ConfigAExtEn = 1;"
+          ],
+          [
+            26,
+            "  localparam CVA6ConfigHExtEn = 0;  // always disabled"
+          ],
+          [
+            27,
+            "  localparam CVA6ConfigBExtEn = 1;"
+          ],
+          [
+            28,
+            "  localparam CVA6ConfigVExtEn = 0;"
+          ],
+          [
+            29,
+            "  localparam CVA6ConfigZiCondExtEn = 1;"
+          ],
+          [
+            30,
+            "  localparam CVA6ConfigSclicExtEn = 0;"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [
+      {
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/extra_isa_corners_20261101/comparison.json",
+        "sha256": "d426616d471282206681d9f84d6ceda002d13ae71995a42d30828716a4f0c184",
+        "comparison": {
+          "status": "MISMATCH_OR_RUN_FAILURE",
+          "rtl_commits": 10,
+          "spike_commits": 129,
+          "first_mismatch": {
+            "index": 10,
+            "reason": "length mismatch"
+          },
+          "return_codes": [
+            0,
+            124
+          ],
+          "complete_through_tohost": false,
+          "commands": [
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+              "-l",
+              "--log-commits",
+              "--isa=rv64gc_zba_zbb_zbs_zbc_zicond_zcb",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/extra_isa_directed/extra_isa_corners.elf"
+            ],
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+              "--max-cycles=200000",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/extra_isa_directed/extra_isa_corners.elf",
+              "+tohost_addr=80004000"
+            ]
+          ],
+          "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/extra_isa_directed/extra_isa_corners.elf",
+          "elf_sha256": "7340923cdb6a04134221eb69203f07850e51779267b0b00f1500e46c56c9e7db",
+          "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+        }
+      },
+      {
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/zcb_corners_20261101/comparison.json",
+        "sha256": "fe53bfc1ecc297f41920d2cb07a2216700a872331c77ab57817765016117e4ce",
+        "comparison": {
+          "status": "MISMATCH_OR_RUN_FAILURE",
+          "rtl_commits": 59,
+          "spike_commits": 95,
+          "first_mismatch": {
+            "index": 51,
+            "rtl": {
+              "pc": "0x80000174",
+              "opcode": "0x34202c73",
+              "privilege": 3,
+              "writes": {
+                "x24": 2
+              }
+            },
+            "spike": {
+              "pc": "0x800000be",
+              "opcode": "0x9d69",
+              "privilege": 3,
+              "writes": {
+                "x10": 43981
+              }
+            }
+          },
+          "return_codes": [
+            0,
+            13
+          ],
+          "complete_through_tohost": false,
+          "commands": [
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+              "-l",
+              "--log-commits",
+              "--isa=rv64gc_zba_zbb_zbs_zbc_zicond_zcb",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/extra_isa_directed/zcb_corners.elf"
+            ],
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+              "--max-cycles=200000",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/extra_isa_directed/zcb_corners.elf",
+              "+tohost_addr=80004000"
+            ]
+          ],
+          "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/extra_isa_directed/zcb_corners.elf",
+          "elf_sha256": "6613fd6b1dacca5d456cf3b4e6653b092986fb4b7ed25e720489b5513807e322",
+          "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+        }
+      }
+    ],
+    "original_register": {
+      "issue_id": "CAND_ZEXT_H_SUPPORT",
+      "feature": "ZEXT.H và C.ZEXT.H bị RTL Illegal Instruction",
+      "observed": "RTL trap trong các bài chứa ZEXT.H/C.ZEXT.H; các opcode khác được tách ra và PASS",
+      "expected": "Opcode được yêu cầu trong Feature/Coverage Matrix và Spike extended ISA chấp nhận",
+      "evidence_status": "Có mismatch/run failure lưu trên đĩa; nghi vấn RTL/config, chưa xác nhận root cause",
+      "evidence_files": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/extra_isa_corners_20261101/comparison.json; /home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/zcb_corners_20261101/comparison.json",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/decoder.sv; /home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/compressed_decoder.sv",
+      "recommendation": "Giữ REVIEW_REQUIRED; cô lập reproducer, kiểm config/reference và waveform trước khi chốt RTL bug.",
+      "note": "Cần phân loại revision/decoder/build/config; flag RVB/Zcb không tự chứng minh mọi opcode đã implemented."
+    }
+  },
+  {
+    "issue_id": "REF_PMP_OFF_READBACK",
+    "classification": "REFERENCE_CONFIG_GAP",
+    "review": "RTL implements G=1 OFF/TOR bit0 mask; preserve mismatch against Spike profile, do not change expected.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            825,
+            "                riscv::CSR_PMPADDR4,"
+          ],
+          [
+            826,
+            "                riscv::CSR_PMPADDR5,"
+          ],
+          [
+            827,
+            "                riscv::CSR_PMPADDR6,"
+          ],
+          [
+            828,
+            "                riscv::CSR_PMPADDR7,"
+          ],
+          [
+            829,
+            "                riscv::CSR_PMPADDR8,"
+          ],
+          [
+            830,
+            "                riscv::CSR_PMPADDR9,"
+          ],
+          [
+            831,
+            "                riscv::CSR_PMPADDR10,"
+          ],
+          [
+            832,
+            "                riscv::CSR_PMPADDR11,"
+          ],
+          [
+            833,
+            "                riscv::CSR_PMPADDR12,"
+          ],
+          [
+            834,
+            "                riscv::CSR_PMPADDR13,"
+          ],
+          [
+            835,
+            "                riscv::CSR_PMPADDR14,"
+          ],
+          [
+            836,
+            "                riscv::CSR_PMPADDR15: begin"
+          ],
+          [
+            837,
+            "          // index is specified by the last byte in the address"
+          ],
+          [
+            838,
+            "          index = csr_addr.csr_decode.address[3:0];"
+          ],
+          [
+            839,
+            "          // Important: we only support granularity 8 bytes (G=1)"
+          ],
+          [
+            840,
+            "          // -> last bit of pmpaddr must be set 0/1 based on the mode:"
+          ],
+          [
+            841,
+            "          // NA4, NAPOT: 1"
+          ],
+          [
+            842,
+            "          // TOR, OFF:   0"
+          ],
+          [
+            843,
+            "          if (pmpcfg_q[index].addr_mode[1] == 1'b1) csr_rdata = pmpaddr_q[index][riscv::PLEN-3:0];"
+          ],
+          [
+            844,
+            "          else csr_rdata = {pmpaddr_q[index][riscv::PLEN-3:1], 1'b0};"
+          ],
+          [
+            845,
+            "        end"
+          ],
+          [
+            846,
+            "        default: read_access_exception = 1'b1;"
+          ],
+          [
+            847,
+            "      endcase"
+          ],
+          [
+            848,
+            "    end"
+          ],
+          [
+            849,
+            "  end"
+          ],
+          [
+            850,
+            "  // ---------------------------"
+          ],
+          [
+            851,
+            "  // CSR Write and update logic"
+          ],
+          [
+            852,
+            "  // ---------------------------"
+          ],
+          [
+            853,
+            "  riscv::xlen_t mask;"
+          ],
+          [
+            854,
+            "  always_comb begin : csr_update"
+          ],
+          [
+            855,
+            "    automatic riscv::satp_t satp;"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [
+      {
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/pmp_napot_lock_20261101/comparison.json",
+        "sha256": "73470eb8dc7f0f1430dea0e8e3de656e0a22a563a311f639776dd347ac7b5891",
+        "comparison": {
+          "status": "MISMATCH_OR_RUN_FAILURE",
+          "rtl_commits": 76,
+          "spike_commits": 29,
+          "first_mismatch": {
+            "index": 21,
+            "rtl": {
+              "pc": "0x80000054",
+              "opcode": "0x3b7022f3",
+              "privilege": 3,
+              "writes": {
+                "x5": 536871010
+              }
+            },
+            "spike": {
+              "pc": "0x80000054",
+              "opcode": "0x3b7022f3",
+              "privilege": 3,
+              "writes": {
+                "x5": 536871011
+              }
+            }
+          },
+          "return_codes": [
+            1,
+            0
+          ],
+          "complete_through_tohost": false,
+          "commands": [
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+              "-l",
+              "--log-commits",
+              "--isa=rv64gc",
+              "--param",
+              "/top/core/0/pmpregions_max:uint64_t=8",
+              "--param",
+              "/top/core/0/pmpregions_writable:uint64_t=8",
+              "--param",
+              "/top/core/0/pmp_granularity:uint64_t=8",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_napot_lock.elf"
+            ],
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+              "--max-cycles=200000",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_napot_lock.elf",
+              "+tohost_addr=80004000"
+            ]
+          ],
+          "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_napot_lock.elf",
+          "elf_sha256": "006dfa6be8601dc14ed4917eaab4b668e4d6c46f3b432f8aec40eafeac2fdf32",
+          "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+        }
+      }
+    ],
+    "original_register": {
+      "issue_id": "REF_PMP_OFF_READBACK",
+      "feature": "PMPADDR OFF readback khác nhau",
+      "observed": "RTL clear bit0, Spike giữ bit0 ở profile đang dùng",
+      "expected": "Project G=1 đọc OFF/TOR với bit0=0",
+      "evidence_status": "Reference/config/capability gap; chưa kết luận lỗi RTL",
+      "evidence_files": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/pmp_napot_lock_20261101/comparison.json",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv:843",
+      "recommendation": "Pin reference có capability tương ứng hoặc oracle riêng được review; không ép expected.",
+      "note": "Chưa gọi là lỗi RTL. Bài NAPOT/lock độc lập đã PASS; không đổi expected để ép MATCH."
+    }
+  },
+  {
+    "issue_id": "REF_PMP_NA4_WARL",
+    "classification": "REFERENCE_CONFIG_GAP",
+    "review": "PMP sequential update drops NA4 writes and R=0,W=1 entries; compare capability-specific oracle separately.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            2568,
+            "      cycle_q                <= cycle_d;"
+          ],
+          [
+            2569,
+            "      instret_q              <= instret_d;"
+          ],
+          [
+            2570,
+            "      // aux registers"
+          ],
+          [
+            2571,
+            "      en_ld_st_translation_q <= en_ld_st_translation_d;"
+          ],
+          [
+            2572,
+            "      // wait for interrupt"
+          ],
+          [
+            2573,
+            "      wfi_q                  <= wfi_d;"
+          ],
+          [
+            2574,
+            "      // pmp"
+          ],
+          [
+            2575,
+            "      for (int i = 0; i < 16; i++) begin"
+          ],
+          [
+            2576,
+            "        if (i < CVA6Cfg.NrPMPEntries) begin"
+          ],
+          [
+            2577,
+            "          // We only support >=8-byte granularity, NA4 is disabled"
+          ],
+          [
+            2578,
+            "          if(!CVA6Cfg.PMPEntryReadOnly[i] && pmpcfg_d[i].addr_mode != riscv::NA4 && !(pmpcfg_d[i].access_type.r == '0 && pmpcfg_d[i].access_type.w == '1)) begin"
+          ],
+          [
+            2579,
+            "            pmpcfg_q[i] <= pmpcfg_d[i];"
+          ],
+          [
+            2580,
+            "          end else begin"
+          ],
+          [
+            2581,
+            "            pmpcfg_q[i] <= pmpcfg_q[i];"
+          ],
+          [
+            2582,
+            "          end"
+          ],
+          [
+            2583,
+            "          if (!CVA6Cfg.PMPEntryReadOnly[i]) begin"
+          ],
+          [
+            2584,
+            "            pmpaddr_q[i] <= pmpaddr_d[i];"
+          ],
+          [
+            2585,
+            "          end else begin"
+          ],
+          [
+            2586,
+            "            pmpaddr_q[i] <= pmpaddr_q[i];"
+          ],
+          [
+            2587,
+            "          end"
+          ],
+          [
+            2588,
+            "        end else begin"
+          ],
+          [
+            2589,
+            "          pmpcfg_q[i]  <= '0;"
+          ],
+          [
+            2590,
+            "          pmpaddr_q[i] <= '0;"
+          ],
+          [
+            2591,
+            "        end"
+          ],
+          [
+            2592,
+            "      end"
+          ],
+          [
+            2593,
+            "    end"
+          ],
+          [
+            2594,
+            "  end"
+          ],
+          [
+            2595,
+            ""
+          ],
+          [
+            2596,
+            "  //-------------"
+          ],
+          [
+            2597,
+            "  // Assertions"
+          ],
+          [
+            2598,
+            "  //-------------"
+          ],
+          [
+            2599,
+            "  //pragma translate_off"
+          ],
+          [
+            2600,
+            "  // check that eret and ex are never valid together"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [
+      {
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/pmp_na4_warl_20261101/comparison.json",
+        "sha256": "6dacfa36edaba6d04426ad7bef656795e8e8be077808e17f9f883f5221092ef7",
+        "comparison": {
+          "status": "MISMATCH_OR_RUN_FAILURE",
+          "rtl_commits": 27,
+          "spike_commits": 26,
+          "first_mismatch": {
+            "index": 18,
+            "rtl": {
+              "pc": "0x80000048",
+              "opcode": "0x3a002373",
+              "privilege": 3,
+              "writes": {
+                "x6": 31
+              }
+            },
+            "spike": {
+              "pc": "0x80000048",
+              "opcode": "0x3a002373",
+              "privilege": 3,
+              "writes": {
+                "x6": 23
+              }
+            }
+          },
+          "return_codes": [
+            2,
+            0
+          ],
+          "complete_through_tohost": false,
+          "commands": [
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+              "-l",
+              "--log-commits",
+              "--isa=rv64gc",
+              "--param",
+              "/top/core/0/pmpregions_max:uint64_t=8",
+              "--param",
+              "/top/core/0/pmpregions_writable:uint64_t=8",
+              "--param",
+              "/top/core/0/pmp_granularity:uint64_t=8",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_na4_warl.elf"
+            ],
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+              "--max-cycles=200000",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_na4_warl.elf",
+              "+tohost_addr=80004000"
+            ]
+          ],
+          "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/pmp_directed/pmp_na4_warl.elf",
+          "elf_sha256": "d3e634e689c4ccc24dad47189d14702a193afe2784cccbdd83edb8f9b0035602",
+          "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+        }
+      }
+    ],
+    "original_register": {
+      "issue_id": "REF_PMP_NA4_WARL",
+      "feature": "Unsupported NA4 WARL khác nhau",
+      "observed": "RTL giữ cfg0x1f, Spike trả0x17 dù header ghi granularity8",
+      "expected": "Project bỏ qua NA4 write và giữ entry trước",
+      "evidence_status": "Reference/config/capability gap; chưa kết luận lỗi RTL",
+      "evidence_files": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/pmp_na4_warl_20261101/comparison.json",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv:2577",
+      "recommendation": "Pin reference có capability tương ứng hoặc oracle riêng được review; không ép expected.",
+      "note": ""
+    }
+  },
+  {
+    "issue_id": "REF_HPM3_8_STORAGE",
+    "classification": "REFERENCE_CAPABILITY_GAP",
+    "review": "Review hardware event counter storage and write support separately from Spike event support; never waive missed bins.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/perf_counters.sv",
+        "sha256": "5ed190b89d7128c2c59986fc6b30208af323b9be1689fd8a7968b33cc4a97922",
+        "lines": [
+          [
+            180,
+            "            riscv::CSR_HPM_COUNTER_6,"
+          ],
+          [
+            181,
+            "            riscv::CSR_HPM_COUNTER_7,"
+          ],
+          [
+            182,
+            "            riscv::CSR_HPM_COUNTER_8  :begin"
+          ],
+          [
+            183,
+            "        if (riscv::XLEN == 32) data_o = generic_counter_q[addr_i-riscv::CSR_HPM_COUNTER_3+1][31:0];"
+          ],
+          [
+            184,
+            "        else data_o = generic_counter_q[addr_i-riscv::CSR_HPM_COUNTER_3+1];"
+          ],
+          [
+            185,
+            "      end"
+          ],
+          [
+            186,
+            "      riscv::CSR_HPM_COUNTER_3H,"
+          ],
+          [
+            187,
+            "            riscv::CSR_HPM_COUNTER_4H,"
+          ],
+          [
+            188,
+            "            riscv::CSR_HPM_COUNTER_5H,"
+          ],
+          [
+            189,
+            "            riscv::CSR_HPM_COUNTER_6H,"
+          ],
+          [
+            190,
+            "            riscv::CSR_HPM_COUNTER_7H,"
+          ],
+          [
+            191,
+            "            riscv::CSR_HPM_COUNTER_8H :begin"
+          ],
+          [
+            192,
+            "        if (riscv::XLEN == 32)"
+          ],
+          [
+            193,
+            "          data_o = generic_counter_q[addr_i-riscv::CSR_HPM_COUNTER_3H+1][63:32];"
+          ],
+          [
+            194,
+            "        else read_access_exception = 1'b1;"
+          ],
+          [
+            195,
+            "      end"
+          ],
+          [
+            196,
+            "      default: data_o = 'b0;"
+          ],
+          [
+            197,
+            "    endcase"
+          ],
+          [
+            198,
+            ""
+          ],
+          [
+            199,
+            "    //Write"
+          ],
+          [
+            200,
+            "    if (we_i) begin"
+          ],
+          [
+            201,
+            "      unique case (addr_i)"
+          ],
+          [
+            202,
+            "        riscv::CSR_MHPM_COUNTER_3,"
+          ],
+          [
+            203,
+            "            riscv::CSR_MHPM_COUNTER_4,"
+          ],
+          [
+            204,
+            "            riscv::CSR_MHPM_COUNTER_5,"
+          ],
+          [
+            205,
+            "            riscv::CSR_MHPM_COUNTER_6,"
+          ],
+          [
+            206,
+            "            riscv::CSR_MHPM_COUNTER_7,"
+          ],
+          [
+            207,
+            "            riscv::CSR_MHPM_COUNTER_8  :begin"
+          ],
+          [
+            208,
+            "          if (riscv::XLEN == 32)"
+          ],
+          [
+            209,
+            "            generic_counter_d[addr_i-riscv::CSR_MHPM_COUNTER_3+1][31:0] = data_i;"
+          ],
+          [
+            210,
+            "          else generic_counter_d[addr_i-riscv::CSR_MHPM_COUNTER_3+1] = data_i;"
+          ],
+          [
+            211,
+            "        end"
+          ],
+          [
+            212,
+            "        riscv::CSR_MHPM_COUNTER_3H,"
+          ],
+          [
+            213,
+            "            riscv::CSR_MHPM_COUNTER_4H,"
+          ],
+          [
+            214,
+            "            riscv::CSR_MHPM_COUNTER_5H,"
+          ],
+          [
+            215,
+            "            riscv::CSR_MHPM_COUNTER_6H,"
+          ],
+          [
+            216,
+            "            riscv::CSR_MHPM_COUNTER_7H,"
+          ],
+          [
+            217,
+            "            riscv::CSR_MHPM_COUNTER_8H :begin"
+          ],
+          [
+            218,
+            "          if (riscv::XLEN == 32)"
+          ],
+          [
+            219,
+            "            generic_counter_d[addr_i-riscv::CSR_MHPM_COUNTER_3H+1][63:32] = data_i;"
+          ],
+          [
+            220,
+            "          else update_access_exception = 1'b1;"
+          ],
+          [
+            221,
+            "        end"
+          ],
+          [
+            222,
+            "        riscv::CSR_MHPM_EVENT_3,"
+          ],
+          [
+            223,
+            "            riscv::CSR_MHPM_EVENT_4,"
+          ],
+          [
+            224,
+            "            riscv::CSR_MHPM_EVENT_5,"
+          ],
+          [
+            225,
+            "            riscv::CSR_MHPM_EVENT_6,"
+          ],
+          [
+            226,
+            "            riscv::CSR_MHPM_EVENT_7,"
+          ],
+          [
+            227,
+            "            riscv::CSR_MHPM_EVENT_8   :"
+          ],
+          [
+            228,
+            "        mhpmevent_d[addr_i-riscv::CSR_MHPM_EVENT_3+1] = data_i;"
+          ],
+          [
+            229,
+            "        default: update_access_exception = 1'b1;"
+          ],
+          [
+            230,
+            "      endcase"
+          ],
+          [
+            231,
+            "    end"
+          ],
+          [
+            232,
+            "  end"
+          ],
+          [
+            233,
+            ""
+          ],
+          [
+            234,
+            "  //Registers"
+          ],
+          [
+            235,
+            "  always_ff @(posedge clk_i or negedge rst_ni) begin"
+          ],
+          [
+            236,
+            "    if (!rst_ni) begin"
+          ],
+          [
+            237,
+            "      generic_counter_q <= '{default: 0};"
+          ],
+          [
+            238,
+            "      mhpmevent_q       <= '{default: 0};"
+          ],
+          [
+            239,
+            "    end else begin"
+          ],
+          [
+            240,
+            "      generic_counter_q <= generic_counter_d;"
+          ],
+          [
+            241,
+            "      mhpmevent_q       <= mhpmevent_d;"
+          ],
+          [
+            242,
+            "    end"
+          ],
+          [
+            243,
+            "  end"
+          ],
+          [
+            244,
+            ""
+          ],
+          [
+            245,
+            "endmodule"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [
+      {
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/hpm3_8_storage_20261101/comparison.json",
+        "sha256": "6f9b4a99987570755b8c3c828e3da4281c4b6efe030936aff2bea2d545129346",
+        "comparison": {
+          "status": "MISMATCH_OR_RUN_FAILURE",
+          "rtl_commits": 93,
+          "spike_commits": 18,
+          "first_mismatch": {
+            "index": 11,
+            "rtl": {
+              "pc": "0x8000002c",
+              "opcode": "0xb0302373",
+              "privilege": 3,
+              "writes": {
+                "x6": 1192963
+              }
+            },
+            "spike": {
+              "pc": "0x8000002c",
+              "opcode": "0xb0302373",
+              "privilege": 3,
+              "writes": {
+                "x6": 0
+              }
+            }
+          },
+          "return_codes": [
+            3,
+            0
+          ],
+          "complete_through_tohost": false,
+          "commands": [
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+              "-l",
+              "--log-commits",
+              "--isa=rv64gc_zicntr_zihpm",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/hpm3_8_storage.elf"
+            ],
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+              "--max-cycles=200000",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/hpm3_8_storage.elf",
+              "+tohost_addr=80004000"
+            ]
+          ],
+          "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/hpm3_8_storage.elf",
+          "elf_sha256": "735a9e8edc1c1073ae2530baf02f7a456439d9879f5b923529d09b37c0b7df71",
+          "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+        }
+      }
+    ],
+    "original_register": {
+      "issue_id": "REF_HPM3_8_STORAGE",
+      "feature": "HPM3..8 storage chưa khớp reference",
+      "observed": "RTL selfcheck PASS, Spike trả0 sau write0x123403 và FAIL",
+      "expected": "Event0: giá trị ghi vào counter implemented phải đọc lại được",
+      "evidence_status": "Reference/config/capability gap; chưa kết luận lỗi RTL",
+      "evidence_files": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/hpm3_8_storage_20261101/comparison.json",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/perf_counters.sv:209",
+      "recommendation": "Pin reference có capability tương ứng hoặc oracle riêng được review; không ép expected.",
+      "note": "Không làm yếu oracle hoặc ghi đè giá trị đọc trên Spike; HPM gate-only tests được giữ riêng."
+    }
+  },
+  {
+    "issue_id": "REF_COUNTER_INHIBIT",
+    "classification": "REFERENCE_CAPABILITY_GAP",
+    "review": "mcountinhibit/counter storage requires matching reference capabilities; timing-dependent live counts are outside trace oracle.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            610,
+            "          if (CVA6Cfg.RVU && riscv::XLEN == 32) csr_rdata = '0;"
+          ],
+          [
+            611,
+            "          else read_access_exception = 1'b1;"
+          ],
+          [
+            612,
+            "        end"
+          ],
+          [
+            613,
+            "        riscv::CSR_MVENDORID: csr_rdata = OPENHWGROUP_MVENDORID;"
+          ],
+          [
+            614,
+            "        riscv::CSR_MARCHID: csr_rdata = ARIANE_MARCHID;"
+          ],
+          [
+            615,
+            "        riscv::CSR_MIMPID: csr_rdata = '0;  // not implemented"
+          ],
+          [
+            616,
+            "        riscv::CSR_MHARTID: csr_rdata = hart_id_i;"
+          ],
+          [
+            617,
+            "        riscv::CSR_MCONFIGPTR: csr_rdata = '0;  // not implemented"
+          ],
+          [
+            618,
+            "        riscv::CSR_MCOUNTINHIBIT:"
+          ],
+          [
+            619,
+            "        if (PERF_COUNTER_EN)"
+          ],
+          [
+            620,
+            "          csr_rdata = {{(riscv::XLEN - (MHPMCounterNum + 3)) {1'b0}}, mcountinhibit_q};"
+          ],
+          [
+            621,
+            "        else read_access_exception = 1'b1;"
+          ],
+          [
+            622,
+            "        // Counters and Timers"
+          ],
+          [
+            623,
+            "        riscv::CSR_MCYCLE: csr_rdata = cycle_q[riscv::XLEN-1:0];"
+          ],
+          [
+            624,
+            "        riscv::CSR_MCYCLEH:"
+          ],
+          [
+            625,
+            "        if (riscv::XLEN == 32) csr_rdata = cycle_q[63:32];"
+          ],
+          [
+            626,
+            "        else read_access_exception = 1'b1;"
+          ],
+          [
+            627,
+            "        riscv::CSR_MINSTRET: csr_rdata = instret_q[riscv::XLEN-1:0];"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            1458,
+            "        end"
+          ],
+          [
+            1459,
+            "        riscv::CSR_MENVCFG: if (CVA6Cfg.RVU) fiom_d = csr_wdata[0];"
+          ],
+          [
+            1460,
+            "        riscv::CSR_MENVCFGH: begin"
+          ],
+          [
+            1461,
+            "          if (!CVA6Cfg.RVU || riscv::XLEN != 32) update_access_exception = 1'b1;"
+          ],
+          [
+            1462,
+            "        end"
+          ],
+          [
+            1463,
+            "        riscv::CSR_MCOUNTINHIBIT:"
+          ],
+          [
+            1464,
+            "        if (PERF_COUNTER_EN) mcountinhibit_d = {csr_wdata[MHPMCounterNum+2:2], 1'b0, csr_wdata[0]};"
+          ],
+          [
+            1465,
+            "        else update_access_exception = 1'b1;"
+          ],
+          [
+            1466,
+            "        riscv::CSR_MINTTHRESH: begin"
+          ],
+          [
+            1467,
+            "          if (CVA6Cfg.RVSCLIC) begin"
+          ],
+          [
+            1468,
+            "            // Writes are legal but ignored in CLINT mode"
+          ],
+          [
+            1469,
+            "            if (clic_mode_o) begin"
+          ],
+          [
+            1470,
+            "              mintthresh_d.th = csr_wdata[7:0];"
+          ],
+          [
+            1471,
+            "            end"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [
+      {
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/cycle_instret_frozen_20261101/comparison.json",
+        "sha256": "3066f4618577b239a07b1e965582546c244741be6c63915495c0d7707e284d91",
+        "comparison": {
+          "status": "MISMATCH_OR_RUN_FAILURE",
+          "rtl_commits": 32,
+          "spike_commits": 15,
+          "first_mismatch": {
+            "index": 7,
+            "rtl": {
+              "pc": "0x8000001c",
+              "opcode": "0x32002373",
+              "privilege": 3,
+              "writes": {
+                "x6": 5
+              }
+            },
+            "spike": {
+              "pc": "0x8000001c",
+              "opcode": "0x32002373",
+              "privilege": 3,
+              "writes": {
+                "x6": 0
+              }
+            }
+          },
+          "return_codes": [
+            1,
+            0
+          ],
+          "complete_through_tohost": false,
+          "commands": [
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+              "-l",
+              "--log-commits",
+              "--isa=rv64gc_zicntr_zihpm",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/cycle_instret_frozen.elf"
+            ],
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+              "--max-cycles=200000",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/cycle_instret_frozen.elf",
+              "+tohost_addr=80004000"
+            ]
+          ],
+          "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/perf_directed/cycle_instret_frozen.elf",
+          "elf_sha256": "ecc0eafef841840da4a08083b08f176b5d3ab608938eeb370bf5eb1c8ed84194",
+          "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+        }
+      }
+    ],
+    "original_register": {
+      "issue_id": "REF_COUNTER_INHIBIT",
+      "feature": "mcountinhibit/frozen counters chưa khớp",
+      "observed": "RTL selfcheck PASS, Spike đọc mcountinhibit0 và FAIL",
+      "expected": "CY/IR inhibit đọc lại5 và giữ frozen values",
+      "evidence_status": "Reference/config/capability gap; chưa kết luận lỗi RTL",
+      "evidence_files": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/cycle_instret_frozen_20261101/comparison.json",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+      "recommendation": "Pin reference có capability tương ứng hoặc oracle riêng được review; không ép expected.",
+      "note": "Không so sánh live cycle timing để suy ra core lỗi."
+    }
+  },
+  {
+    "issue_id": "REF_CACHE_CUSTOM_CSR",
+    "classification": "REFERENCE_CUSTOM_CSR_GAP",
+    "review": "Custom cache CSR read/write is implemented locally; Spike rejection cannot be promoted to DUT PASS equivalence.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            785,
+            "                riscv::CSR_HPM_COUNTER_22H,"
+          ],
+          [
+            786,
+            "                riscv::CSR_HPM_COUNTER_23H,"
+          ],
+          [
+            787,
+            "                riscv::CSR_HPM_COUNTER_24H,"
+          ],
+          [
+            788,
+            "                riscv::CSR_HPM_COUNTER_25H,"
+          ],
+          [
+            789,
+            "                riscv::CSR_HPM_COUNTER_26H,"
+          ],
+          [
+            790,
+            "                riscv::CSR_HPM_COUNTER_27H,"
+          ],
+          [
+            791,
+            "                riscv::CSR_HPM_COUNTER_28H,"
+          ],
+          [
+            792,
+            "                riscv::CSR_HPM_COUNTER_29H,"
+          ],
+          [
+            793,
+            "                riscv::CSR_HPM_COUNTER_30H,"
+          ],
+          [
+            794,
+            "                riscv::CSR_HPM_COUNTER_31H :"
+          ],
+          [
+            795,
+            "        if (riscv::XLEN == 32) csr_rdata = perf_data_i;"
+          ],
+          [
+            796,
+            "        else read_access_exception = 1'b1;"
+          ],
+          [
+            797,
+            ""
+          ],
+          [
+            798,
+            "        // custom (non RISC-V) cache control"
+          ],
+          [
+            799,
+            "        riscv::CSR_DCACHE: csr_rdata = dcache_q;"
+          ],
+          [
+            800,
+            "        riscv::CSR_ICACHE: csr_rdata = icache_q;"
+          ],
+          [
+            801,
+            "        riscv::CSR_FENCE_T_PAD: csr_rdata = fence_t_pad_q;"
+          ],
+          [
+            802,
+            "        riscv::CSR_FENCE_T_CEIL: csr_rdata = fence_t_ceil_q;"
+          ],
+          [
+            803,
+            "        // custom (non RISC-V) accelerator memory consistency mode"
+          ],
+          [
+            804,
+            "        riscv::CSR_ACC_CONS: begin"
+          ],
+          [
+            805,
+            "          if (CVA6Cfg.EnableAccelerator) begin"
+          ],
+          [
+            806,
+            "            csr_rdata = acc_cons_q;"
+          ],
+          [
+            807,
+            "          end else begin"
+          ],
+          [
+            808,
+            "            read_access_exception = 1'b1;"
+          ],
+          [
+            809,
+            "          end"
+          ],
+          [
+            810,
+            "        end"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            1575,
+            "                riscv::CSR_MHPM_COUNTER_26H,"
+          ],
+          [
+            1576,
+            "                riscv::CSR_MHPM_COUNTER_27H,"
+          ],
+          [
+            1577,
+            "                riscv::CSR_MHPM_COUNTER_28H,"
+          ],
+          [
+            1578,
+            "                riscv::CSR_MHPM_COUNTER_29H,"
+          ],
+          [
+            1579,
+            "                riscv::CSR_MHPM_COUNTER_30H,"
+          ],
+          [
+            1580,
+            "                riscv::CSR_MHPM_COUNTER_31H :  begin"
+          ],
+          [
+            1581,
+            "          perf_we_o = 1'b1;"
+          ],
+          [
+            1582,
+            "          if (riscv::XLEN == 32) perf_data_o = csr_wdata;"
+          ],
+          [
+            1583,
+            "          else update_access_exception = 1'b1;"
+          ],
+          [
+            1584,
+            "        end"
+          ],
+          [
+            1585,
+            ""
+          ],
+          [
+            1586,
+            "        riscv::CSR_DCACHE: dcache_d = {{riscv::XLEN - 1{1'b0}}, csr_wdata[0]};  // enable bit"
+          ],
+          [
+            1587,
+            "        riscv::CSR_ICACHE: icache_d = {{riscv::XLEN - 1{1'b0}}, csr_wdata[0]};  // enable bit"
+          ],
+          [
+            1588,
+            "        riscv::CSR_FENCE_T_PAD: fence_t_pad_d = {{riscv::XLEN - 32{1'b0}}, csr_wdata[31:0]};"
+          ],
+          [
+            1589,
+            "        riscv::CSR_FENCE_T_CEIL: fence_t_ceil_d = {{riscv::XLEN - 31{1'b0}}, csr_wdata[32:0]};"
+          ],
+          [
+            1590,
+            "        riscv::CSR_ACC_CONS: begin"
+          ],
+          [
+            1591,
+            "          if (CVA6Cfg.EnableAccelerator) begin"
+          ],
+          [
+            1592,
+            "            acc_cons_d = {{riscv::XLEN - 1{1'b0}}, csr_wdata[0]};  // enable bit"
+          ],
+          [
+            1593,
+            "          end else begin"
+          ],
+          [
+            1594,
+            "            update_access_exception = 1'b1;"
+          ],
+          [
+            1595,
+            "          end"
+          ],
+          [
+            1596,
+            "        end"
+          ],
+          [
+            1597,
+            "        // PMP locked logic"
+          ],
+          [
+            1598,
+            "        // 1. refuse to update any locked entry"
+          ],
+          [
+            1599,
+            "        // 2. also refuse to update the entry below a locked TOR entry"
+          ],
+          [
+            1600,
+            "        // Note that writes to pmpcfg below a locked TOR entry are valid"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [
+      {
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/cache_control_csrs_20261101/comparison.json",
+        "sha256": "68100c7584be862365329a208bd389aa91ce2eb34e8fdc57895867ab532e9cc4",
+        "comparison": {
+          "status": "MISMATCH_OR_RUN_FAILURE",
+          "rtl_commits": 32,
+          "spike_commits": 11,
+          "first_mismatch": {
+            "index": 4,
+            "rtl": {
+              "pc": "0x80000010",
+              "opcode": "0x7c002373",
+              "privilege": 3,
+              "writes": {
+                "x6": 1
+              }
+            },
+            "spike": {
+              "pc": "0x80000074",
+              "opcode": "0x34202c73",
+              "privilege": 3,
+              "writes": {
+                "x24": 2
+              }
+            }
+          },
+          "return_codes": [
+            1,
+            0
+          ],
+          "complete_through_tohost": false,
+          "commands": [
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+              "-l",
+              "--log-commits",
+              "--isa=rv64gc",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/csr_directed/cache_control_csrs.elf"
+            ],
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+              "--max-cycles=200000",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/csr_directed/cache_control_csrs.elf",
+              "+tohost_addr=80004000"
+            ]
+          ],
+          "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/csr_directed/cache_control_csrs.elf",
+          "elf_sha256": "d2147308bfc270a6cdc46ff0dadc4a703ce591c6e63c931397b2e41f47136e4e",
+          "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+        }
+      }
+    ],
+    "original_register": {
+      "issue_id": "REF_CACHE_CUSTOM_CSR",
+      "feature": "Custom cache CSR reference support",
+      "observed": "RTL selfcheck PASS; Spike trap Illegal Instruction on custom CSR and FAIL",
+      "expected": "Reset1, write0/read0, all-ones write legalize1",
+      "evidence_status": "Reference/config/capability gap; chưa kết luận lỗi RTL",
+      "evidence_files": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/cache_control_csrs_20261101/comparison.json",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv:799; /home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv:1586",
+      "recommendation": "Pin reference có capability tương ứng hoặc oracle riêng được review; không ép expected.",
+      "note": ""
+    }
+  },
+  {
+    "issue_id": "REF_FTRAN_CUSTOM_CSR",
+    "classification": "REFERENCE_CUSTOM_CSR_GAP",
+    "review": "FTRAN is custom and needs its own reviewed oracle; retain standard Spike rejection.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            355,
+            "          end"
+          ],
+          [
+            356,
+            "        end"
+          ],
+          [
+            357,
+            "        riscv::CSR_FCSR: begin"
+          ],
+          [
+            358,
+            "          if (CVA6Cfg.FpPresent && !(mstatus_q.fs == riscv::Off || (CVA6Cfg.RVH && v_q && vsstatus_q.fs == riscv::Off))) begin"
+          ],
+          [
+            359,
+            "            csr_rdata = {{riscv::XLEN - 8{1'b0}}, fcsr_q.frm, fcsr_q.fflags};"
+          ],
+          [
+            360,
+            "          end else begin"
+          ],
+          [
+            361,
+            "            read_access_exception = 1'b1;"
+          ],
+          [
+            362,
+            "          end"
+          ],
+          [
+            363,
+            "        end"
+          ],
+          [
+            364,
+            "        // non-standard extension"
+          ],
+          [
+            365,
+            "        riscv::CSR_FTRAN: begin"
+          ],
+          [
+            366,
+            "          if (CVA6Cfg.FpPresent && !(mstatus_q.fs == riscv::Off || (CVA6Cfg.RVH && v_q && vsstatus_q.fs == riscv::Off))) begin"
+          ],
+          [
+            367,
+            "            csr_rdata = {{riscv::XLEN - 7{1'b0}}, fcsr_q.fprec};"
+          ],
+          [
+            368,
+            "          end else begin"
+          ],
+          [
+            369,
+            "            read_access_exception = 1'b1;"
+          ],
+          [
+            370,
+            "          end"
+          ],
+          [
+            371,
+            "        end"
+          ],
+          [
+            372,
+            "        // debug registers"
+          ],
+          [
+            373,
+            "        riscv::CSR_DCSR:"
+          ],
+          [
+            374,
+            "        if (CVA6Cfg.DebugEn) csr_rdata = {{riscv::XLEN - 32{1'b0}}, dcsr_q};"
+          ],
+          [
+            375,
+            "        else read_access_exception = 1'b1;"
+          ],
+          [
+            376,
+            "        riscv::CSR_DPC:"
+          ],
+          [
+            377,
+            "        if (CVA6Cfg.DebugEn) csr_rdata = dpc_q;"
+          ],
+          [
+            378,
+            "        else read_access_exception = 1'b1;"
+          ],
+          [
+            379,
+            "        riscv::CSR_DSCRATCH0:"
+          ],
+          [
+            380,
+            "        if (CVA6Cfg.DebugEn) csr_rdata = dscratch0_q;"
+          ]
+        ]
+      },
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv",
+        "sha256": "8f1f7c9bfc3bfe235d4a8333cc2b01c97bbdb61a563b47820654fafb27fc2d6f",
+        "lines": [
+          [
+            998,
+            "          end"
+          ],
+          [
+            999,
+            "        end"
+          ],
+          [
+            1000,
+            "        riscv::CSR_FCSR: begin"
+          ],
+          [
+            1001,
+            "          if (CVA6Cfg.FpPresent && !(mstatus_q.fs == riscv::Off || (v_q && vsstatus_q.fs == riscv::Off))) begin"
+          ],
+          [
+            1002,
+            "            dirty_fp_state_csr = 1'b1;"
+          ],
+          [
+            1003,
+            "            fcsr_d[7:0] = csr_wdata[7:0];  // ignore writes to reserved space"
+          ],
+          [
+            1004,
+            "            // this instruction has side-effects"
+          ],
+          [
+            1005,
+            "            flush_o = 1'b1;"
+          ],
+          [
+            1006,
+            "          end else begin"
+          ],
+          [
+            1007,
+            "            update_access_exception = 1'b1;"
+          ],
+          [
+            1008,
+            "          end"
+          ],
+          [
+            1009,
+            "        end"
+          ],
+          [
+            1010,
+            "        riscv::CSR_FTRAN: begin"
+          ],
+          [
+            1011,
+            "          if (CVA6Cfg.FpPresent && !(mstatus_q.fs == riscv::Off || (v_q && vsstatus_q.fs == riscv::Off))) begin"
+          ],
+          [
+            1012,
+            "            dirty_fp_state_csr = 1'b1;"
+          ],
+          [
+            1013,
+            "            fcsr_d.fprec = csr_wdata[6:0];  // ignore writes to reserved space"
+          ],
+          [
+            1014,
+            "            // this instruction has side-effects"
+          ],
+          [
+            1015,
+            "            flush_o = 1'b1;"
+          ],
+          [
+            1016,
+            "          end else begin"
+          ],
+          [
+            1017,
+            "            update_access_exception = 1'b1;"
+          ],
+          [
+            1018,
+            "          end"
+          ],
+          [
+            1019,
+            "        end"
+          ],
+          [
+            1020,
+            "        // debug CSR"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [
+      {
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/ftran_patterns_20261101/comparison.json",
+        "sha256": "c4e2630f1522955de58a736c9391a9a0ddd161feaf765faedf52876c5eeecfd2",
+        "comparison": {
+          "status": "MISMATCH_OR_RUN_FAILURE",
+          "rtl_commits": 70,
+          "spike_commits": 14,
+          "first_mismatch": {
+            "index": 7,
+            "rtl": {
+              "pc": "0x8000001c",
+              "opcode": "0x80029073",
+              "privilege": 3,
+              "writes": {}
+            },
+            "spike": {
+              "pc": "0x8000010c",
+              "opcode": "0x34202c73",
+              "privilege": 3,
+              "writes": {
+                "x24": 2
+              }
+            }
+          },
+          "return_codes": [
+            1,
+            0
+          ],
+          "complete_through_tohost": false,
+          "commands": [
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+              "-l",
+              "--log-commits",
+              "--isa=rv64gc",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/ftran_patterns.elf"
+            ],
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+              "--max-cycles=200000",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/ftran_patterns.elf",
+              "+tohost_addr=80004000"
+            ]
+          ],
+          "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fp_directed/ftran_patterns.elf",
+          "elf_sha256": "0c7f54c8ed9446d47fdb8bf9accfd3676a50dd85f93eaf2473f9db5b48a6f839",
+          "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+        }
+      }
+    ],
+    "original_register": {
+      "issue_id": "REF_FTRAN_CUSTOM_CSR",
+      "feature": "FTRAN reference support",
+      "observed": "RTL selfcheck PASS; Spike trap Illegal Instruction on custom CSR and FAIL",
+      "expected": "FTRAN writable7 bits, đúng zero/all-one/walking-one",
+      "evidence_status": "Reference/config/capability gap; chưa kết luận lỗi RTL",
+      "evidence_files": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/ftran_patterns_20261101/comparison.json",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv:365; /home/kiman/riscv-tools/cva6-pulp-v1.0.0/core/csr_regfile.sv:1010",
+      "recommendation": "Pin reference có capability tương ứng hoặc oracle riêng được review; không ép expected.",
+      "note": ""
+    }
+  },
+  {
+    "issue_id": "MONITOR_FENCEI_VISIBILITY",
+    "classification": "COVERAGE_MONITOR_GAP",
+    "review": "Prior ordered-retire functional PASS with native MISS stays MISS; inspect sampler history/patch visibility, no synthetic HIT.",
+    "new_run_reproduction": "See per-run result.json; no automatic blanket reproduction claim",
+    "waiver": false,
+    "source_evidence": [
+      {
+        "file": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/src/cov/fence_cov.sv",
+        "sha256": "55372c145aa44da7131fbfed6ebedd5b39a4c30265c534564f1d2ae40f57fa32",
+        "lines": [
+          [
+            1,
+            "// ============================================================================="
+          ],
+          [
+            2,
+            "// fence_cov.sv  -  COV-012  cg_fence"
+          ],
+          [
+            3,
+            "// ============================================================================="
+          ],
+          [
+            4,
+            "`include \"cva6_cov_defines.svh\""
+          ],
+          [
+            5,
+            "module fence_cov (cva6_cov_if cif);"
+          ],
+          [
+            6,
+            "  import cva6_cov_pkg::*;"
+          ],
+          [
+            7,
+            ""
+          ],
+          [
+            8,
+            "  // ---------------------------------------------------------------------------"
+          ],
+          [
+            9,
+            "  // FENCE pred/succ : raw[27:24] / raw[23:20]  (bit3=I, bit2=O, bit1=R, bit0=W)"
+          ],
+          [
+            10,
+            "  // FENCE.I visibility (self-modifying code), oracle built from RTL:"
+          ],
+          [
+            11,
+            "  //   * the last SMC_DEPTH committed integer stores are kept (8-byte granule,"
+          ],
+          [
+            12,
+            "  //     data + byte mask + the FENCE.I epoch in which they retired)"
+          ],
+          [
+            13,
+            "  //   * on every RETIRE the instruction bytes at PC are compared with a store"
+          ],
+          [
+            14,
+            "  //     that covers them:"
+          ],
+          [
+            15,
+            "  //       store epoch == current epoch (no FENCE.I yet) and bytes differ"
+          ],
+          [
+            16,
+            "  //         -> old_instruction_observed_before_fence"
+          ],
+          [
+            17,
+            "  //       store epoch <  current epoch (FENCE.I retired after the store) and"
+          ],
+          [
+            18,
+            "  //         bytes equal -> new_instruction_observed_after_fence"
+          ],
+          [
+            19,
+            "  //   VA==PA is assumed (directed SMC tests run in Bare / M-mode)."
+          ],
+          [
+            20,
+            "  // ---------------------------------------------------------------------------"
+          ],
+          [
+            21,
+            "  covergroup cg_fence with function sample(bit is_fence, logic [3:0] pred, logic [3:0] succ,"
+          ],
+          [
+            22,
+            "                                            int unsigned vis);"
+          ],
+          [
+            23,
+            "    `CVA6_CG_OPTS(\"cg_fence\")"
+          ],
+          [
+            24,
+            "    cp_fence_pred_set : coverpoint pred iff (is_fence) {"
+          ],
+          [
+            25,
+            "      bins R = {4'b0010}; bins W = {4'b0001}; bins RW   = {4'b0011};"
+          ],
+          [
+            26,
+            "      bins I = {4'b1000}; bins O = {4'b0100}; bins IORW = {4'b1111};"
+          ],
+          [
+            27,
+            "    }"
+          ],
+          [
+            28,
+            "    cp_fence_succ_set : coverpoint succ iff (is_fence) {"
+          ],
+          [
+            29,
+            "      bins R = {4'b0010}; bins W = {4'b0001}; bins RW   = {4'b0011};"
+          ],
+          [
+            30,
+            "      bins I = {4'b1000}; bins O = {4'b0100}; bins IORW = {4'b1111};"
+          ],
+          [
+            31,
+            "    }"
+          ],
+          [
+            32,
+            "    cp_fencei_visibility : coverpoint vis {"
+          ],
+          [
+            33,
+            "      bins old_instruction_observed_before_fence = {1};"
+          ],
+          [
+            34,
+            "      bins new_instruction_observed_after_fence  = {2};"
+          ],
+          [
+            35,
+            "    }"
+          ],
+          [
+            36,
+            "  endgroup"
+          ],
+          [
+            37,
+            ""
+          ],
+          [
+            38,
+            "  cg_fence cg_fence_i = new();"
+          ],
+          [
+            39,
+            ""
+          ],
+          [
+            40,
+            "  localparam int SMC_DEPTH = 16;"
+          ],
+          [
+            41,
+            "  typedef struct {"
+          ],
+          [
+            42,
+            "    bit          vld;"
+          ],
+          [
+            43,
+            "    logic [63:0] addr8;      // 8-byte aligned address"
+          ],
+          [
+            44,
+            "    logic [63:0] data;"
+          ],
+          [
+            45,
+            "    logic [7:0]  be;"
+          ],
+          [
+            46,
+            "    int unsigned epoch;"
+          ],
+          [
+            47,
+            "  } smc_t;"
+          ],
+          [
+            48,
+            "  smc_t        smc [SMC_DEPTH];"
+          ],
+          [
+            49,
+            "  int unsigned smc_wp;"
+          ],
+          [
+            50,
+            "  int unsigned fencei_epoch;"
+          ],
+          [
+            51,
+            ""
+          ],
+          [
+            52,
+            "  function automatic int unsigned check_smc(cov_rec_t r);"
+          ],
+          [
+            53,
+            "    int unsigned len, off;"
+          ],
+          [
+            54,
+            "    len = r.is_c ? 2 : 4;"
+          ],
+          [
+            55,
+            "    off = r.pc[2:0];"
+          ],
+          [
+            56,
+            "    if (off + len > 8) return 0;"
+          ],
+          [
+            57,
+            "    for (int k = SMC_DEPTH - 1; k >= 0; k--) begin"
+          ],
+          [
+            58,
+            "      int idx;"
+          ],
+          [
+            59,
+            "      idx = (smc_wp + k) % SMC_DEPTH;      // newest first"
+          ],
+          [
+            60,
+            "      if (smc[idx].vld && smc[idx].addr8 == {r.pc[63:3], 3'b000}) begin"
+          ],
+          [
+            61,
+            "        bit covered, equal;"
+          ],
+          [
+            62,
+            "        covered = 1'b1; equal = 1'b1;"
+          ],
+          [
+            63,
+            "        for (int b = 0; b < len; b++) begin"
+          ],
+          [
+            64,
+            "          if (!smc[idx].be[off + b]) covered = 1'b0;"
+          ],
+          [
+            65,
+            "          if (smc[idx].data[8*(off+b) +: 8] != r.raw[8*b +: 8]) equal = 1'b0;"
+          ],
+          [
+            66,
+            "        end"
+          ],
+          [
+            67,
+            "        if (!covered) return 0;"
+          ],
+          [
+            68,
+            "        if (smc[idx].epoch == fencei_epoch && !equal) return 1;"
+          ],
+          [
+            69,
+            "        if (smc[idx].epoch <  fencei_epoch &&  equal) return 2;"
+          ],
+          [
+            70,
+            "        return 0;"
+          ],
+          [
+            71,
+            "      end"
+          ],
+          [
+            72,
+            "    end"
+          ],
+          [
+            73,
+            "    return 0;"
+          ],
+          [
+            74,
+            "  endfunction"
+          ],
+          [
+            75,
+            ""
+          ],
+          [
+            76,
+            "  always `CVA6_COV_EDGE begin"
+          ],
+          [
+            77,
+            "    if (!cif.rst_n) begin"
+          ],
+          [
+            78,
+            "      foreach (smc[k]) smc[k].vld = 1'b0;"
+          ],
+          [
+            79,
+            "      smc_wp       = 0;"
+          ],
+          [
+            80,
+            "      fencei_epoch = 0;"
+          ],
+          [
+            81,
+            "    end else begin"
+          ],
+          [
+            82,
+            "      for (int i = 0; i < NCP; i++) begin"
+          ],
+          [
+            83,
+            "        cov_rec_t r;"
+          ],
+          [
+            84,
+            "        r = cif.ret[i];"
+          ],
+          [
+            85,
+            "        if (r.valid) begin"
+          ],
+          [
+            86,
+            "          int unsigned vis;"
+          ],
+          [
+            87,
+            "          vis = r.raw_vld ? check_smc(r) : 0;"
+          ],
+          [
+            88,
+            "          cg_fence_i.sample(r.mn == I_FENCE, r.raw[27:24], r.raw[23:20], vis);"
+          ],
+          [
+            89,
+            "          if (r.mn == I_FENCE_I) fencei_epoch++;"
+          ],
+          [
+            90,
+            "          if (is_store_mn(r.mn) && r.ops_vld && !r.ldst_xlat) begin"
+          ],
+          [
+            91,
+            "            int unsigned sz, lane;"
+          ],
+          [
+            92,
+            "            sz = 1 << mem_size_log2(r.mn);"
+          ],
+          [
+            93,
+            "            smc[smc_wp % SMC_DEPTH].vld   = 1'b1;"
+          ],
+          [
+            94,
+            "            smc[smc_wp % SMC_DEPTH].addr8 = {r.vaddr[63:3], 3'b000};"
+          ],
+          [
+            95,
+            "            smc[smc_wp % SMC_DEPTH].data  = '0;"
+          ],
+          [
+            96,
+            "            smc[smc_wp % SMC_DEPTH].be    = '0;"
+          ],
+          [
+            97,
+            "            smc[smc_wp % SMC_DEPTH].epoch = fencei_epoch;"
+          ],
+          [
+            98,
+            "            for (int b = 0; b < sz; b++) begin"
+          ],
+          [
+            99,
+            "              lane = r.vaddr[2:0] + b;"
+          ],
+          [
+            100,
+            "              if (lane < 8) begin"
+          ],
+          [
+            101,
+            "                smc[smc_wp % SMC_DEPTH].data[8*lane +: 8] = r.opb[8*b +: 8];"
+          ],
+          [
+            102,
+            "                smc[smc_wp % SMC_DEPTH].be[lane]          = 1'b1;"
+          ],
+          [
+            103,
+            "              end"
+          ],
+          [
+            104,
+            "            end"
+          ],
+          [
+            105,
+            "            smc_wp = (smc_wp + 1) % SMC_DEPTH;"
+          ],
+          [
+            106,
+            "          end"
+          ],
+          [
+            107,
+            "        end"
+          ],
+          [
+            108,
+            "      end"
+          ],
+          [
+            109,
+            "    end"
+          ],
+          [
+            110,
+            "  end"
+          ],
+          [
+            111,
+            ""
+          ],
+          [
+            112,
+            "endmodule"
+          ]
+        ]
+      }
+    ],
+    "historical_evidence": [
+      {
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/fence_masks_smc_20261101/comparison.json",
+        "sha256": "8963478f63f53420db67bf7b6fc76104937485dd9efc44713a37d7bd37609510",
+        "comparison": {
+          "status": "MATCH_SCOPED",
+          "rtl_commits": 31,
+          "spike_commits": 31,
+          "first_mismatch": null,
+          "return_codes": [
+            0,
+            0
+          ],
+          "complete_through_tohost": true,
+          "commands": [
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+              "-l",
+              "--log-commits",
+              "--isa=rv64gc",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fence_directed/fence_masks_smc.elf"
+            ],
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+              "--max-cycles=200000",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fence_directed/fence_masks_smc.elf",
+              "+tohost_addr=80004000"
+            ]
+          ],
+          "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fence_directed/fence_masks_smc.elf",
+          "elf_sha256": "565634f241854b17eabfd7efb8548bd0896ff3db35d7e6bdf3736edb49a1ed3b",
+          "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+        }
+      },
+      {
+        "path": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/fence_sd_patch_20261101/comparison.json",
+        "sha256": "df59f3418592a5dbf95e551a91c2af5e0499da5abe0f91d7df8381cc13056026",
+        "comparison": {
+          "status": "MATCH_SCOPED",
+          "rtl_commits": 33,
+          "spike_commits": 33,
+          "first_mismatch": null,
+          "return_codes": [
+            0,
+            0
+          ],
+          "complete_through_tohost": true,
+          "commands": [
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+              "-l",
+              "--log-commits",
+              "--isa=rv64gc",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fence_directed/fence_sd_patch.elf"
+            ],
+            [
+              "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+              "--max-cycles=200000",
+              "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fence_directed/fence_sd_patch.elf",
+              "+tohost_addr=80004000"
+            ]
+          ],
+          "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/fence_directed/fence_sd_patch.elf",
+          "elf_sha256": "5da1dba8af95946041b151dd846613d64b7211a52c5c01ad639ecb74d1d045d1",
+          "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+        }
+      }
+    ],
+    "original_register": {
+      "issue_id": "MONITOR_FENCEI_VISIBILITY",
+      "feature": "FENCE.I code mới chạy đúng nhưng native visibility bin MISS",
+      "observed": "Xem smc_trace_audit.json: independent ordered-retire observation và actual native counter",
+      "expected": "RVFI có retire instruction bytes đúng với patch sau FENCE.I; native monitor nên phản ánh tình huống theo contract",
+      "evidence_status": "Coverage/monitor issue; functional trace có thể PASS",
+      "evidence_files": "/home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/fence_masks_smc_20261101/comparison.json; /home/kiman/fusiondv-cva6-integration-v110/experiments/manual_directed/fence_sd_patch_20261101/comparison.json",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/src/cov/fence_cov.sv; /home/kiman/riscv-tools/cva6-pulp-v1.0.0/src/cov/cva6_cov_top.sv",
+      "recommendation": "Review sampler; giữ native MISS, không tự cộng HIT.",
+      "note": "Functional test có thể PASS trong khi coverage miss; không gọi là core FENCE.I bug và không tự ghi HIT. Không yêu cầu stale instruction trước fence vì ISA cho phép old/new."
+    }
+  }
+]

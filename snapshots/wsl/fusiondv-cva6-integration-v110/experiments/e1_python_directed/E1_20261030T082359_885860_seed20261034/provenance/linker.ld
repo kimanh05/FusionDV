@@ -1,0 +1,15 @@
+OUTPUT_ARCH(riscv)
+ENTRY(_start)
+MEMORY { RAM (rwx) : ORIGIN = 0x80000000, LENGTH = 16M }
+SECTIONS
+{
+    . = ORIGIN(RAM);
+    .text : { KEEP(*(.text.init)) *(.text .text.*) } > RAM
+    .rodata : { *(.rodata .rodata.*) } > RAM
+    . = ALIGN(8);
+    .data : { *(.data .data.*) } > RAM
+    .bss (NOLOAD) : { *(.bss .bss.*) *(COMMON) } > RAM
+    .tohost 0x80004000 : { KEEP(*(.tohost)) } > RAM
+    .vmdata 0x80008000 : { *(.vmdata) } > RAM
+}
+ASSERT(ADDR(.tohost) == 0x80004000, "Invalid tohost address")

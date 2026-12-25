@@ -1,0 +1,118 @@
+{
+  "schema": "fusiondv.v100.router_eval.1",
+  "version": "1.0.0-iss-experimental",
+  "experiment": "PLANNER_ONLY",
+  "dataset": "Five existing ISS goal definitions",
+  "goal_ids": [
+    "DIV_BY_ZERO_NONZERO",
+    "DIV_OVERFLOW",
+    "LW_ADD_ADJACENT_RAW",
+    "REM_BY_ZERO_NEGATIVE",
+    "REM_OVERFLOW"
+  ],
+  "policies": [
+    "always_data",
+    "registry",
+    "llm"
+  ],
+  "repeats": 2,
+  "time": "UTC",
+  "model": "qwen3:4b-instruct",
+  "ollama_url": "http://localhost:11434/api/chat",
+  "backend_executed": false,
+  "dut_coverage_measured": false,
+  "notes": [
+    "One SEQUENCE vs four DATA goals; report per-family scores, not only overall.",
+    "Expected routing is deterministic and simple; higher accuracy is NOT verification effectiveness.",
+    "No hardware simulation. Errors count against accuracy."
+  ],
+  "policies_summary": {
+    "always_data": {
+      "samples": 10,
+      "valid_plans": 10,
+      "valid_plan_rate": 1.0,
+      "correct_routes": 8,
+      "route_accuracy": 0.8,
+      "route_accuracy_wilson95": [
+        0.4902,
+        0.9433
+      ],
+      "per_strategy": {
+        "DATA": {
+          "correct": 8,
+          "total": 8
+        },
+        "SEQUENCE": {
+          "correct": 0,
+          "total": 2
+        }
+      },
+      "median_planner_seconds": 0.0,
+      "p95_planner_seconds": 0.0,
+      "planner_error_count": 0,
+      "selected_strategy_counts": {
+        "DATA": 10,
+        "SEQUENCE": 0,
+        "ERROR": 0
+      }
+    },
+    "registry": {
+      "samples": 10,
+      "valid_plans": 10,
+      "valid_plan_rate": 1.0,
+      "correct_routes": 10,
+      "route_accuracy": 1.0,
+      "route_accuracy_wilson95": [
+        0.7225,
+        1.0
+      ],
+      "per_strategy": {
+        "DATA": {
+          "correct": 8,
+          "total": 8
+        },
+        "SEQUENCE": {
+          "correct": 2,
+          "total": 2
+        }
+      },
+      "median_planner_seconds": 0.0,
+      "p95_planner_seconds": 0.0,
+      "planner_error_count": 0,
+      "selected_strategy_counts": {
+        "DATA": 8,
+        "SEQUENCE": 2,
+        "ERROR": 0
+      }
+    },
+    "llm": {
+      "samples": 10,
+      "valid_plans": 10,
+      "valid_plan_rate": 1.0,
+      "correct_routes": 10,
+      "route_accuracy": 1.0,
+      "route_accuracy_wilson95": [
+        0.7225,
+        1.0
+      ],
+      "per_strategy": {
+        "DATA": {
+          "correct": 8,
+          "total": 8
+        },
+        "SEQUENCE": {
+          "correct": 2,
+          "total": 2
+        }
+      },
+      "median_planner_seconds": 10.538,
+      "p95_planner_seconds": 10.943,
+      "planner_error_count": 0,
+      "selected_strategy_counts": {
+        "DATA": 8,
+        "SEQUENCE": 2,
+        "ERROR": 0
+      }
+    }
+  }
+}

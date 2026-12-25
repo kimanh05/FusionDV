@@ -1,0 +1,27 @@
+{
+  "backend": "DirectedFP",
+  "citations": [
+    "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+    "src/cov/d_ext_cov.sv:97@5848b6e950cc",
+    "COV-029",
+    "FL-023",
+    "TP-014",
+    "RUN-c177c405285037e5"
+  ],
+  "constraints": [
+    "operand = 1.5 (exact decimal)",
+    "source_width = 32 (S)",
+    "target_width = 64 (D)",
+    "rounding_mode = 0 (nearest-ties-to-even)",
+    "no model-defined flags",
+    "validate raw result and zero fflags in assembly"
+  ],
+  "expected_hit": "FCVT_D_S bin (I_FCVT_D_S) with exact input 1.5, output 1.5 in D format, zero fflags, and architectural match with Spike",
+  "interpretation": "The RTL predicate resolves to FCVT_D_S via {I_FCVT_D_S}, but the hole persists due to lack of directed operand steering and unverified equivalence between DUT and Spike for raw FP result and flag behavior. The backend-only PASS_SCOPED run with empty deltas provides no evidence of actual execution or validation of the target. The shared point 'cp_d_conv_opcode' and cross-DUT predicate mapping are unverified, and no independent oracle has confirmed the architectural result.",
+  "oracle": "WT_SPIKE_STRICT",
+  "status": "NEEDS_ORACLE",
+  "stimulus": "Convert exact +1.5 from S to D, check raw result and zero fflags in assembly, then compare WT and Spike.",
+  "strategy": "NEEDS_ORACLE",
+  "target_id": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+  "tradeoff": "Direct FP steering with Spike comparison is required to validate architectural correctness; without an independent oracle, the hit remains unverified despite profile exploration."
+}

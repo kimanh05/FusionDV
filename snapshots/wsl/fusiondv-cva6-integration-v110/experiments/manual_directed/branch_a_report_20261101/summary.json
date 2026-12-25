@@ -1,0 +1,140 @@
+{
+  "scope": "Branch A directed M-extension milestone COV-013/014 and RV64I memory byte-lane extension COV-008/009; full Branch A and 60 percent closure pending",
+  "validation": "DUAL_SELFCHECK_AND_MATCH_SCOPED",
+  "E1_observed_before": 1240,
+  "total": 2275,
+  "new_bins": [
+    "cg_m_ext.cp_signed_overflow_case.signed_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.DIVW_x_signed_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.DIV_x_signed_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REMW_x_signed_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REM_x_signed_overflow",
+    "cg_rv64i_mem.cp_addr_offset_class.byte_off[6]",
+    "cg_rv64i_mem.cp_store_byte_lane.SB_lane[4]",
+    "cg_rv64i_mem.cp_store_byte_lane.SB_lane[6]",
+    "cg_rv64i_mem.cp_store_byte_lane.SB_lane[7]"
+  ],
+  "observed_union": 1249,
+  "observed_percentage": 54.9010989010989,
+  "M_observed": 47,
+  "M_total": 55,
+  "M_missing": [
+    "cg_m_ext.cross_div_opcode_signed_overflow.DIVUW_x_no_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.DIVUW_x_signed_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.DIVU_x_no_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.DIVU_x_signed_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REMUW_x_no_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REMUW_x_signed_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REMU_x_no_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REMU_x_signed_overflow"
+  ],
+  "mandatory_assembly_obligations": 31,
+  "mandatory_assembly_hit": 31,
+  "runs": [
+    {
+      "run": "cov014_verified_20261101",
+      "comparison": {
+        "status": "MATCH_SCOPED",
+        "rtl_commits": 50,
+        "spike_commits": 50,
+        "first_mismatch": null,
+        "return_codes": [
+          0,
+          0
+        ],
+        "complete_through_tohost": true,
+        "commands": [
+          [
+            "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+            "-l",
+            "--log-commits",
+            "--isa=rv64gc",
+            "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/m_ext/m_ext_corners.elf"
+          ],
+          [
+            "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+            "--max-cycles=200000",
+            "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/m_ext/m_ext_corners.elf",
+            "+tohost_addr=80004000"
+          ]
+        ],
+        "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/m_ext/m_ext_corners.elf",
+        "elf_sha256": "deca403e5158441f6830cc731ae778121586f824bed1b9efb8dc4c3d0517a15e",
+        "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+      },
+      "isolated_hit": 119,
+      "deviations": 0
+    },
+    {
+      "run": "m_ext_semantics_20261101",
+      "comparison": {
+        "status": "MATCH_SCOPED",
+        "rtl_commits": 750,
+        "spike_commits": 750,
+        "first_mismatch": null,
+        "return_codes": [
+          0,
+          0
+        ],
+        "complete_through_tohost": true,
+        "commands": [
+          [
+            "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+            "-l",
+            "--log-commits",
+            "--isa=rv64gc",
+            "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/m_ext/m_ext_semantics.elf"
+          ],
+          [
+            "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+            "--max-cycles=200000",
+            "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/m_ext/m_ext_semantics.elf",
+            "+tohost_addr=80004000"
+          ]
+        ],
+        "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/m_ext/m_ext_semantics.elf",
+        "elf_sha256": "fb215a26c0ade511d0b399cf78eed826ea5bba987253821da1b53e57e5532c6f",
+        "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+      },
+      "isolated_hit": 178,
+      "deviations": 0
+    },
+    {
+      "run": "byte_lanes_20261101",
+      "comparison": {
+        "status": "MATCH_SCOPED",
+        "rtl_commits": 115,
+        "spike_commits": 115,
+        "first_mismatch": null,
+        "return_codes": [
+          0,
+          0
+        ],
+        "complete_through_tohost": true,
+        "commands": [
+          [
+            "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+            "-l",
+            "--log-commits",
+            "--isa=rv64gc",
+            "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/rv64i_mem/byte_lanes.elf"
+          ],
+          [
+            "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+            "--max-cycles=200000",
+            "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/rv64i_mem/byte_lanes.elf",
+            "+tohost_addr=80004000"
+          ]
+        ],
+        "elf": "/home/kiman/fusiondv-cva6-integration-v110/tests/manual_directed/rv64i_mem/byte_lanes.elf",
+        "elf_sha256": "0589c9435fbaba1cf44f8affd4b96c9fa0366fd1a2ac7ca15bc7bfc10a4ce3c7",
+        "scope": "PC/opcode/privilege/GPR/FPR from program entry through tohost; no full CSR/PTE/memory/trap equivalence"
+      },
+      "isolated_hit": 157,
+      "deviations": 0
+    }
+  ],
+  "accepted_promotion": "NOT_PERFORMED",
+  "legacy_E1_unchanged": true,
+  "full_architectural_signoff": false
+}

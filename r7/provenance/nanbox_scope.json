@@ -1,0 +1,1042 @@
+{
+ "generated_by": "static read, no simulator/Spike/LLM run",
+ "sites": [
+  {
+   "file": "src/cov/f_ext_cov.sv",
+   "line": 194,
+   "instructions": [
+    "FADD.S",
+    "FSUB.S",
+    "FMUL.S",
+    "FDIV.S",
+    "FSQRT.S"
+   ],
+   "reads": "src[k][31:0]: FADD/FSUB r.opb,r.imm; FMUL/FDIV r.opa,r.opb; FSQRT r.opa only (sv[] selectors f_ext_cov.sv:184-186, ariane_pkg.sv:621-664, decoder.sv:1124-1136)",
+   "spec": "unboxed input is a 32-bit canonical NaN 0x7FC00000 (d-st-ext.adoc:52-59), so class must be qnan; NaN result canonical; NV only if another input is sNaN",
+   "current": "f32_cls(src[k][31:0]) classifies the raw low word and ignores src[k][63:32]",
+   "bins": [
+    {
+     "id": "cg_f_ext_arith.cp_f32_value_class.pos_zero",
+     "how": "false_hit: raw low word matches class while operand is architecturally canonical NaN",
+     "key_line": 53,
+     "key_col": 12,
+     "observed_stage_f": 501,
+     "validated_stage_f": 20,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_arith.cp_f32_value_class.neg_zero",
+     "how": "false_hit: raw low word matches class while operand is architecturally canonical NaN",
+     "key_line": 53,
+     "key_col": 43,
+     "observed_stage_f": 32,
+     "validated_stage_f": 15,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_arith.cp_f32_value_class.pos_one",
+     "how": "false_hit: raw low word matches class while operand is architecturally canonical NaN",
+     "key_line": 54,
+     "key_col": 12,
+     "observed_stage_f": 255,
+     "validated_stage_f": 174,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_arith.cp_f32_value_class.neg_one",
+     "how": "false_hit: raw low word matches class while operand is architecturally canonical NaN",
+     "key_line": 54,
+     "key_col": 43,
+     "observed_stage_f": 33,
+     "validated_stage_f": 17,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_arith.cp_f32_value_class.pos_inf",
+     "how": "false_hit: raw low word matches class while operand is architecturally canonical NaN",
+     "key_line": 55,
+     "key_col": 12,
+     "observed_stage_f": 39,
+     "validated_stage_f": 15,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_arith.cp_f32_value_class.neg_inf",
+     "how": "false_hit: raw low word matches class while operand is architecturally canonical NaN",
+     "key_line": 55,
+     "key_col": 43,
+     "observed_stage_f": 33,
+     "validated_stage_f": 15,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_arith.cp_f32_value_class.snan",
+     "how": "false_hit: raw low word matches class while operand is architecturally canonical NaN",
+     "key_line": 56,
+     "key_col": 43,
+     "observed_stage_f": 27,
+     "validated_stage_f": 17,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_arith.cp_f32_value_class.smallest_subnormal",
+     "how": "false_hit: raw low word matches class while operand is architecturally canonical NaN",
+     "key_line": 57,
+     "key_col": 12,
+     "observed_stage_f": 54,
+     "validated_stage_f": 22,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_arith.cp_f32_value_class.qnan",
+     "how": "missed_hit: unboxed operand with non-NaN low word is not counted as qnan",
+     "key_line": 56,
+     "key_col": 12,
+     "observed_stage_f": 363,
+     "validated_stage_f": 15,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    }
+   ],
+   "direction": "both"
+  },
+  {
+   "file": "src/cov/f_ext_cov.sv",
+   "line": 204,
+   "instructions": [
+    "FEQ.S",
+    "FLT.S",
+    "FLE.S",
+    "FMIN.S",
+    "FMAX.S",
+    "FSGNJ.S",
+    "FSGNJN.S",
+    "FSGNJX.S",
+    "FCLASS.S"
+   ],
+   "reads": "src[k][31:0]: r.opa,r.opb; FCLASS r.opa only (FCLASS is not in is_rs2_fpr, ariane_pkg.sv:639-651)",
+   "spec": "unboxed input is a 32-bit canonical NaN 0x7FC00000 (d-st-ext.adoc:52-59); FSGNJ* and FCLASS are not transfer operations so the rule applies. FCLASS sets bit 9. FEQ result 0, NV only for sNaN. FLT/FLE result 0 and NV. FMIN/FMAX return the other operand if it is non-NaN, canonical NaN if both NaN. FSGNJ injects into 0x7FC00000; an unboxed rs2 contributes sign 0",
+   "current": "f32_cls(src[k][31:0]) classifies the raw low word",
+   "bins": [
+    {
+     "id": "cg_f_ext_misc.cp_f32_special_class.pos_zero",
+     "how": "false_hit: raw low word matches class while operand is architecturally canonical NaN",
+     "key_line": 94,
+     "key_col": 12,
+     "observed_stage_f": 888,
+     "validated_stage_f": 9,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_misc.cp_f32_special_class.neg_zero",
+     "how": "false_hit: raw low word matches class while operand is architecturally canonical NaN",
+     "key_line": 94,
+     "key_col": 43,
+     "observed_stage_f": 21,
+     "validated_stage_f": 9,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_misc.cp_f32_special_class.pos_inf",
+     "how": "false_hit: raw low word matches class while operand is architecturally canonical NaN",
+     "key_line": 95,
+     "key_col": 12,
+     "observed_stage_f": 15,
+     "validated_stage_f": 9,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_misc.cp_f32_special_class.neg_inf",
+     "how": "false_hit: raw low word matches class while operand is architecturally canonical NaN",
+     "key_line": 95,
+     "key_col": 43,
+     "observed_stage_f": 10,
+     "validated_stage_f": 9,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_misc.cp_f32_special_class.snan",
+     "how": "false_hit: raw low word matches class while operand is architecturally canonical NaN",
+     "key_line": 96,
+     "key_col": 43,
+     "observed_stage_f": 11,
+     "validated_stage_f": 9,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_misc.cp_f32_special_class.finite_nonzero",
+     "how": "false_hit: raw low word matches class while operand is architecturally canonical NaN",
+     "key_line": 97,
+     "key_col": 12,
+     "observed_stage_f": 423,
+     "validated_stage_f": 99,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_misc.cp_f32_special_class.qnan",
+     "how": "missed_hit: unboxed operand with non-NaN low word is not counted as qnan",
+     "key_line": 96,
+     "key_col": 12,
+     "observed_stage_f": 672,
+     "validated_stage_f": 9,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    }
+   ],
+   "direction": "both"
+  },
+  {
+   "file": "src/cov/f_ext_cov.sv",
+   "line": 163,
+   "instructions": [
+    "FCVT.W.S",
+    "FCVT.WU.S",
+    "FCVT.L.S",
+    "FCVT.LU.S"
+   ],
+   "reads": "src[30:0] of r.opa via bnd_mask(r.mn,r.opa,...) (f_ext_cov.sv:213); bits [63:32] ignored",
+   "spec": "unboxed input is a 32-bit canonical NaN 0x7FC00000 (d-st-ext.adoc:52-59); conversion of NaN sets NV and writes 2^31-1/2^32-1/2^63-1/2^64-1 (f-st-ext.adoc:368), never the zero class",
+   "current": "line 162 tests is_nan32(src[31:0]) only, then src[30:0]==0 sets m[0] (zero) for any unboxed value with low word +/-0, e.g. 0x40B0000000000000",
+   "bins": [
+    {
+     "id": "cg_f_ext_conv.cp_boundary_class.zero",
+     "how": "false_hit: unboxed operand with low word +/-0",
+     "key_line": 123,
+     "key_col": 12,
+     "observed_stage_f": 488,
+     "validated_stage_f": 145,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_zero",
+     "how": "false_hit: unboxed operand with low word +/-0",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 40,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 1,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_zero",
+     "how": "false_hit: unboxed operand with low word +/-0",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 48,
+     "validated_stage_f": 1,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": true
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_zero",
+     "how": "false_hit: unboxed operand with low word +/-0",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 93,
+     "validated_stage_f": 41,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_LU_S_x_zero",
+     "how": "false_hit: unboxed operand with low word +/-0",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 103,
+     "validated_stage_f": 42,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    }
+   ],
+   "direction": "false_hit",
+   "confirmed_instance": "evidence/r2/auto-r2/round1wt_1 PC 0x8000acec fcvt.w.s zero,ft1: ft1=0x40B0000000000000 from fcvt.d.w at 0x8000ac4c (trace_rvfi_hart_00.dasm:680,759-760); Spike reports fflags NV (spike.log:766 and following line). This is the only R2 run with a nonzero FCVT_W_S_x_zero count. Other E0 hits (40 total) not traced"
+  },
+  {
+   "file": "src/cov/f_ext_cov.sv",
+   "line": 164,
+   "instructions": [
+    "FCVT.W.S",
+    "FCVT.WU.S",
+    "FCVT.L.S",
+    "FCVT.LU.S"
+   ],
+   "reads": "ff[4] (r.fflags) after the raw-low-word NaN and zero checks",
+   "spec": "NaN input is invalid but is not out of range; f_ext_cov.sv:102-103 defines this bin as NV for an out-of-range non-NaN input",
+   "current": "any unboxed operand whose low word is neither NaN nor +/-0 reaches ff[4]==1 (FPnew sets NV, fpnew_cast_multi.sv:702-707) and sets m[3]",
+   "bins": [
+    {
+     "id": "cg_f_ext_conv.cp_boundary_class.just_below_min_or_above_max",
+     "how": "false_hit: unboxed operand with non-NaN nonzero low word",
+     "key_line": 126,
+     "key_col": 12,
+     "observed_stage_f": 161,
+     "validated_stage_f": 102,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_just_below_min_or_above_max",
+     "how": "false_hit: unboxed operand with non-NaN nonzero low word",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 22,
+     "validated_stage_f": 1,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": true
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_just_below_min_or_above_max",
+     "how": "false_hit: unboxed operand with non-NaN nonzero low word",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 18,
+     "validated_stage_f": 1,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": true
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_just_below_min_or_above_max",
+     "how": "false_hit: unboxed operand with non-NaN nonzero low word",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 22,
+     "validated_stage_f": 12,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_LU_S_x_just_below_min_or_above_max",
+     "how": "false_hit: unboxed operand with non-NaN nonzero low word",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 99,
+     "validated_stage_f": 88,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    }
+   ],
+   "direction": "false_hit"
+  },
+  {
+   "file": "src/cov/f_ext_cov.sv",
+   "line": 166,
+   "instructions": [
+    "FCVT.W.S",
+    "FCVT.WU.S",
+    "FCVT.L.S",
+    "FCVT.LU.S"
+   ],
+   "reads": "r.result, reached only when ff[4]==0",
+   "spec": "unboxed input always sets NV",
+   "current": "lines 166-169 are not reachable with an unboxed operand on a conforming DUT because line 164 returns first",
+   "bins": [
+    {
+     "id": "cg_f_ext_conv.cp_boundary_class.min_in_range",
+     "how": "unaffected given NV on unboxed input",
+     "key_line": 124,
+     "key_col": 12,
+     "observed_stage_f": 233,
+     "validated_stage_f": 155,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cp_boundary_class.max_in_range",
+     "how": "unaffected given NV on unboxed input",
+     "key_line": 125,
+     "key_col": 12,
+     "observed_stage_f": 36,
+     "validated_stage_f": 2,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_min_in_range",
+     "how": "unaffected given NV on unboxed input",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 0,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": true,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_W_S_x_max_in_range",
+     "how": "unaffected given NV on unboxed input",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 0,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": true,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_min_in_range",
+     "how": "unaffected given NV on unboxed input",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 5,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": true,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_WU_S_x_max_in_range",
+     "how": "unaffected given NV on unboxed input",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 0,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": true,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_min_in_range",
+     "how": "unaffected given NV on unboxed input",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 0,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": true,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_L_S_x_max_in_range",
+     "how": "unaffected given NV on unboxed input",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 0,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": true,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_LU_S_x_min_in_range",
+     "how": "unaffected given NV on unboxed input",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 123,
+     "validated_stage_f": 119,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_LU_S_x_max_in_range",
+     "how": "unaffected given NV on unboxed input",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 0,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": true,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    }
+   ],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/f_ext_cov.sv",
+   "line": 145,
+   "instructions": [
+    "FMADD.S",
+    "FMSUB.S",
+    "FNMSUB.S",
+    "FNMADD.S"
+   ],
+   "reads": "r.opa[31:0], r.opb[31:0], r.imm[31:0], r.result[31:0] (call at line 199)",
+   "spec": "unboxed input is a 32-bit canonical NaN 0x7FC00000 (d-st-ext.adoc:52-59); any NaN input gives canonical NaN, and inf*0 sets NV even with a quiet NaN addend (f-st-ext.adoc:319-320)",
+   "current": "is_nan32 on raw low words, but is_nan32(res) also returns 0, so a conforming DUT (fpnew_classifier.sv:60, fpnew_fma_multi.sv:320-326) cannot hit the bin",
+   "bins": [
+    {
+     "id": "cg_f_ext_fma.cp_fused_discriminator.case_where_fused_result_differs_from_mul_then_add",
+     "how": "unaffected on a conforming DUT; depends on DUT result, so proposed fix unboxes inputs defensively",
+     "key_line": 81,
+     "key_col": 12,
+     "observed_stage_f": 28,
+     "validated_stage_f": 28,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    }
+   ],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/f_ext_cov.sv",
+   "line": 188,
+   "instructions": [
+    "FLW"
+   ],
+   "reads": "r.result[31:0], r.result[63:32]",
+   "spec": "transfer in creates a valid NaN-boxed value (d-st-ext.adoc:45-47); bits not modified (f-st-ext.adoc:217)",
+   "current": "raw bits; DUT boxes at load_unit.sv:501,516-517",
+   "bins": [
+    {
+     "id": "cg_f_ext_mem.cp_f32_value_class.pos_zero",
+     "how": "unaffected: transfer",
+     "key_line": 28,
+     "key_col": 12,
+     "observed_stage_f": 4,
+     "validated_stage_f": 4,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_mem.cp_f32_value_class.neg_zero",
+     "how": "unaffected: transfer",
+     "key_line": 29,
+     "key_col": 12,
+     "observed_stage_f": 4,
+     "validated_stage_f": 4,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_mem.cp_f32_value_class.pos_one",
+     "how": "unaffected: transfer",
+     "key_line": 30,
+     "key_col": 12,
+     "observed_stage_f": 4,
+     "validated_stage_f": 4,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_mem.cp_f32_value_class.neg_one",
+     "how": "unaffected: transfer",
+     "key_line": 31,
+     "key_col": 12,
+     "observed_stage_f": 4,
+     "validated_stage_f": 4,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_mem.cp_f32_value_class.pos_inf",
+     "how": "unaffected: transfer",
+     "key_line": 32,
+     "key_col": 12,
+     "observed_stage_f": 4,
+     "validated_stage_f": 4,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_mem.cp_f32_value_class.neg_inf",
+     "how": "unaffected: transfer",
+     "key_line": 33,
+     "key_col": 12,
+     "observed_stage_f": 4,
+     "validated_stage_f": 4,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_mem.cp_f32_value_class.qnan",
+     "how": "unaffected: transfer",
+     "key_line": 34,
+     "key_col": 12,
+     "observed_stage_f": 4,
+     "validated_stage_f": 4,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_mem.cp_f32_value_class.snan",
+     "how": "unaffected: transfer",
+     "key_line": 35,
+     "key_col": 12,
+     "observed_stage_f": 4,
+     "validated_stage_f": 4,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_mem.cp_flw_nanbox.upper32_all_ones",
+     "how": "unaffected: transfer",
+     "key_line": 38,
+     "key_col": 12,
+     "observed_stage_f": 16,
+     "validated_stage_f": 16,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    }
+   ],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/f_ext_cov.sv",
+   "line": 189,
+   "instructions": [
+    "FSW"
+   ],
+   "reads": "r.opb[31:0]",
+   "spec": "transfer out uses the lower n bits and ignores upper bits (d-st-ext.adoc:47-50)",
+   "current": "raw bits, correct",
+   "bins": [],
+   "direction": "none",
+   "note": "shares the cg_f_ext_mem value bins listed at line 188"
+  },
+  {
+   "file": "src/cov/f_ext_cov.sv",
+   "line": 213,
+   "instructions": [
+    "FMV.X.W",
+    "FMV.W.X"
+   ],
+   "reads": "r.opa passed to bnd_mask, default case returns 0",
+   "spec": "FMV.X.W is a transfer, low 32 bits unmodified, sign-extended (f-st-ext.adoc:410-416)",
+   "current": "no value interpretation; only cp_f_conv_opcode",
+   "bins": [
+    {
+     "id": "cg_f_ext_conv.cp_f_conv_opcode.FMV_X_W",
+     "how": "unaffected: move raw bits",
+     "key_line": 113,
+     "key_col": 12,
+     "observed_stage_f": 115,
+     "validated_stage_f": 12,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cp_f_conv_opcode.FMV_W_X",
+     "how": "unaffected: move raw bits",
+     "key_line": 113,
+     "key_col": 44,
+     "observed_stage_f": 290,
+     "validated_stage_f": 14,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    }
+   ],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/f_ext_cov.sv",
+   "line": 172,
+   "instructions": [
+    "FCVT.S.W",
+    "FCVT.S.WU",
+    "FCVT.S.L",
+    "FCVT.S.LU"
+   ],
+   "reads": "r.opa integer source (is_rs1_fpr(FCVT_I2F)=0, ariane_pkg.sv:621-635)",
+   "spec": "source is an integer register; NaN-boxing does not apply to inputs",
+   "current": "correct",
+   "bins": [
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_zero",
+     "how": "unaffected: integer source",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 37,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 1,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_min_in_range",
+     "how": "unaffected: integer source",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 4,
+     "validated_stage_f": 2,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_W_x_max_in_range",
+     "how": "unaffected: integer source",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 6,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": true,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_zero",
+     "how": "unaffected: integer source",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 24,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": true,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_min_in_range",
+     "how": "unaffected: integer source",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 24,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": true,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_max_in_range",
+     "how": "unaffected: integer source",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 15,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": true,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_L_x_zero",
+     "how": "unaffected: integer source",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 68,
+     "validated_stage_f": 29,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_L_x_min_in_range",
+     "how": "unaffected: integer source",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 2,
+     "validated_stage_f": 2,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_L_x_max_in_range",
+     "how": "unaffected: integer source",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 1,
+     "validated_stage_f": 1,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_LU_x_zero",
+     "how": "unaffected: integer source",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 75,
+     "validated_stage_f": 32,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_LU_x_min_in_range",
+     "how": "unaffected: integer source",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 75,
+     "validated_stage_f": 32,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_LU_x_max_in_range",
+     "how": "unaffected: integer source",
+     "key_line": 129,
+     "key_col": 34,
+     "observed_stage_f": 14,
+     "validated_stage_f": 1,
+     "in_r5_hole_inventory": false,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    }
+   ],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/f_ext_cov.sv",
+   "line": 192,
+   "instructions": [
+    "all .S arithmetic, FMA, misc, conversion"
+   ],
+   "reads": "r.mn, r.rm_eff, r.fflags (also lines 198, 202, 214)",
+   "spec": "opcode, rm and DUT-reported flags are not FP operand interpretations",
+   "current": "correct: flags are the DUT flags from sbe.ex.cause (cva6_cov_top.sv:236, scoreboard.sv:195-198)",
+   "bins": [],
+   "direction": "none",
+   "note": "cp_f_arith_opcode, cp_f_fma_opcode, cp_f_misc_opcode, cp_f_conv_opcode, cp_rounding_mode, cp_fflag, cp_int_signedness"
+  },
+  {
+   "file": "src/cov/cva6_cov_pkg.sv",
+   "line": 705,
+   "instructions": [
+    "helper f32_cls"
+   ],
+   "reads": "32-bit argument",
+   "spec": "n/a",
+   "current": "correct as a 32-bit classifier; defect is in callers at f_ext_cov.sv:194,204",
+   "bins": [],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/cva6_cov_pkg.sv",
+   "line": 727,
+   "instructions": [
+    "helper is_nan32"
+   ],
+   "reads": "32-bit argument",
+   "spec": "n/a",
+   "current": "correct as a 32-bit test; callers at f_ext_cov.sv:145,162",
+   "bins": [],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/d_ext_cov.sv",
+   "line": 176,
+   "instructions": [
+    "FADD.D",
+    "FSUB.D",
+    "FMUL.D",
+    "FDIV.D",
+    "FSQRT.D"
+   ],
+   "reads": "f64_cls(src[k]) on 64 bits",
+   "spec": "a valid boxed single appears as a negative qNaN to wider ops (d-st-ext.adoc:27-29, 102)",
+   "current": "correct",
+   "bins": [],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/d_ext_cov.sv",
+   "line": 186,
+   "instructions": [
+    "FEQ.D",
+    "FLT.D",
+    "FLE.D",
+    "FCLASS.D",
+    "FMIN.D",
+    "FMAX.D",
+    "FSGNJ*.D"
+   ],
+   "reads": "f64_cls(src[k])",
+   "spec": "as d_ext_cov.sv:176",
+   "current": "correct",
+   "bins": [],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/d_ext_cov.sv",
+   "line": 144,
+   "instructions": [
+    "FCVT.W.D",
+    "FCVT.WU.D",
+    "FCVT.L.D",
+    "FCVT.LU.D"
+   ],
+   "reads": "is_nan64(src), src[62:0]",
+   "spec": "FLEN-wide source, no boxing check",
+   "current": "correct",
+   "bins": [],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/d_ext_cov.sv",
+   "line": 129,
+   "instructions": [
+    "FMADD.D family"
+   ],
+   "reads": "64-bit operands",
+   "spec": "no boxing check",
+   "current": "correct",
+   "bins": [],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/d_ext_cov.sv",
+   "line": 170,
+   "instructions": [
+    "FLD",
+    "FSD"
+   ],
+   "reads": "r.result, r.opb (line 171)",
+   "spec": "64-bit transfers",
+   "current": "correct",
+   "bins": [],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/d_ext_cov.sv",
+   "line": 196,
+   "instructions": [
+    "FCVT.D.S",
+    "FCVT.S.D"
+   ],
+   "reads": "r.opa passed to bnd_mask, default case returns 0",
+   "spec": "FCVT.D.S has a narrower source: unboxed rs1 is canonical single NaN, result 0x7FF8000000000000, no NV (d-st-ext.adoc:52-59, f-st-ext.adoc:146-147; Spike fcvt_d_s.h, specialize.h:169; fpnew_cast_multi.sv:656-661)",
+   "current": "only the opcode bin is sampled; rm_s false for D.S; boundary mask 0. No operand interpretation",
+   "bins": [
+    {
+     "id": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+     "how": "unaffected: opcode-only",
+     "key_line": 97,
+     "key_col": 44,
+     "observed_stage_f": 126,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": true,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    },
+    {
+     "id": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D",
+     "how": "unaffected: opcode-only",
+     "key_line": 97,
+     "key_col": 12,
+     "observed_stage_f": 105,
+     "validated_stage_f": 0,
+     "in_r5_hole_inventory": true,
+     "r2_credit_count": 0,
+     "directed_exact_credit": false
+    }
+   ],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/fp_ctrl_cov.sv",
+   "line": 110,
+   "instructions": [
+    "all FP"
+   ],
+   "reads": "r.fflags only",
+   "spec": "n/a",
+   "current": "no FP operand or result is read; lines 76-103 read CSR values",
+   "bins": [],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/fence_cov.sv",
+   "line": 101,
+   "instructions": [
+    "stores in SMC tracker"
+   ],
+   "reads": "r.opb bytes",
+   "spec": "store transfer",
+   "current": "raw bytes, no FP interpretation",
+   "bins": [],
+   "direction": "none"
+  },
+  {
+   "file": "src/cov/rv64i_mem_cov.sv",
+   "line": 53,
+   "instructions": [
+    "integer load/store only"
+   ],
+   "reads": "is_load_mn/is_store_mn exclude FP",
+   "spec": "n/a",
+   "current": "FLW/FSW not included",
+   "bins": [],
+   "direction": "none"
+  }
+ ],
+ "tap": {
+  "capture": "dtab written at any dispatch strobe, indexed by fu_data_i.trans_id: opa=operand_a, opb=operand_b, imm=imm (cva6_cov_top.sv:170-175); copied to the record at commit (:221-226). fu_data_i=fu_data_id_ex, pc_ex_i=pc_id_ex (cva6_cov_bind.sv:63-64)",
+  "width": "FPR operands are full FLEN bits including forwarding (issue_read_operands.sv:280-300,581-589); fpu_wrap.sv:49-51 consumes the same fields. 64-bit FP values confirmed by trace (f1=0x40B0000000000000)",
+  "operand_map": {
+   "FADD/FSUB": "opa=x0 not FP; opb=rs1; imm=rs2",
+   "FMUL/FDIV/FMIN/FMAX/FSGNJ/FCMP": "opa=rs1; opb=rs2",
+   "FSQRT/FCLASS/FCVT_F2I": "opa=rs1 only",
+   "FMA": "opa,opb,imm=rs3",
+   "FMV_F2X": "opa=opb=rs1",
+   "FCVT_F2F": "opa=rs1; opb=rs1; imm holds rs2 field",
+   "FCVT_I2F/FMV_X2F": "opa=GPR rs1",
+   "FLW/FSW": "opa=base; imm=offset; FSW data in opb"
+  },
+  "ops_vld": "Set only when de.vld && de.pc==s.pc (cva6_cov_top.sv:221-222); de.vld cleared at scoreboard issue (:168). False for instructions never dispatched: issue_read_operands.sv:347 skips ex.valid, and fu==NONE acks without a unit (:456). This reaches the trap record (cva6_cov_top.sv:259), e.g. decode-time illegal with FS=Off. For a retired FP instruction a dispatch precedes writeback and pc matches (:172, issue_read_operands.sv:619), so static reading says true. Not measured at runtime; no dat records it",
+  "fflags": "r.fflags = s.ex.cause[4:0] for FPU (cva6_cov_top.sv:236); scoreboard.sv:195-198 keeps ex.valid clear and tval intact"
+ },
+ "spec": {
+  "source": "riscv/riscv-isa-manual main@a5d22968c0015e8b8092546919de4dc1d8249ba9 (fetched 2026-11-06 with curl; src/unpriv/f-st-ext.adoc, d-st-ext.adoc). Cross-checked against vendored Spike and FPnew source by reading only. No ratified PDF is available locally, and this upstream text was not compared to a ratified edition.",
+  "general": "d-st-ext.adoc:41-59",
+  "fcvt.d.s": "general rule; result canonical 0x7FF8000000000000; NV only for sNaN and unboxed input is quiet",
+  "fsgnj.s": "not a transfer, so general rule applies; f-st-ext.adoc:386-387 no flags and no canonicalization of a boxed NaN; FPnew fpnew_noncomp.sv:189-194",
+  "fclass.s": "bit 9 quiet NaN (f-st-ext.adoc:498), no flags",
+  "fmin/fmax": "f-st-ext.adoc:252-256",
+  "fcmp": "f-st-ext.adoc:448-453",
+  "fmadd.s": "f-st-ext.adoc:146-147,319-320",
+  "transfers": "FLW, FSW, FMV.X.W, FMV.W.X per d-st-ext.adoc:41-50"
+ },
+ "fix": {
+  "pkg_after_line_728": "function automatic logic [31:0] f32_unbox(input logic [63:0] b); return (&b[63:32]) ? b[31:0] : 32'h7FC0_0000; endfunction",
+  "f_ext_cov.sv:162": "if (is_nan32(f32_unbox(src))) return '0;",
+  "f_ext_cov.sv:194": "if (sv[k]) cg_f_ext_arith_i.sample(r.mn, r.rm_eff, f32_cls(f32_unbox(src[k])), 1'b1, r.fflags);",
+  "f_ext_cov.sv:199": "r.ops_vld && r.rm_eff == 3'd0 && fma_disc_s(r.mn, f32_unbox(r.opa), f32_unbox(r.opb), f32_unbox(r.imm), r.result[31:0]));",
+  "f_ext_cov.sv:204": "if (sv[k]) cg_f_ext_misc_i.sample(r.mn, f32_cls(f32_unbox(src[k])), 1'b1);",
+  "f_ext_cov.sv:17": "//         FP32 operands of non-transfer ops use f32_unbox(); FLW/FSW keep raw bits."
+ }
+}

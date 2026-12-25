@@ -1,0 +1,444 @@
+[
+  {
+    "test": "rv64i_m-zext.h_64-01",
+    "status": "TIMEOUT",
+    "reference_returncode": 0,
+    "dut_returncode": 124,
+    "top_traps": [
+      [
+        "ILLEGAL_INSTR exception @ 0x0000000080000404",
+        1
+      ]
+    ],
+    "most_frequent_pcs": [
+      [
+        "0x0000000000010000",
+        1
+      ],
+      [
+        "0x0000000000010004",
+        1
+      ],
+      [
+        "0x0000000000010008",
+        1
+      ],
+      [
+        "0x000000000001000c",
+        1
+      ],
+      [
+        "0x0000000000010010",
+        1
+      ]
+    ],
+    "signature_difference_count": 304,
+    "first_signature_differences": [
+      {
+        "word": 2,
+        "dut": "deadbeef",
+        "spike": "00000000"
+      },
+      {
+        "word": 3,
+        "dut": "deadbeef",
+        "spike": "00000000"
+      },
+      {
+        "word": 4,
+        "dut": "deadbeef",
+        "spike": "0000ffff"
+      },
+      {
+        "word": 5,
+        "dut": "deadbeef",
+        "spike": "00000000"
+      },
+      {
+        "word": 6,
+        "dut": "deadbeef",
+        "spike": "0000ffff"
+      },
+      {
+        "word": 7,
+        "dut": "deadbeef",
+        "spike": "00000000"
+      },
+      {
+        "word": 8,
+        "dut": "deadbeef",
+        "spike": "0000ffff"
+      },
+      {
+        "word": 9,
+        "dut": "deadbeef",
+        "spike": "00000000"
+      },
+      {
+        "word": 10,
+        "dut": "deadbeef",
+        "spike": "0000ffff"
+      },
+      {
+        "word": 11,
+        "dut": "deadbeef",
+        "spike": "00000000"
+      },
+      {
+        "word": 12,
+        "dut": "deadbeef",
+        "spike": "0000ffff"
+      },
+      {
+        "word": 13,
+        "dut": "deadbeef",
+        "spike": "00000000"
+      }
+    ],
+    "tail": [
+      "core   0: 0x0000000000010044 (0x00000597) DASM(00000597)",
+      "3 0x0000000000010044 (0x00000597) x11 0x0000000000010044",
+      "core   0: 0x0000000000010048 (0x03c58593) DASM(03c58593)",
+      "3 0x0000000000010048 (0x03c58593) x11 0x0000000000010080",
+      "core   0: 0x000000000001004c (0x10500073) DASM(10500073)",
+      "3 0x000000000001004c (0x10500073)"
+    ]
+  },
+  {
+    "test": "rv64i_m-cebreak-01",
+    "status": "BUG_OBSERVED",
+    "reference_returncode": 124,
+    "dut_returncode": 124,
+    "top_traps": [
+      [
+        "BREAKPOINT exception @ 0x0000000080000420",
+        1
+      ]
+    ],
+    "most_frequent_pcs": [
+      [
+        "0x0000000000010000",
+        1
+      ],
+      [
+        "0x0000000000010004",
+        1
+      ],
+      [
+        "0x0000000000010008",
+        1
+      ],
+      [
+        "0x000000000001000c",
+        1
+      ],
+      [
+        "0x0000000000010010",
+        1
+      ]
+    ],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": [
+      "core   0: 0x0000000000010044 (0x00000597) DASM(00000597)",
+      "3 0x0000000000010044 (0x00000597) x11 0x0000000000010044",
+      "core   0: 0x0000000000010048 (0x03c58593) DASM(03c58593)",
+      "3 0x0000000000010048 (0x03c58593) x11 0x0000000000010080",
+      "core   0: 0x000000000001004c (0x10500073) DASM(10500073)",
+      "3 0x000000000001004c (0x10500073)"
+    ]
+  },
+  {
+    "test": "rv64i_m-fcvt.l.d_b28-01",
+    "status": "SIGNATURE_MISMATCH",
+    "reference_returncode": 0,
+    "dut_returncode": 0,
+    "top_traps": [],
+    "most_frequent_pcs": [
+      [
+        "0x0000000000010000",
+        1
+      ],
+      [
+        "0x0000000000010004",
+        1
+      ],
+      [
+        "0x0000000000010008",
+        1
+      ],
+      [
+        "0x000000000001000c",
+        1
+      ],
+      [
+        "0x0000000000010010",
+        1
+      ]
+    ],
+    "signature_difference_count": 1,
+    "first_signature_differences": [
+      {
+        "word": 108,
+        "dut": "00000010",
+        "spike": "00000000"
+      }
+    ],
+    "tail": [
+      "core   0: 0x000000008000083e (0x00000317) DASM(00000317)",
+      "3 0x000000008000083e (0x00000317) x 6 0x000000008000083e",
+      "core   0: 0x0000000080000842 (0x7c132123) DASM(7c132123)",
+      "3 0x0000000080000842 (0x7c132123) mem 0x0000000080001000 0x0000000000000001",
+      "core   0: 0x0000000080000846 (0x0000a001) DASM(0000a001)",
+      "3 0x0000000080000846 (0xa001)"
+    ]
+  },
+  {
+    "test": "rv64i_m-jalr-01",
+    "status": "BUILD_ERROR",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "rv64i_m-lb-align01",
+    "status": "DUPLICATE_TESTLIST_ENTRY",
+    "reference_returncode": 0,
+    "dut_returncode": 0,
+    "top_traps": [],
+    "most_frequent_pcs": [
+      [
+        "0x0000000000010000",
+        1
+      ],
+      [
+        "0x0000000000010004",
+        1
+      ],
+      [
+        "0x0000000000010008",
+        1
+      ],
+      [
+        "0x000000000001000c",
+        1
+      ],
+      [
+        "0x0000000000010010",
+        1
+      ]
+    ],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": [
+      "core   0: 0x0000000080000c46 (0x00004085) DASM(00004085)",
+      "3 0x0000000080000c46 (0x4085) x 1 0x0000000000000001",
+      "core   0: 0x0000000080000c48 (0x00000317) DASM(00000317)",
+      "3 0x0000000080000c48 (0x00000317) x 6 0x0000000080000c48",
+      "core   0: 0x0000000080000c4c (0x3a132c23) DASM(3a132c23)",
+      "3 0x0000000080000c4c (0x3a132c23) mem 0x0000000080001000 0x0000000000000001"
+    ]
+  },
+  {
+    "test": "extra-rv64-F-fcvt.l.s_b1-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.l.s_b22-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.l.s_b23-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.l.s_b24-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.l.s_b27-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.l.s_b28-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.l.s_b29-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.lu.s_b1-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.lu.s_b22-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.lu.s_b23-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.lu.s_b24-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.lu.s_b27-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.lu.s_b28-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.lu.s_b29-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.s.l_b25-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.s.l_b26-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.s.lu_b25-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  },
+  {
+    "test": "extra-rv64-F-fcvt.s.lu_b26-01",
+    "status": "SUPERSEDED_CONFIGURATION",
+    "reference_returncode": null,
+    "dut_returncode": null,
+    "top_traps": [],
+    "most_frequent_pcs": [],
+    "signature_difference_count": 0,
+    "first_signature_differences": [],
+    "tail": []
+  }
+]

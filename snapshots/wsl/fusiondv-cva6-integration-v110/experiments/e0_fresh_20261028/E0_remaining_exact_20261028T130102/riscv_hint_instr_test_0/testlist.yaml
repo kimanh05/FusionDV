@@ -1,0 +1,11 @@
+- test: riscv_hint_instr_test
+  description: 'HINT instruction test, verify the processor can detect HINT instruction
+    treat it as NOP. No illegal instruction exception is expected
+
+    '
+  iterations: 1
+  gen_test: riscv_rand_instr_test
+  gen_opts: '+hint_instr_ratio=5
+
+    '
+  rtl_test: core_base_test

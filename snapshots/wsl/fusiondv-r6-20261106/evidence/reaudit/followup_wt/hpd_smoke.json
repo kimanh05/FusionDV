@@ -1,0 +1,69 @@
+{
+  "result": {
+    "name": "hpdcache_ram_amo_smoke",
+    "target": [],
+    "origin": "POST_E0_DIRECTED",
+    "cases": [],
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_b/tests/ram_amoadd/test.elf",
+    "elf_sha256": "4731340d8ae3492d166bbddb4000938d9988706931e6325536c1e7661d8d10e8",
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/hpd_smoke_20261105_b/Variane_testharness",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_b/tests/ram_amoadd/test.elf"
+    ],
+    "index": 0,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/hpd_smoke_20261105_b/runs/000/attempt-1793870837970930834",
+    "validation": "MATCH_SCOPED",
+    "coverage_eligible": true,
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/hpd_smoke_20261105_b/Variane_testharness",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_b/tests/ram_amoadd/test.elf",
+        "+tohost_addr=80004000",
+        "+time_out=200000"
+      ],
+      "returncode": 0,
+      "seconds": 33.706
+    },
+    "dut_completion": true,
+    "deviations": [],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/hpd_smoke_20261105_b/runs/000/attempt-1793870837970930834/logs/round1b/coverage_smoke.dat",
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "-l",
+        "--log-commits",
+        "--isa=rv64gc",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_b/tests/ram_amoadd/test.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.179
+    },
+    "trace_commits": [
+      22,
+      22
+    ],
+    "first_mismatch": null,
+    "validation_scope": "Whole ordered PC/opcode/privilege/GPR/FPR from entry through FIRST tohost write; explicit fflags CSR read per case. No PC masking after entry.",
+    "validated_eligible": true,
+    "strict_pass": true,
+    "strict_first_tohost": [
+      1,
+      1
+    ],
+    "strict_commit_counts": [
+      22,
+      22
+    ],
+    "strict_first_mismatch": null,
+    "case_checks": []
+  },
+  "binary_sha256": "0c0dfedc6795c316243c5e0412d73089bb41929fc9244ac5825f735a6a989393",
+  "dependency_sha256": "d8648825d6a58a7405e065326040e030819455e7e1c1ec547f0526c7a350c6b0"
+}

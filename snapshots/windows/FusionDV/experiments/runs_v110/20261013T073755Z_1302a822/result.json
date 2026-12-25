@@ -1,0 +1,34 @@
+{
+  "schema": "fusiondv.v110.three_backend.1",
+  "version": "1.1.0-research-prototype",
+  "run_id": "20261013T073755Z_1302a822",
+  "goal_id": "LW_ADD_ADJACENT_RAW",
+  "expected_strategy": "SEQUENCE",
+  "policy": "llm",
+  "status": "NOT_RUN",
+  "attempts": [
+    {
+      "attempt": 1,
+      "plan": {
+        "goal_id": "LW_ADD_ADJACENT_RAW",
+        "strategy": "SEQUENCE",
+        "backend": "RISCV-DV_PyFlow",
+        "sdmodel_probability": 1.0,
+        "profile": "hazard",
+        "reason": "The goal specifies a precise RAW dependency between LW and ADD on adjacent instructions, which is best captured and verified through a sequence-based execution flow. Spike's commit trace provides the necessary commit-level validation for such dependencies, making it ideal for hazard-driven verificat",
+        "capability_match": true
+      },
+      "planning_seconds": 16.365,
+      "backend_executed": false,
+      "backend_seconds": 0.0,
+      "status": "NOT_RUN"
+    }
+  ],
+  "elapsed_seconds": 16.365,
+  "backend_executed": false,
+  "dut_functional_coverage_measured": false,
+  "native_bmcfuzz_integrated": true,
+  "native_bmcfuzz_coverage_proven": false,
+  "simfuzz_original_integrated": false,
+  "note": "DATA/SEQUENCE are Spike ISS checks. STATE requires native BMCFuzz and validated RTL coverage report."
+}

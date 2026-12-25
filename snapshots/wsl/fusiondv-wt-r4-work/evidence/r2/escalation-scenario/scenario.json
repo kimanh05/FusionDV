@@ -1,0 +1,56 @@
+{
+  "scope": "ISOLATED_HELD_OUT_VALIDATED_BIN; NEVER MERGE INTO WT",
+  "held_out_target": "cg_pmp.cp_pmp_permission_scenario.R_allow_load",
+  "source_feedback_rounds": [
+    5,
+    6
+  ],
+  "before": "EXPLORE_SEQUENCE_CASCADE",
+  "after": "EXPLORE_STATE_BMC",
+  "changed": true,
+  "replay": {
+    "dut_returncode": 0,
+    "dut_status": "EXITED",
+    "dut_completed": true,
+    "cycles": 353,
+    "gate": "PASS_SCOPED",
+    "state_replay": {
+      "rvfi": {
+        "status": "RVFI_PMP_CONFIG_ADDRESS_AND_VALUE_MATCH",
+        "target": "cg_pmp.cp_pmp_permission_scenario.R_allow_load",
+        "scope": "RTL_PMP_MODULE_ONLY; locked M-mode NAPOT; full-core BMC not checked",
+        "addr": 2147483928,
+        "value": 1,
+        "pmpaddr0": 536870982,
+        "pmpcfg0": 153
+      },
+      "target": "cg_pmp.cp_pmp_permission_scenario.R_allow_load",
+      "native_target_hit": true
+    },
+    "spike_returncode": 0,
+    "spike_status": "EXITED",
+    "commits": [
+      16,
+      16
+    ],
+    "first_tohost": [
+      1,
+      1
+    ],
+    "traps_reported": false,
+    "deviation": {
+      "deviation_lines": [
+        "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+      ],
+      "deviation_ids": [],
+      "deviation_event_count": 0,
+      "deviation_summary_counts": [
+        0
+      ],
+      "deviation_parse_issues": [],
+      "deviation_log_sha256": "7aabd3866d159ffb399cb6226b50a622efcb3278fe84f370d9ce0e35d83614f5",
+      "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+    },
+    "native_sha256": "bd2919715995e439a05b28c2793960f08358a3cd42426cfca7bf2fb8704e642b"
+  }
+}

@@ -1,0 +1,58 @@
+{
+ "schema": "fusiondv.modeb_audit.v1",
+ "date": "2026-11-08",
+ "environment": {
+  "dut": "riscv-tools/cva6-pulp-v1.0.0/work-ver-wt-r7/Variane_native_signature (sha 62842db5...)",
+  "spike": "riscv-tools/cva6-pulp-v1.0.0/work-ver-wt/spike (sha 0b7024c8...)",
+  "cva6_dut_commit": "9338c2ca7cf1a47aef54322f89ce867825c3c8d5 (2024-02-25)"
+ },
+ "backends": {
+  "DRVFUZZ": {
+   "status": "NATIVE_WITH_TRACE_ADAPTER",
+   "native_workflow": "DRVFuzz diff-spike --riscv-impl cva6 [--sdmodel --sdmodel-probability p] [--transition-guided]: generation, CVA6 + Spike execution, differential check (exceptions, register writes, memory writes), exception/write-difference removal rounds, history minimization (testcase reduction), markdown reports with DRVFuzz's own known-bug tags (src/diff_analysis/write_tags.rs), optional transition-guided seed feedback (seed pool 64, window 16).",
+   "runs_on_pinned_dut": true,
+   "fusiondv_components": {
+    "dut_shim": "fusiondv-cva6-integration-v110/tools/fusiondv_modeb_cva6_shim -> fusiondv_modeb.shim_main: mkdir logs/round1b (the WT model aborts writing coverage_smoke.dat otherwise: r7/bench/modeb/drvfuzz/probe1/run/.../CVA6/cva6_stdout.log), adds --seed=20261028 --max-cycles=200000 ... +time_out=200000 +cov_log (common-runner harness args).",
+    "trace_adapter": "fusiondv_modeb.adapt_trace: DRVFuzz's CVA6 parser (src/impls/cva6/execute.rs:787-797) needs store records with wmask and byte lanes and exception records with the encoding; the pinned tracer (corev_apu/tb/rvfi_tracer.sv:83-105) prints 'mem <addr> <wdata>' and '<KIND> exception @ <pc>'. Without it every testcase stops at 'initialization mismatch ... mismatching memory writes' (r7/bench/modeb/drvfuzz/probe2). The adapter derives lanes from the store opcode width and the DUT's own address and wdata (wdata is the unshifted rs2 value: probe_storefmt), adds the encoding from the ELF disassembly, and drops the second commit port's spurious exception line (port 1 reports the next pc as trapping; it commits normally after the handler; Spike shows one trap: main1/E0/drvfuzz/seed2/round_001/attempt_1)."
+   },
+   "limits": [
+    "Byte-enable bugs are not observable by the native checker (lanes come from the architectural width).",
+    "DRVFuzz puts Zfa in the Spike/CVA6 intersection ISA (gcc -march ..._zfa_...); CVA6 WT has no Zfa, so Zfa instructions give exception differences that are configuration, not DUT bugs. The common runner's Spike (rv64gc_zba_zbb_zbs_zbc) traps on them like the DUT.",
+    "No seed: DRVFuzz uses rand::rng(); runs are not reproducible (same as Mode A).",
+    "DRVFuzz re-runs the DUT on reduced/variant programs; only PRIMARY runs are new programs."
+   ],
+   "equivalence_check": "test_fusiondv_modeb.NativeCampaign: a native DUT run and a common-runner DUT run of the same ELF give identical RVFI trace, commit log, coverage database, hits, gate and oracle class statuses.",
+   "coverage_conversion": "fusiondv_modeb.validate: each native run's own coverage database is parsed with cva6_campaign_wt.native on the checkpoint's 1935-bin scope; validated credit uses cva6_campaign_wt.replay (DUT call answered from the archive, Spike + oracle run) and credit_bins, in time order. Every PRIMARY run and every run DRVFuzz reported a difference on are replayed; others only if they observe an open bin (exact for coverage).",
+   "bug_confirmation": "r7/bench/triage_modeb.py: each DRVFuzz finding is checked against the common validator on the CVA6 ELF of the same iteration with the triage_bench rules.",
+   "evidence": [
+    "r7/bench/modeb/drvfuzz/probe1 (rc=1: coverage directory)",
+    "r7/bench/modeb/drvfuzz/probe2 (initialization mismatch without adapter)",
+    "r7/bench/modeb/drvfuzz/probe_storefmt (store wdata semantics)",
+    "r7/bench/modeb/drvfuzz/probe3_native90s_E0 (90 s native run + validation + triage)",
+    "r7/bench/modeb/drvfuzz/probe4_guided40s_E0 (transition-guided feedback works: seed pool grows)"
+   ]
+  },
+  "CASCADE": {
+   "status": "NATIVE_MODE_UNSUPPORTED",
+   "why": [
+    "Cascade's native execution (cascade/fuzzsim.py runsim_verilator) runs <design>/build/run_vanilla_notrace_0.1/default-verilator/V<toplevel> and parses 'Found a stop request.' and 'Dump of reg ...' lines of Cascade's own instrumented harness; runtest_simulator compares those register dumps with Spike's expected values; reduce_program (cascade/reduce.py) uses the same oracle.",
+    "No Cascade Verilator build exists: find ~/riscv-tools/cascade-designs ~/fusiondv-r7-wip/riscv-tools/cascade-designs -name 'run_vanilla_notrace*' -type d -> nothing; the workspace copy has only cascade-designs/cascade-cva6/cascade/meta.",
+    "Building it would create a different DUT: Cascade's CVA6 fork is commit c1dd64b2 (2023-10-10), the pinned DUT is 9338c2ca (2024-02-25), with Cascade's own SoC/harness, so results could not be merged with the 1935-bin universe of the pinned DUT.",
+    "The pinned WT harness implements neither Cascade's stop request nor its register dump; privileged generation additionally needs Cascade's design profiling (common/profiledesign.py).",
+    "do_reducesingle_cva6_upstream.py calls run_upstream_verilator_with_regcheck, which does not exist in the pinned cascade-meta (grep)."
+   ],
+   "what_runs": "Mode A only: Cascade's upstream generator (descriptor + Spike pre-simulation) via cascade_cva6_handoff_v2.py; execution, oracle and coverage by the FusionDV common runner."
+  },
+  "BMC_PROXY": {
+   "status": "NATIVE_MODE_UNSUPPORTED",
+   "why": [
+    "The proxy (cva6_state_proxy_v120.py) is 7 module-level cover harnesses solved with yosys-smtbmc -t 2; it is not BMCFuzz.",
+    "BMCFuzz upstream (~/riscv-tools/BMCFuzz, README 'DUTs': NutShell, Rocket, BOOM; BMCFuzz.py --cpu default rocket) instruments Chisel designs with XiangShan difftest; there is no CVA6 path (grep -ril 'cva6|ariane' finds nothing).",
+    "The Rocket build used to try it fails to compile (zstd.h missing: r7/bench/modeb_probe/bmc/rocket_compress_syntax.log) and would anyway be a different DUT.",
+    "r7/bench/modeb_probe/bmc/native_like shows that SymbiYosys/slang flows can produce a cover witness for a harness, which is what the proxy already does (Mode A)."
+   ],
+   "what_runs": "Mode A only: the BMC proxy witness, replayed by the common runner."
+  }
+ },
+ "comparison_rule": "Mode A vs Mode B is compared only for DRVFUZZ, the only backend with both modes on this DUT."
+}

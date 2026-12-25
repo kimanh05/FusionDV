@@ -1,0 +1,48 @@
+diff -ruN a/src/cov/cva6_cov_pkg.sv b/src/cov/cva6_cov_pkg.sv
+--- a/src/cov/cva6_cov_pkg.sv	2026-11-06 06:09:23.534112799 +0000
++++ b/src/cov/cva6_cov_pkg.sv	2026-11-06 06:09:23.594316317 +0000
+@@ -726,6 +726,11 @@
+ 
+   function automatic bit is_nan32(input logic [31:0] b); return (b[30:23] == 8'hFF) && (b[22:0] != 0); endfunction
+   function automatic bit is_nan64(input logic [63:0] b); return (b[62:52] == 11'h7FF) && (b[51:0] != 0); endfunction
++  // A 32-bit FP operand in a 64-bit register counts only when NaN-boxed: anything else
++  // reads as the canonical NaN (RISC-V D extension). FLW, FSW, FMV.X.W keep raw bits.
++  function automatic logic [31:0] f32_unbox(input logic [63:0] b);
++    return (&b[63:32]) ? b[31:0] : 32'h7FC0_0000;
++  endfunction
+ 
+   // --- instruction groups -----------------------------------------------------
+   function automatic bit is_load_mn(input rv_instr_e m);  return m inside {I_LB, I_LH, I_LW, I_LD, I_LBU, I_LHU, I_LWU}; endfunction
+diff -ruN a/src/cov/f_ext_cov.sv b/src/cov/f_ext_cov.sv
+--- a/src/cov/f_ext_cov.sv	2026-11-06 06:09:23.534112799 +0000
++++ b/src/cov/f_ext_cov.sv	2026-11-06 06:09:23.594316317 +0000
+@@ -159,7 +159,7 @@
+     logic [3:0] m; m = '0;
+     case (mn)
+       I_FCVT_W_S, I_FCVT_WU_S, I_FCVT_L_S, I_FCVT_LU_S: begin
+-        if (is_nan32(src[31:0])) return '0;
++        if (is_nan32(f32_unbox(src))) return '0;
+         if (src[30:0] == '0) begin m[0] = 1'b1; return m; end
+         if (ff[4])           begin m[3] = 1'b1; return m; end
+         case (mn)
+@@ -191,17 +191,17 @@
+     if (r.mn inside {[I_FADD_S:I_FSQRT_S]}) begin
+       cg_f_ext_arith_i.sample(r.mn, r.rm_eff, FC_NORM_OTHER, 1'b0, r.fflags);
+       if (r.ops_vld) for (int k = 0; k < 3; k++)
+-        if (sv[k]) cg_f_ext_arith_i.sample(r.mn, r.rm_eff, f32_cls(src[k][31:0]), 1'b1, r.fflags);
++        if (sv[k]) cg_f_ext_arith_i.sample(r.mn, r.rm_eff, f32_cls(f32_unbox(src[k])), 1'b1, r.fflags);
+     end
+     // COV-022
+     if (r.mn inside {[I_FMADD_S:I_FNMADD_S]})
+       cg_f_ext_fma_i.sample(r.mn, r.rm_eff,
+-                            r.ops_vld && r.rm_eff == 3'd0 && fma_disc_s(r.mn, r.opa[31:0], r.opb[31:0], r.imm[31:0], r.result[31:0]));
++                            r.ops_vld && r.rm_eff == 3'd0 && fma_disc_s(r.mn, f32_unbox(r.opa), f32_unbox(r.opb), f32_unbox(r.imm), r.result[31:0]));
+     // COV-023
+     if (r.mn inside {I_FEQ_S, I_FLT_S, I_FLE_S, I_FCLASS_S, I_FMIN_S, I_FMAX_S, I_FSGNJ_S, I_FSGNJN_S, I_FSGNJX_S}) begin
+       cg_f_ext_misc_i.sample(r.mn, FC_NORM_OTHER, 1'b0);
+       if (r.ops_vld) for (int k = 0; k < 3; k++)
+-        if (sv[k]) cg_f_ext_misc_i.sample(r.mn, f32_cls(src[k][31:0]), 1'b1);
++        if (sv[k]) cg_f_ext_misc_i.sample(r.mn, f32_cls(f32_unbox(src[k])), 1'b1);
+     end
+     // COV-024
+     if (r.mn inside {I_FCVT_W_S, I_FCVT_WU_S, I_FCVT_L_S, I_FCVT_LU_S,

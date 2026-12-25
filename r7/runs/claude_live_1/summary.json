@@ -1,0 +1,132 @@
+{
+  "scope": "WT_R3_FINAL",
+  "denominator": 2020,
+  "post_r2": false,
+  "baseline": [
+    1664,
+    1621
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "status": "MEASURED",
+      "agent_plan": {
+        "constraints": [],
+        "target_id": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+        "status": "EXECUTABLE",
+        "backend": "DirectedFP",
+        "oracle": "WT_SPIKE_STRICT",
+        "interpretation": "Observed mn==I_FCVT_D_S unvalidated; Cascade RUN-c177c405285037e5 unsteered, gained zero bins.",
+        "strategy": "Run pinned directed binding; exact opcode replaces unsteered Cascade exploration.",
+        "stimulus": "Enable FS, clear fflags, RNE FCVT.D.S +1.5, compare raw bits, flags.",
+        "expected_hit": "Retired FCVT.D.S samples FCVT_D_S bin; result 0x3FF8000000000000, fflags zero.",
+        "tradeoff": "Single operand validates opcode only; no NaN, boundary or rounding coverage.",
+        "citations": [
+          "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+          "src/cov/d_ext_cov.sv:97@5848b6e950cc",
+          "COV-029",
+          "FL-023",
+          "TP-014",
+          "RUN-c177c405285037e5"
+        ]
+      },
+      "selected_by": "claude-code",
+      "action": "DIRECTED_WT_FP",
+      "reason": "Observed mn==I_FCVT_D_S unvalidated; Cascade RUN-c177c405285037e5 unsteered, gained zero bins.",
+      "state_target": null,
+      "dut_returncode": 0,
+      "dut_status": "EXITED",
+      "dut_completed": true,
+      "cycles": 371,
+      "gate": "PASS_SCOPED",
+      "directed_replay": {
+        "target": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+        "native_target_hit": true
+      },
+      "spike_returncode": 0,
+      "spike_status": "EXITED",
+      "commits": [
+        17,
+        17
+      ],
+      "first_tohost": [
+        1,
+        1
+      ],
+      "traps_reported": false,
+      "deviation": {
+        "deviation_lines": [
+          "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+        ],
+        "deviation_ids": [],
+        "deviation_event_count": 0,
+        "deviation_summary_counts": [
+          0
+        ],
+        "deviation_parse_issues": [],
+        "deviation_log_sha256": "1c50d476c1242c6140867360435d7a47e10520539b673b10f193030502d45bab",
+        "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+      },
+      "native_sha256": "a89e21e4541c289328de91c1c06ca63bacc6a9d4d22646dbb7295e11cab62165",
+      "elf_sha256": "1c937da4d828e2173c73620ae0b456d1962e67a016719b78d19deda46ea1f0ce",
+      "observed_delta": [],
+      "validated_delta": [
+        "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S"
+      ],
+      "cumulative": [
+        1664,
+        1622
+      ],
+      "seconds": 21.52,
+      "evidence_sha256": {
+        "decision_0.json": "006d528c839fd2b31cf67ecbb3b7243dcb81ab7ac34adbfbd7f8354e5cd3ea2c",
+        "decision_0_metrics.json": "024175a1634440e2962d6db9f3e74d788a9998d8be4c32f97ede10b32118b361",
+        "decision_0_request.json": "d3adcb42ac97ea7f79f7e4e9de6b9a3d65d5af734fc7313923017aefacaf462d",
+        "decision_0_response.json": "52d5d6c2e89bd47a0c129494860eb471fa3f82df4e3262132c38731aa73300f8",
+        "decision_0_unvalidated.json": "006d528c839fd2b31cf67ecbb3b7243dcb81ab7ac34adbfbd7f8354e5cd3ea2c",
+        "dut.log": "1c50d476c1242c6140867360435d7a47e10520539b673b10f193030502d45bab",
+        "generator/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "generator/elf_validation.json": "ea852b375342446a7757ee86218ddae564dc8159faf9a7c1a4045e96f89ebc37",
+        "generator/generated/link.ld": "eef2abbc5ee3341a4c16fadad765ac9a62f6c16451ecb43ce3562184c6ba05d4",
+        "generator/generated/program.S": "01d407f863ccddb3525856c15e748b2cd8a359d6f2c5dd33087f87df47f7dca1",
+        "generator/generated/program.elf": "1c937da4d828e2173c73620ae0b456d1962e67a016719b78d19deda46ea1f0ce",
+        "generator/generated/testcase.json": "0c893c3020da53867247dd821cf1632ef885e38ab2619e3dcc354da097c50618",
+        "logs/round1b/coverage_smoke.dat": "a89e21e4541c289328de91c1c06ca63bacc6a9d4d22646dbb7295e11cab62165",
+        "native_bins.json": "5acdb51d044d2be52fcf3261779bbcf0a84d36854b023e90c6bcf70dcc5e61bb",
+        "normalized.json": "5c241d8eab64d39373e273214e6e1694fc582e71ff1322dec100177cc7aab504",
+        "plan.json": "78e4f843d0610a39b38587ecc63c784e13f8ef9e72458d63c25b482eaf751e85",
+        "replay_inputs.json": "0741810f3aab699d20b16522a46e7a3426c8ac07af33f10e13ab63e93af2ddbc",
+        "selector_context.json": "e1be9834c26172410013910249262f0a72eb6eb058589f7eef41fd8b8f3a85bf",
+        "spike.log": "822545e6a81fa92a3156773be2b0070faa3921928107b414195b4d2ed6ca4e33",
+        "trace_hart_0.dasm": "ad8b224eb078234b0013b2f08cde86f756dbc4222bf54bb569a8e3fd73ad4ce9",
+        "trace_rvfi_hart_00.dasm": "da6972b600f271dffb4013cf9c1961d75387bfe63a045283cabf825d303668d1"
+      }
+    }
+  ],
+  "stop": "ROUND_BUDGET",
+  "checkpoint_sha256": {
+    "observed.dat": "c9d466e51513e5623bfcadd423e1f3998966022c112b99f9c7dbd4418da48e2f",
+    "validated.dat": "bed5bd076579704b9cbe132540042a03910c6a668ecb00ee1fb272931b8ff6b8",
+    "frozen_policy.tsv": "92ed2f40c3865ed18d35af10201a431e203fe22771148c9b23c6c235128df00d"
+  },
+  "provider": "claude-code",
+  "model": "claude-opus-5-5",
+  "max_cycles_per_attempt": 30000,
+  "final": [
+    1664,
+    1622
+  ],
+  "seconds": 21.526,
+  "observed_delta_total": 0,
+  "validated_delta_total": 1,
+  "reported_dut_cycles": 371,
+  "cycle_budget_upper_bound": 30000,
+  "performance": {
+    "attempts": 1,
+    "replay_attempts": 1,
+    "validated_target_seconds": {
+      "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S": 21.52
+    },
+    "validated_bins_per_hour": 167.24
+  }
+}

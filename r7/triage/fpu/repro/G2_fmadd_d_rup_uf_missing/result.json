@@ -1,0 +1,29 @@
+{
+ "name": "G2_fmadd_d_rup_uf_missing",
+ "group": "RC-FMA-UF-MINNORMAL",
+ "source": "r7/bench/runs/ext1/E0/claude/seed5/round_035/attempt_4",
+ "source_pc": "0x80000a3c",
+ "op": "fmadd",
+ "w": 64,
+ "rm": "rup",
+ "operands": [
+  "0xfffffffffffff",
+  "0x1",
+  "0xfffffffffffff"
+ ],
+ "gate": "PASS_SCOPED",
+ "oracle": {
+  "GPR_RESULT": "FAIL",
+  "STORE_MEM": "FAIL",
+  "FFLAGS": "FAIL"
+ },
+ "dut_result": "0x10000000000000",
+ "dut_flags": "NX",
+ "spike_result": "0x10000000000000",
+ "spike_flags": "UF|NX",
+ "ieee_result": "0x10000000000000",
+ "ieee_flags": "UF|NX",
+ "dut_matches_ieee": false,
+ "spike_matches_ieee": true,
+ "reproduced": true
+}

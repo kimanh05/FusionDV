@@ -1,0 +1,101 @@
+{
+  "bin_id": "cg_d_ext_conv.cross_conv_opcode_boundary.FCVT_W_D_x_min_in_range",
+  "feature_group": "cg_d_ext_conv",
+  "applicability": "IN_FROZEN_DENOMINATOR; semantic applicability requires evidence",
+  "scope_status": "HOLD_KNOWN_ISSUE_REVIEW",
+  "observed": false,
+  "validated": false,
+  "hit_condition": {
+    "point": "cross_conv_opcode_boundary : cross cp_d_conv_opcode, cp_boundary_class",
+    "components": [
+      "cp_d_conv_opcode : coverpoint mn",
+      "cp_boundary_class : coverpoint bnd iff (bnd_v)"
+    ],
+    "label": "FCVT_W_D_x_min_in_range",
+    "resolved_terms": {
+      "FCVT_W_D": "{I_FCVT_W_D}",
+      "min_in_range": "{1}"
+    },
+    "term_details": [
+      {
+        "coverpoint": "cp_d_conv_opcode",
+        "label": "FCVT_W_D",
+        "value": "{I_FCVT_W_D}",
+        "expression": "{I_FCVT_W_D}",
+        "array": false,
+        "line": 93
+      },
+      {
+        "coverpoint": "cp_boundary_class",
+        "label": "min_in_range",
+        "value": "{1}",
+        "expression": "{1}",
+        "array": false,
+        "line": 110
+      }
+    ],
+    "all_terms_resolved": true,
+    "cross_constraints": [
+      {
+        "line": 115,
+        "sv": "ignore_bins no_int  = binsof(cp_d_conv_opcode) intersect {I_FMV_X_D, I_FMV_D_X, I_FCVT_S_D, I_FCVT_D_S};"
+      },
+      {
+        "line": 116,
+        "sv": "ignore_bins i2f_oor = binsof(cp_d_conv_opcode) intersect {I_FCVT_D_W, I_FCVT_D_WU, I_FCVT_D_L, I_FCVT_D_LU} &&\n                            binsof(cp_boundary_class.just_below_min_or_above_max);"
+      }
+    ],
+    "clock": "posedge cif.clk",
+    "line": 114,
+    "declaration": "cross_conv_opcode_boundary : cross cp_d_conv_opcode, cp_boundary_class {",
+    "sample_calls": [
+      {
+        "line": 197,
+        "sv": "cg_d_ext_conv_i.sample(r.mn, sgn, is_int, r.rm_eff, rm_s, 0, 1'b0);"
+      },
+      {
+        "line": 199,
+        "sv": "if (bm[k]) cg_d_ext_conv_i.sample(r.mn, sgn, is_int, r.rm_eff, rm_s, k, 1'b1);"
+      }
+    ],
+    "sampler_regions": [
+      {
+        "line": 127,
+        "sv": "function automatic bit fma_disc_d(rv_instr_e mn, logic [63:0] a, logic [63:0] b, logic [63:0] c, logic [63:0] res);\n    real p, u;\n    if (is_nan64(a) || is_nan64(b) || is_nan64(c) || is_nan64(res)) return 1'b0;\n    p = $bitstoreal(a) * $bitstoreal(b);              // product rounded once to FP64\n    case (mn)\n      I_FMADD_D:  u =  p + $bitstoreal(c);\n      I_FMSUB_D:  u =  p - $bitstoreal(c);\n      I_FNMSUB_D: u = -p + $bitstoreal(c);\n      default:    u = -p - $bitstoreal(c);\n    endcase\n    return $realtobits(u) != res;\n  endfunction"
+      },
+      {
+        "line": 140,
+        "sv": "function automatic logic [3:0] bnd_mask(rv_instr_e mn, logic [63:0] src, logic [63:0] res, logic [4:0] ff);\n    logic [3:0] m; m = '0;\n    case (mn)\n      I_FCVT_W_D, I_FCVT_WU_D, I_FCVT_L_D, I_FCVT_LU_D: begin\n        if (is_nan64(src)) return '0;\n        if (src[62:0] == '0) begin m[0] = 1'b1; return m; end\n        if (ff[4])           begin m[3] = 1'b1; return m; end\n        case (mn)\n          I_FCVT_W_D:  begin m[1] = (res == 64'hFFFF_FFFF_8000_0000); m[2] = (res == 64'h0000_0000_7FFF_FFFF); end\n          I_FCVT_WU_D: begin m[1] = (res == 64'h0);                   m[2] = (res == 64'hFFFF_FFFF_FFFF_FFFF); end\n          I_FCVT_L_D:  begin m[1] = (res == 64'h8000_0000_0000_0000); m[2] = (res == 64'h7FFF_FFFF_FFFF_FFFF); end\n          default:     begin m[1] = (res == 64'h0);                   m[2] = (res == 64'hFFFF_FFFF_FFFF_FFFF); end\n        endcase\n      end\n      I_FCVT_D_W:  begin m[0] = (src[31:0] == 0); m[1] = (src[31:0] == 32'h8000_0000); m[2] = (src[31:0] == 32'h7FFF_FFFF); end\n      I_FCVT_D_WU: begin m[0] = (src[31:0] == 0); m[1] = (src[31:0] == 0);             m[2] = (src[31:0] == 32'hFFFF_FFFF); end\n      I_FCVT_D_L:  begin m[0] = (src == 0); m[1] = (src == 64'h8000_0000_0000_0000); m[2] = (src == 64'h7FFF_FFFF_FFFF_FFFF); end\n      I_FCVT_D_LU: begin m[0] = (src == 0); m[1] = (src == 0); m[2] = (src == 64'hFFFF_FFFF_FFFF_FFFF); end\n      default: ;\n    endcase\n    return m;\n  endfunction"
+      },
+      {
+        "line": 163,
+        "sv": "task automatic sample_rec(cov_rec_t r);\n    logic [63:0] src [3];\n    bit          sv  [3];\n    sv[0] = ariane_pkg::is_rs1_fpr(r.op); src[0] = r.opa;\n    sv[1] = ariane_pkg::is_rs2_fpr(r.op); src[1] = r.opb;\n    sv[2] = ariane_pkg::is_imm_fpr(r.op); src[2] = r.imm;\n    // COV-025 (C.FLD/C.FLDSP/C.FSD/C.FSDSP counted as FLD/FSD)\n    if (r.mn == I_FLD) cg_d_ext_mem_i.sample(r.mn, r.result);\n    if (r.mn == I_FSD && r.ops_vld) cg_d_ext_mem_i.sample(r.mn, r.opb);\n    // COV-026\n    if (r.mn inside {[I_FADD_D:I_FSQRT_D]}) begin\n      cg_d_ext_arith_i.sample(r.mn, r.rm_eff, FC_NORM_OTHER, 1'b0, r.fflags);\n      if (r.ops_vld) for (int k = 0; k < 3; k++)\n        if (sv[k]) cg_d_ext_arith_i.sample(r.mn, r.rm_eff, f64_cls(src[k]), 1'b1, r.fflags);\n    end\n    // COV-027\n    if (r.mn inside {[I_FMADD_D:I_FNMADD_D]})\n      cg_d_ext_fma_i.sample(r.mn, r.rm_eff,\n                            r.ops_vld && r.rm_eff == 3'd0 && fma_disc_d(r.mn, r.opa, r.opb, r.imm, r.result));\n    // COV-028\n    if (r.mn inside {I_FEQ_D, I_FLT_D, I_FLE_D, I_FCLASS_D, I_FMIN_D, I_FMAX_D, I_FSGNJ_D, I_FSGNJN_D, I_FSGNJX_D}) begin\n      cg_d_ext_misc_i.sample(r.mn, FC_NORM_OTHER, 1'b0);\n      if (r.ops_vld) for (int k = 0; k < 3; k++)\n        if (sv[k]) cg_d_ext_misc_i.sample(r.mn, f64_cls(src[k]), 1'b1);\n    end\n    // COV-029\n    if (r.mn inside {I_FCVT_W_D, I_FCVT_WU_D, I_FCVT_L_D, I_FCVT_LU_D, I_FCVT_D_W, I_FCVT_D_WU,\n                     I_FCVT_D_L, I_FCVT_D_LU, I_FCVT_S_D, I_FCVT_D_S, I_FMV_X_D, I_FMV_D_X}) begin\n      bit         is_int, sgn, rm_s;\n      logic [3:0] bm;\n      is_int = r.mn inside {I_FCVT_W_D, I_FCVT_WU_D, I_FCVT_L_D, I_FCVT_LU_D, I_FCVT_D_W, I_FCVT_D_WU, I_FCVT_D_L, I_FCVT_D_LU};\n      sgn    = r.mn inside {I_FCVT_W_D, I_FCVT_L_D, I_FCVT_D_W, I_FCVT_D_L};\n      rm_s   = r.mn inside {I_FCVT_W_D, I_FCVT_WU_D, I_FCVT_L_D, I_FCVT_LU_D, I_FCVT_D_L, I_FCVT_D_LU, I_FCVT_S_D};\n      bm     = r.ops_vld ? bnd_mask(r.mn, r.opa, r.result, r.fflags) : '0;\n      cg_d_ext_conv_i.sample(r.mn, sgn, is_int, r.rm_eff, rm_s, 0, 1'b0);\n      for (int k = 0; k < 4; k++)\n        if (bm[k]) cg_d_ext_conv_i.sample(r.mn, sgn, is_int, r.rm_eff, rm_s, k, 1'b1);\n    end\n  endtask"
+      },
+      {
+        "line": 203,
+        "sv": "always `CVA6_COV_EDGE begin\n    if (cif.rst_n)\n      for (int i = 0; i < NCP; i++)\n        if (cif.ret[i].valid && is_dp_mn(cif.ret[i].mn))\n          sample_rec(cif.ret[i]);\n  end"
+      }
+    ],
+    "fp_mask": {
+      "opcode": "I_FCVT_W_D",
+      "mask_bit": 1,
+      "can_emit": true,
+      "source_line": 140
+    }
+  },
+  "known_issues": [
+    "KI-FCVT-NV"
+  ],
+  "backend_candidate_routes": [
+    "DRVFUZZ:GENERAL",
+    "DRVFUZZ:FP_CONVERSIONS",
+    "CASCADE:default"
+  ],
+  "admitted_exact_backends": [],
+  "execution_status": "NOT_ADMITTED_BY_THIS_VIEW",
+  "acceptance": "Test PASS + no untriaged mismatch + target sampling evidence; validated uses unchanged per-bin oracle",
+  "evidence": "r7/build/src-r7/src/cov/d_ext_cov.sv",
+  "reason": "FP_OPERAND_ROUNDING_AND_REPRESENTABILITY_CONSTRAINT",
+  "pilot_review": "Conditional KI-FCVT-NV probe: nonintegral source RTZ; no waiver; fail on any mismatch",
+  "capability": "PREPARED_NOT_LIVE_VERIFIED"
+}

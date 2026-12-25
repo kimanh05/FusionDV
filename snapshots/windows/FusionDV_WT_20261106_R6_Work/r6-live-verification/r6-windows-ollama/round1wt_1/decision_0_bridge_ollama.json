@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:4b-instruct",
+  "created_at": "2026-11-06T02:57:06.4791565Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"backend\": \"DirectedFP\",\n  \"citations\": [\n    \"cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S\",\n    \"src/cov/d_ext_cov.sv:97@5848b6e950cc\",\n    \"COV-029\",\n    \"FL-023\",\n    \"TP-014\",\n    \"RUN-c177c405285037e5\"\n  ],\n  \"constraints\": [\n    \"operand: +1.5\",\n    \"rounding: RNE\",\n    \"csr: mstatus.FS, fflags\",\n    \"sequence: Enable FS, clear flags, convert, compare raw bits and flags\"\n  ],\n  \"expected_hit\": \"Exact match of FCVT.D.S result and zero fflags in WT and Spike assembly\",\n  \"interpretation\": \"Hole persists due to lack of validated raw-bit comparison and flag zeroing; backend-only run with no delta gain indicates no actual execution of targeted predicate.\",\n  \"oracle\": \"WT_SPIKE_STRICT\",\n  \"status\": \"EXECUTABLE\",\n  \"stimulus\": \"Convert +1.5 from S to D with RNE, verify raw bits and zero fflags in assembly, compare WT and Spike results\",\n  \"strategy\": \"Add directed FP stimulus with raw bit and flag validation to achieve architectural result match and trap context consistency\",\n  \"target_id\": \"cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S\",\n  \"tradeoff\": \"Increased stimulus complexity vs. guaranteed architectural coverage of FP conversion path\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 202669488300,
+  "load_duration": 22931939600,
+  "prompt_eval_count": 1730,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 84762213000,
+  "eval_count": 343,
+  "eval_duration": 94598856000
+}

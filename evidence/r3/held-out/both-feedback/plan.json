@@ -1,0 +1,41 @@
+{
+  "decision": {
+    "action_id": "EXPLORE_STATE_BMC",
+    "first_check": "Generate one new ELF testcase.",
+    "reason": "It has unobserved holes and is prioritized for new hypotheses.",
+    "execution_ready": false
+  },
+  "planner": "windows-ollama",
+  "requested_goal": "AUTO",
+  "resume_binding": {
+    "round": "round1wt_9"
+  },
+  "candidates": [
+    {
+      "id": "EXPLORE_STATE_BMC",
+      "target": "cg_pmp.cp_pmp_permission_scenario.W_allow_store",
+      "backend": "CVA6 bounded module RTL",
+      "strategy": "STATE",
+      "profile": "CVA6_JALR_PROXY_BMC_V120",
+      "capability": "BOUNDED_PROXY_FORMAL_WITNESS_TO_NATIVE_DUT",
+      "execution_ready": false,
+      "missing_bin_count": 1,
+      "example_bin_ids": [
+        "cg_pmp.cp_pmp_permission_scenario.W_allow_store"
+      ],
+      "exact_bin_to_cov": {
+        "cg_pmp.cp_pmp_permission_scenario.W_allow_store": null
+      },
+      "mapping_status": "PINNED_NATIVE_SAMPLER_REQUIRES_REPLAY",
+      "sampling_predicate": "Locked NAPOT entry permits SD in M-mode",
+      "preflight": "Fresh solver witness -> synthesized ELF -> isolated full DUT -> RVFI and native target HIT required. RTL_PMP_MODULE_ONLY; locked M-mode NAPOT; full-core BMC not checked"
+    }
+  ],
+  "state_binding": {
+    "profile": "CVA6_JALR_PROXY_BMC_V120",
+    "target": "cg_pmp.cp_pmp_permission_scenario.W_allow_store",
+    "profile_sha256": "f5198d5f9067b3ca970b8e11c4658257e1f71d130aa55795c6a9b70a27f771f6",
+    "scope": "RTL_PMP_MODULE_ONLY; locked M-mode NAPOT; full-core BMC not checked",
+    "coverage_universe": "WT_NATIVE"
+  }
+}

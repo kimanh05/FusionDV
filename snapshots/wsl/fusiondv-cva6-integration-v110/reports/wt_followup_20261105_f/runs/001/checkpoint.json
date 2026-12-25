@@ -1,0 +1,72 @@
+{
+  "result": {
+    "name": "clint_reserved_middle_negative",
+    "target": [
+      "cg_memory_map.cp_boundary_class.middle",
+      "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_R",
+      "cg_memory_map.cross_window_boundary_access.control_0x02010000_x_middle_x_W"
+    ],
+    "compile_returncode": 0,
+    "origin": "POST_E0_DIRECTED",
+    "elf": "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_f/tests/clint_reserved_middle_negative/test.elf",
+    "elf_sha256": "804ae8f50abee6896ad2b3a37ceab46150a81f1ef9401cf04c9a84fa9a41b300",
+    "spike_command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "--pmpregions=8",
+      "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_f/tests/clint_reserved_middle_negative/test.elf"
+    ],
+    "simulator": "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+    "cases": [],
+    "index": 1,
+    "directory": "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_f/runs/001/attempt-1793870742966498812",
+    "validation": "MISMATCH_OR_RUN_FAILURE",
+    "coverage_eligible": false,
+    "dut": {
+      "command": [
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/scope_continue_20261104/harness/Variane_native_signature",
+        "--seed=20261028",
+        "--max-cycles=200000",
+        "+debug_disable=1",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_f/tests/clint_reserved_middle_negative/test.elf",
+        "+tohost_addr=80004000",
+        "+time_out=200000"
+      ],
+      "returncode": 1,
+      "seconds": 0.316
+    },
+    "dut_completion": false,
+    "deviations": [],
+    "coverage_output": "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_f/runs/001/attempt-1793870742966498812/logs/round1b/coverage_smoke.dat",
+    "spike": {
+      "command": [
+        "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+        "-l",
+        "--log-commits",
+        "--isa=rv64gc",
+        "--pmpregions=8",
+        "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_f/tests/clint_reserved_middle_negative/test.elf"
+      ],
+      "returncode": 1,
+      "seconds": 0.066
+    },
+    "trace_commits": [
+      27,
+      27
+    ],
+    "first_mismatch": null,
+    "validation_scope": "Ordered PC/opcode/privilege/GPR/FPR through tohost; no full memory/CSR/trap equivalence",
+    "validated_eligible": false
+  },
+  "evidence": {
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_f/runs/001/attempt-1793870742966498812/dut.log": "cc31b3142ff2a036e77cbbd5298997fb89e5638e554c5e7e182a73d75029073c",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_f/runs/001/attempt-1793870742966498812/spike.log": "17e9cfa3d4f88d61ab0095b1eb5c12ddbe591a1ab809f37f51740c33abebacea",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_f/runs/001/attempt-1793870742966498812/trace_rvfi_hart_00.dasm": "593b886e791938d65b38831455e3d5b059e2ab26cad932852e63762170bf480c",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_f/runs/001/attempt-1793870742966498812/result.json": "be02989276fcfabb95baa3bdd062d9e61b10633ef7115a187d119df6bb77b556",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_f/runs/001/attempt-1793870742966498812/trace_hart_0.dasm": "ca4a058532468812250772a158a1b137353bddf43d3d715bcf91bdea5101f068",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_f/runs/001/attempt-1793870742966498812/normalized.json": "f851d0918e5b5183707903038747a7c9ad810025573b7d2132fb708c721bd671",
+    "/home/kiman/fusiondv-cva6-integration-v110/reports/wt_followup_20261105_f/runs/001/attempt-1793870742966498812/logs/round1b/coverage_smoke.dat": "efcdfd055164576ed431439ac7678f54e8870e9f303a38ca6959e645ec6e54a2"
+  }
+}

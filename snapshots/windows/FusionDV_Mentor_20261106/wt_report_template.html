@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CVA6 Functional Coverage · Detailed Cross Report · WT · 05/11/2026</title>
+<style>/* ORIGINAL_STYLE */
+summary{cursor:pointer;color:#285b83}.report-pre{overflow:auto;max-height:22rem;background:#f3f7fa;padding:12px}.scroll-table{max-height:37rem}.crossTable th:first-child{width:31%}.crossTable th:nth-child(2){width:23%}.filterlabel{font-size:12px;color:var(--muted)}.stat .n,.percentage{white-space:nowrap}
+</style>
+</head>
+<body><main class="layout">
+<header class="top"><div><p class="eyebrow">FusionDV / CVA6 · Functional Coverage</p>
+<h1>CVA6 Functional Coverage · Detailed Analysis</h1>
+<p class="subtitle">Coverage theo covergroup, cross và exact native bin. Dữ liệu, bằng chứng tóm tắt và bộ lọc được nhúng trong một file HTML.</p></div><div class="date">WT · 05/11/2026</div></header>
+<section class="stats" id="stats" aria-label="Chỉ số coverage"></section>
+<div class="alert"><strong>Phạm vi đo</strong> <code>cv64a6_imafdc_sv39_config_pkg.sv</code> (WT), snapshot cuối stage F. HPDcache dùng cấu hình riêng và chỉ có smoke AMO, 22/22 commit khớp Spike.</div>
+<nav class="quicknav" aria-label="Điều hướng">
+<a href="#overview">Tổng quan</a><a href="#groups">Covergroup</a><a href="#cross">Cross</a><a href="#bins">Danh sách bin</a><a href="#evidence">Bằng chứng</a><a href="#fusion">FusionDV</a></nav>
+<section class="sections" style="margin-top:16px">
+<article class="panel briefing" id="overview">
+<div class="briefhead"><div><h2>Tổng quan coverage và khoảng trống WT</h2><p>So với seed sau re-audit, có 13 bin observed mới và 216 bin validated mới. Cả 13 bin observed mới đều có validation.</p></div><span class="briefmark">Snapshot chốt · WT</span></div>
+<div class="briefbody">
+<div id="progress"></div>
+<div class="legend"><span><b class="dotgreen"></b>Observed · exact key có count RTL dương</span><span><b class="dotblue"></b>Validated · exact key có credit được chấp nhận</span></div>
+<div class="keypoints">
+<div class="keypoint"><b>Policy theo exact native ID</b><p>2.219 native, loại 193 confirmed N/A theo RTL/sampler/config và 6 native ignore. Mẫu số WT còn 2.020. Quyết định và căn cứ xem ở từng bin.</p></div>
+<div class="keypoint"><b>280 bin được giữ trong scope</b><p>172 suspect/unproven và 108 bin có giới hạn harness. Audit mới có thêm bằng chứng reachability nhưng giữ policy đóng băng. Waiver = 0.</p></div>
+<div class="keypoint"><b>216 validated mới</b><p>202 strict RTL–Spike. 14 từ oracle RVFI độc lập có negative control, gồm 10 CLINT/MMIO readback, 3 ECALL cause/EPC và 1 MISA WARL.</p></div>
+</div>
+<div class="briefscript">52 bin có event RTL nhưng còn thiếu credit. 356 bin chưa có event. Cả hai nhóm tạo thành 408 bin chưa validated.</div>
+</div></article>
+<article class="panel"><div class="panelhd"><div><h2>Nhóm còn nhiều khoảng trống</h2><p class="description">Xếp theo số bin thiếu từ snapshot WT. Chọn nhóm để xem cross và bin tương ứng.</p></div></div><div class="hardgrid" id="holes"></div></article>
+<div class="mainGrid" id="groups">
+<article class="panel"><div class="panelhd"><div><h2>Covergroup</h2><p class="description">Observed trên số bin trong scope. Sắp xếp theo observed MISS.</p></div></div>
+<div class="controls"><input id="groupSearch" type="search" aria-label="Tìm covergroup" placeholder="Tìm covergroup"><select id="groupFilter" aria-label="Trạng thái covergroup"><option value="">Mọi nhóm</option><option value="missing">Còn bin chưa observed</option><option value="gap">Còn bin chưa validated</option><option value="complete">Đã validated toàn bộ scope</option></select></div>
+<div class="grouplist" id="groupList"></div></article>
+<article class="panel"><div class="panelhd"><div><h2>Chi tiết covergroup</h2><p class="description">Observed, validated và policy của nhóm đang chọn.</p></div></div><div class="panelbody" id="groupDetail"></div></article></div>
+<article class="panel" id="cross"><div class="panelhd"><div><h2>Cross coverage · Thành phần ghép và tổ hợp native</h2><p class="description">Bảng tổng hợp đầy đủ cross có native key trong snapshot. Chọn một cross để lọc bin.</p></div></div>
+<div class="crossLead">Tên coverpoint ghép lấy từ khai báo SystemVerilog khi đối chiếu được. Số liệu lấy từ các native key thực tế. Mẫu số từng cross chỉ gồm bin được giữ trong scope.</div>
+<div class="crossStats" id="crossStats"></div>
+<div class="controls"><input id="crossSearch" type="search" aria-label="Tìm cross" placeholder="Tìm cross hoặc thành phần"><select id="crossFilter" aria-label="Trạng thái cross"><option value="">Mọi cross</option><option value="missing">Còn bin chưa observed</option><option value="gap">Còn bin chưa validated</option></select></div>
+<div class="tablewrap scroll-table"><table class="crossTable"><thead><tr><th>Covergroup / cross</th><th>Coverpoint được ghép</th><th>Observed</th><th>Validated</th><th>Thiếu O / V</th><th>Loại</th><th>Drilldown</th></tr></thead><tbody id="crossRows"></tbody></table></div></article>
+<article class="panel" id="bins"><div class="panelhd"><div><h2>Danh sách coverage bin</h2><p class="description">Đủ native ID. Mở từng dòng để xem source, policy, căn cứ audit và bằng chứng mới nếu có.</p></div></div>
+<div class="controls"><input id="binSearch" type="search" aria-label="Tìm bin" placeholder="Tìm ID, source, test hoặc lý do">
+<select id="binStatus" aria-label="Trạng thái bin"><option value="">Mọi trạng thái</option><option value="missing">Chưa observed</option><option value="observed">Observed, thiếu validation</option><option value="gap">Chưa validated trong scope</option><option value="validated">Validated</option><option value="excluded">Audit excluded</option></select>
+<select id="binKind" aria-label="Loại bin"><option value="">Coverpoint và cross</option><option value="coverpoint">Chỉ coverpoint</option><option value="cross">Chỉ cross</option></select>
+<button class="btn" id="clearCross" hidden>Bỏ lọc cross</button><button class="btn primary" id="csv">Xuất CSV kết quả lọc</button></div>
+<div class="tablewrap"><table><thead><tr><th>Exact native ID / chi tiết</th><th>Trạng thái</th><th>Observed count</th><th>Validated count</th></tr></thead><tbody id="binRows"></tbody></table></div>
+<div class="pagination"><span id="pageInfo" aria-live="polite"></span><div class="actions"><button id="prev" class="btn">Trang trước</button><button id="next" class="btn">Trang sau</button></div></div></article>
+<article class="panel" id="evidence"><div class="panelhd"><div><h2>Bằng chứng WT, lỗi mở và smoke HPDcache</h2><p class="description">19 ca dương, 19 negative control và 22 kiểm tra mutation của checker độc lập.</p></div></div>
+<div class="panelbody">
+<p>RTL ca dương có 15 PASS, 3 FAIL, 1 timeout. Đối chứng có 15 lần RTL vào nhánh FAIL mong đợi, 3 lần vào nhánh PASS khi tái hiện sai khác và 1 timeout. Credit chỉ đến từ cặp có ca dương RTL PASS và đối chứng RTL FAIL, với đúng native key và oracle của bin đích.</p>
+<details><summary>38 dòng kết quả test · RTL/Spike và oracle</summary><div class="tablewrap"><table><thead><tr><th>Stage / test</th><th>First tohost RTL/Spike</th><th>Exit RTL/Spike</th><th>Strict</th><th>Oracle</th><th>Deviation</th></tr></thead><tbody id="testRows"></tbody></table></div></details>
+<h3 style="margin-top:16px">Lỗi và giới hạn còn mở</h3>
+<ul>
+<li>Bảy ca replay cùng ELF giữ trạng thái FAIL. <code>lr_misaligned</code> cause 6/4, <code>lr_pmp_denied</code> 7/5, <code>lr_pmp_readonly</code> vào handler FAIL trên RTL. Hai ca <code>unmapped_read/write</code> retire dù harness báo AXI error. Hai ca <code>zext_h/compressed_zext_h</code> illegal trên RTL, Spike ghi <code>0xbeef</code>.</li>
+<li>PMP TOR lower-bound lock · stage D, RTL vẫn đổi <code>pmpaddr0</code> khi entry TOR kế tiếp khóa và entry trước OFF. Test address matching tại hai biên ở stage C đã PASS.</li>
+<li>MPP WARL · RTL đọc lại giá trị dành riêng MPP=2, Spike giữ 0. Probe khôi phục CSR, chưa thử MRET vào MPP=2.</li>
+<li>ECALL · RTL đưa <code>0x73</code> vào <code>mtval</code>, Spike trả 0. Oracle độc lập chỉ cấp ba credit cause/source/target, để nguyên lỗ tval. EBREAK tval và C.EBREAK trap sample vẫn mở.</li>
+<li>FP · sai khác FSQRT/FDIV từ re-audit còn mở và chưa replay trong lượt WT này. Bằng chứng CLINT alias/readback và PLIC priority chưa bao phủ interrupt delivery, PLIC claim/complete hoặc no-retrigger IRQ.</li>
+</ul>
+<p><b>HPDcache</b> · <code>cv64a6_imafdc_sv39_hpdcache_config_pkg.sv</code>, build Verilator 5.052. Smoke <code>ram_amoadd</code> cho tohost=1 ở cả hai phía, exit 0/0 và khớp 22/22 commit. Kết quả lưu riêng.</p>
+<details><summary>HPDcache smoke và SHA nguồn WT</summary><pre class="report-pre" id="provenance"></pre></details>
+</div></article>
+<article class="panel" id="fusion"><div class="panelhd"><div><h2>FusionDV · Trạng thái bàn giao</h2><p class="description">Release <code>FusionDV_Mentor_20261106.tar.gz</code> · smoke điều phối dùng baseline Round1G riêng.</p></div></div>
+<div class="panelbody">
+<p>Bộ điều phối lấy coverage holes và feedback, kiểm preflight, đưa action hợp lệ vào prompt compact, xác minh schema và ràng buộc semantic rồi chạy generator. DATA là DRVFuzz, SEQUENCE là Cascade, STATE là BMC proxy. Pending ledger ghi kết quả theo exact ID. Lần AUTO với Qwen thấy ba backend khả dụng và chọn DATA trong chế độ lập plan.</p>
+<p>Ba nhánh đã có dry run và live smoke với goal riêng. STATE chạy Z3 cover hai bước trên branch-unit proxy, sinh một witness, dựng ELF rồi replay trên CVA6. RVFI khớp input, đích và link, sampler ghi một <code>HIT_CANDIDATE</code> ở <code>cg_rv64i_ctrl.cp_jalr_preclear_bit0.preclear_bit0_1</code>. Phạm vi xác nhận là reachability một predicate JALR và replay. Full-core formal, tương đương kiến trúc và sign-off còn ngoài phạm vi.</p>
+<p>Bridge trong release khớp SHA pin <code>9bbcca9a…</code>. Bridge repo WSL gốc kiểm ngày 05/11 có SHA <code>0d843b02…</code>. Dùng snapshot bridge/sampler của release. Máy mentor cần OSS CAD Suite build 20261013 và toolchain khớp pin trước khi STATE khả dụng. Preflight loại STATE nếu thiếu hoặc lệch SHA.</p>
+<p>Để đánh giá selector, chạy <code>--plan-only --goal AUTO</code> với cùng bộ holes và xem action, lý do và danh sách backend qua preflight. Claude đã có cấu hình adapter. Lần gọi live bàn giao sử dụng Qwen.</p>
+<details><summary>AUTO, preflight và log solver</summary><pre class="report-pre" id="fusionLogs"></pre></details>
+</div></article>
+</section>
+<footer class="foot">Nguồn membership · FusionDV_Work_20261105/reaudit/followup_wt · wt_evidence.tar.gz · wt_followup_20261105_f · observed.dat, validated.dat, frozen_policy.tsv. Giao diện kế thừa stylesheet của báo cáo 03/11. File này chạy offline.</footer>
+</main>
+<script type="application/json" id="DATA">/* WT_DATA */</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId('DATA').textContent);
+const all = data.bins;
+const num = n => n.toLocaleString('vi-VN');
+const percent = (n, d) => d ? (100*n/d).toFixed(2).replace('.', ',')+'%' : '—';
+const label = {missing:'Chưa observed',observed:'Observed · thiếu validation',validated:'Validated',excluded:'Audit excluded'};
+function el(tag, value, cls) {
+  const item = document.createElement(tag);
+  if (value !== undefined) item.textContent = value;
+  if (cls) item.className = cls;
+  return item;
+}
+function groupBy(rows, key) {
+  const result = new Map();
+  for (const row of rows) {
+    const id = key(row);
+    if (!result.has(id)) result.set(id, []);
+    result.get(id).push(row);
+  }
+  return result;
+}
+function counts(rows) {
+  const result = {scope:0, observed:0, validated:0, excluded:0, missing:0, gap:0};
+  for (const row of rows) {
+    if (row.status === 'excluded') { result.excluded++; continue; }
+    result.scope++;
+    if (row.observed > 0) result.observed++;
+    if (row.validated > 0) result.validated++;
+  }
+  result.missing = result.scope-result.observed;
+  result.gap = result.scope-result.validated;
+  return result;
+}
+function summaries(map) {
+  return [...map].map(([key, rows]) => ({key, ...counts(rows)}))
+    .sort((a,b) => b.missing-a.missing || b.gap-a.gap || a.key.localeCompare(b.key));
+}
+const groups = summaries(groupBy(all, b => b.group));
+const crosses = summaries(groupBy(all.filter(b => b.kind === 'cross'), b => b.group+'.'+b.point));
+const total = counts(all);
+const matches = (value, id) => value.toLowerCase().includes(byId(id).value.trim().toLowerCase());
+const metric = (name, n, hint, style) => {
+  const item = el('div',undefined,'stat '+style);
+  item.append(el('div',name,'label'),el('div',n,'n'),el('div',hint,'hint'));
+  byId('stats').append(item);
+};
+metric('Observed',percent(total.observed,total.scope),num(total.observed)+' / '+num(total.scope)+' bin','green');
+metric('Validated',percent(total.validated,total.scope),num(total.validated)+' / '+num(total.scope)+' bin','');
+metric('Chưa observed / chưa validated',num(total.missing)+' / '+num(total.gap),'52 bin observed thiếu validation','orange');
+metric('Covergroup',num(groups.length),num(all.length)+' native ID · '+num(total.excluded)+' loại theo audit','');
+function bar(name, n, d, gated) {
+  const row = el('div',undefined,'progressrow');
+  const track = el('div',undefined,'track');
+  const fill = el('div',undefined,gated?'fill gated':'fill');
+  fill.style.width = (d ? 100*n/d : 0)+'%';
+  track.append(fill);
+  row.append(el('span',name),track,el('span',percent(n,d),'percentage'));
+  return row;
+}
+byId('progress').append(bar('Observed',total.observed,total.scope,false),bar('Validated',total.validated,total.scope,true));
+let selectedGroup = '', selectedCross = '', page = 0;
+const pageSize = 40;
+function button(text, action, cls='btn') {
+  const item = el('button',text,cls);
+  item.type = 'button';
+  item.addEventListener('click',action);
+  return item;
+}
+function selectGroup(key) {
+  selectedGroup = key;
+  selectedCross = '';
+  page = 0;
+  render();
+}
+for (const [title, field] of [['Chưa observed','missing'],['Đã observed, thiếu validation','ungated']]) {
+  const box = el('div',undefined,'hardcard');
+  const head = el('div',undefined,'hardcardhead');
+  head.append(el('h3',title));
+  box.append(head);
+  const ranked = groups.map(g => ({...g,ungated:g.observed-g.validated})).sort((a,b)=>b[field]-a[field]);
+  for (const g of ranked.filter(g=>g[field]).slice(0,7)) {
+    const row = el('div',undefined,'harditem');
+    row.append(button(g.key,()=>{selectGroup(g.key); byId('groups').scrollIntoView();},'expand id'),
+      el('span',data.groupInfo[g.key]?.category || 'Covergroup WT','detail'),el('strong',num(g[field]),'count'));
+    box.append(row);
+  }
+  byId('holes').append(box);
+}
+function renderGroups() {
+  const list = byId('groupList');
+  const filter = byId('groupFilter').value;
+  list.replaceChildren(button('Tất cả covergroup',()=>selectGroup(''),'groupitem '+(!selectedGroup?'active':'')));
+  for (const g of groups) {
+    if (!matches(g.key,'groupSearch') || (filter==='complete' && (!g.scope || g.gap)) ||
+        (filter==='missing' && !g.missing) || (filter==='gap' && !g.gap)) continue;
+    const item = button('',()=>selectGroup(g.key),'groupitem '+(selectedGroup===g.key?'active':''));
+    item.setAttribute('aria-pressed',String(selectedGroup===g.key));
+    const mini = el('span',undefined,'mini');
+    const fill = el('i');
+    fill.style.width = (g.scope ? 100*g.observed/g.scope : 0)+'%';
+    mini.append(fill);
+    item.append(el('span',g.key,'name'),el('span',g.observed+'/'+g.scope,'nums'),mini);
+    list.append(item);
+  }
+  const g = groups.find(g=>g.key===selectedGroup) || total;
+  const info = data.groupInfo[selectedGroup];
+  const pane = byId('groupDetail');
+  pane.replaceChildren(el('h3',selectedGroup || 'Tất cả covergroup','detailsName'));
+  if (info) pane.append(el('p',info.category+' · '+info.focus,'grpPurpose'));
+  const cards = el('div',undefined,'keypoints');
+  for (const [name, value] of [['Scope / native',g.scope+' / '+(g.scope+g.excluded)],['Chưa observed',g.missing],['Chưa validated',g.gap]]) {
+    const card = el('div',undefined,'keypoint');
+    card.append(el('b',name),el('p',value));
+    cards.append(card);
+  }
+  pane.append(cards,bar('Observed',g.observed,g.scope,false),bar('Validated',g.validated,g.scope,true),
+    el('p','Audit excluded · '+g.excluded,'muted'));
+}
+function renderCross() {
+  const visible = crosses.filter(c => (!selectedGroup || c.key.startsWith(selectedGroup+'.')) &&
+    matches(c.key+' '+(data.crosses[c.key]?.members || ''),'crossSearch') &&
+    (!byId('crossFilter').value || c[byId('crossFilter').value]));
+  byId('crossStats').replaceChildren(el('span',visible.length+' / '+crosses.length+' cross'),
+    el('span',visible.reduce((n,c)=>n+c.missing,0)+' tổ hợp chưa observed'),
+    el('span',visible.reduce((n,c)=>n+c.gap,0)+' tổ hợp chưa validated'));
+  byId('crossRows').replaceChildren(...visible.map(c=>{
+    const row = el('tr');
+    row.append(el('td',c.key,'crossName'),el('td',data.crosses[c.key]?.members || 'Chưa đối chiếu được khai báo'),
+      el('td',c.observed+'/'+c.scope),el('td',c.validated+'/'+c.scope),el('td',c.missing+' / '+c.gap),el('td',c.excluded));
+    const cell = el('td');
+    cell.append(button('Xem bin',()=>{
+      selectedCross=c.key;
+      byId('binKind').value='cross';
+      byId('binStatus').value='';
+      byId('binSearch').value='';
+      page=0;
+      renderBins();
+      byId('bins').scrollIntoView();
+    }));
+    row.append(cell);
+    return row;
+  }));
+}
+function filteredBins() {
+  const status = byId('binStatus').value;
+  const kind = byId('binKind').value;
+  return all.filter(b=>(!selectedGroup || b.group===selectedGroup) &&
+    (!selectedCross || b.group+'.'+b.point===selectedCross) &&
+    (!status || (status==='gap' ? ['missing','observed'].includes(b.status) : b.status===status)) &&
+    (!kind || b.kind===kind) &&
+    matches([b.id,b.note,b.source,b.reason,b.credit?.test,b.credit?.oracle].join(' '),'binSearch'));
+}
+function renderBins() {
+  const rows = filteredBins();
+  const pages = Math.max(1,Math.ceil(rows.length/pageSize));
+  page = Math.min(page,pages-1);
+  byId('clearCross').hidden = !selectedCross;
+  byId('clearCross').textContent = selectedCross ? 'Bỏ lọc '+selectedCross : 'Bỏ lọc cross';
+  byId('binRows').replaceChildren(...rows.slice(page*pageSize,(page+1)*pageSize).map(b=>{
+    const row = el('tr');
+    const cell = el('td');
+    const detail = el('details');
+    const box = el('div',undefined,'more');
+    for (const [name,value] of [['Source native',b.source],['Policy',b.status==='excluded'?'exclude':'include'],
+      ['Lý do',b.note],['Phân loại audit',b.reason],['Predicate / điều kiện',b.predicate],
+      ['Căn cứ',b.audit],['Kết quả runtime',b.runtime],['Credit mới',b.credit && b.credit.test+' · '+b.credit.oracle],
+      ['Contract',b.credit?.contract],['SHA-256 native key',b.credit?.native_key_sha256],
+      ['SHA-256 ELF',b.credit?.elf_sha256],['SHA-256 trace RTL',b.credit?.rtl_trace_sha256],
+      ['SHA-256 trace Spike',b.credit?.spike_trace_sha256]]) {
+      if (value) box.append(el('div',name+' · '+value));
+    }
+    detail.append(el('summary',b.id,'binid'),box);
+    cell.append(detail);
+    row.append(cell,el('td',label[b.status],'tag '+(b.status==='excluded'?'model':b.status==='missing'?'env':'review')),
+      el('td',b.observed),el('td',b.validated));
+    return row;
+  }));
+  byId('pageInfo').textContent = num(rows.length)+' bin · Trang '+(page+1)+'/'+pages;
+  byId('prev').disabled = page===0;
+  byId('next').disabled = page+1>=pages;
+}
+function render(){ renderGroups(); renderCross(); renderBins(); }
+for (const id of ['groupSearch','groupFilter']) byId(id).addEventListener('input',renderGroups);
+for (const id of ['crossSearch','crossFilter']) byId(id).addEventListener('input',renderCross);
+for (const id of ['binSearch','binStatus','binKind']) byId(id).addEventListener('input',()=>{page=0;renderBins();});
+byId('clearCross').addEventListener('click',()=>{selectedCross='';byId('binKind').value='';page=0;renderBins();});
+byId('prev').addEventListener('click',()=>{page--;renderBins();});
+byId('next').addEventListener('click',()=>{page++;renderBins();});
+byId('csv').addEventListener('click',()=>{
+  const fields = ['id','group','point','kind','status','observed','validated','source','reason','note'];
+  const quote = v => '"'+String(v).replaceAll('"','""')+'"';
+  const csv = [fields.join(','),...filteredBins().map(b=>fields.map(k=>quote(b[k])).join(','))].join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+  const link = el('a');
+  link.href=url;
+  link.download='CVA6_WT_20261105_bins.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+byId('testRows').replaceChildren(...data.tests.map(t=>{
+  const row = el('tr');
+  const pair = (a,b)=>(a||'—')+' / '+(b||'—');
+  for(const value of [t.stage.split('_').at(-1).toUpperCase()+' · '+t.test,pair(t.rtl_tohost,t.spike_tohost),
+    pair(t.rtl_exit,t.spike_exit),t.strict,t.oracle+(t.oracle_pass ? ' · '+t.oracle_pass : ''),t.deviations]) row.append(el('td',value));
+  return row;
+}));
+byId('provenance').textContent = JSON.stringify({WT_stage_F_SHA256:data.hashes,HPDcache_smoke:data.hpd},null,2);
+byId('fusionLogs').textContent = JSON.stringify(data.auto,null,2)+'\n\n'+data.preflight+'\n\n'+data.coverLog;
+render();
+</script>
+</body></html>

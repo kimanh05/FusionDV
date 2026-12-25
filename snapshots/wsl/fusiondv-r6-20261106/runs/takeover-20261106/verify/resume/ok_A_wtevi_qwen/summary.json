@@ -1,0 +1,272 @@
+{
+  "scope": "WT_R3_FINAL",
+  "denominator": 2020,
+  "post_r2": false,
+  "baseline": [
+    1664,
+    1621
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "status": "MEASURED",
+      "agent_plan": {
+        "constraints": [],
+        "backend": "DirectedFP",
+        "citations": [
+          "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+          "src/cov/d_ext_cov.sv:97@5848b6e950cc",
+          "COV-029",
+          "FL-023",
+          "TP-014",
+          "RUN-c177c405285037e5"
+        ],
+        "expected_hit": "Convert +1.5 S to D with RNE, verify raw bits and zero fflags in assembly",
+        "interpretation": "Hole persists due to lack of validated raw bit and flag comparison; no independent reference or trace alignment.",
+        "oracle": "WT_SPIKE_STRICT",
+        "status": "EXECUTABLE",
+        "stimulus": "Pinned operand +1.5, RNE rounding, enable FS, clear fflags, convert, validate raw result and flags against Spike.",
+        "strategy": "Run directed FP conversion with fixed operand and CSR controls; validate raw bits and fflags via Spike comparison.",
+        "target_id": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+        "tradeoff": "High precision required; execution time increases with full bit-level validation."
+      },
+      "selected_by": "windows-ollama",
+      "action": "DIRECTED_WT_FP",
+      "reason": "Hole persists due to lack of validated raw bit and flag comparison; no independent reference or trace alignment.",
+      "state_target": null,
+      "dut_returncode": 0,
+      "dut_status": "EXITED",
+      "dut_completed": true,
+      "cycles": 371,
+      "gate": "PASS_SCOPED",
+      "directed_replay": {
+        "target": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S",
+        "native_target_hit": true
+      },
+      "spike_returncode": 0,
+      "spike_status": "EXITED",
+      "commits": [
+        17,
+        17
+      ],
+      "first_tohost": [
+        1,
+        1
+      ],
+      "traps_reported": false,
+      "deviation": {
+        "deviation_lines": [
+          "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+        ],
+        "deviation_ids": [],
+        "deviation_event_count": 0,
+        "deviation_summary_counts": [
+          0
+        ],
+        "deviation_parse_issues": [],
+        "deviation_log_sha256": "98db8f814f5fe91d826f76c2537c89f5594fa0d46cf2060d4f6c2763131c5146",
+        "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+      },
+      "native_sha256": "a89e21e4541c289328de91c1c06ca63bacc6a9d4d22646dbb7295e11cab62165",
+      "elf_sha256": "2b2b0e19be6f9f5b314f7be7250c0c6c673c9eb22509ab3202a2d0e9e6b3c58f",
+      "observed_delta": [],
+      "validated_delta": [
+        "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S"
+      ],
+      "cumulative": [
+        1664,
+        1622
+      ],
+      "seconds": 137.119,
+      "evidence_sha256": {
+        "decision_0.json": "7d1836deaa42231b573964d6f15903f107f3fa1fab7d34ba10ad70e4e38ddf25",
+        "decision_0_bridge_metrics.json": "ec15f57014cac9ad5ed04bdae418c9fe727f5444e81e4e364ee172042c19cae4",
+        "decision_0_bridge_ollama.json": "3ac159e8f261e30f0c3dc66f47f78131143643a27b2826df27d9ff1613acc686",
+        "decision_0_bridge_request.json": "4d31658db9f1f00af6fb0e8c51139649c0c2dcb2cdf6098c2c008ef464b618b7",
+        "decision_0_metrics.json": "c33602d601747d8118ee574e0442729804facc22b696b8f45f1118c24370e11f",
+        "decision_0_unvalidated.json": "7d1836deaa42231b573964d6f15903f107f3fa1fab7d34ba10ad70e4e38ddf25",
+        "dut.log": "98db8f814f5fe91d826f76c2537c89f5594fa0d46cf2060d4f6c2763131c5146",
+        "generator/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "generator/elf_validation.json": "ea852b375342446a7757ee86218ddae564dc8159faf9a7c1a4045e96f89ebc37",
+        "generator/generated/link.ld": "eef2abbc5ee3341a4c16fadad765ac9a62f6c16451ecb43ce3562184c6ba05d4",
+        "generator/generated/program.S": "01d407f863ccddb3525856c15e748b2cd8a359d6f2c5dd33087f87df47f7dca1",
+        "generator/generated/program.elf": "2b2b0e19be6f9f5b314f7be7250c0c6c673c9eb22509ab3202a2d0e9e6b3c58f",
+        "generator/generated/testcase.json": "0c893c3020da53867247dd821cf1632ef885e38ab2619e3dcc354da097c50618",
+        "logs/round1b/coverage_smoke.dat": "a89e21e4541c289328de91c1c06ca63bacc6a9d4d22646dbb7295e11cab62165",
+        "native_bins.json": "5acdb51d044d2be52fcf3261779bbcf0a84d36854b023e90c6bcf70dcc5e61bb",
+        "normalized.json": "5c241d8eab64d39373e273214e6e1694fc582e71ff1322dec100177cc7aab504",
+        "plan.json": "d4335b3a4d60589f74a19ab1348c68c6715e1c378a125e8f50d114872b4ecd7d",
+        "replay_inputs.json": "9e748395dfde099170cd06cfa51f13c5dbb8123168d25a418ed4225e1c0eb6ef",
+        "selector_context.json": "e1be9834c26172410013910249262f0a72eb6eb058589f7eef41fd8b8f3a85bf",
+        "spike.log": "822545e6a81fa92a3156773be2b0070faa3921928107b414195b4d2ed6ca4e33",
+        "trace_hart_0.dasm": "ad8b224eb078234b0013b2f08cde86f756dbc4222bf54bb569a8e3fd73ad4ce9",
+        "trace_rvfi_hart_00.dasm": "da6972b600f271dffb4013cf9c1961d75387bfe63a045283cabf825d303668d1"
+      }
+    },
+    {
+      "round": 2,
+      "status": "MEASURED",
+      "agent_plan": {
+        "constraints": [],
+        "backend": "DirectedFP",
+        "citations": [
+          "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D",
+          "src/cov/d_ext_cov.sv:97@5848b6e950cc",
+          "COV-029",
+          "FL-023",
+          "TP-014",
+          "RUN-c177c405285037e5"
+        ],
+        "expected_hit": "Convert +1.5 from S to D with RNE, verify raw bits and zero fflags in assembly, match WT and Spike.",
+        "interpretation": "Hole persists due to lack of validated hit with exact operand steering and architectural trace comparison.",
+        "oracle": "WT_SPIKE_STRICT",
+        "status": "EXECUTABLE",
+        "stimulus": "Operand: +1.5, rounding: RNE, CSR: mstatus.FS, fflags, sequence: Enable FS, clear flags, convert, compare raw bits and flags.",
+        "strategy": "Run directed FP conversion with pinned operand and validate against Spike using raw bits and flags.",
+        "target_id": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D",
+        "tradeoff": "High precision required; minimal coverage gain per run due to strict architectural validation."
+      },
+      "selected_by": "windows-ollama",
+      "action": "DIRECTED_WT_FP",
+      "reason": "Hole persists due to lack of validated hit with exact operand steering and architectural trace comparison.",
+      "state_target": null,
+      "dut_returncode": 0,
+      "dut_status": "EXITED",
+      "dut_completed": true,
+      "cycles": 371,
+      "gate": "PASS_SCOPED",
+      "directed_replay": {
+        "target": "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D",
+        "native_target_hit": true
+      },
+      "spike_returncode": 0,
+      "spike_status": "EXITED",
+      "commits": [
+        17,
+        17
+      ],
+      "first_tohost": [
+        1,
+        1
+      ],
+      "traps_reported": false,
+      "deviation": {
+        "deviation_lines": [
+          "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+        ],
+        "deviation_ids": [],
+        "deviation_event_count": 0,
+        "deviation_summary_counts": [
+          0
+        ],
+        "deviation_parse_issues": [],
+        "deviation_log_sha256": "0ed4cacdd68d3839754aa65ef05ace861d2201df582cc21b5c85d15ed0626b6b",
+        "deviation_review": "NO_MATCH_IN_LOG_NOT_ISA_PROOF"
+      },
+      "native_sha256": "d83f7512f9bb08ae80e615475528a42d1f0f7a170821b9d5260ed2f29ebf76c7",
+      "elf_sha256": "8f273699b3491dbe54d7f4163b5bb892d64d80401373fdbc34ae6388e6c3c94f",
+      "observed_delta": [],
+      "validated_delta": [
+        "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D"
+      ],
+      "cumulative": [
+        1664,
+        1623
+      ],
+      "seconds": 141.796,
+      "evidence_sha256": {
+        "decision_0.json": "ea2f8aa15de0d3365b40b633abcaac64c7dea603d12f2b2885406e86e2939f18",
+        "decision_0_bridge_metrics.json": "49fcd692d87dba7b897845cd2f357922e2478a30991b28a06a9908dd1dac46e8",
+        "decision_0_bridge_ollama.json": "392b1f50a0b66fa64e5ec139fe30b8c08cd84f0215ad1aefe217c06a4888a0ba",
+        "decision_0_bridge_request.json": "45678d20ac8b7ad38e8d9fe9c3d8f1bd66554d22ebe9cded3be2ff4a3ecbe64e",
+        "decision_0_metrics.json": "86ca4f60ba347d415df075bc6f8397b2229e25372f6e52d5df462fd04185c00c",
+        "decision_0_unvalidated.json": "ea2f8aa15de0d3365b40b633abcaac64c7dea603d12f2b2885406e86e2939f18",
+        "dut.log": "0ed4cacdd68d3839754aa65ef05ace861d2201df582cc21b5c85d15ed0626b6b",
+        "generator/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "generator/elf_validation.json": "ea852b375342446a7757ee86218ddae564dc8159faf9a7c1a4045e96f89ebc37",
+        "generator/generated/link.ld": "eef2abbc5ee3341a4c16fadad765ac9a62f6c16451ecb43ce3562184c6ba05d4",
+        "generator/generated/program.S": "36c7faede2ab6c64c3929f78ed3aa412c798280639148957a6eacdc831c89f30",
+        "generator/generated/program.elf": "8f273699b3491dbe54d7f4163b5bb892d64d80401373fdbc34ae6388e6c3c94f",
+        "generator/generated/testcase.json": "b3d0d94dbff55005609caab05bd49c8583cb8e410524b12738fe19695aeaea2f",
+        "logs/round1b/coverage_smoke.dat": "d83f7512f9bb08ae80e615475528a42d1f0f7a170821b9d5260ed2f29ebf76c7",
+        "native_bins.json": "19d4aef2f1657ef049533649b83bf711d80ec8b85817b4d871b47c649822c4a5",
+        "normalized.json": "47df3deea73f657a922ab65a79f7be987cb4b7a0c780382e607247d962399d30",
+        "plan.json": "5676a5bbb84d69a7a9554b8701ca4a5fc38a7ca29196de668a67efd9d3b1fbe7",
+        "replay_inputs.json": "226919047d7ebc976a0e6a3f52259683d6ae2e5cba8e9dcafc8d387946c97763",
+        "selector_context.json": "6cc7ea1c6865d0f8b109f23e7996b1a405b866aa75410d13ad07539f6bf40291",
+        "spike.log": "f484a58345393dac733866e95d1c07a74f318d6cd5eb550851601a7b78398343",
+        "trace_hart_0.dasm": "777e5eebb52fdb88de7fabbb057aa29abe9f447d77adad77b6b3220e6efb4a3a",
+        "trace_rvfi_hart_00.dasm": "ed0323d54b3c4c9f595dd18cc7d02e3c63edea4aa3f223484816fa4a30e18fc8"
+      }
+    },
+    {
+      "round": 3,
+      "status": "ENHANCEMENT_PLAN",
+      "agent_plan": {
+        "constraints": [],
+        "backend": "EXPLORE_M_GENERATOR",
+        "citations": [
+          "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_max_in_range",
+          "src/cov/f_ext_cov.sv:129@91ebe3488126",
+          "COV-024",
+          "FL-023",
+          "TP-014",
+          "RUN-dba1994ea0410e6d",
+          "RUN-d989b6c323b43678",
+          "RUN-c177c405285037e5"
+        ],
+        "expected_hit": "FCVT.S.WU with operand in range max, trigger FP conversion boundary",
+        "interpretation": "Hole persists due to lack of exact operand steering and validated hit; backend-only runs show no gain.",
+        "oracle": "Exact native hit with FP conversion and boundary validation via Spike commit gate",
+        "status": "NEEDS_ORACLE",
+        "stimulus": "Pinned FP conversion with max-in-range operand, validate via DUT/Spike trace and FP boundary rules",
+        "strategy": "Generate directed FP conversion with max-in-range input, validate against Spike and architectural bounds",
+        "target_id": "cg_f_ext_conv.cross_conv_opcode_boundary.FCVT_S_WU_x_max_in_range",
+        "tradeoff": "High cost for precise operand control; requires dedicated FP test harness"
+      },
+      "selected_by": "windows-ollama",
+      "cumulative": [
+        1664,
+        1623
+      ],
+      "seconds": 147.391,
+      "evidence_sha256": {
+        "decision_0.json": "e92b04c331ed630936eac856272b07d0784eeb2718e21478763ab690e77a90ce",
+        "decision_0_bridge_metrics.json": "58a61d7441679f4efa2cc46d0f63cd7e8f05d5461180db08aac8bba4a176bb13",
+        "decision_0_bridge_ollama.json": "afcb665d389b1eac3bc5c0896bee60163e0b7f3baeb1f5c1dfc215eaee325608",
+        "decision_0_bridge_request.json": "ff8cfd4a13a69f61be562e26e6cc1d02b486695c154b6c5820215308009ee66e",
+        "decision_0_metrics.json": "02071e5756977cad4f3c94275b0e2a9e7c054a9531e0892c0b6bc34ad8e6a4fe",
+        "decision_0_unvalidated.json": "e92b04c331ed630936eac856272b07d0784eeb2718e21478763ab690e77a90ce",
+        "plan.json": "48747838ad719638bf42026b45036924b2a1301c4d76de006b07fc33f1ed7a17",
+        "selector_context.json": "83546328edc1034fd4de0a60b8420a3d283bde6d79a28379baf496cac511a16e"
+      }
+    }
+  ],
+  "stop": "ROUND_BUDGET",
+  "checkpoint_sha256": {
+    "observed.dat": "c9d466e51513e5623bfcadd423e1f3998966022c112b99f9c7dbd4418da48e2f",
+    "validated.dat": "bed5bd076579704b9cbe132540042a03910c6a668ecb00ee1fb272931b8ff6b8",
+    "frozen_policy.tsv": "92ed2f40c3865ed18d35af10201a431e203fe22771148c9b23c6c235128df00d"
+  },
+  "provider": "windows-ollama",
+  "model": "qwen3:4b-instruct",
+  "max_cycles_per_attempt": 30000,
+  "final": [
+    1664,
+    1623
+  ],
+  "seconds": 426.317,
+  "observed_delta_total": 0,
+  "validated_delta_total": 2,
+  "reported_dut_cycles": 742,
+  "cycle_budget_upper_bound": 90000,
+  "performance": {
+    "attempts": 3,
+    "replay_attempts": 2,
+    "validated_target_seconds": {
+      "cg_d_ext_conv.cp_d_conv_opcode.FCVT_D_S": 137.119,
+      "cg_d_ext_conv.cp_d_conv_opcode.FCVT_S_D": 278.915
+    },
+    "validated_bins_per_hour": 16.89
+  }
+}

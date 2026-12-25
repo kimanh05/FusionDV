@@ -1,0 +1,230 @@
+{
+  "status": "TRACE_ANALYZED",
+  "execution_mode": "SPIKE_ISS",
+  "trace_file": "/home/kiman/fusiondv-iss-v04/riscvdv-runs/20261009T023718_5352de3a/asm_test/riscv_arithmetic_basic_test_0.spike.trace",
+  "trace_sha256": "3e1c896c9746fdd98218d2a5ec76845d11a5fd71a506bd4fd7e21d2b4ec9a4c7",
+  "instruction_log_lines": 12678,
+  "retired_div_rem_counts": {
+    "divu": 126,
+    "div": 119,
+    "rem": 131
+  },
+  "oracle_checked_instructions": 328,
+  "oracle_failure_count": 0,
+  "unknown_operand_events": 0,
+  "goals": {
+    "DIV_OVERFLOW": {
+      "definition": "signed DIV with INT_MIN / -1",
+      "iss_goal_condition": "MISS",
+      "matching_retired_instructions": 0,
+      "oracle_pass_count": 0,
+      "examples": []
+    },
+    "DIV_BY_ZERO_NONZERO": {
+      "definition": "signed DIV with nonzero dividend and zero divisor",
+      "iss_goal_condition": "HIT",
+      "matching_retired_instructions": 20,
+      "oracle_pass_count": 14,
+      "examples": [
+        {
+          "pc": "0x0000000080000274",
+          "op": "div",
+          "rs1": "x5",
+          "rs1_value": "0x000000009103cf54",
+          "rs2": "x16",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x1",
+          "observed_rd": "0xffffffffffffffff",
+          "expected_rd": "0xffffffffffffffff",
+          "oracle_check": "PASS"
+        },
+        {
+          "pc": "0x00000000800005a0",
+          "op": "div",
+          "rs1": "x6",
+          "rs1_value": "0x00000000000001f6",
+          "rs2": "x0",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x26",
+          "observed_rd": "0xffffffffffffffff",
+          "expected_rd": "0xffffffffffffffff",
+          "oracle_check": "PASS"
+        },
+        {
+          "pc": "0x0000000080000e18",
+          "op": "div",
+          "rs1": "x26",
+          "rs1_value": "0xffffffffee2e1789",
+          "rs2": "x6",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x0",
+          "observed_rd": null,
+          "expected_rd": "0xffffffffffffffff",
+          "oracle_check": "NOT_OBSERVABLE"
+        },
+        {
+          "pc": "0x0000000080001338",
+          "op": "div",
+          "rs1": "x19",
+          "rs1_value": "0x00000000bafde246",
+          "rs2": "x6",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x23",
+          "observed_rd": "0xffffffffffffffff",
+          "expected_rd": "0xffffffffffffffff",
+          "oracle_check": "PASS"
+        },
+        {
+          "pc": "0x000000008000149a",
+          "op": "div",
+          "rs1": "x17",
+          "rs1_value": "0x0000f000000070c0",
+          "rs2": "x10",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x17",
+          "observed_rd": "0xffffffffffffffff",
+          "expected_rd": "0xffffffffffffffff",
+          "oracle_check": "PASS"
+        },
+        {
+          "pc": "0x00000000800024d4",
+          "op": "div",
+          "rs1": "x6",
+          "rs1_value": "0x000000000000038d",
+          "rs2": "x7",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x0",
+          "observed_rd": null,
+          "expected_rd": "0xffffffffffffffff",
+          "oracle_check": "NOT_OBSERVABLE"
+        },
+        {
+          "pc": "0x00000000800036d4",
+          "op": "div",
+          "rs1": "x21",
+          "rs1_value": "0x000000000780d5c4",
+          "rs2": "x22",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x12",
+          "observed_rd": "0xffffffffffffffff",
+          "expected_rd": "0xffffffffffffffff",
+          "oracle_check": "PASS"
+        },
+        {
+          "pc": "0x0000000080003730",
+          "op": "div",
+          "rs1": "x8",
+          "rs1_value": "0x0000000000000180",
+          "rs2": "x3",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x15",
+          "observed_rd": "0xffffffffffffffff",
+          "expected_rd": "0xffffffffffffffff",
+          "oracle_check": "PASS"
+        }
+      ]
+    },
+    "REM_OVERFLOW": {
+      "definition": "signed REM with INT_MIN % -1",
+      "iss_goal_condition": "MISS",
+      "matching_retired_instructions": 0,
+      "oracle_pass_count": 0,
+      "examples": []
+    },
+    "REM_BY_ZERO_NEGATIVE": {
+      "definition": "signed REM with negative dividend and zero divisor",
+      "iss_goal_condition": "HIT",
+      "matching_retired_instructions": 7,
+      "oracle_pass_count": 6,
+      "examples": [
+        {
+          "pc": "0x00000000800006ce",
+          "op": "rem",
+          "rs1": "x2",
+          "rs1_value": "0xffffffffffffffff",
+          "rs2": "x19",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x17",
+          "observed_rd": "0xffffffffffffffff",
+          "expected_rd": "0xffffffffffffffff",
+          "oracle_check": "PASS"
+        },
+        {
+          "pc": "0x0000000080000a8c",
+          "op": "rem",
+          "rs1": "x25",
+          "rs1_value": "0xffffffffffffffff",
+          "rs2": "x13",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x15",
+          "observed_rd": "0xffffffffffffffff",
+          "expected_rd": "0xffffffffffffffff",
+          "oracle_check": "PASS"
+        },
+        {
+          "pc": "0x0000000080002902",
+          "op": "rem",
+          "rs1": "x10",
+          "rs1_value": "0xffffffffb1021000",
+          "rs2": "x6",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x1",
+          "observed_rd": "0xffffffffb1021000",
+          "expected_rd": "0xffffffffb1021000",
+          "oracle_check": "PASS"
+        },
+        {
+          "pc": "0x00000000800031cc",
+          "op": "rem",
+          "rs1": "x9",
+          "rs1_value": "0xfffffffff519dffe",
+          "rs2": "x25",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x0",
+          "observed_rd": null,
+          "expected_rd": "0xfffffffff519dffe",
+          "oracle_check": "NOT_OBSERVABLE"
+        },
+        {
+          "pc": "0x00000000800034d2",
+          "op": "rem",
+          "rs1": "x2",
+          "rs1_value": "0xffffffffffffffff",
+          "rs2": "x27",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x22",
+          "observed_rd": "0xffffffffffffffff",
+          "expected_rd": "0xffffffffffffffff",
+          "oracle_check": "PASS"
+        },
+        {
+          "pc": "0x0000000080003c70",
+          "op": "rem",
+          "rs1": "x10",
+          "rs1_value": "0xffffffffffffffff",
+          "rs2": "x13",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x14",
+          "observed_rd": "0xffffffffffffffff",
+          "expected_rd": "0xffffffffffffffff",
+          "oracle_check": "PASS"
+        },
+        {
+          "pc": "0x0000000080005b82",
+          "op": "rem",
+          "rs1": "x2",
+          "rs1_value": "0xffffffff7ffe536e",
+          "rs2": "x12",
+          "rs2_value": "0x0000000000000000",
+          "rd": "x28",
+          "observed_rd": "0xffffffff7ffe536e",
+          "expected_rd": "0xffffffff7ffe536e",
+          "oracle_check": "PASS"
+        }
+      ]
+    }
+  },
+  "oracle_failures_examples": [],
+  "dut_coverage_measured": false,
+  "note": "These are user-defined ISS trace conditions, not RTL functional-coverage bins or DUT correctness."
+}

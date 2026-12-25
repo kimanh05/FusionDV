@@ -1,0 +1,86 @@
+{
+  "status": "FAIL",
+  "errors": [
+    "ordered GPR/FPR commit mismatch"
+  ],
+  "trap_scope": "UNAVAILABLE",
+  "policy": "Exact ordered bounded PC/raw/GPR/FPR commits and explicit trap records; no CSR/memory equivalence; missing trace/trap evidence fails closed.",
+  "architectural_equivalence": "NOT_ESTABLISHED",
+  "hit_verification": "NOT_VERIFIED",
+  "coverage_merge": "NOT_RUN",
+  "returncodes": [
+    0,
+    0
+  ],
+  "commands": [
+    [
+      "timeout",
+      "-k",
+      "5s",
+      "20s",
+      "/home/kiman/riscv-tools/install/bin/spike",
+      "-l",
+      "--log-commits",
+      "--isa=rv64gc",
+      "--pc=0x80000000",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/parser_fp_followup_20261025/fp_repro.elf"
+    ],
+    [
+      "timeout",
+      "-k",
+      "5s",
+      "90s",
+      "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+      "--max-cycles=3000",
+      "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/parser_fp_followup_20261025/fp_repro.elf",
+      "+tohost_addr=0x80001000"
+    ]
+  ],
+  "inputs": {
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/cva6_closure/parser_fp_followup_20261025/fp_repro.elf": "f8908a2fdfe66d216c2a8ff79e3f867ff4aff707beb9006ac736ca0a8934a375",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness": "037ec267263e5e9313e7be5f039aa402dcce4ccdf0bea7c826767a4e3b1e5973",
+    "/home/kiman/riscv-tools/install/bin/spike": "667991d3c1658493c6cfe930df7b100d9cae4ac3144c1717ad371be11211bbdc",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/logs/round1g/coverage_round1g_merged.dat": "7ac44081d707dfe8f76c2efb15c2640f9cd68124120fdc5a2e1ebb34507eccba"
+  },
+  "baseline_unchanged": true,
+  "commit_counts": [
+    34,
+    34
+  ],
+  "differences": [
+    {
+      "index": 8,
+      "dut": {
+        "pc": 2147483676,
+        "raw": 1477065043,
+        "writes": {
+          "f18": 18446744070742426581
+        }
+      },
+      "spike": {
+        "pc": 2147483676,
+        "raw": 1477065043,
+        "writes": {
+          "f18": 18446744070742426582
+        }
+      }
+    },
+    {
+      "index": 26,
+      "dut": {
+        "pc": 2147483736,
+        "raw": 420018643,
+        "writes": {
+          "f19": 18446744071562067968
+        }
+      },
+      "spike": {
+        "pc": 2147483736,
+        "raw": 420018643,
+        "writes": {
+          "f19": 18446744071557873664
+        }
+      }
+    }
+  ]
+}

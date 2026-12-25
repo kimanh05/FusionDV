@@ -1,0 +1,953 @@
+{
+ "generated_by": "classify_priv (read-only analysis, python3 -B)",
+ "scope": "33 bins of oracle_classes_notes.json source_ignored_policy_included in cg_atomic/cg_csr/cg_exception/cg_interrupt/cg_privilege/cg_trap_vector",
+ "rule": "CONFIRMED_NA when the bin cannot be sampled on this DUT/config (RTL or architecture); CONFIRMED_IGNORE when reachable but deliberately out of scope with spec-consistent intent; KNOWN_RTL_ISSUE when reachable only through an RTL deviation",
+ "sampler_source": "r7/build/src-r7/src/cov (riscv-tools copy differs in atomic_cov.sv, cva6_cov_pkg.sv, cva6_cov_top.sv; the other files used are identical)",
+ "summary": {
+  "CONFIRMED_IGNORE": 15,
+  "CONFIRMED_NA": 17,
+  "KNOWN_RTL_ISSUE": 1
+ },
+ "bins": {
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_00_x_BootROM_no_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. ROM region exists in SoC (ROMBase 0x1_0000).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 51,
+    "sampler_line_field_l": "69"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 51 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 39
+   }
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_00_x_MMIO_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. MMIO class in sampler mixes existing (CLINT, CTRL inside CLINT window, PLIC) and non-existent (UART@0x1002_0000, RESET, CLOCK, PERIPH) regions; sampler map is the VtCPU matrix map, not ariane_soc_pkg.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 52,
+    "sampler_line_field_l": "69"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 52 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 40
+   }
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_00_x_cache_controlled_LRSC_AMO": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. CC region 0x0800_0000 has no slave in this SoC; still reachable via trapping atomics (address classified from rs1).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 53,
+    "sampler_line_field_l": "69"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 53 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 41
+   }
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_01_x_BootROM_no_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. ROM region exists in SoC (ROMBase 0x1_0000).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 55,
+    "sampler_line_field_l": "69"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 55 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 43
+   }
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_01_x_MMIO_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. MMIO class in sampler mixes existing (CLINT, CTRL inside CLINT window, PLIC) and non-existent (UART@0x1002_0000, RESET, CLOCK, PERIPH) regions; sampler map is the VtCPU matrix map, not ariane_soc_pkg.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 56,
+    "sampler_line_field_l": "69"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 56 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 44
+   }
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_01_x_cache_controlled_LRSC_AMO": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. CC region 0x0800_0000 has no slave in this SoC; still reachable via trapping atomics (address classified from rs1).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 57,
+    "sampler_line_field_l": "69"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 57 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 45
+   }
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_10_x_BootROM_no_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. ROM region exists in SoC (ROMBase 0x1_0000).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 59,
+    "sampler_line_field_l": "69"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 59 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 47
+   }
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_10_x_MMIO_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. MMIO class in sampler mixes existing (CLINT, CTRL inside CLINT window, PLIC) and non-existent (UART@0x1002_0000, RESET, CLOCK, PERIPH) regions; sampler map is the VtCPU matrix map, not ariane_soc_pkg.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 60,
+    "sampler_line_field_l": "69"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 60 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 48
+   }
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_10_x_cache_controlled_LRSC_AMO": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. CC region 0x0800_0000 has no slave in this SoC; still reachable via trapping atomics (address classified from rs1).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 61,
+    "sampler_line_field_l": "69"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 61 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 49
+   }
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_11_x_BootROM_no_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. ROM region exists in SoC (ROMBase 0x1_0000).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 63,
+    "sampler_line_field_l": "69"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 63 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 51
+   }
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_11_x_MMIO_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. MMIO class in sampler mixes existing (CLINT, CTRL inside CLINT window, PLIC) and non-existent (UART@0x1002_0000, RESET, CLOCK, PERIPH) regions; sampler map is the VtCPU matrix map, not ariane_soc_pkg.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 64,
+    "sampler_line_field_l": "69"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 64 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 52
+   }
+  },
+  "cg_atomic.cross_aq_rl_main_ram.aqrl_11_x_cache_controlled_LRSC_AMO": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:69-71 ignore_bins not_ram",
+   "reason": "Deliberate definition: aq/rl encodings are only required on main RAM (comment atomic_cov.sv:68, cross name 'main_ram'); the aq/rl x non-RAM combinations are reachable at sampler level (sample on retire or trap) and are not a coverage obligation. CC region 0x0800_0000 has no slave in this SoC; still reachable via trapping atomics (address classified from rs1).",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:53-61",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:68-71",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 65,
+    "sampler_line_field_l": "69"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 65 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 53
+   }
+  },
+  "cg_atomic.cross_atomic_kind_region.AMO_x_BootROM_no_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:64-67 ignore_bins atomic_on_bootrom",
+   "reason": "Deliberate scope exclusion (comment atomic_cov.sv:62-63, added in R7 source; stale riscv-tools copy has no ignore). Reachable at sampler level (trapping atomic with rs1 in 0x1_0000..0x1_FFFF), so not NA; BootROM is a real SoC slave but not an atomic-capable target, consistent with the bin label 'no_AMO_no_LRSC'. Caveat: DUT has no data-side PMA check, so what a retired atomic to ROM does on the bus is UNVERIFIED.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:62-67",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:60 BootROM_no_AMO_no_LRSC = {CAP_ROM}",
+    "diff riscv-tools/cva6-pulp-v1.0.0/src/cov/atomic_cov.sv:62-63 (no ignore) vs src-r7 atomic_cov.sv:62-67; observed.dat l=64 matches src-r7 line",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 39,
+    "sampler_line_field_l": "64"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 39 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 55
+   }
+  },
+  "cg_atomic.cross_atomic_kind_region.LR_x_BootROM_no_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:64-67 ignore_bins atomic_on_bootrom",
+   "reason": "Deliberate scope exclusion (comment atomic_cov.sv:62-63, added in R7 source; stale riscv-tools copy has no ignore). Reachable at sampler level (trapping atomic with rs1 in 0x1_0000..0x1_FFFF), so not NA; BootROM is a real SoC slave but not an atomic-capable target, consistent with the bin label 'no_AMO_no_LRSC'. Caveat: DUT has no data-side PMA check, so what a retired atomic to ROM does on the bus is UNVERIFIED.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:62-67",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:60 BootROM_no_AMO_no_LRSC = {CAP_ROM}",
+    "diff riscv-tools/cva6-pulp-v1.0.0/src/cov/atomic_cov.sv:62-63 (no ignore) vs src-r7 atomic_cov.sv:62-67; observed.dat l=64 matches src-r7 line",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 43,
+    "sampler_line_field_l": "64"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 43 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 59
+   }
+  },
+  "cg_atomic.cross_atomic_kind_region.SC_x_BootROM_no_AMO_no_LRSC": {
+   "category": "CONFIRMED_IGNORE",
+   "decl": "r7/build/src-r7/src/cov/atomic_cov.sv:64-67 ignore_bins atomic_on_bootrom",
+   "reason": "Deliberate scope exclusion (comment atomic_cov.sv:62-63, added in R7 source; stale riscv-tools copy has no ignore). Reachable at sampler level (trapping atomic with rs1 in 0x1_0000..0x1_FFFF), so not NA; BootROM is a real SoC slave but not an atomic-capable target, consistent with the bin label 'no_AMO_no_LRSC'. Caveat: DUT has no data-side PMA check, so what a retired atomic to ROM does on the bus is UNVERIFIED.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/atomic_cov.sv:62-67",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:60 BootROM_no_AMO_no_LRSC = {CAP_ROM}",
+    "diff riscv-tools/cva6-pulp-v1.0.0/src/cov/atomic_cov.sv:62-63 (no ignore) vs src-r7 atomic_cov.sv:62-67; observed.dat l=64 matches src-r7 line",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:9 acap_e {CAP_RAM,CAP_CC,CAP_MMIO,CAP_ROM,CAP_NONE}",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:115-123 cap_of: R_RAM->RAM, R_CC->CC, R_BOOTROM->ROM, UART/PLIC/CLINT/CTRL/RESET/CLOCK/PERIPH->MMIO",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:167-180 default (VtCPU matrix) map compiled: RAM 0x8000_0000+0x1000_0000, CC 0x0800_0000+0x1_0000, UART 0x1002_0000, PLIC 0x0C00_0000, CLINT 0x0200_0000, CTRL 0x0201_0000, RESET 0x0011_0000, CLOCK 0x0010_0000, PERIPH 0x1000, BOOTROM 0x0001_0000+0x1_0000",
+    "r7/build/src-r7/corev_apu/tb/ariane_soc_pkg.sv:22-63 and corev_apu/tb/ariane_testharness.sv:528-538: SoC slaves Debug 0x0, ROM 0x1_0000, CLINT 0x200_0000(+0xC0000), PLIC 0xC00_0000, UART 0x1000_0000, Timer, SPI, Ethernet, GPIO, DRAM 0x8000_0000(+1GiB); no slave at 0x0800_0000 (CC), 0x1002_0000 (sampler UART), 0x10_0000/0x11_0000 (CLOCK/RESET) or 0x1000 (PERIPH); sampler CTRL 0x0201_0000 lies inside the CLINT window",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:132-139,167-175: cg_atomic is sampled on retire AND on trap of an atomic; cap uses rs1 (r.opa), so a trapping atomic (e.g. misaligned, page/access fault) at a ROM/CC/MMIO address hits the cross without any bus access",
+    "r7/build/src-r7/src/cov/atomic_cov.sv:80-81 and :93,:99: no data-side PMA check in pulp-v1.0.0 (region_denied bins NA)",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 47,
+    "sampler_line_field_l": "64"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 47 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 63
+   }
+  },
+  "cg_csr.cross_csr_legality.WARL_noop_x_S_x_commit": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/csr_cov.sv:65-66 CVA6_COV_NA_BINS warl_low_commit (= ignore_bins)",
+   "reason": "Impossible on this DUT: all WARL no-op CSRs (0x301, 0x329-0x33F, 0xB09-0xB1F) have addr[9:8]=11 (M-level); from S/U the privilege check raises ILLEGAL_INSTR. The sampled priv is csr_regfile priv_lvl_o, forced to M in debug mode, so no S/U-labelled commit can occur.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:774-776 WARL_noop list",
+    "r7/build/src-r7/core/csr_regfile.sv:2205-2208 privilege_violation when (priv & csr.priv_lvl) != csr.priv_lvl",
+    "r7/build/src-r7/core/csr_regfile.sv:2251-2254 -> ILLEGAL_INSTR",
+    "r7/build/src-r7/core/csr_regfile.sv:2353 priv_lvl_o = M in debug mode",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:302 csr.priv = priv_lvl_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:73 + core/cva6.sv:942 priv_lvl = csr_regfile priv_lvl_o",
+    "r7/build/src-r7/src/cov/cva6_cov_defines.svh:13-16",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 319,
+    "sampler_line_field_l": "63"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 319 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 348
+   }
+  },
+  "cg_csr.cross_csr_legality.WARL_noop_x_U_x_commit": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/csr_cov.sv:65-66 CVA6_COV_NA_BINS warl_low_commit (= ignore_bins)",
+   "reason": "Impossible on this DUT: all WARL no-op CSRs (0x301, 0x329-0x33F, 0xB09-0xB1F) have addr[9:8]=11 (M-level); from S/U the privilege check raises ILLEGAL_INSTR. The sampled priv is csr_regfile priv_lvl_o, forced to M in debug mode, so no S/U-labelled commit can occur.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:774-776 WARL_noop list",
+    "r7/build/src-r7/core/csr_regfile.sv:2205-2208 privilege_violation when (priv & csr.priv_lvl) != csr.priv_lvl",
+    "r7/build/src-r7/core/csr_regfile.sv:2251-2254 -> ILLEGAL_INSTR",
+    "r7/build/src-r7/core/csr_regfile.sv:2353 priv_lvl_o = M in debug mode",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:302 csr.priv = priv_lvl_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:73 + core/cva6.sv:942 priv_lvl = csr_regfile priv_lvl_o",
+    "r7/build/src-r7/src/cov/cva6_cov_defines.svh:13-16",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 321,
+    "sampler_line_field_l": "63"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 321 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 350
+   }
+  },
+  "cg_csr.cross_csr_legality.unimplemented_x_M_x_commit": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/csr_cov.sv:64 ignore_bins unimpl_commit",
+   "reason": "Impossible on this DUT: every CSR op reads (csr_read=1) and any address not listed in the read case hits default -> read_access_exception -> ILLEGAL_INSTR; the sampler UNIMPL class is the complement of csr_class() whose RW/RO/WARL lists cover exactly the addresses that commit in this config (H, CLIC, accelerator, *H counters, mstatush/menvcfgh, pmpcfg1/3, tselect/tdata1-3, time all raise illegal). Debug mode does not change this (no debug-only commit of unknown addresses).",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:341-342 read case gated by csr_read",
+    "r7/build/src-r7/core/csr_regfile.sv:846 default: read_access_exception = 1",
+    "r7/build/src-r7/core/csr_regfile.sv:2101-2104 csr_read=1 for CSR_WRITE/SET/CLEAR/READ",
+    "r7/build/src-r7/core/csr_regfile.sv:2138-2141 only privilege_violation clears it (itself illegal, :2251-2254)",
+    "r7/build/src-r7/core/csr_regfile.sv:2244-2248 read/update_access_exception -> ILLEGAL_INSTR",
+    "r7/build/src-r7/core/csr_regfile.sv:386-389 tselect/tdata1-3 illegal",
+    "r7/build/src-r7/core/csr_regfile.sv:300-303 conv_csr_addr=csr_addr when RVH=0",
+    "core/include/cv64a6_imafdc_sv39_config_pkg.sv:26,30,117-119,155 RVH=0, SCLIC=0, accel=0, RVS=RVU=1, DebugEn=1",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:772-794 csr_class table",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:282-288 csr.valid / csr.illegal = !commit_ack_i[0]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 335,
+    "sampler_line_field_l": "63"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 335 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 364
+   }
+  },
+  "cg_csr.cross_csr_legality.unimplemented_x_S_x_commit": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/csr_cov.sv:64 ignore_bins unimpl_commit",
+   "reason": "Impossible on this DUT: every CSR op reads (csr_read=1) and any address not listed in the read case hits default -> read_access_exception -> ILLEGAL_INSTR; the sampler UNIMPL class is the complement of csr_class() whose RW/RO/WARL lists cover exactly the addresses that commit in this config (H, CLIC, accelerator, *H counters, mstatush/menvcfgh, pmpcfg1/3, tselect/tdata1-3, time all raise illegal). Debug mode does not change this (no debug-only commit of unknown addresses).",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:341-342 read case gated by csr_read",
+    "r7/build/src-r7/core/csr_regfile.sv:846 default: read_access_exception = 1",
+    "r7/build/src-r7/core/csr_regfile.sv:2101-2104 csr_read=1 for CSR_WRITE/SET/CLEAR/READ",
+    "r7/build/src-r7/core/csr_regfile.sv:2138-2141 only privilege_violation clears it (itself illegal, :2251-2254)",
+    "r7/build/src-r7/core/csr_regfile.sv:2244-2248 read/update_access_exception -> ILLEGAL_INSTR",
+    "r7/build/src-r7/core/csr_regfile.sv:386-389 tselect/tdata1-3 illegal",
+    "r7/build/src-r7/core/csr_regfile.sv:300-303 conv_csr_addr=csr_addr when RVH=0",
+    "core/include/cv64a6_imafdc_sv39_config_pkg.sv:26,30,117-119,155 RVH=0, SCLIC=0, accel=0, RVS=RVU=1, DebugEn=1",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:772-794 csr_class table",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:282-288 csr.valid / csr.illegal = !commit_ack_i[0]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 337,
+    "sampler_line_field_l": "63"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 337 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 366
+   }
+  },
+  "cg_csr.cross_csr_legality.unimplemented_x_U_x_commit": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/csr_cov.sv:64 ignore_bins unimpl_commit",
+   "reason": "Impossible on this DUT: every CSR op reads (csr_read=1) and any address not listed in the read case hits default -> read_access_exception -> ILLEGAL_INSTR; the sampler UNIMPL class is the complement of csr_class() whose RW/RO/WARL lists cover exactly the addresses that commit in this config (H, CLIC, accelerator, *H counters, mstatush/menvcfgh, pmpcfg1/3, tselect/tdata1-3, time all raise illegal). Debug mode does not change this (no debug-only commit of unknown addresses).",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:341-342 read case gated by csr_read",
+    "r7/build/src-r7/core/csr_regfile.sv:846 default: read_access_exception = 1",
+    "r7/build/src-r7/core/csr_regfile.sv:2101-2104 csr_read=1 for CSR_WRITE/SET/CLEAR/READ",
+    "r7/build/src-r7/core/csr_regfile.sv:2138-2141 only privilege_violation clears it (itself illegal, :2251-2254)",
+    "r7/build/src-r7/core/csr_regfile.sv:2244-2248 read/update_access_exception -> ILLEGAL_INSTR",
+    "r7/build/src-r7/core/csr_regfile.sv:386-389 tselect/tdata1-3 illegal",
+    "r7/build/src-r7/core/csr_regfile.sv:300-303 conv_csr_addr=csr_addr when RVH=0",
+    "core/include/cv64a6_imafdc_sv39_config_pkg.sv:26,30,117-119,155 RVH=0, SCLIC=0, accel=0, RVS=RVU=1, DebugEn=1",
+    "r7/build/src-r7/src/cov/cva6_cov_pkg.sv:772-794 csr_class table",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:282-288 csr.valid / csr.illegal = !commit_ack_i[0]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 339,
+    "sampler_line_field_l": "63"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 339 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 368
+   }
+  },
+  "cg_csr.cross_status_field_value.MPP_x_value_2": {
+   "category": "KNOWN_RTL_ISSUE",
+   "decl": "r7/build/src-r7/src/cov/csr_cov.sv:85 ignore_bins mpp_h",
+   "reason": "Ignore intent is spec-correct (MPP=2 is not a legal privilege for an M/S/U hart, MPP is WARL), but the DUT does not legalize MPP: a M-mode write of mstatus stores csr_wdata unmodified, MPP is only forced when RVU=0, and MRET restores priv from MPP. A csrw mstatus with MPP=2 followed by MRET makes the sampler see MPP=2 at MRET retire (mstatus_q pre-update). Reachable only because of this RTL WARL bug; already reported as an R7 finding. Not observed in stage F.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1338-1354 mstatus_d = csr_wdata (no MPP legalization)",
+    "r7/build/src-r7/core/csr_regfile.sv:1650-1654 mpp forced to M only if !RVU",
+    "r7/build/src-r7/core/csr_regfile.sv:2027-2032 MRET: priv_lvl_d = mstatus_q.mpp",
+    "r7/build/src-r7/core/csr_regfile.sv:1824 trap saves mpp = priv_lvl_q",
+    "r7/build/src-r7/src/cov/csr_cov.sv:162 s_field(SF_MPP, ms.mpp, DO_XRET) at MRET retire",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:75 mstatus_i = csr_regfile_i.mstatus_q",
+    "BAO_CAO_R7_VI.md:228 known finding: DUT keeps reserved MPP=2, Spike legalizes",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 372,
+    "sampler_line_field_l": "82"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 372 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 383
+   }
+  },
+  "cg_exception.cross_ecall_source_target.M_x_S": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/exception_cov.sv:73-76 ignore_bins impossible",
+   "reason": "Architecturally impossible (a trap never lowers privilege) and enforced in RTL: when priv_lvl_o==M the trap target stays M even if delegated. medeleg[11] (ENV_CALL_MMODE) is also not writable.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1747-1753 trap_to_priv_lvl = (priv==M) ? M : S",
+    "r7/build/src-r7/core/csr_regfile.sv:1362-1379 medeleg mask excludes ENV_CALL_MMODE",
+    "r7/build/src-r7/src/cov/exception_cov.sv:166-167 etgt = post-trap cif.st.priv",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:267-270",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 571,
+    "sampler_line_field_l": "74"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 571 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 583
+   }
+  },
+  "cg_exception.cross_ecall_source_target.S_x_S": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/exception_cov.sv:73-76 ignore_bins impossible",
+   "reason": "Impossible for this DUT configuration: the medeleg write mask omits ENV_CALL_SMODE (cause 9), medeleg resets to 0 and has no other writer, so medeleg[9] is read-only zero and an S-mode ECALL always traps to M (the sampler even has a dedicated bin for that, trap_cov.sv:92). Spec nuance: the privileged spec does not hard-wire medeleg[9]; an implementation could make it writable, so the ignore is DUT-specific, not universal (spec statement UNVERIFIED: no local spec copy).",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1360-1379 medeleg mask (bits 0,1,2,3,4,5,6,7,8,12,13,15; RVH-only bits 10,20,21,22,23 are 0) - no ENV_CALL_SMODE",
+    "r7/build/src-r7/core/csr_regfile.sv:2449 medeleg_q reset 0",
+    "r7/build/src-r7/core/csr_regfile.sv:920,1379,2534 only writers of medeleg",
+    "r7/build/src-r7/core/csr_regfile.sv:1745-1753 delegation uses medeleg_q",
+    "r7/build/src-r7/src/cov/trap_cov.sv:92,157-159 DS_SECALL_M 'S_ECALL_cause9_forced_to_M'",
+    "r7/build/src-r7/src/cov/exception_cov.sv:166-167",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 573,
+    "sampler_line_field_l": "74"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 573 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 585
+   }
+  },
+  "cg_interrupt.cross_irq_source_scenario.MEIP_x_delegated_pending_visible_via_sip_sie": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/interrupt_cov.sv:75-77 ignore_bins m_src_deleg",
+   "reason": "Impossible on this DUT: mideleg write mask is SSIP|STIP|SEIP, reset 0, no other writer, so mideleg bits 3/7/11 are read-only zero. GD_TAKE_S needs trap.tgt_priv==S, which the sampler derives from mideleg_q[code]; GD_SIP_VISIBLE needs st.mideleg[code]=1. Neither can be true for MSIP/MTIP/MEIP.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393 mideleg mask = MIP_SSIP|MIP_STIP|MIP_SEIP",
+    "r7/build/src-r7/core/csr_regfile.sv:2450 mideleg_q reset 0",
+    "r7/build/src-r7/core/csr_regfile.sv:921,1392,2535 only writers",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270 tgt_priv from mideleg_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:80 mideleg_i = csr_regfile_i.mideleg_q",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:189-190 GD_TAKE_S",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:202-207 GD_SIP_VISIBLE requires st.mideleg[code]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 924,
+    "sampler_line_field_l": "74"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 924 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 936
+   }
+  },
+  "cg_interrupt.cross_irq_source_scenario.MEIP_x_eligible_delegated_take_S": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/interrupt_cov.sv:75-77 ignore_bins m_src_deleg",
+   "reason": "Impossible on this DUT: mideleg write mask is SSIP|STIP|SEIP, reset 0, no other writer, so mideleg bits 3/7/11 are read-only zero. GD_TAKE_S needs trap.tgt_priv==S, which the sampler derives from mideleg_q[code]; GD_SIP_VISIBLE needs st.mideleg[code]=1. Neither can be true for MSIP/MTIP/MEIP.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393 mideleg mask = MIP_SSIP|MIP_STIP|MIP_SEIP",
+    "r7/build/src-r7/core/csr_regfile.sv:2450 mideleg_q reset 0",
+    "r7/build/src-r7/core/csr_regfile.sv:921,1392,2535 only writers",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270 tgt_priv from mideleg_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:80 mideleg_i = csr_regfile_i.mideleg_q",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:189-190 GD_TAKE_S",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:202-207 GD_SIP_VISIBLE requires st.mideleg[code]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 925,
+    "sampler_line_field_l": "74"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 925 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 937
+   }
+  },
+  "cg_interrupt.cross_irq_source_scenario.MSIP_x_delegated_pending_visible_via_sip_sie": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/interrupt_cov.sv:75-77 ignore_bins m_src_deleg",
+   "reason": "Impossible on this DUT: mideleg write mask is SSIP|STIP|SEIP, reset 0, no other writer, so mideleg bits 3/7/11 are read-only zero. GD_TAKE_S needs trap.tgt_priv==S, which the sampler derives from mideleg_q[code]; GD_SIP_VISIBLE needs st.mideleg[code]=1. Neither can be true for MSIP/MTIP/MEIP.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393 mideleg mask = MIP_SSIP|MIP_STIP|MIP_SEIP",
+    "r7/build/src-r7/core/csr_regfile.sv:2450 mideleg_q reset 0",
+    "r7/build/src-r7/core/csr_regfile.sv:921,1392,2535 only writers",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270 tgt_priv from mideleg_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:80 mideleg_i = csr_regfile_i.mideleg_q",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:189-190 GD_TAKE_S",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:202-207 GD_SIP_VISIBLE requires st.mideleg[code]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 930,
+    "sampler_line_field_l": "74"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 930 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 942
+   }
+  },
+  "cg_interrupt.cross_irq_source_scenario.MSIP_x_eligible_delegated_take_S": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/interrupt_cov.sv:75-77 ignore_bins m_src_deleg",
+   "reason": "Impossible on this DUT: mideleg write mask is SSIP|STIP|SEIP, reset 0, no other writer, so mideleg bits 3/7/11 are read-only zero. GD_TAKE_S needs trap.tgt_priv==S, which the sampler derives from mideleg_q[code]; GD_SIP_VISIBLE needs st.mideleg[code]=1. Neither can be true for MSIP/MTIP/MEIP.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393 mideleg mask = MIP_SSIP|MIP_STIP|MIP_SEIP",
+    "r7/build/src-r7/core/csr_regfile.sv:2450 mideleg_q reset 0",
+    "r7/build/src-r7/core/csr_regfile.sv:921,1392,2535 only writers",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270 tgt_priv from mideleg_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:80 mideleg_i = csr_regfile_i.mideleg_q",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:189-190 GD_TAKE_S",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:202-207 GD_SIP_VISIBLE requires st.mideleg[code]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 931,
+    "sampler_line_field_l": "74"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 931 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 943
+   }
+  },
+  "cg_interrupt.cross_irq_source_scenario.MTIP_x_delegated_pending_visible_via_sip_sie": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/interrupt_cov.sv:75-77 ignore_bins m_src_deleg",
+   "reason": "Impossible on this DUT: mideleg write mask is SSIP|STIP|SEIP, reset 0, no other writer, so mideleg bits 3/7/11 are read-only zero. GD_TAKE_S needs trap.tgt_priv==S, which the sampler derives from mideleg_q[code]; GD_SIP_VISIBLE needs st.mideleg[code]=1. Neither can be true for MSIP/MTIP/MEIP.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393 mideleg mask = MIP_SSIP|MIP_STIP|MIP_SEIP",
+    "r7/build/src-r7/core/csr_regfile.sv:2450 mideleg_q reset 0",
+    "r7/build/src-r7/core/csr_regfile.sv:921,1392,2535 only writers",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270 tgt_priv from mideleg_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:80 mideleg_i = csr_regfile_i.mideleg_q",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:189-190 GD_TAKE_S",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:202-207 GD_SIP_VISIBLE requires st.mideleg[code]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 936,
+    "sampler_line_field_l": "74"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 936 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 948
+   }
+  },
+  "cg_interrupt.cross_irq_source_scenario.MTIP_x_eligible_delegated_take_S": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/interrupt_cov.sv:75-77 ignore_bins m_src_deleg",
+   "reason": "Impossible on this DUT: mideleg write mask is SSIP|STIP|SEIP, reset 0, no other writer, so mideleg bits 3/7/11 are read-only zero. GD_TAKE_S needs trap.tgt_priv==S, which the sampler derives from mideleg_q[code]; GD_SIP_VISIBLE needs st.mideleg[code]=1. Neither can be true for MSIP/MTIP/MEIP.",
+   "evidence": [
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393 mideleg mask = MIP_SSIP|MIP_STIP|MIP_SEIP",
+    "r7/build/src-r7/core/csr_regfile.sv:2450 mideleg_q reset 0",
+    "r7/build/src-r7/core/csr_regfile.sv:921,1392,2535 only writers",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270 tgt_priv from mideleg_i",
+    "r7/build/src-r7/src/cov/cva6_cov_bind.sv:80 mideleg_i = csr_regfile_i.mideleg_q",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:189-190 GD_TAKE_S",
+    "r7/build/src-r7/src/cov/interrupt_cov.sv:202-207 GD_SIP_VISIBLE requires st.mideleg[code]",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 937,
+    "sampler_line_field_l": "74"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 937 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 949
+   }
+  },
+  "cg_privilege.cross_xret_mprv_clear.MRET_to_M_x_required_and_observed": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/privilege_cov.sv:45-47 ignore_bins to_m",
+   "reason": "Structurally unreachable and architecturally empty: the MPRV-clear obligation exists only for xRET to a mode below M (priv 1.12 rule; CVA6 docs cite priv 1.11, which has no MRET MPRV-clear at all). The sampler sets mprv_v = oblig only if post != M, while xr = MRET_to_M only if post == M, so cp_mprv_clear never samples together with MRET_to_M. Spec text itself UNVERIFIED (no local spec copy). Related, separate issue: with RVH=0 the RTL never clears MPRV on MRET/SRET (DEV_042), affecting MRET_to_S/U, not this bin.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/privilege_cov.sv:41-44 cp_mprv_clear iff (mprv_v)",
+    "r7/build/src-r7/src/cov/privilege_cov.sv:69-71 post==M -> XR_MRET_M",
+    "r7/build/src-r7/src/cov/privilege_cov.sv:93,98 oblig = xret && mprv && post != M",
+    "r7/build/src-r7/src/cov/privilege_cov.sv:17-22",
+    "r7/build/src-r7/core/csr_regfile.sv:2034-2041 MPRV clear only inside if (CVA6Cfg.RVH)",
+    "r7/build/src-r7/docs/01_cva6_user/CSR_Performance_Counters.rst:33 cites Privileged Spec v1.11",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 1551,
+    "sampler_line_field_l": "45"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 1551 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 1551
+   }
+  },
+  "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MEIP_11": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/trap_cov.sv:52-55 CVA6_COV_NA_BINS m_irq_to_stvec (= ignore_bins)",
+   "reason": "Impossible on this DUT: stvec is selected only when trap.tgt_priv==S, which for interrupts needs mideleg[code]=1; mideleg bits 3/7/11 are read-only zero, so MSIP/MTIP/MEIP always vector through mtvec.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/trap_cov.sv:174-176 vec_to_s = tgt_priv==S",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270",
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393",
+    "r7/build/src-r7/core/csr_regfile.sv:2450",
+    "r7/build/src-r7/src/cov/cva6_cov_defines.svh:13-16",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 2200,
+    "sampler_line_field_l": "52"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 2200 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 2204
+   }
+  },
+  "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MSIP_3": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/trap_cov.sv:52-55 CVA6_COV_NA_BINS m_irq_to_stvec (= ignore_bins)",
+   "reason": "Impossible on this DUT: stvec is selected only when trap.tgt_priv==S, which for interrupts needs mideleg[code]=1; mideleg bits 3/7/11 are read-only zero, so MSIP/MTIP/MEIP always vector through mtvec.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/trap_cov.sv:174-176 vec_to_s = tgt_priv==S",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270",
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393",
+    "r7/build/src-r7/core/csr_regfile.sv:2450",
+    "r7/build/src-r7/src/cov/cva6_cov_defines.svh:13-16",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 2201,
+    "sampler_line_field_l": "52"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 2201 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 2205
+   }
+  },
+  "cg_trap_vector.cross_vectored_csr_cause.stvec_x_MTIP_7": {
+   "category": "CONFIRMED_NA",
+   "decl": "r7/build/src-r7/src/cov/trap_cov.sv:52-55 CVA6_COV_NA_BINS m_irq_to_stvec (= ignore_bins)",
+   "reason": "Impossible on this DUT: stvec is selected only when trap.tgt_priv==S, which for interrupts needs mideleg[code]=1; mideleg bits 3/7/11 are read-only zero, so MSIP/MTIP/MEIP always vector through mtvec.",
+   "evidence": [
+    "r7/build/src-r7/src/cov/trap_cov.sv:174-176 vec_to_s = tgt_priv==S",
+    "r7/build/src-r7/src/cov/cva6_cov_top.sv:269-270",
+    "r7/build/src-r7/core/csr_regfile.sv:1386-1393",
+    "r7/build/src-r7/core/csr_regfile.sv:2450",
+    "r7/build/src-r7/src/cov/cva6_cov_defines.svh:13-16",
+    "evidence/wt_stage_f/observed.dat: Verilator counts hits of cross ignore_bins (e.g. cg_compressed.cross_c_alu_imm.c_slli_x_zero, an ignore_bins at r7/build/src-r7/src/cov/compressed_cov.sv:48, has count 1), so a 0 count here is meaningful",
+    "r7/build/build-r7.log + r7/build/verilator_args.json: no CVA6_COV_ARIANE_SOC_MAP / CVA6_COV_KEEP_NA / CVA6_COV_SPEC_STRICT define (grep count 0) -> default region map, NA_BINS = ignore_bins (r7/build/src-r7/src/cov/cva6_cov_defines.svh:10-16)"
+   ],
+   "observed": {
+    "count": 0,
+    "observed_dat_line": 2202,
+    "sampler_line_field_l": "52"
+   },
+   "r6_validated": false,
+   "r6_validated_detail": "absent from r7/audit_result/ledger.json results (1623 = R6 validated set); evidence/wt_stage_f/validated.dat line 2202 count 0",
+   "r7_verdict": "NONE (not in ledger.json results/new_eligible, not in wt_r7_checkpoint.json kept/promoted/pending)",
+   "policy": {
+    "decision": "include",
+    "frozen_policy_line": 2206
+   }
+  }
+ }
+}

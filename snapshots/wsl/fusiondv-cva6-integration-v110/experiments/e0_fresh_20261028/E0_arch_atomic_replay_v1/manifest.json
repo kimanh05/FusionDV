@@ -1,0 +1,1750 @@
+{
+  "version": 1,
+  "baseline_sha256": "a5b25b088ff8fc3255032c77eef9fa55e2f31eaacc69db7a1c01a9b6a3d9d994",
+  "isa": "rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+  "inputs": {
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1/code_v1/e0_arch_atomic_replay.py": "a863e0bf157013e47b71d48589e716abb5f9d5df9d11650feed2752687bd5d50",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1/code_v1/atomic_arch_campaign.py": "451217067536296480407ff67cfabdadec4711762c13c5fe51d51d6ff7fa9dd4",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1/code_v1/atomic_lrsc_directed.S": "8c13d32b49010667a9da19ba909948883849b9e69d7d1acc773f59ca52e488a6",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1/code_v1/atomic_arch_diagnostic.py": "615c37396b0ae910213a938cf8df584651d8c14448bd5712bc7f5e3054cf12c8",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1/code_v1/atomic_native_signature_build.py": "c558e16cf3510fd20aaff9b486a335936df0628a6307fb8b40eb17aa6b71872c",
+    "/home/kiman/fusiondv-cva6-integration-v110/experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1/code_v1/atomic_ordering_supplement.py": "2d3f9037356349a88088e330de9dd8e27be1ffb0ec01add9aafadea44c1713ab",
+    "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike": "0b7024c800c9b5fb14ffa0f2d40d622979c77ae548926033af8e4d49fe6a0cda",
+    "/home/kiman/riscv-tools/tools/verilator-v5.052/bin/verilator_coverage": "11d69c7bc1a99027a70fd544a22cb6e5e45caea026a85b5581b6530367fcddd5",
+    "/usr/bin/riscv64-unknown-elf-gcc": "8c7a8599f3e56e6abe23d4d54025f77ad03efd4113394eac16f1d6060b626974",
+    "/usr/bin/riscv64-unknown-elf-nm": "4eb6ec8f7dad5873eac6a59d445770527b1c42ce005b49fdf31a86212caafaa2",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/tests/round1e/cva6_verilator_bridge.py": "9bbcca9ab4a2472e4303daf5658b00386a26623203a7c3534e2363abf67254b4",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/corev_apu/tb/ariane_tb.cpp": "c9a0de20ac75a34b80ce80eb167d03cf158b9c9af163dc8f3a0c273c8f1ae3f5",
+    "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/lib/libcustomext.so": "c6ed4c20a1503464afdd9f8a38ec3830d9239f11b7b7da10033c94639c762fbb",
+    "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/lib/libdisasm.so": "1863088c4d72ead333ab4e3907c5ce6fb7ff94ff8508cf2de12c8114b64184ea",
+    "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/lib/libfesvr.so": "8d9d864b6fa8d6063664168cdd10ca88e27b6c0c857ea8e3a617cb8814cbb6ce",
+    "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/lib/libriscv.so": "779ea8362b0070a22e6b3201ace996e9e61d47ff4d65829a4a0548f54dead961",
+    "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/lib/libsoftfloat.so": "d0690205d4e76df3db8e94301303bc8c3d29e2c5358f4d79c24238313ad5b52d",
+    "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/lib/libyaml-cpp.so": "720f6a853dca7d5af6d2d6d9d4da965012e462cb45d25716e93b2a2a37a371ee",
+    "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/lib/libyaml-cpp.so.0.8": "720f6a853dca7d5af6d2d6d9d4da965012e462cb45d25716e93b2a2a37a371ee",
+    "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/lib/libyaml-cpp.so.0.8.0": "720f6a853dca7d5af6d2d6d9d4da965012e462cb45d25716e93b2a2a37a371ee",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/testlist_riscv-arch-test-cv64a6_imafdc_sv39.yaml": "980d6a5634d8d3eab986251c328922fb14a210a757bbf45332cbb511ce19887c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/arch_test.h": "e5863c444b5e1c89431132645ca5de9d18cb1c1fa31abe89c738cb74e489935e",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/encoding.h": "f2df54e7b4c5f11fb57a56484e3b7a9b89bb82b407163c74e8e7b9203bf565a9",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/test_macros.h": "3a0c1ef4358354d140adda6a3c7e3b70d40fa11bcb53487735c10dc190548d4d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/Makefile.include": "fb33e84d6c33b79e55865fdc97c1295c6104120c1392791fe1508adb3f3e11cf",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/README.md": "5a2845494fa6e106973abd843d2acf14a4cd8a0946132e0604c2357383b3a46a",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/Makefile_common.inc": "f8918496f3f4c5bb6625ad5f6fdda827984af8fdb033d4cfb1911975cebacaea",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv32e_unratified/C/Makefile.include": "bd59143f0b6e9fdf13cbdbde2d806707f12e1a4e1c27900933a9fb3d79ce5181",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv32e_unratified/E/Makefile.include": "e8b3ceda8ef08db150e22f962db06055f52a5020f6dc869ba63fe6542eec80bb",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv32e_unratified/M/Makefile.include": "52876f2fddb7a60174b0d791aeda1a240013597d718b6327d5936f064c653591",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv32i_m/C/Makefile.include": "f1aafb5d4eb8a923803f06a6cb03fc0afd9ef9c3ab098ca3560593e144d41686",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv32i_m/F/Makefile.include": "547dea04aa733479990f634be13a252eadb24cfef04ae0c5c0aac48c87701fdb",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv32i_m/I/Makefile.include": "d1afd37cc9784f2635667a5ad534b92a4f6a4756a667dcc89959eb6ab1110e2c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv32i_m/M/Makefile.include": "28ac8369a34e958cf167ec3c2dabc10d6b2c61f4bdfb5cd709d46bb9c5874cdf",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv32i_m/Zifencei/Makefile.include": "d1afd37cc9784f2635667a5ad534b92a4f6a4756a667dcc89959eb6ab1110e2c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv32i_m/privilege/Makefile.include": "8e11193e3e17df453385b3cf7fb77a5562b00bc1819fca34789d15ef51fefa5b",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv64i_m/C/Makefile.include": "3c43abf8d7f1c071b2d67ea9405bc275fb3fa5ea2d6258de29fd3c889997e319",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv64i_m/D/Makefile.include": "0a3d1ab2c072827e81298ae3d7186fb4913763908c29fd269e184a0b6fbe4930",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv64i_m/I/Makefile.include": "f631a61e86943685bc838dd9448e9149a85a4113e9ac0f00052fae38ab2fced3",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv64i_m/M/Makefile.include": "192d0e680f1de5dd35068439688497685e495088f12e8b1c7dc0fb7eb16b98e1",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv64i_m/Zifencei/Makefile.include": "f631a61e86943685bc838dd9448e9149a85a4113e9ac0f00052fae38ab2fced3",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/device/rv64i_m/privilege/Makefile.include": "e728131aacfbef3a4ac4c2838babf3bb46966fabb7fd7830e5b192053ecc9b06",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/link.ld": "bf7c787efb08817ec7c2834981ceb1ecc5aeeb2f3ff1cc7828d234d79b70d226",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/model_test.h": "5e9ca6b190e6a338729f720f04b1bb531756b17fc19a8f7974e10eaa3e07c44e"
+  },
+  "protected": {
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness": "037ec267263e5e9313e7be5f039aa402dcce4ccdf0bea7c826767a4e3b1e5973",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness__ALL.a": "b30c104f1de304558abda088d7be7b3adabd64ea3cfbb5baea9a6943bb380e64",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/SimDTM.o": "379c44d3129842b47fbc94f85edafbe4fa55135c6b31fe2a8b0f84b1e46f8c63",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/SimJTAG.o": "b20a9105cddb6b12513b36321928eb0e798c468f3c68c715a3da1cb707ac410e",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness.o": "af4b5252b2d44cda42dc6e543c2d23e4b66fece9ed1fc13eea7eabdf7489cef5",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_AXI_BUS__A40_AB40_AC4_AD40__0.o": "eddcc545e354a18b64bcda12675cec5030b02fb93422c47cd430902c496c235b",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_AXI_BUS__A40_AB40_AC4_AD40__0__Slow.o": "d46760506fc2b716d8bbe762749d3e41c9370fbfbc1273072b3bb6a081979712",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_AXI_BUS__A40_AB40_AC4_AD40__Slow.o": "fc4a42768e086ec59ddc0f548e1f0ac28597676c9658fb406b1b4952f35b3d64",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_AXI_BUS__A40_AB40_AC5_AD40__0.o": "bf2b31cd4e235ae12859e2add03c2a0cbbcb5171bf02d672994eb3fb0adaa0f6",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_AXI_BUS__A40_AB40_AC5_AD40__0__Slow.o": "645ee8b9feb37f5f7addd9a92cb13ac0343d7a7a94e578e48219a2e9e1872491",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_AXI_BUS__A40_AB40_AC5_AD40__Slow.o": "1c14630fd9bca49bb9aef51f01d376597875f03c3fd559d206960291b9711cdb",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_REG_BUS__A20_D20__0.o": "0cf27a80b4aee3683c01703e8ee9c9b4d7f03a207d3a2eecdcea80b2565c3368",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_REG_BUS__A20_D20__0__Slow.o": "f7eae2f1e6edd03f890ca75e0f32cd1a9379beb0e8c0c46d5a763588b6737320",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_REG_BUS__A20_D20__Slow.o": "2b7979409c6f28de00d7db27b3ff0e3c3af45aef88cbba04571dd226639744aa",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness__ConstPool__0__Slow.o": "05ee3bbe03477b40fe1366d7e6bb7a1c827db0974022174615ba2c6e8876d122",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness__Dpi.o": "28bc201487fa0e67c590a1466e4cf24a38c7a3ed7a0c777fad26596074c3607c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness__Syms__Slow.o": "6bda5e382bdef1bdedffb9f81d1b3c0bede4febf2c572805f18d271a52181743",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__0.o": "7b023da717d3805b8ae4755a7ab54768272c92490e5f70fa61b85421c2fede50",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__0__Slow.o": "90869332eee1526825f92e3fd278e7c64438fb081d8b09eca9919f07b69bbb79",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__1.o": "0f21c3e53f46cbd03c6781bf0adc72ef0b4eaa529e07b576365aae26c93100e8",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__10.o": "cee06954eab529a5ceb31c47b5d5ba986332b0d081b5a7d6d0f8de844b307455",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__11.o": "edd5c3868a0a3920f3638d25b1cb82b6059ef75e0f34875e503d457439673f17",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__12.o": "170b960e5d67e6da147860a921539f4f590cd510b04e5743b676c3a027611060",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__13.o": "3355ece718332a430eec5a40047ab5f69d7eed67c01bfa66e90fd5159571585d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__1__Slow.o": "85bdff2c90f3cea1a341c24ddf046047628b64fbfff1064cf580079a4b610887",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__2.o": "f8680d555d91895842d572b3f08145cdd42473c9dd63b37c6f88c4c69e4dbe94",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__2__Slow.o": "4f891fa3f83f4e5cbf91ad1c0a4059c92656a62be86f9e0cc4ffb26a523c2f20",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__3.o": "2c38d5bc0fdc9b4f9f2b3d44183bdbb166849f8cd590253cf2f227a4ff42b817",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__3__Slow.o": "3df3cff33b95d1e94b1db1e4a4d6301377a5f8028cd268440e2561f52912db23",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__4.o": "cd15f638e4d4cdfd01e5d4980cc0517e4ffd68b684c2fc4bcfd50d31b98698ea",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__4__Slow.o": "eee73790d63e202cec474a189b27bb8993cacbc812f6325be94f819a5db7e7f8",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__5.o": "dc714d2363042d34f9f1bbaadd04c9ad3d8fb9795e15c68716eaa8657c626725",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__5__Slow.o": "7c079e25f7db101dbfd3078cc7b72420a401353336ef839faaae76125618a96e",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__6.o": "0d84aea8466af2e267edc3487480162fcbec39e6679c2cb41a86ce84dc845703",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__6__Slow.o": "8fbd1510a80486f60d52f2755117d5884978302257566081678bdd9839046d02",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__7.o": "401f7df8225becf55ce254074c1dd3abe44f8b5a00563bfca9de752d4b9524ec",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__7__Slow.o": "170cb5904f833b7459130c895da9485859e3aa592fb94ae93ad18ad56b2bc974",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__8.o": "033e87edd20fdfd231e5912ced00d8fa2f90934433eedb6d15a7b66931c2358c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__9.o": "e44e08facb2f98a79b588b8a64f180ea6345cbb707d0fc206bd5e9f9c4b6478a",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024root__Slow.o": "05eac6545bb6aa1b7437f548ff439248f9c2d70a814d7e3e40e5a308d948a609",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024unit__0.o": "78074f7752dbea8efb2126316d5a8d9644022b0a9d07eb250cc2b8340694d0ed",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024unit__0__Slow.o": "2d39a1c00506f0e68903aede0dccc06b192dee5b2a4d0fc7f0567c2b62f2afc9",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness___024unit__Slow.o": "ac61f44d1849bd1fc57102f9d975d2eb39cbaac2168081863d5099daa9a8ee9d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_atomic_cov__0.o": "0302e5382f80fae88f262dbc8509093cea621b4a31e827a307d58a572b3f9dc4",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_atomic_cov__03a__03acg_atomic__Vclpkg__0.o": "5e8ca029925cbf7c17859965a95b0e974e6f23b204d2a3de34916d8e7a2c1dc5",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_atomic_cov__03a__03acg_atomic__Vclpkg__0__Slow.o": "3d0ad30f07c78efac3b4172b7b5da9a895e8e129f31f761e563bbaf3f3a2f24d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_atomic_cov__03a__03acg_atomic__Vclpkg__Slow.o": "842d631ca134b6fd9646bdaddfda141d7b0c948ae41e7253bd2f5e3c2f6e3e4f",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_atomic_cov__03a__03acg_atomic_permission__Vclpkg__0.o": "764feb8e735b0911c8757ee781da0417758dc2f44ebba7b5bac30ba0665f1fc4",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_atomic_cov__03a__03acg_atomic_permission__Vclpkg__0__Slow.o": "1119064afbc85e71bd87d93f9e9bf941f5c8ce11e4f4681a71159202c849d0ec",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_atomic_cov__03a__03acg_atomic_permission__Vclpkg__Slow.o": "638503a059f711f1fefdad84523c5e4237ac8e688eeb8e98a6a6e239812920ae",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_atomic_cov__0__Slow.o": "6b0c269190a58d71daeed509f3c4899f4e072dfdef7ca72f9211289051ad3a44",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_atomic_cov__Slow.o": "a35d54e85bbcf3ebb6059b984cadc299ce94f108fe2b8191b67903e608ecb630",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_compressed_cov__0.o": "49fe3b998b57ce3e15c9def68973d424a07d758a63858a3db93c21cfb07ead74",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_compressed_cov__03a__03acg_compressed__Vclpkg__0.o": "fa2ea88743a57b4f2e2261e7424469dbbd79a4e0ed6e83e7177d749264709a64",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_compressed_cov__03a__03acg_compressed__Vclpkg__0__Slow.o": "b7be822239318e624640f72b8d29dac1c276d9721656145d44a385a0ac5fb2ff",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_compressed_cov__03a__03acg_compressed__Vclpkg__Slow.o": "547c02eb4af7b55ca53ada86e9769810ed0a3f73f81cf5599aa8f66a0331d597",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_compressed_cov__0__Slow.o": "d5f64ef39d1c9dd167ab98c1109f3a42849a327ca26a1ae81516ce7a07a4df9d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_compressed_cov__Slow.o": "8a5e251d69aa88f166a6a2299c05efc1a586e280a2b103f1eeb17bb80e17b0dd",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_core_config_cov__0.o": "c33ac4210582ac7dfbeece3c38d725ffd4ef2d07df8ecc4c0348ac7dd151c03a",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_core_config_cov__03a__03acg_core_config__Vclpkg__0.o": "c27f3ecbe659f7ab3dfdac88eb4bca8134bd2cb84fbdb0948f0c0eaa93a45303",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_core_config_cov__03a__03acg_core_config__Vclpkg__0__Slow.o": "b6e804d73058ed1dbafd52b13b853f582b68fc90f6bac371be4e17e4dab3ee21",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_core_config_cov__03a__03acg_core_config__Vclpkg__Slow.o": "d4e5fd2e9148725e09a0ca01bcb462dd70f6a66a1ffad5dd882fc73e3bd7ddf5",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_core_config_cov__03a__03acg_pa_width__Vclpkg__0.o": "4f43c2cba813c5cb78edd16a41f3aa62bc7c612ecf7d61c0f8be7513b08ff4b5",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_core_config_cov__03a__03acg_pa_width__Vclpkg__0__Slow.o": "b847a80f68fdea56238efe15dc54705d98916c36a60b554a8560390682bdfbbc",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_core_config_cov__03a__03acg_pa_width__Vclpkg__Slow.o": "f6f9ce921b404ccea89345111de897690ad2ad587b989e533623ee4b16684021",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_core_config_cov__03a__03acg_rv64_width__Vclpkg__0.o": "e99e86c7506d72594992b6bc74d34eb712f879cc20658f3e5240fe0d0905a8b9",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_core_config_cov__03a__03acg_rv64_width__Vclpkg__0__Slow.o": "7a6c9d3302b65d49ef169ee2efaa598487ac3a238e636979205e8e0c8d8b6a05",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_core_config_cov__03a__03acg_rv64_width__Vclpkg__Slow.o": "279fd582be55ebda1bb695e4477135a40e36f6e1ad3d71991bf1d215d33ec712",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_core_config_cov__0__Slow.o": "da8356df8c12b2b43d212c3cbf9eb6187d89a34327608723334a6044b66c0ed7",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_core_config_cov__Slow.o": "4bdded54bb1ee116ed80b1290191112961965de1768eab048b32aac571aa6b60",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_csr_cov__0.o": "82b49d02b1fec63176505dad2e49a67f0f8618980be8439e267316c7ccf6fe71",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_csr_cov__03a__03acg_csr__Vclpkg__0.o": "19c4059fc3c305e55cabaa37e9e729c5f6e9a6ada991072d8ae8147bc4c20e8b",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_csr_cov__03a__03acg_csr__Vclpkg__0__Slow.o": "3b7ccbffa4ea1f9201107cb4696b6bb6ad4d242a1b3be9543c30eb0240e4703d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_csr_cov__03a__03acg_csr__Vclpkg__Slow.o": "df45ce9c3627d6968cd943b781f4bf49d885e2eb5c347520fcc7800f7dbc18e8",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_csr_cov__0__Slow.o": "694abc610200e11909804ad8b54c5c0eb5759684f62222a4205ff515aa314e9b",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_csr_cov__Slow.o": "3e3025556e2f31566920845f4300d6e0ed9fc7d199489b1cd40f2712d8c90e64",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_cva6_cov_if__0.o": "ae26d6337a4d99dc38f06eba58ac5e73600bac618f1abf8e06a4007a4f743994",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_cva6_cov_if__0__Slow.o": "0958dfb5fa3f99f59dd8292cd5e727d0ee4e727af0c3c0ebcd4b16d70f3f9b1b",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_cva6_cov_if__Slow.o": "a3841747f8a5e547481f9bad3baf0f90898c027edb25a41ba05994182667d0e7",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_cva6_cov_pkg__0__Slow.o": "9a9d6b7f31236a20d0251c1a3ead6e61893612749add0beb35ffcc7128f57e37",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_cva6_cov_pkg__Slow.o": "273e3cfbfff94e031c541205c835e92c2eaf6c54fbdcf075dfc12f7237dc1681",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__0.o": "b9a6068d36fb65a30a2cb161a1719f68e0fcddca6a844a80871cbd0daf6dc26b",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_arith__Vclpkg__0.o": "444a94482a1de9bf3862cfedda5477f2c6bc2827868c28aa081fb59d313334ae",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_arith__Vclpkg__0__Slow.o": "36f408c4054fef89cdd7e4c7d1c83b6145de626d38cf117e46b83a9e77d1c1ef",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_arith__Vclpkg__Slow.o": "2dd25a2e06310e26762197ed83d6a51a1fe65c3c50cd78eb77bc038106c29f68",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_conv__Vclpkg__0.o": "cf61ca14654598d0526d80aa525cc55af6cfb8cff644e3043f9249bc1e2de9a1",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_conv__Vclpkg__0__Slow.o": "b26768e0ba8d159254a7ede66a68417cf56c93691f5b2c0892ad54fdbe30b140",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_conv__Vclpkg__Slow.o": "8d334b257174cc98056763566badf749cddd9d6be131742a1a0582f7f71caf9f",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_fma__Vclpkg__0.o": "6d80fbaa0b55ddf977b8d90601d4727f24e853126117ac1991f162827c7479d4",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_fma__Vclpkg__0__Slow.o": "edfff1173374f393b783dbcfdf0df5ac066538d99642a8daff72c53ebc63d8a7",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_fma__Vclpkg__Slow.o": "6aa7c33248d57e50b0e6f043e983c1039343459184e11c55902b1db2b31c536f",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_mem__Vclpkg__0.o": "e42fe7b9e6b8bd12a530b401e3755e06d1a133d9333381c5847c08b23f34e50f",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_mem__Vclpkg__0__Slow.o": "5a46cc3ba9222bc4b0c66512f26ad895404a2649f4ae9eeb8d672f9801f6092e",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_mem__Vclpkg__Slow.o": "efd5a2a6099748216de095c3c238d43ff9c130d6530f6d23772df690e2fcf7e3",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_misc__Vclpkg__0.o": "9a585cf2f8d8b878ea751914dea4e28e0639693b51106c625d65af882b7f0e33",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_misc__Vclpkg__0__Slow.o": "96f5fb0edea7ab221de23df62b21ca1c42bd38d2b1ddb12ca76c3f50e23e6abf",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__03a__03acg_d_ext_misc__Vclpkg__Slow.o": "67c4126201daf50cb23ce99dd0ad87e2879ceb921eb1e80a1b70803b6b989573",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__0__Slow.o": "32728a89aa972738f8dffbeee0ca55b7d0aa2b71226450bb386d5cf3ca48d3f5",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_d_ext_cov__Slow.o": "1470b832dd4a5583a4be42f489103a2a9860f1903788f3863f93946782c1edf6",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_debug_cov__0.o": "da9d67a015a2e6a8e61878fdcc8fa270d42b6d8938436eaad768d9c26c27147d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_debug_cov__03a__03acg_debug__Vclpkg__0.o": "c0d8d73098e24fd6daf6957817e9c138f1963410934db7aeb8e821255067c0bb",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_debug_cov__03a__03acg_debug__Vclpkg__0__Slow.o": "ef12be29f2752d190cf0ee33090348cd3116f558a8676be1e00abbc6ae846eed",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_debug_cov__03a__03acg_debug__Vclpkg__Slow.o": "b1e153e483d114ded50397575511cd774fce3b42603a4a5737e1975b3db556b3",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_debug_cov__0__Slow.o": "70e67b17c38f14bd1bda32713a06e987cd20e7283f89319edbbada0b023d9efb",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_debug_cov__Slow.o": "8c0f6e9ec876ff6c110a9f9ff3ce280aa50b951c1f0d7a4032d1b9cd2fb9aab9",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_exception_cov__0.o": "eeec06dee22a095a91e3c1e2e2da92d145ca229e8d79361d660adabab1d09afe",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_exception_cov__03a__03acg_exception__Vclpkg__0.o": "42f079c3d06d870c54876363e499079eab7468b987486357880dabb65ce39bed",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_exception_cov__03a__03acg_exception__Vclpkg__0__Slow.o": "d6474fd8ed0424b82180ef20bde04358458980b201dc8cb540b98a3a7d7afa02",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_exception_cov__03a__03acg_exception__Vclpkg__Slow.o": "01cf6ba901b5929eaf89b133fa7b65b8ec2346b663491b150308dfb5779b636d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_exception_cov__0__Slow.o": "8f399cf74a0d4aadb6909fb6f25ddbd252a39cac1143c8130b141523e65b6ebc",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_exception_cov__Slow.o": "72fc2d8fb6f9b47bf49adbc1f69b41163675cdf36c189a60919aa24973d6550a",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_extra_isa_cov__0.o": "451366fac374e0fe581b7460ac7be19e311e0c088b56e80b8baa37f96e78adc0",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_extra_isa_cov__03a__03acg_extra_isa__Vclpkg__0.o": "22cbbeef18035bbf3afa86e8f8f1ebe46ee76c6b49732538fa0fa03dbb0094c4",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_extra_isa_cov__03a__03acg_extra_isa__Vclpkg__0__Slow.o": "ab1e9537380532823fb9bc5f69aed4072ebd35f240b59a7a88cddfc8d026357b",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_extra_isa_cov__03a__03acg_extra_isa__Vclpkg__Slow.o": "c1a03f9a0a4a9cf3a25dcf59a61925e365f6c8fdc4c6189e09368352dc04f1d6",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_extra_isa_cov__0__Slow.o": "1d9340fd133980f8e767ba79fee0b885f7502ed66093155c15ce459ffb6f5888",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_extra_isa_cov__Slow.o": "571fbaf85b084678b00a2e834e43bfc1e0a62f37646992b522ed7502f7578b75",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__0.o": "90c1d0888bd167a2bca39567e7c4a3a66595a147577e14b03c97ed8ef10376d4",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_arith__Vclpkg__0.o": "3c7f2211be7903ddb13499534a8ab139e19c78e77047a904ef2397cb323b56b3",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_arith__Vclpkg__0__Slow.o": "3010f89267c1176656e9711ed1c15a91afa5097b820b4af296fce5b5e0c0e8b0",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_arith__Vclpkg__Slow.o": "bf23df32d5e38bf48251eebba3abc11866c70d6567d0d8fa43ce8b096f26593c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_conv__Vclpkg__0.o": "b24723a61b0d3683eb92ce709cbc7abfb7705b147b6dfccf7b35442554e37e3d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_conv__Vclpkg__0__Slow.o": "5bc23c6d709ee816ea97210af4114f4da170cbefa6f5df4c5f59b642a569e369",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_conv__Vclpkg__Slow.o": "57de5b76c464a2d7477a56b1ba30c39d147d6b29736c548a3065b10e9fb9ef53",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_fma__Vclpkg__0.o": "f251f330e84319ae0b6ef02f772f7379601fe479211a9886d09b0003fee96a08",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_fma__Vclpkg__0__Slow.o": "333a83db62ddda4d7dc03f56c633b396d5219ebec3e4470de0197e882d1f0c8d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_fma__Vclpkg__Slow.o": "4cf3cd8fac1031c0b48d38b9fbd4c4904bd78bceca20900faaab648b6a39db44",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_mem__Vclpkg__0.o": "1628b1c74f2e7c18716da3ceadc117c558c68aada6e0ad545b0171101b532b98",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_mem__Vclpkg__0__Slow.o": "44de9e68f96e9e066c1ca03c1f6cb281579280b574f426665a3b7ae3f9a7fd7b",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_mem__Vclpkg__Slow.o": "1646695ecaa56a4d15e022d6c575b88099a4212736e3198228889f22a9567c3e",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_misc__Vclpkg__0.o": "3b1ab6df74e0abc9e2a6c3c5b6a410d95557792e6285f4e4e4eee15bad58cf2f",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_misc__Vclpkg__0__Slow.o": "ad6420c916766d729eb0e403c2acf70c5713930e60b08d91e7d9a74f209bedc2",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__03a__03acg_f_ext_misc__Vclpkg__Slow.o": "388608ff8644197ca6a7b01ec61d7a90427562de56ff33295b356e3155120e1f",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__0__Slow.o": "1fcff1b86b2d0c6a7e810c0aad7cddcf88d4d9af4a3be89cc7d49548887fdecf",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_f_ext_cov__Slow.o": "1c66d7c7f8629858ac8a70b85ca06e1f6b16951bf2338ea9e8971601e90425b2",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fence_cov__0.o": "cb5986f23bf63f2051465f7fd28b3116a0227b1eca29073a8c7a4a3cd5833fd6",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fence_cov__03a__03acg_fence__Vclpkg__0.o": "6a06a9d1662bd160f6ac2558edc3dc06c745f9fb1c735f452450e9dad6532853",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fence_cov__03a__03acg_fence__Vclpkg__0__Slow.o": "875064e5ccdabaaf4913fc31f9980549524a9236a5138aceb18ac20c62d0c132",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fence_cov__03a__03acg_fence__Vclpkg__Slow.o": "c930750be22ae5bc33e21d8a4af4aa08e1ad729086a90e37faba586a1eca9caf",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fence_cov__0__Slow.o": "0f4fd95f57fb321afe6d525d0ba303a3014d03ff202b2d28e738928244a99077",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fence_cov__Slow.o": "031db9938e6fa1f125044f7ab850a9802ae768b122922d7f83cc6033e4ea7545",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fence_t_cov__0.o": "154511013679a0e07b616be736d7b438fb06d3a9d50f2c4602d58c332014920a",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fence_t_cov__03a__03acg_fence_t__Vclpkg__0.o": "681987a9aa0de1ef80e2eece3468ae1d2fc331234d3a885e6fce17b61d9d3d37",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fence_t_cov__03a__03acg_fence_t__Vclpkg__0__Slow.o": "be966d11a9230a4361d00b00761128780d2e31ac828c84d79db4f799283b206b",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fence_t_cov__03a__03acg_fence_t__Vclpkg__Slow.o": "cb15521d4dc868d9994e83392e74e54bae78238575d57aaf49a59b5951c37bc5",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fence_t_cov__0__Slow.o": "3a4c3f695501bb2951c2b767c7be65bb9bc1b47788c1d3eb523840c481b4d2c3",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fence_t_cov__Slow.o": "d58b02e295b8846741607d71174bd7b14e01e2052f76e472233b30b86414a1df",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fp_ctrl_cov__0.o": "f90747ce5f8c64fb731eb34a840ba75c3b9821b041a6835cbfa9c24da359207d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fp_ctrl_cov__03a__03acg_fp_ctrl__Vclpkg__0.o": "2507cf87cb406e645cd4b2563d66c65af5fad6b9add22a3d80b3394657ae39e8",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fp_ctrl_cov__03a__03acg_fp_ctrl__Vclpkg__0__Slow.o": "990c384c5606343082f47a3ab4355fbd0eb71f42f837f4420bc92e1efab4384c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fp_ctrl_cov__03a__03acg_fp_ctrl__Vclpkg__Slow.o": "8a31eed3c35905954ea4c43d8e962799ba2b9b08d750cda90de486db5a52efe5",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fp_ctrl_cov__0__Slow.o": "761dcb6fb92256c702cb4aed44700de424358cb7d35091d810794f3f360b3dbb",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_fp_ctrl_cov__Slow.o": "6e2c86ef24c180ebccc29bc7b2c5b900483ed59be9ff23dd92f1f37bee31412f",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_interrupt_cov__0.o": "bf8085c330367aaf808c045fe8453e913621c4e6b3632a2237cf7630d556a9a9",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_interrupt_cov__03a__03acg_interrupt__Vclpkg__0.o": "e783beb13e9f67ecfc60fd00c8612bcb5b3f19047249a78f65f947f4ac4c19a9",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_interrupt_cov__03a__03acg_interrupt__Vclpkg__0__Slow.o": "aa28cb6d1ac179cdcfd262d60bdf35e66d9113641b7e726dc13e9326d76742d3",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_interrupt_cov__03a__03acg_interrupt__Vclpkg__Slow.o": "1cd0ab3a8395cc87d2282fe0bd1cd06b85df98910a111c9d8b21bcdf19014728",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_interrupt_cov__0__Slow.o": "fc17519cca8048c4c7e111e92673b51c6175bc40d474d0ca54e254c43764d821",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_interrupt_cov__Slow.o": "7ef45db9873db9ffb833b2357f5048b0289f881deafb3eb329ba2ce4ef777b36",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_m_ext_cov__0.o": "8f0601d0bf84d18d2aac72d7b510fb99b5c3d2d54b0f1a2833a3e15ee6f2c10c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_m_ext_cov__03a__03acg_m_ext__Vclpkg__0.o": "ceb4ec66254f8b6d53adb219a1e8263b38a483d4dd866a9a14d2b5a804d4de11",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_m_ext_cov__03a__03acg_m_ext__Vclpkg__0__Slow.o": "a19d87dfd44f978dcae6fe7ba1731367bbfeef8b7801d4946a48ca18f4380547",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_m_ext_cov__03a__03acg_m_ext__Vclpkg__Slow.o": "fb3bc879550593f884c095ae046e1245ba7cb9e9961fd2fa23f432570ab57e37",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_m_ext_cov__0__Slow.o": "f1b8891a345534c04879e1e03b36335721679f2785afa427726ef251d1371ed8",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_m_ext_cov__Slow.o": "a466efef011f9c7b7e6af356e42ac62b7b47ee8d8aff50412ceabc7673d88d5c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_memory_map_cov__0.o": "4c13163f8223369913fcb9524d4c066fd2c6c9ec1a1b32e2be2b95554ca8df4b",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_memory_map_cov__03a__03acg_memory_map__Vclpkg__0.o": "4079ba725ed17b96dc4ab3bed0082cc1f50b11c9e727417e9a53737475764537",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_memory_map_cov__03a__03acg_memory_map__Vclpkg__0__Slow.o": "454b9d83300c8dbf2d0d912c6ae200e91b556b0de6f74eb0b3145fcea737c52c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_memory_map_cov__03a__03acg_memory_map__Vclpkg__Slow.o": "22b27dd825be702ecdd34e049aaad19ceea9336b86635af8c04d65dd979cc776",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_memory_map_cov__0__Slow.o": "04e6664077d88d0fb2f7817e2bc777670adaf708da3ffc47a173d59b6adc5958",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_memory_map_cov__Slow.o": "5df1482a500fa5b0a39720a06192c7d864dd368eacb7dcf4fba4f24aaea2b13d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_perf_cov__0.o": "9e62d4adbfd3f518cd59fc8f4c05890da922199081b275fc529a0511b93ca784",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_perf_cov__03a__03acg_perf__Vclpkg__0.o": "0c6b254068cea583fed593230bbb2e556615914f08c707324ad3d9dfa8ae8598",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_perf_cov__03a__03acg_perf__Vclpkg__0__Slow.o": "9583ca463d993f9b9b4d2e1451b230d2c3cf9723d97b5c1672ea8ce7e3401dba",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_perf_cov__03a__03acg_perf__Vclpkg__Slow.o": "cce883be2ed04a236e19a3f0e0c099e796ec8641f9c4638888fd47dadf6f60b5",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_perf_cov__0__Slow.o": "6fcb61866c1723e7f9ee6e4762d4844d110b930213e394e0db95376372538b8a",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_perf_cov__Slow.o": "571b8f6ac7cc865b911678289c4a5b534a08c4075dd6dd8fcbe2bbadc4fe03c8",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_pmp_cov__0.o": "a764707b2930acb069e24ecd75ecedbd5da15d3ac2bd9c9b8ea8ee6d5a47b732",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_pmp_cov__03a__03acg_pmp__Vclpkg__0.o": "dd96c17119ef1b635d0b1628c852c0e40e3d86339a55197cd6d0e8e565b6db27",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_pmp_cov__03a__03acg_pmp__Vclpkg__0__Slow.o": "c416ef1439a9c969d9b9e97c70511109a00226b76028d6af8d586c54d40597dc",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_pmp_cov__03a__03acg_pmp__Vclpkg__Slow.o": "61e6c765da217e68dda1e38d42ad95684d9f77840a5b29a95869a01c49a6b2c9",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_pmp_cov__0__Slow.o": "98073720bb47abf576745416597233d6ea41a879d002152921e0089524ec8ece",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_pmp_cov__Slow.o": "f2afc787c95097e560175e051d800668f965c08baa2cb83afc69056141a41068",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_privilege_cov__0.o": "0d3eeae8b6508f842cd99b303841ccc6d819d6ab898f098a51798460c2eeca8f",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_privilege_cov__03a__03acg_privilege__Vclpkg__0.o": "50c6e407c076d491f44bc3712a279fc246545bb96bdde9370cfdc341c8cc1a59",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_privilege_cov__03a__03acg_privilege__Vclpkg__0__Slow.o": "7cee849a7aaa8a748a12c9a901cbb693505c68ebac38bf850aba4c40993cf2bd",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_privilege_cov__03a__03acg_privilege__Vclpkg__Slow.o": "575a738786063b39d5b69eed428e8ed48f81d72d0596c7ec3765e63b94b5ec90",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_privilege_cov__0__Slow.o": "e6573fc4fc5bc25f2fac29f7f4a7a15d67bff86d0565f50e5714366c20d29250",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_privilege_cov__Slow.o": "f98688ddb7948d87d1d31bfd8cb9b56a9bf1c5324548d1babbc2b422c5d1c8d7",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_reset_boot_cov__0.o": "b71fa75863ac0b78eb599caf850d8ff6bb405584c51b0ea5b00069f24186cd6c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_reset_boot_cov__03a__03acg_reset_boot__Vclpkg__0.o": "646e8b44bfc717498533863373f9c1fe0386d1752468425e7d3dbf0885198955",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_reset_boot_cov__03a__03acg_reset_boot__Vclpkg__0__Slow.o": "79860ee9e390a2e8c5d3e5ecc80f31354d592809eac49c4a16a2a4bb7b153229",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_reset_boot_cov__03a__03acg_reset_boot__Vclpkg__Slow.o": "f77742ed517c303a8deb7e78d00ebfb225a916500b1233af647e8484ace55472",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_reset_boot_cov__0__Slow.o": "8fbb38af5548b43aaa6726f311db629e5a40cf3cba66c6c44a4f7545e1732473",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_reset_boot_cov__Slow.o": "b1095897f7ec964d57b321ee06753c676d67feffc65ef1fdbc8ea4766dbd45e0",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_cov__0.o": "d09c1a266c6a71a339b93b2b4eaa1e9042f401361addc17f513d4e85b48fc987",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_cov__03a__03acg_rv64i_alu__Vclpkg__0.o": "7f68acf13ea3bc9da3e961d3dcfa5d177d88df8d7b0ee8e2ee33c9b35ff006f7",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_cov__03a__03acg_rv64i_alu__Vclpkg__0__Slow.o": "f656e0e53fbf9e5c87ee55dd7bce373e7c0e482e5c2f27fdcd437452f2bb2761",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_cov__03a__03acg_rv64i_alu__Vclpkg__Slow.o": "3b1312c92c6b2fcc1cce5ea60303934084c8bc3d6b780e4dd1be856cc5545569",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_cov__0__Slow.o": "215d7567e2859d8e4e977f3709dfa4e8c6503bc807b8b08ec0bae048598fa270",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_cov__Slow.o": "3026c51c934b7360f8af24e20ae66e19b97ebda4ed29360bef517fdcb377efb8",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_ctrl_cov__0.o": "58f9a2538821d7bcdc3188dfe8cad4e1f2ea5a49960be29db8e8bc19f326f9df",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_ctrl_cov__03a__03acg_rv64i_ctrl__Vclpkg__0.o": "ca118c94a48b135d339896b1e622e9ed6dce2d593eb91640c7ae18c5632b93a0",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_ctrl_cov__03a__03acg_rv64i_ctrl__Vclpkg__0__Slow.o": "cb65bf17430cda991df54c45f18a76c5bd36dc4fea740154435b7e1331fe5299",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_ctrl_cov__03a__03acg_rv64i_ctrl__Vclpkg__Slow.o": "a929ac6c5beb007fdb0cd8431299a8df27fd853ad926726e5c0484bf2b7e76cc",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_ctrl_cov__0__Slow.o": "152b65b82e5959a9f0da5838f53f143f28d12869976723a6d0b59b7de134b140",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_ctrl_cov__Slow.o": "dfe7df9d9a30a314dc8c9914b3c334403c90914d4a5b3f7a114977d14dc2c04c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_mem_cov__0.o": "665205a4528656cdc8b7bf64b53a9fe5a722e3e47169bf07e023ffd41212ce10",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_mem_cov__03a__03acg_rv64i_mem__Vclpkg__0.o": "854404ecfb254133404bdc073dc79afa4f2d26770653ae19a0787f0fe9211fbf",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_mem_cov__03a__03acg_rv64i_mem__Vclpkg__0__Slow.o": "fd3e8ffbcbdb96d380e75f9633cdd2986592d2c3eeb7cf8e94e52ded95ea7119",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_mem_cov__03a__03acg_rv64i_mem__Vclpkg__Slow.o": "3bb8ab1afc31f0e204872315cf5e1908b76798145b9aebc333de3fe04221f182",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_mem_cov__0__Slow.o": "0f6d67202d665cd3b2b0d4c307f3f517120c0bafbbd960eba7ad3a7bd1b3e908",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_rv64i_mem_cov__Slow.o": "e80e33fde9734061e8f1701a130dcf94a57f27e14ccebcb4444d16a5f93a7ebd",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_std__03a__03aprocess__Vclpkg__0.o": "67c9d8b3b40acb55d430ca39aaa41cd4f89b97ae2abfc88574524f6ad3c92d1c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_std__03a__03aprocess__Vclpkg__0__Slow.o": "62470235086340450c731e37fa722e9099867bada42c88faa2729e2a8c8f344d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_std__03a__03aprocess__Vclpkg__Slow.o": "d2eb1b3663a891c2899db9c1ec8c4f95a6300c1f6ca0d0fc6e7ad3c0c009bfc4",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_std__03a__03asemaphore__Vclpkg__0.o": "98d2e6f65469f146d0ebde19b99e9b140f71f29db681d115799dc068dec04ca3",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_std__03a__03asemaphore__Vclpkg__0__Slow.o": "d73d364341694c16b5de239597a2a6d9da1b13963c7630d0f576cf9b98509cba",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_std__03a__03asemaphore__Vclpkg__Slow.o": "39e7a08d0b84ffb29cb9afb2a97b824287782e8cbc64e79671191714f20ec641",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_std__0__Slow.o": "120be7d95b0deac9ea361ecc979118a77509ed57a0ea4af3613ea041e4d95c1e",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_std__Slow.o": "826ee7f001686913f9ecf6dd6969e18a3b8cc4c78e115fd83d9087c101c27336",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_superscalar_cov__0.o": "958071bbddd6b1f6fc57bdf09ae32baf43c63c78c17ca76c57b39d2c81b6232f",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_superscalar_cov__03a__03acg_superscalar__Vclpkg__0.o": "b315d76e5b2114d5f9f0a1a8f93d0736f291bf7907e47e893fe7a6485ded47eb",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_superscalar_cov__03a__03acg_superscalar__Vclpkg__0__Slow.o": "a4e4233bc07f0eab4c11f4adee520001c39784beaab31998faeb9ffb4307d43f",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_superscalar_cov__03a__03acg_superscalar__Vclpkg__Slow.o": "ac57c45d60c8d79e962e78b503cd90935862c8581417c575d5591c624cffcb6e",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_superscalar_cov__0__Slow.o": "a292a9cc3fd76a0f177c697580eab065f8df43112f501a06a82af22acf7b9b4e",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_superscalar_cov__Slow.o": "851ecdf9f1cb5329186e934925753d8a2ba49079b45e42101920f4c5b2000331",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_sv39_cov__0.o": "6dc8eadea89a43d17386e7f6531dd8b115472d304c44f58006f76b457a45cc65",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_sv39_cov__03a__03acg_sv39__Vclpkg__0.o": "b783d69da5cf4985a64d127e9a7111c5f03bbad21286e7c7bd5e0277f85a8a4b",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_sv39_cov__03a__03acg_sv39__Vclpkg__0__Slow.o": "27345b912ea93fc766dc01ea024a895e279f1ebbd665c4f022097c3a9993d40c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_sv39_cov__03a__03acg_sv39__Vclpkg__Slow.o": "d4fdb1613ddacc9c273cd64d9c3b4ab32da343c69d0a439892bf44951829306d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_sv39_cov__0__Slow.o": "8ae5a3b9aea547ace1cd5937755a85d9558cbe7bf4f9816cd2989d6b181e8136",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_sv39_cov__Slow.o": "c74f9dabb3c29cc8887c61cf84a9fb898cc987e733f1b8df2ac481ebebcd0428",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_trap_cov__0.o": "48332d74846a3ebf753e3169d04478587811ef5bcdb3ac41d1aae44e18cc2b6f",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_trap_cov__03a__03acg_trap_context__Vclpkg__0.o": "802e04657f7db1ce828ac91bb7000f56b426f33329fb12ca7e65f04e7ab2b34b",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_trap_cov__03a__03acg_trap_context__Vclpkg__0__Slow.o": "36242048580026d2986d879123609e9e901af28bd7c00bc0dfd3943c30a1ed32",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_trap_cov__03a__03acg_trap_context__Vclpkg__Slow.o": "7b77fc69aba14d6445559fa40018eeaca860974819ca79b19c7b221bca6c0edd",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_trap_cov__03a__03acg_trap_vector__Vclpkg__0.o": "475d69ac7eba36e4ab05f81ddc21751317bed788814de21c64009da8ddd0d35c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_trap_cov__03a__03acg_trap_vector__Vclpkg__0__Slow.o": "69fa40236761a8f8aff5cd64d2fca4033845620c08b259754698b49a2524da8c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_trap_cov__03a__03acg_trap_vector__Vclpkg__Slow.o": "8555529a2fab50916b1f268edc3aca70e0fed90d51b37959d082dd9a27601400",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_trap_cov__0__Slow.o": "680ba980af4ccd8019a988b58cfa5d955eb75128cb2c475571faf392ebc9af77",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_trap_cov__Slow.o": "0def229b74e2a2e41bba689e6813c27979874fa538fd9885274f3ff33544ce57",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_uart_bus__0__Slow.o": "2b3f613925b52a224426d575485a7ed309c46281a46ef1012beafdec3511d33d",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_uart_bus__Slow.o": "cfca378129d2cd322449fb814d032b9d00e6255d57a4e585932b211286573fc5",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_wfi_cov__0.o": "0ba70f1249fc0fee5ebaa065b7ab7cb8e1cdb300431adf084df5fa6f1828200f",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_wfi_cov__03a__03acg_wfi__Vclpkg__0.o": "c9c6ad3dd7ea62ebac79bc63e1e569f1d3b638a059b71e728feae290024cc4c8",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_wfi_cov__03a__03acg_wfi__Vclpkg__0__Slow.o": "ea7e24b0ce361b9ad17b262209686a5657bab2f555d7cb7bb2628633cf991b6c",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_wfi_cov__03a__03acg_wfi__Vclpkg__Slow.o": "c9deef18ce6f6dbc1a97d935931fc10cf7722ed772664e647e6db4ab35c8935f",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_wfi_cov__0__Slow.o": "309e866ff59759a9eaab5c209923db7cb6ad5bd11f99ea05f6324059cd5ce72f",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness_wfi_cov__Slow.o": "c2c37c59f24d1ecdbffbfe64af891a318225a456a19fd49caab3d681328ac583",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/ariane_tb_cov.o": "79259257e38e1969a07c657ea0e74c3fe411355deb4bca566eb527c0e0de7221",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/msim_helper.o": "ccddccd5569374b37783596c59c7b1db4a24c1e92989b9118b26203c1c1d27ff",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/remote_bitbang.o": "405c7bdb3e3604893b6f04eecfb479ac011dbdfcf77f0b1e2ce57926e59d0e91",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/verilated.o": "f4b2c1b3818238020c033ec5e9f43ed7542e039a8df761ef13705d1d120f5dbe",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/verilated_cov.o": "eb0cf4342458711f9a78d3ed07c8a6bab0e1c4485fabf06a10045734738fd673",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/verilated_covergroup.o": "2ff49e4a97a5c26316b95da7a800d77a591fec359df5caf1dd285a6000274e5a",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/verilated_dpi.o": "6797cce9a55744ea12c182eefc6dcc23fef657b3aab543cd8ede131f517b86aa",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/verilated_threads.o": "9214e2d9713ebe92d9b959ae423ce88156eb0618a89c2138b30331c107e0d0da",
+    "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/verilated_vpi.o": "8ce8490e4778e383c083ba228e0a93ce9d988cd7ab5ed431df159a3802ef38f9"
+  },
+  "inventory": [
+    {
+      "name": "directed-lrsc-w-d-aqrl",
+      "source": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1/code_v1/atomic_lrsc_directed.S",
+      "group": "A",
+      "gcc_opts": "-static -mcmodel=medany -nostdlib -nostartfiles",
+      "source_sha256": "8c13d32b49010667a9da19ba909948883849b9e69d7d1acc773f59ca52e488a6",
+      "origin": "Supplemental directed test; upstream suite contains no LR/SC sources"
+    },
+    {
+      "name": "rv64i_m-amoadd.d-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amoadd.d-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "b17d521bcd23d23384d18724e54e33e4d2b6b1c826d802d21702f15abc28434f"
+    },
+    {
+      "name": "rv64i_m-amoadd.w-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amoadd.w-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "55e8aee32868dbe1adbc846f08df865a4b177c0e1850029defd4e002469b4f19"
+    },
+    {
+      "name": "rv64i_m-amoand.d-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amoand.d-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "0cb088cb86779c3df934e4d3fb47a92d5ec1ca3e1fb96f3d94bef69365a7cc0e"
+    },
+    {
+      "name": "rv64i_m-amoand.w-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amoand.w-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "20bd8ae73004ba3e1d60b212d9c5b8dc59ba19d3bb357bfbef0509e43dbfe601"
+    },
+    {
+      "name": "rv64i_m-amomax.d-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amomax.d-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "4c6a9514a7c7220f234780f62e61736f10ba3e7eec3d2b276292660f42ad8587"
+    },
+    {
+      "name": "rv64i_m-amomax.w-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amomax.w-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "f864c8633ccb68ac54853ed3f0b1bc74f2a85dd55028c834af620ceafd469895"
+    },
+    {
+      "name": "rv64i_m-amomaxu.d-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amomaxu.d-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "f8408536cdfa83dc98b192f3aed6be3a11d94e6a287b91da8cab7bff404a6420"
+    },
+    {
+      "name": "rv64i_m-amomaxu.w-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amomaxu.w-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "5fd0f6c38a6866c215a8aa7ef1250645250e06b2985354d519e6c0df991ad37b"
+    },
+    {
+      "name": "rv64i_m-amomin.d-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amomin.d-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "38183f3d9277540b3acb03fcf6fcb71a72b38ffc79e29253cc23c27bb81e2bda"
+    },
+    {
+      "name": "rv64i_m-amomin.w-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amomin.w-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "bf86b6348a12b77ca7e57d1f49b90aa09d63618161a3a9db1cb8473348af6a1e"
+    },
+    {
+      "name": "rv64i_m-amominu.d-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amominu.d-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "20367097c50c40747b7586e710c8e84cec0e4f5670f64ec72ec9cef558b7b771"
+    },
+    {
+      "name": "rv64i_m-amominu.w-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amominu.w-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "0bae30f5f2b606a07dcbf52a1a8ff1ecc6b781838b10d223b0d95d13f079066c"
+    },
+    {
+      "name": "rv64i_m-amoor.d-01.S",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amoor.d-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "5c29229e51f2f2b6573125b5769e6b274fd991d03e54c0918effe5ac4ad8b619"
+    },
+    {
+      "name": "rv64i_m-amoor.w-01.S",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amoor.w-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "5c3532037c5e6df61a458b28730d2dfb9595302cf60a41f23f71814baff09a0f"
+    },
+    {
+      "name": "rv64i_m-amoswap.d-01.S",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amoswap.d-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "91fcecf88334b59a2e5499996ae2d10237b4a841eec5322c2f4bd34142aa6d41"
+    },
+    {
+      "name": "rv64i_m-amoswap.w-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amoswap.w-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "95b7a5fe28b5a26d59feabaf15d1615093de3b5f696a4db8c3e00eb6f73408fb"
+    },
+    {
+      "name": "rv64i_m-amoxor.d-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amoxor.d-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "162b96460d159ede4efb35e38976f98d0e54252456ec53796bc5d14e36c09762"
+    },
+    {
+      "name": "rv64i_m-amoxor.w-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/A/src/amoxor.w-01.S",
+      "group": "A",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "087ed43cee92eb0471d1826446d6ddc61d4e3673a1610214a8dde6cda30e3aa8"
+    },
+    {
+      "name": "rv64i_m-add.uw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/add.uw-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "88ce8633d6d92263158e1abf809cc69035b5678a6e150615b17a42f948030a4b"
+    },
+    {
+      "name": "rv64i_m-andn-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/andn-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "3bc0a9cba7d5be0f9bd8b2a202f8c84fc01791d86e7c230676fa57e3d14dd58c"
+    },
+    {
+      "name": "rv64i_m-bclr-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/bclr-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "18051f1d3e76fd9c7dd46bd14e743420b3353aba9a5507ace64daafcf803d405"
+    },
+    {
+      "name": "rv64i_m-bclri-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/bclri-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "9a2afab9dc3a80bcd6e39909d5883a3a83053a87a296e14266dee46dc56fbc64"
+    },
+    {
+      "name": "rv64i_m-bext-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/bext-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "841ec195f94983f5359bbada201c25c9afcf2d8b3ab123ccb128c0902da631c8"
+    },
+    {
+      "name": "rv64i_m-bexti-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/bexti-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "4d3225fdf92ce5ae7046f9e4519c30d7365e66e3a9699141f623fcf58928ccde"
+    },
+    {
+      "name": "rv64i_m-binv-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/binv-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "77e7d3ffda199676952eeb62e39991681d99af03427e5a53fd11ef6188b6c931"
+    },
+    {
+      "name": "rv64i_m-binvi-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/binvi-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "502b3665973f3a562f2f14f271f850b5e5a7f2a375f1b589c43cfdaf18bf1eba"
+    },
+    {
+      "name": "rv64i_m-bset-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/bset-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "dc9638488e4300c8ed58c7e1947379642774ec4a28b5c42239bee7ba70ff0598"
+    },
+    {
+      "name": "rv64i_m-bseti-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/bseti-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "e4c6666e647575a9d4a047ec2ae99f43967dd9d93aef348315b9ac7e22194c68"
+    },
+    {
+      "name": "rv64i_m-clmul-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/clmul-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "c305f2e8e6fe32b1979c04822681a06fe0683b306d5417f6950c6178f2520445"
+    },
+    {
+      "name": "rv64i_m-clmulh-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/clmulh-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "149805e6549a5d08ecc16427900f88d726edc4c9b0170fb69cb63269e13cc24b"
+    },
+    {
+      "name": "rv64i_m-clmulr-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/clmulr-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "1e8fa219db9e8b4dbfff0636d6a3157e27a886ace42445fa4073e6ab370e035d"
+    },
+    {
+      "name": "rv64i_m-clz-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/clz-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "677df54177d9d6bac41ff636be844ebdea862a50d8f003951bd5606c8fa04300"
+    },
+    {
+      "name": "rv64i_m-clzw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/clzw-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "42aba68b728fd9f963ea0528087c55bdd1e77e885563b40b85840a057f2bc89a"
+    },
+    {
+      "name": "rv64i_m-cpop-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/cpop-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "a816da91fa3a0ea2c19300a437b2a3d82a260030f6c75986f7d1e6713fbc4743"
+    },
+    {
+      "name": "rv64i_m-cpopw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/cpopw-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "77639733efe693c3c7d6bc1e793d7c9c555375aa39d9642e8bbff7e16797f7e8"
+    },
+    {
+      "name": "rv64i_m-ctz-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/ctz-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "2ecdca3a2c0568b99a8a3b063156392552a2cee21dc1e2ca2a417607e3bfb3d1"
+    },
+    {
+      "name": "rv64i_m-ctzw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/ctzw-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "6a8ba49efd442189c2a76a30b6c9b64d794ed3df9742d2b65c1a5d8ff2fbd952"
+    },
+    {
+      "name": "rv64i_m-max-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/max-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "8edd6e12e38dd5ba8d0b893244edd33fa7643bcce943bb5d8d8f656f73ef5323"
+    },
+    {
+      "name": "rv64i_m-maxu-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/maxu-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "7183725719e65a67215792246672c9f2503237ec41023e62b1e01f35562fdd1e"
+    },
+    {
+      "name": "rv64i_m-min-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/min-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "85c010f1db3b0ef8554972cee9413ba2af91b6b04500ff16e3384c704a2779c0"
+    },
+    {
+      "name": "rv64i_m-minu-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/minu-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "b6f16ae7ccfdd32e91f34c0bcffc0af33bc594755843f0878afd622ec1534e0f"
+    },
+    {
+      "name": "rv64i_m-orcb_64-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/orcb_64-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "5b24be567015dec878e888b545fe2cd67ed698f4bca1c9574b18c72b56c23257"
+    },
+    {
+      "name": "rv64i_m-orn-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/orn-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "a0f71215b93a5f0e0c20122349134f85845f737b47776450f435e2dbfef17248"
+    },
+    {
+      "name": "rv64i_m-rev8-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/rev8-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "57a6a5b49b867a8c5169e90328d15293c228926ca28cb579a56a7d758228b6a2"
+    },
+    {
+      "name": "rv64i_m-rol-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/rol-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "cce53f6dc50f92af910c9e43aa1394582e9790a66e63e43afdf54952fde44471"
+    },
+    {
+      "name": "rv64i_m-rolw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/rolw-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "fd9991bc144d99ecf06e4b6814b35bd57c697a604aed85565863ddeb281bf489"
+    },
+    {
+      "name": "rv64i_m-ror-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/ror-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "91665bc410bca3ae84e4c2950994486339ae6be0a6c9b9f817984574fd85e5ef"
+    },
+    {
+      "name": "rv64i_m-rori-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/rori-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "16c18dcfae2e715d9ea55458c463649bfaba6fb5e0fbb6c9b17d638b937a4a25"
+    },
+    {
+      "name": "rv64i_m-roriw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/roriw-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "3ebb0277e18a332ef9ffd28460ece6db33c662b442e08e44d882ccfbb9afb5b2"
+    },
+    {
+      "name": "rv64i_m-rorw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/rorw-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "cab483d52ee27f3fb27ad331b686852af85944903f911e7b08a12291d85378fb"
+    },
+    {
+      "name": "rv64i_m-sext.b-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/sext.b-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "44843fba48a3d132d1109fb8fb2098e35e496734df488b8068e101f77a4016d7"
+    },
+    {
+      "name": "rv64i_m-sext.h-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/sext.h-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "c36d3ecae9374936e3ae5c8652c8b0308b8ba8164b66ab8f3dce5b5700a0ea87"
+    },
+    {
+      "name": "rv64i_m-sh1add-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/sh1add-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "fbfbb363aa005b9240d5b3b7226f99369c7a4871eb957011c234eef36739d1dd"
+    },
+    {
+      "name": "rv64i_m-sh1add.uw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/sh1add.uw-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "13a5e7d29ca1788c4121b4ef807068a24eb1f8056da3374220b92a4d8c5a0d85"
+    },
+    {
+      "name": "rv64i_m-sh2add-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/sh2add-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "0599843239cb7441d122c65108f04f6f33362ce7043e3a8c82d9580f0f5ecb24"
+    },
+    {
+      "name": "rv64i_m-sh2add.uw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/sh2add.uw-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "605495281c47b09809031657f782f14031bc9610a323bb158d07be863d65062a"
+    },
+    {
+      "name": "rv64i_m-sh3add-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/sh3add-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "61ce69dff35ad68a840437e86e159442d0754b63d69d7f95c2ada4c1134c6b37"
+    },
+    {
+      "name": "rv64i_m-sh3add.uw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/sh3add.uw-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "b50879b890117e7c95342ca6b4f49e75b36c461561b301353e0e3f9489e92dd0"
+    },
+    {
+      "name": "rv64i_m-slli.uw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/slli.uw-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "301f80c719dd1bd5b03ff299e85b8eec3a9ce2d887dad7d8067e6917c151fea7"
+    },
+    {
+      "name": "rv64i_m-xnor-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/xnor-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "910ada186e3f20aa2b107606195f0e0a9339c1cbae801815041d649dd76a00b5"
+    },
+    {
+      "name": "rv64i_m-zext.h_64-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/B/src/zext.h_64-01.S",
+      "group": "B",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "dd1d0e5a60890c45d314663747e4a2a0c2417572def8f16659b5fbb9c4a66349"
+    },
+    {
+      "name": "rv64i_m-cadd-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cadd-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "23d0ba5b9cf972ae7eb1f4414a5ca0f8e0e6e38e5e0d93eefcaa184964cb3570"
+    },
+    {
+      "name": "rv64i_m-caddi-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/caddi-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "923bc9fb67ae6b0c7106b5c5f82d5f63bb09d0b65e54b946c1791e2327284151"
+    },
+    {
+      "name": "rv64i_m-caddi16sp-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/caddi16sp-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "9fdbdc1ac122f499f04e2b0726cf80110149394655e09f0bd685ece422644e82"
+    },
+    {
+      "name": "rv64i_m-caddi4spn-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/caddi4spn-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "1615c0ad3f39bc4fe8812a8380aadd74fe343e326a1fe0bb910c432aeabcae98"
+    },
+    {
+      "name": "rv64i_m-caddiw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/caddiw-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "0f286e017328d5987d64147a7bf999b24da35679297c631dfd585c919a5286b2"
+    },
+    {
+      "name": "rv64i_m-caddw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/caddw-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "49f34689f258c3621e95e9ba1f5fd55b6d9baca2b555e1808dccf3b40ae63578"
+    },
+    {
+      "name": "rv64i_m-cand-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cand-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "c83741bd49c6ce8e8569d391d4a7fb96a21d68335ed975f01267328f6a67df8d"
+    },
+    {
+      "name": "rv64i_m-candi-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/candi-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "11282b39f9f6f7ae353a25c022bc0ceaf34c12a6c38f9274c7ccdc8c8ac8bb6d"
+    },
+    {
+      "name": "rv64i_m-cbeqz-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cbeqz-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "b6e5a971dde2821000bb32d32ef83f1c6d29c63c3509d79345e9252abc52f105"
+    },
+    {
+      "name": "rv64i_m-cbnez-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cbnez-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "3ffdd9aeec8c9f2f2b38f80e03ee0659b9b58928010121d6886b5273c8bf5422"
+    },
+    {
+      "name": "rv64i_m-cebreak-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cebreak-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "56e64f127858f8ab5f6e0845bf11578224995a99734b39e451f1d16eda4ca1f4"
+    },
+    {
+      "name": "rv64i_m-cj-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cj-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "8993becf6b0f21f8595cdccc3158b2163f29264ff6cd3de4fa398e305d8031c5"
+    },
+    {
+      "name": "rv64i_m-cjalr-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cjalr-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "832795d38cb170c747bb1a6552a963c92dfff776b31a16a4a113464fe932c558"
+    },
+    {
+      "name": "rv64i_m-cjr-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cjr-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "cbc5b4a5c210755ebc95e95ab44a912d70a4aa11a9706999b0c173ea6ad8c075"
+    },
+    {
+      "name": "rv64i_m-cld-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cld-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "3b7bebe560a737351dfb9941b6c6fcfce7d44da0647c989b1f111c089705abb3"
+    },
+    {
+      "name": "rv64i_m-cldsp-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cldsp-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "9a60f45e0ee6b9d33f28bbef6d3ef127b9c84f71e20cb220f9ba3bfa7a3d652b"
+    },
+    {
+      "name": "rv64i_m-cli-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cli-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "89e728e3c6d8446e86d374b9c659ce4ced84bd5a5a2f875e80f83129fdbfb11b"
+    },
+    {
+      "name": "rv64i_m-clui-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/clui-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "f693ff708688b2fcfe4db1c4edc2c47a51bfe9d251f4f67f108fb7f4737ced73"
+    },
+    {
+      "name": "rv64i_m-clw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/clw-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "5764c53b72b55e3a997bbb25a302ee0af548e6d5f5b471e9d5f9e40c90bf562e"
+    },
+    {
+      "name": "rv64i_m-clwsp-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/clwsp-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "19566689af624b1af55bf7abce01f6bc445de7a6cf13890e51981101eeab6294"
+    },
+    {
+      "name": "rv64i_m-cmv-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cmv-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "6a07993147cb374d803ecbf0b5d6b94d2a3c35459905ea9f920cae14d218eb37"
+    },
+    {
+      "name": "rv64i_m-cnop-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cnop-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "57ddb1e2bc47896b1107315f8d085b200f3c975e5f20564179bf63ad583623e9"
+    },
+    {
+      "name": "rv64i_m-cor-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cor-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "15b1540fdec316c2227e7ad7be0e43cd949247817c191e70bfb23f2160a68c22"
+    },
+    {
+      "name": "rv64i_m-csd-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/csd-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "3c357f2387172e48afa50f660aff56a0958717373c679ca6891a7c87ada90ddb"
+    },
+    {
+      "name": "rv64i_m-csdsp-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/csdsp-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "aaba2d6e075c4d5c669748333c7c53d698fb28223154471708c132547c01df97"
+    },
+    {
+      "name": "rv64i_m-cslli-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cslli-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "99eed20b52b6eeb2868893189b88a411069a28917463de97c91fb9f4792740cb"
+    },
+    {
+      "name": "rv64i_m-csrai-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/csrai-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "5822f2bdf6f34069a3d7ca9d46c7b9fde3d4b844d20f938e1025f9abe1e735eb"
+    },
+    {
+      "name": "rv64i_m-csrli-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/csrli-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "deb95ebe60c72419cc3cb4b092a88715d1ca775b0db9f9acc5f1eabe1d78698c"
+    },
+    {
+      "name": "rv64i_m-csub-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/csub-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "278945b8a602ad4573f7a4d4fa02f55f453609f1d2bfedda07125f5be8eb37b7"
+    },
+    {
+      "name": "rv64i_m-csubw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/csubw-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "40ceafe16247bcc7469c5f94c4084e438200d1e8efe9c6f1ccc3265c531d25ef"
+    },
+    {
+      "name": "rv64i_m-csw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/csw-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "23ef15f96fc8d9a70d8671617648f72c8fae2d85d2b30705f2834de8c1eec523"
+    },
+    {
+      "name": "rv64i_m-cswsp-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cswsp-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "c7e9cfe05840bbe286b2225ab69270c4a7f6bc47e7739aeecf12df53056df238"
+    },
+    {
+      "name": "rv64i_m-cxor-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/C/src/cxor-01.S",
+      "group": "C",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "0e2ceab5db02f0b046e7b68012b0c9065a2b36be239f9d822ff7e6b515538a0b"
+    },
+    {
+      "name": "rv64i_m-fcvt.d.l_b25-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.d.l_b25-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "4ce5cd1ae9facfcac06b0dd013d82d94e8b50841456ff467b91def852acb02d9"
+    },
+    {
+      "name": "rv64i_m-fcvt.d.l_b26-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.d.l_b26-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "12531ffc161c41823c0aa5a8d6017c0f5797a5bc318c820d9816a0f872ad551c"
+    },
+    {
+      "name": "rv64i_m-fcvt.d.lu_b25-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.d.lu_b25-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "74d304e210d7787484f3480e6e8e4c931b40ccef39f9f4420dea45fdd4e4488d"
+    },
+    {
+      "name": "rv64i_m-fcvt.d.lu_b26-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.d.lu_b26-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "0ee7af273e346ae309582e754ada9090611dcc3f819ccafc520a9590e3b30427"
+    },
+    {
+      "name": "rv64i_m-fcvt.l.d_b1-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.l.d_b1-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "d87e58c78bbb6d13c6a6682efe43475719f902ae249cf2b1abd873a57f7005a1"
+    },
+    {
+      "name": "rv64i_m-fcvt.l.d_b22-01.S",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.l.d_b22-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "d8613c56eda989b2813b1c75cf501fbd049a5f6d05a9bc002a00521828afc498"
+    },
+    {
+      "name": "rv64i_m-fcvt.l.d_b23-01.S",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.l.d_b23-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "2a04db1ac8ee0c2786a96cc6207c55a9a0b3d864641a75c56b6c6e44a0fbafd2"
+    },
+    {
+      "name": "rv64i_m-fcvt.l.d_b24-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.l.d_b24-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "0cfcc681b670673d4b81fb77eb28e2db07fe281839154c355749499b7cf682a7"
+    },
+    {
+      "name": "rv64i_m-fcvt.l.d_b27-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.l.d_b27-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "dd62140a8ffa8cd0fa4b76e555c3f46397a20d9714f05a7d609bc4b6d7c653a0"
+    },
+    {
+      "name": "rv64i_m-fcvt.l.d_b28-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.l.d_b28-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "29b5a36343c44d29c99797a5f7cf7a76cdc47510e28df2817dc17f821196540c"
+    },
+    {
+      "name": "rv64i_m-fcvt.l.d_b29-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.l.d_b29-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "45cf3e37838c596ba9fd0b0014ae0e210b00e23068c62c63ed883aa2987683ff"
+    },
+    {
+      "name": "rv64i_m-fcvt.lu.d_b1-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.lu.d_b1-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "765b54fdedcd39792ca72ed9d2180782ab0aae37c52ba1aa1dd2d5e520fe2eb4"
+    },
+    {
+      "name": "rv64i_m-fcvt.lu.d_b22-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.lu.d_b22-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "4a8f44696a83a186cabee3c88aa7a9d588748edc46dc79e4f1c3604120728977"
+    },
+    {
+      "name": "rv64i_m-fcvt.lu.d_b23-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.lu.d_b23-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "d256b623ddbcc2a7470c803be6ed32019639677c8fe4b86d55931ab754265be5"
+    },
+    {
+      "name": "rv64i_m-fcvt.lu.d_b24-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.lu.d_b24-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "0a4c097d5752e3c4b004c2ca727d2e80dd6d472c7bece580c110b3392301cf39"
+    },
+    {
+      "name": "rv64i_m-fcvt.lu.d_b27-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.lu.d_b27-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "74148c6ee7724dfff95d051f8eefef713113a162860791153f4e6f74e89b4c8f"
+    },
+    {
+      "name": "rv64i_m-fcvt.lu.d_b28-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.lu.d_b28-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "c15232930883712f71ad95949fb6b95b63a8add1896f4e18cacf3cbf98ed0077"
+    },
+    {
+      "name": "rv64i_m-fcvt.lu.d_b29-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fcvt.lu.d_b29-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "b90aa198c72366ff83345ab47401ff07b3f8fd84d38279d14197ba3843551bd4"
+    },
+    {
+      "name": "rv64i_m-fmv.d.x_b25-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fmv.d.x_b25-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "820cfd175900312aa74fa13389d1e6bac5bf8c5d0afd049d9ae7609e20f161e2"
+    },
+    {
+      "name": "rv64i_m-fmv.d.x_b26-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fmv.d.x_b26-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "a75b7bd41c64256ffb9e5aa8121d6d9a939f7038002f989705404cba9675f262"
+    },
+    {
+      "name": "rv64i_m-fmv.x.d_b1-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fmv.x.d_b1-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "2427673d4361aca468bcbe29fa424dbabe2725fb3f8f53d0939a262b0e13bec6"
+    },
+    {
+      "name": "rv64i_m-fmv.x.d_b22-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fmv.x.d_b22-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "04eab8e7536cdf254700bfb0e9ce7f1a8f027279596ccfadcd047b3bd6b185f8"
+    },
+    {
+      "name": "rv64i_m-fmv.x.d_b23-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fmv.x.d_b23-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "5fa4718c628fef2dd8f1d7144a8ba13b4c2c5f5ddfc0bfd006e2cfe98cd00ae5"
+    },
+    {
+      "name": "rv64i_m-fmv.x.d_b24-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fmv.x.d_b24-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "d635e1d20e8db3d1a5161758f3d73bba1373782bc476df2a5489055eadd08aad"
+    },
+    {
+      "name": "rv64i_m-fmv.x.d_b27-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fmv.x.d_b27-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "0a0642130d986a511cb2422e00491196e8d9759bdf02b963969969890314b70e"
+    },
+    {
+      "name": "rv64i_m-fmv.x.d_b28-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fmv.x.d_b28-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "f801b97df0361fcf486e731d4e9238e360b48a29929abff48c1c6b5f0e6ca9c2"
+    },
+    {
+      "name": "rv64i_m-fmv.x.d_b29-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/D/src/fmv.x.d_b29-01.S",
+      "group": "D",
+      "gcc_opts": "-DXLEN=64  -DFLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "552500c3cb1c4bb0c080b1e4374bafb5ef4787c3512a53cc4e8646bd7487b2d4"
+    },
+    {
+      "name": "rv64i_m-add-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/add-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "e4490bbe33dede5ce1b7e97f1435d4408957b31e940fbb51165b627630c47860"
+    },
+    {
+      "name": "rv64i_m-addi-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/addi-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "cd822573e91e7468201c748fafc5be8671b58ac6996c5fe0565a568843f679ad"
+    },
+    {
+      "name": "rv64i_m-addiw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/addiw-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "27fee52e172e30e72fac7ee9a04f0e5162196d78656b4a9bcbcc33244cbdd7ec"
+    },
+    {
+      "name": "rv64i_m-addw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/addw-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "d9a768c383cde11031d1493c70ef4c1802215882587bcd2491418f1a6cd55dcb"
+    },
+    {
+      "name": "rv64i_m-and-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/and-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "6a6ec6d23a2613817cf4d7bf5e6692f5e56bff32c72adbd305a29e73a99e40b2"
+    },
+    {
+      "name": "rv64i_m-andi-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/andi-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "7f6aca71afe9ff0255fc6c20ed6d64bbdcac51ea6ac2bc100309727942ef41ea"
+    },
+    {
+      "name": "rv64i_m-auipc-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/auipc-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "a38cf87961adfd9315d4d03549bd18c1620c26a306d169f116c38719eb1e69fc"
+    },
+    {
+      "name": "rv64i_m-beq-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/beq-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "88fe8b1bb66fe3cd30293b225eabb584c22c99c35992df93462d9b26ee69485c"
+    },
+    {
+      "name": "rv64i_m-bge-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/bge-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "356c1aea21e6538690589fbf18f83d388470e7a9dc4cfcf00516fa507d2aa0c1"
+    },
+    {
+      "name": "rv64i_m-bgeu-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/bgeu-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "063136a0ad8e0fcb1384a4dbface8d4b24239e8bceaf03afeda08512ea5bad0d"
+    },
+    {
+      "name": "rv64i_m-blt-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/blt-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "51b5721a735a1766b9b90e6de568818318f9772284b86b815971208a62f40885"
+    },
+    {
+      "name": "rv64i_m-bltu-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/bltu-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "6e7c2e9ff14ca839e1433c621f73e1cd2507da3f7c2fac66ecf7c0faf64434dd"
+    },
+    {
+      "name": "rv64i_m-bne-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/bne-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "cfbafc5ddf867f55cb9e09a77ecb4cdbcce60ba87c5ce40e2448017cbc18297e"
+    },
+    {
+      "name": "rv64i_m-fence-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/fence-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "9059b63ea5e3ee994bd6954625ea71a36532971a1eee110e78b7ccb1349748f8"
+    },
+    {
+      "name": "rv64i_m-jal-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/jal-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "a5799f7a0f329933bb8e182757bfcf99e55e576a5d4b077475658b57724f3f9c"
+    },
+    {
+      "name": "rv64i_m-jalr-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/jalr-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "022d33b5d201cd52a74890cb9ae28b473e087e778368fd86ba0a88b5a3e748fe"
+    },
+    {
+      "name": "rv64i_m-lb-align01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/lb-align-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "8b48c4f62d841a820cd042cd053fca9fa84c12bea94ea2615bf6a86ed74e1e11"
+    },
+    {
+      "name": "rv64i_m-lbu-align01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/lbu-align-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "bb90403217cda0d8a540f2b2963949311c199bc9a8d85b6bb7a44c1aa32f2ea3"
+    },
+    {
+      "name": "rv64i_m-ld-align01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/ld-align-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "37073e64b93e7519a06cbd0c54b720ac811e58c8b66125d158045b401daf6eb2"
+    },
+    {
+      "name": "rv64i_m-lh-align01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/lh-align-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "e03e58ce73c6ea80402444ec7c917d2234ea26acbe971238d4e8be00aa581e21"
+    },
+    {
+      "name": "rv64i_m-lhu-align01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/lhu-align-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "15d03d13767e3eeb04ed0ad978838417fe1655ccf2e4768126f798df25291423"
+    },
+    {
+      "name": "rv64i_m-lui",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/lui-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "496a95a41f72475ed0a3b27e5c898e9cb9e0f1dad10e4f8d4759b01b5e0888f1"
+    },
+    {
+      "name": "rv64i_m-lw-align01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/lw-align-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "7ddf7744e3a0aa46a92532f132eb7af2c3cc6cde6e2e423d83c37f625f7c0b78"
+    },
+    {
+      "name": "rv64i_m-or",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/or-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "50913032b2ffe3551704148d3ce1fac079d03593d47ce4044f021b278c052925"
+    },
+    {
+      "name": "rv64i_m-ori",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/ori-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "39939accc1fb41df97246e3e143079742fdc7944c32a04e1108f671bd3ead3e4"
+    },
+    {
+      "name": "rv64i_m-sb-align01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/sb-align-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "d32e027ce9fdf384963d57aa4ae8259ea67639075a0d1f5f37f58e06ed06130a"
+    },
+    {
+      "name": "rv64i_m-sd-align01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/sd-align-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "b0cb354eeb4294f0c7c5e7b20310645a985acd3adcb58e3b75b8742c3a179a54"
+    },
+    {
+      "name": "rv64i_m-sh-align01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/sh-align-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "bfac0b343d4a9bcc67fa895278dd8beed282770c07b5ca72200425dd093145d6"
+    },
+    {
+      "name": "rv64i_m-sll",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/sll-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "e243e457820e70ddcfb1747e34b558c867453bc9542ca350d44278115dcdf409"
+    },
+    {
+      "name": "rv64i_m-slli",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/slli-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "e6ff1666a355b49bfa067c027304202c91c180493dcb36d58e28fd4d3f9e81e1"
+    },
+    {
+      "name": "rv64i_m-slliw",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/slliw-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "9f913a1f392f6d363be4e3d13f67a8bcb327ec932b23bbb582c474ad4d5c2ee2"
+    },
+    {
+      "name": "rv64i_m-sllw",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/sllw-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "e5f350152677c9e6beb1f6ac24ee610df733142a59a65345f7f81a34db62ef3d"
+    },
+    {
+      "name": "rv64i_m-slt",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/slt-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "03dbad17d00041afd81f5a3d531daae919d48abb87c9520f4e3d2b486fe5c0d9"
+    },
+    {
+      "name": "rv64i_m-slti",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/slti-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "0cad33698874ff250b691a90d913efc21935575916fa27d403bc2a01ad3d2926"
+    },
+    {
+      "name": "rv64i_m-sltiu",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/sltiu-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "a414c1f097427960c547cc636054f1955f9b109b93ca1a96999ee299903dfc75"
+    },
+    {
+      "name": "rv64i_m-sltu",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/sltu-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "9f411e2f07eed6772a63ba53903fe61ea4f9fe49e6b010ef8f28a644b2c22e35"
+    },
+    {
+      "name": "rv64i_m-sra",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/sra-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "7b86e5f46bf0f105b92c51ef44d6cc2c11caa3b8edc968a3d454f22dc24ef842"
+    },
+    {
+      "name": "rv64i_m-srai",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/srai-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "6686b34a3f046cae46349c91c8b2905ce2ec0e645fca91deae461e8693975fbd"
+    },
+    {
+      "name": "rv64i_m-sraiw",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/sraiw-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "b3a3c20d41a088bfbccb027280b5307282cf8aaaf125271c356e3c9aa2311886"
+    },
+    {
+      "name": "rv64i_m-sraw",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/sraw-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "69664aa98c94ace2e47669991f849da41d654d6f3f96f9c42eae717fdc1899d3"
+    },
+    {
+      "name": "rv64i_m-srl",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/srl-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "9a9fc7239590a4235117b747ae21551f7be56d4a5b3641f065b5840b2d1a918c"
+    },
+    {
+      "name": "rv64i_m-srli",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/srli-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "798246e2d5f3eb8e72166559349209450fecdcbe4ce1b3c3486e6dc358d8ce8f"
+    },
+    {
+      "name": "rv64i_m-srliw",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/srliw-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "eea53900a8411a214cc846334df3a636e5cc2b293feb4e12b5c352657e922f32"
+    },
+    {
+      "name": "rv64i_m-srlw",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/srlw-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "c584fc10594df44b477ad928a76afc5d740610eeb5eba4cc40e3aaa8faf2b123"
+    },
+    {
+      "name": "rv64i_m-sub",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/sub-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "8fc7bca0328b2f06bc0528530acb664ac8cd95939fb42a6802a2e55b47494fa2"
+    },
+    {
+      "name": "rv64i_m-subw",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/subw-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "9be220021c3b323324d734fa3047dbdb08b24fad6ec3e87568685950b409618b"
+    },
+    {
+      "name": "rv64i_m-sw-align01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/sw-align-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "054019d8dd81d39e91bdfd510996c4921fa14f75f2a1d92137efc35d52891ada"
+    },
+    {
+      "name": "rv64i_m-xor",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/xor-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "9827782e561beefbda058f4727b51342b5d3d9a912ae4a695e95b16c01f135d8"
+    },
+    {
+      "name": "rv64i_m-xori",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/xori-01.S",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "1bf5c4ee3dc0ccb869cee9fd56b874c71d05c359439e977616989d3e9b9de851"
+    },
+    {
+      "name": "rv64i_m-div-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/div-01.S",
+      "group": "M",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "7d25b80b80f64aef4d2507d55794df767ed4a721d98afbe3ec12a5567d8cc368"
+    },
+    {
+      "name": "rv64i_m-divu-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/divu-01.S",
+      "group": "M",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "fb46a17a7bb0553aa166a6eb77abd207fbb71f0463e0e50b7d6253d04aa8f7c5"
+    },
+    {
+      "name": "rv64i_m-divuw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/divuw-01.S",
+      "group": "M",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "00d1cd3b48b9700e8318876dbcc4f8fb90ec666920c88b99a4149e1ff91c2beb"
+    },
+    {
+      "name": "rv64i_m-divw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/divw-01.S",
+      "group": "M",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "54956173f7457b12ff7083bf2e522f0e1ccdc2749764c564bd35818a760b581c"
+    },
+    {
+      "name": "rv64i_m-mul-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/mul-01.S",
+      "group": "M",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "4fbc596d4e402615d55e349a03f11be1a57eaa826ed6770d6933126b63511b0b"
+    },
+    {
+      "name": "rv64i_m-mulh-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/mulh-01.S",
+      "group": "M",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "eb144833de96562559463e231c35cefe48f589b6719db90b34d20b36d4abc8e2"
+    },
+    {
+      "name": "rv64i_m-mulhsu-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/mulhsu-01.S",
+      "group": "M",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "4b93f966f8619ca4faad22024477f5bc3bc4fa971165272c24d795f962e1544f"
+    },
+    {
+      "name": "rv64i_m-mulhu-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/mulhu-01.S",
+      "group": "M",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "687b6f788737a3e4ed62b2918b50ba5830cd22f620f87280ea4c838c44097c99"
+    },
+    {
+      "name": "rv64i_m-mulw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/mulw-01.S",
+      "group": "M",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "543c81d37641ab6d9fde32cd8a0377803866088e30d2d01c5cd8de169122e06e"
+    },
+    {
+      "name": "rv64i_m-rem-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/rem-01.S",
+      "group": "M",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "57a093e889d2db62d6b1a783b23ccba2186bc3c6aaf20e42559fc63d8689f806"
+    },
+    {
+      "name": "rv64i_m-remu-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/remu-01.S",
+      "group": "M",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "d1c2efa4c1b12e4ca2ce2c8890f1e5c3ed65355632ddeeca2f0bb12e3caefc01"
+    },
+    {
+      "name": "rv64i_m-remuw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/remuw-01.S",
+      "group": "M",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "37ee133d6e7ed740c3d2d5d0ff1a20a357e73221510e0d62a211e7a416198575"
+    },
+    {
+      "name": "rv64i_m-remw-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/M/src/remw-01.S",
+      "group": "M",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env/ -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike/",
+      "source_sha256": "a616eb54bff1110c9035d2e1ac169c008f41c8d621a3a2f389352d35dd21d11a"
+    },
+    {
+      "name": "extra-rv64-I-lwu-align-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/lwu-align-01.S",
+      "source_sha256": "6a7ae5b9946caa812f1e59a755d7b628d8da9563c82f65abe5cb92bd5273b6de",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike"
+    },
+    {
+      "name": "extra-rv64-I-misalign1-jalr-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/I/src/misalign1-jalr-01.S",
+      "source_sha256": "8705186cf2339f63f9e650023351a668a0d2a335e53e32221cf27747db4f4865",
+      "group": "I",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.l.s_b1-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.l.s_b1-01.S",
+      "source_sha256": "27769d6b85a3af603819bc4b5db88b4d6f279c9cf966a9701491357bbf756031",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.l.s_b22-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.l.s_b22-01.S",
+      "source_sha256": "ec96a524b5f4aee9dfc106902839b888fb91e6107ba3931fc885c82e169e867c",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.l.s_b23-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.l.s_b23-01.S",
+      "source_sha256": "138a0ac063a9b62fa9617ed9473c26dc5fcad773bfe06eae544e135ab0bc7571",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.l.s_b24-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.l.s_b24-01.S",
+      "source_sha256": "abb753f275e8d99ce30f67638245d3102855ed76d955e3301800f5b7985e6df2",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.l.s_b27-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.l.s_b27-01.S",
+      "source_sha256": "5a973f6cf564d2a696e9f5208b5bc07c0d9b1a3e738c75292f0a57d4cf05a3c1",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.l.s_b28-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.l.s_b28-01.S",
+      "source_sha256": "a0ad8372ef107f6554d1b5f11fab6e5dcba58eb4fc516e617931cf84e3166bb1",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.l.s_b29-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.l.s_b29-01.S",
+      "source_sha256": "1e6adb526394b92c877a9226ddc44ea3d0627116190224696869e68ca4d12dd3",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.lu.s_b1-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.lu.s_b1-01.S",
+      "source_sha256": "b4a8e2d90a262b837f74cf99a8be21f36e6506d0efc399ab384041bcc5ba8703",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.lu.s_b22-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.lu.s_b22-01.S",
+      "source_sha256": "ddf0d1aa8a84d0c681c8063c2f11f7c5a3917de95d232f1d3aeb0811614ccf3a",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.lu.s_b23-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.lu.s_b23-01.S",
+      "source_sha256": "4de9f89100a246b1f6cea8320d7e3ef93689157cd5b8dd09a5f1c4ec4d6b1955",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.lu.s_b24-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.lu.s_b24-01.S",
+      "source_sha256": "1d32f4a368479e276e8010ffe271fea38e73883b4e8f08cff74c3fa3e261c299",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.lu.s_b27-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.lu.s_b27-01.S",
+      "source_sha256": "4505496d2849925165cab96b2dd56a4cd72fb89cea6aa9635f58643d408dc095",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.lu.s_b28-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.lu.s_b28-01.S",
+      "source_sha256": "3bc762da83a77a893bfadd683360ed13b6f2689c7f5662968a3c57ce959fdaa7",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.lu.s_b29-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.lu.s_b29-01.S",
+      "source_sha256": "ff9b8bb6f369a0f32cd03186c27f55967d6a5d7a2d3a475fdce0247633d777b5",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.s.l_b25-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.s.l_b25-01.S",
+      "source_sha256": "86c8d157e9c8845fe9c2386bbfeb4666a1a14824776b3ad0c5e5db76a2311242",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.s.l_b26-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.s.l_b26-01.S",
+      "source_sha256": "494fe7ee3cc6ed2bd195719dc1496774ccb37a0d2d819e5bc929d944291e9710",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.s.lu_b25-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.s.lu_b25-01.S",
+      "source_sha256": "fa346dcbfdf9546085be2f4f179e2464b7fd3d86357f7e35f1ef9f4279e2bc8a",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "extra-rv64-F-fcvt.s.lu_b26-01",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/rv64i_m/F/src/fcvt.s.lu_b26-01.S",
+      "source_sha256": "08f1dca8530d3bd156dc21fd539e0791597a5370959653caf916480601da7187",
+      "group": "F",
+      "gcc_opts": "-DXLEN=64 -DTEST_CASE_1=True -static -mcmodel=medany -fvisibility=hidden -nostdlib -nostartfiles -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-test-suite/env -I/home/kiman/riscv-tools/cva6-pulp-v1.0.0/verif/tests/riscv-arch-test/riscv-target/spike -DFLEN=64"
+    },
+    {
+      "name": "directed-amo-ordering-alias",
+      "source": "/home/kiman/fusiondv-cva6-integration-v110/experiments/e0_fresh_20261028/E0_arch_atomic_replay_v1/ordering.S",
+      "source_sha256": "a482486a0785a7d8859ec4e7be8758451c07cd96d947896a9f30f464a55b4d15",
+      "group": "A",
+      "gcc_opts": "-static -mcmodel=medany -nostdlib -nostartfiles"
+    }
+  ]
+}

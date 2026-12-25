@@ -1,0 +1,323 @@
+{
+  "compile": {
+    "command": [
+      "riscv64-unknown-elf-gcc",
+      "-march=rv64im_zicsr",
+      "-mabi=lp64",
+      "-nostdlib",
+      "-nostartfiles",
+      "-static",
+      "-mcmodel=medany",
+      "-Wl,--no-relax",
+      "-T",
+      "/mnt/c/Users/kiman/OneDrive/Ta\u0300i li\u00ea\u0323u/ChatGPT/TT Viettel/COV014_A_20261030T193333/test.ld",
+      "/mnt/c/Users/kiman/OneDrive/Ta\u0300i li\u00ea\u0323u/ChatGPT/TT Viettel/COV014_A_20261030T193333/cov014.S",
+      "-o",
+      "/mnt/c/Users/kiman/OneDrive/Ta\u0300i li\u00ea\u0323u/ChatGPT/TT Viettel/COV014_A_20261030T193333/cov014.elf"
+    ],
+    "returncode": 0
+  },
+  "spike": {
+    "command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v2/tools/spike/bin/spike",
+      "--isa=rv64gc",
+      "-l",
+      "--log-commits",
+      "/mnt/c/Users/kiman/OneDrive/Ta\u0300i li\u00ea\u0323u/ChatGPT/TT Viettel/COV014_A_20261030T193333/cov014.elf"
+    ],
+    "returncode": 0
+  },
+  "rtl": {
+    "command": [
+      "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/work-ver-cov/Variane_testharness",
+      "--max-cycles=100000",
+      "/mnt/c/Users/kiman/OneDrive/Ta\u0300i li\u00ea\u0323u/ChatGPT/TT Viettel/COV014_A_20261030T193333/cov014.elf",
+      "+tohost_addr=80004000"
+    ],
+    "returncode": 0
+  },
+  "trace_diff": {
+    "scope": "Ordered privilege, PC, instruction, nonzero GPR/FPR writes and retired stores from ELF entry through tohost. No CSR/trap equivalence claim.",
+    "dut_records": 508,
+    "spike_records": 196,
+    "match": false,
+    "first_differences": [
+      {
+        "index": 88,
+        "dut": [
+          2,
+          2048,
+          12583023,
+          [],
+          []
+        ],
+        "spike": [
+          3,
+          2147484000,
+          2100755,
+          [
+            [
+              "x",
+              28,
+              2
+            ]
+          ],
+          []
+        ]
+      },
+      {
+        "index": 89,
+        "dut": [
+          2,
+          2060,
+          267386895,
+          [],
+          []
+        ],
+        "spike": [
+          3,
+          2147484004,
+          465803363,
+          [],
+          []
+        ]
+      },
+      {
+        "index": 90,
+        "dut": [
+          2,
+          2064,
+          2065961075,
+          [],
+          []
+        ],
+        "spike": [
+          3,
+          2147484008,
+          16777619,
+          [
+            [
+              "x",
+              3,
+              16
+            ]
+          ],
+          []
+        ]
+      },
+      {
+        "index": 91,
+        "dut": [
+          2,
+          2068,
+          2067075187,
+          [],
+          []
+        ],
+        "spike": [
+          3,
+          2147484012,
+          4279239315,
+          [
+            [
+              "x",
+              5,
+              18446744073709551601
+            ]
+          ],
+          []
+        ]
+      },
+      {
+        "index": 92,
+        "dut": [
+          2,
+          2072,
+          1303,
+          [
+            [
+              "x",
+              10,
+              2072
+            ]
+          ],
+          []
+        ],
+        "spike": [
+          3,
+          2147484016,
+          787,
+          [
+            [
+              "x",
+              6,
+              0
+            ]
+          ],
+          []
+        ]
+      },
+      {
+        "index": 93,
+        "dut": [
+          2,
+          2076,
+          12932371,
+          [
+            [
+              "x",
+              10,
+              0
+            ]
+          ],
+          []
+        ],
+        "spike": [
+          3,
+          2147484020,
+          40039355,
+          [
+            [
+              "x",
+              7,
+              18446744073709551601
+            ]
+          ],
+          []
+        ]
+      },
+      {
+        "index": 94,
+        "dut": [
+          2,
+          2080,
+          12915987,
+          [
+            [
+              "x",
+              10,
+              0
+            ]
+          ],
+          []
+        ],
+        "spike": [
+          3,
+          2147484024,
+          4279242259,
+          [
+            [
+              "x",
+              28,
+              18446744073709551601
+            ]
+          ],
+          []
+        ]
+      },
+      {
+        "index": 95,
+        "dut": [
+          2,
+          2084,
+          4047512691,
+          [
+            [
+              "x",
+              8,
+              0
+            ]
+          ],
+          []
+        ],
+        "spike": [
+          3,
+          2147484028,
+          432249955,
+          [],
+          []
+        ]
+      },
+      {
+        "index": 96,
+        "dut": [
+          2,
+          2088,
+          277159971,
+          [],
+          [
+            [
+              256,
+              0
+            ]
+          ]
+        ],
+        "spike": [
+          3,
+          2147484032,
+          17826195,
+          [
+            [
+              "x",
+              3,
+              17
+            ]
+          ],
+          []
+        ]
+      },
+      {
+        "index": 97,
+        "dut": [
+          2,
+          2092,
+          10748979,
+          [
+            [
+              "x",
+              8,
+              0
+            ]
+          ],
+          []
+        ],
+        "spike": [
+          3,
+          2147484036,
+          4293919387,
+          [
+            [
+              "x",
+              5,
+              18446744073709551615
+            ]
+          ],
+          []
+        ]
+      }
+    ]
+  },
+  "case_count": 26,
+  "native_universe": 2275,
+  "native_hit": 170,
+  "cov014_total": 44,
+  "cov014_hit": 36,
+  "cov014_missing": [
+    "cg_m_ext.cross_div_opcode_signed_overflow.DIVUW_x_no_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.DIVUW_x_signed_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.DIVU_x_no_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.DIVU_x_signed_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REMUW_x_no_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REMUW_x_signed_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REMU_x_no_overflow",
+    "cg_m_ext.cross_div_opcode_signed_overflow.REMU_x_signed_overflow"
+  ],
+  "deviations": [
+    "[CVA6_COV][DEVIATION] summary (   scenario mode): 0 event(s)"
+  ],
+  "protected_changed": [],
+  "asm_sha256": "67a71b7eebf561adbd5bad7d5c92f6e0b316f93c915348348806e3347bcc567c",
+  "elf_sha256": "01bea1817da142dc903904bb5ce909ff84b3e76eee6d8507a0832698cd76bb88",
+  "coverage_merged": false,
+  "status": "REVIEW_REQUIRED"
+}

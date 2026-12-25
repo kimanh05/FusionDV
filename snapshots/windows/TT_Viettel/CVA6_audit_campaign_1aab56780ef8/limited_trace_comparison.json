@@ -1,0 +1,61 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "method": "GPR/FPR write comparison at matching PC/raw/occurrence; excludes boot PCs below 0x80000000. No CSR/memory equivalence assertion; trap instruction streams not proven aligned.",
+      "matched_keys": 852,
+      "dut_only_keys": 0,
+      "spike_only_keys": 4970,
+      "register_write_differences": [
+        {
+          "key": [
+            "0x800003ae",
+            "0x580a3953",
+            0
+          ],
+          "dut": {
+            "f18": 18446744070742426581
+          },
+          "spike": {
+            "f18": 18446744070742426582
+          }
+        },
+        {
+          "key": [
+            "0x800003c6",
+            "0x1908f9d3",
+            0
+          ],
+          "dut": {
+            "f19": 18446744071562067968
+          },
+          "spike": {
+            "f19": 18446744071557873664
+          }
+        },
+        {
+          "key": [
+            "0x8000049a",
+            "0xc0397953",
+            0
+          ],
+          "dut": {
+            "x18": 2772686080
+          },
+          "spike": {
+            "x18": 2772686336
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "method": "GPR/FPR write comparison at matching PC/raw/occurrence; excludes boot PCs below 0x80000000. No CSR/memory equivalence assertion; trap instruction streams not proven aligned.",
+      "matched_keys": 830,
+      "dut_only_keys": 0,
+      "spike_only_keys": 4966,
+      "register_write_differences": []
+    }
+  ],
+  "architectural_equivalence": "NOT_ESTABLISHED"
+}

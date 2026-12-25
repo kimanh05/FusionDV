@@ -1,0 +1,1 @@
+Ngày 30/10/2026: Đã chạy pilot E2/E3 từ E0 856/2275; giữ nguyên E0/E1 và denominator. Kết quả thật trong comparison.md và feedback từng vòng. Chưa có accepted gain hay bằng chứng Agent tốt hơn. Known issues được lưu đủ, chưa waive. Kinh nghiệm lưu ngoài mô hình, không huấn luyện Qwen.

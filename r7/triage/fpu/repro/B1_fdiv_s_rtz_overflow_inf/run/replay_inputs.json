@@ -1,0 +1,25 @@
+{
+  "dut": [
+    "/home/kiman/fusiondv-r7-wip/riscv-tools/cva6-pulp-v1.0.0/work-ver-wt-r7/Variane_native_signature",
+    "--seed=20261028",
+    "--max-cycles=200000",
+    "+debug_disable=1",
+    "/home/kiman/fusiondv-r7-wip/r7/triage/fpu/repro/B1_fdiv_s_rtz_overflow_inf/repro.elf",
+    "+tohost_addr=80001000",
+    "+time_out=200000",
+    "+cov_log"
+  ],
+  "spike": [
+    "/home/kiman/fusiondv-r7-wip/riscv-tools/cva6-pulp-v1.0.0/work-ver-wt/spike",
+    "-l",
+    "--log-commits",
+    "--isa=rv64gc_zba_zbb_zbs_zbc_zicsr_zifencei",
+    "--pmpregions=8",
+    "/home/kiman/fusiondv-r7-wip/r7/triage/fpu/repro/B1_fdiv_s_rtz_overflow_inf/repro.elf"
+  ],
+  "sha256": {
+    "/home/kiman/fusiondv-r7-wip/riscv-tools/cva6-pulp-v1.0.0/work-ver-wt-r7/Variane_native_signature": "62842db58aaa956a2fb5a0c2033cc5a436cac9863471c765002021db83b46b8a",
+    "/home/kiman/fusiondv-r7-wip/riscv-tools/cva6-pulp-v1.0.0/work-ver-wt/spike": "0b7024c800c9b5fb14ffa0f2d40d622979c77ae548926033af8e4d49fe6a0cda",
+    "/home/kiman/fusiondv-r7-wip/r7/triage/fpu/repro/B1_fdiv_s_rtz_overflow_inf/repro.elf": "f1f5c08a1bbd63f027b0d12e618582f8242dd357a64625a0559a65be5fe36f53"
+  }
+}

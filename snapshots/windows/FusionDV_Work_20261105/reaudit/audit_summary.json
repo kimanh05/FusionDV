@@ -1,0 +1,75 @@
+{
+  "old": [
+    1633,
+    1358,
+    1740
+  ],
+  "corrected": [
+    1651,
+    1373,
+    2020
+  ],
+  "reinstated": 280,
+  "hidden_rows": 287,
+  "hidden_unique": 287,
+  "hidden_hits": [
+    {
+      "id": "cg_compressed.cross_c_alu_imm.c_nop_x_non_corner_legal",
+      "group": "cg_compressed",
+      "cross": "cross_c_alu_imm",
+      "ignore_clause": "nop_imm",
+      "source": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/src/cov/compressed_cov.sv:50",
+      "source_sha256": "055f3e1829026c69356b02536056b59a35e02ae9e2696cd98ef4dc3e406994db",
+      "expression": "binsof(cp_c_alu_opcode) intersect {C_NOP} && binsof(cp_c_imm_class) intersect {CI_MIN, CI_MAX, CI_NONCORNER}",
+      "current_hits": "14",
+      "disposition": "REVIEW_ONLY_HIT_CONFLICT",
+      "reason": "Exact native bin selected by model ignore expression; validate sampler/RTL reachability and contract before applying. COVERIGN alone is not a bug waiver.",
+      "current_observed": 14,
+      "current_validated": 14,
+      "in_old_479": 0,
+      "source_matches": 1
+    }
+  ],
+  "special": {
+    "cg_pmp.cp_cfg_register.pmpcfg2_entries8_15": [
+      {
+        "t": "covergroup",
+        "page": "v_covergroup/cg_pmp",
+        "f": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/src/cov/pmp_cov.sv",
+        "l": "46",
+        "n": "12",
+        "bin": "pmpcfg2_entries8_15",
+        "h": "cg_pmp.cp_cfg_register.pmpcfg2_entries8_15"
+      },
+      8,
+      1
+    ],
+    "cg_superscalar.cp_issue_count.issue_2": [
+      {
+        "t": "covergroup",
+        "page": "v_covergroup/cg_superscalar",
+        "f": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/src/cov/superscalar_cov.sv",
+        "l": "21",
+        "n": "19",
+        "bin": "issue_2",
+        "bin_type": "ignore",
+        "h": "cg_superscalar.cp_issue_count.issue_2"
+      },
+      0,
+      0
+    ],
+    "cg_superscalar.cp_retire_count.retire_2": [
+      {
+        "t": "covergroup",
+        "page": "v_covergroup/cg_superscalar",
+        "f": "/home/kiman/riscv-tools/cva6-pulp-v1.0.0/src/cov/superscalar_cov.sv",
+        "l": "26",
+        "n": "12",
+        "bin": "retire_2",
+        "h": "cg_superscalar.cp_retire_count.retire_2"
+      },
+      39681,
+      36621
+    ]
+  }
+}

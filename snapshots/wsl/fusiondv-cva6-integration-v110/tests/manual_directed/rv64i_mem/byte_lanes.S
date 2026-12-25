@@ -1,0 +1,116 @@
+/* COV-008/009; FL-009/010; TP-006. Byte lanes 0..7, signed/unsigned loads, aligned widths. */
+.section .text.init,"ax",@progbits
+.option norvc
+.option norelax
+.globl _start
+_start:
+  la s1,buffer
+  sd zero,0(s1)
+  li s0,1
+  li t0,128
+  sb t0,0(s1)
+  lbu t1,0(s1)
+  bne t0,t1,fail
+  lb t1,0(s1)
+  li t2,-128
+  bne t1,t2,fail
+  li s0,2
+  li t0,129
+  sb t0,1(s1)
+  lbu t1,1(s1)
+  bne t0,t1,fail
+  lb t1,1(s1)
+  li t2,-127
+  bne t1,t2,fail
+  li s0,3
+  li t0,130
+  sb t0,2(s1)
+  lbu t1,2(s1)
+  bne t0,t1,fail
+  lb t1,2(s1)
+  li t2,-126
+  bne t1,t2,fail
+  li s0,4
+  li t0,131
+  sb t0,3(s1)
+  lbu t1,3(s1)
+  bne t0,t1,fail
+  lb t1,3(s1)
+  li t2,-125
+  bne t1,t2,fail
+  li s0,5
+  li t0,132
+  sb t0,4(s1)
+  lbu t1,4(s1)
+  bne t0,t1,fail
+  lb t1,4(s1)
+  li t2,-124
+  bne t1,t2,fail
+  li s0,6
+  li t0,133
+  sb t0,5(s1)
+  lbu t1,5(s1)
+  bne t0,t1,fail
+  lb t1,5(s1)
+  li t2,-123
+  bne t1,t2,fail
+  li s0,7
+  li t0,134
+  sb t0,6(s1)
+  lbu t1,6(s1)
+  bne t0,t1,fail
+  lb t1,6(s1)
+  li t2,-122
+  bne t1,t2,fail
+  li s0,8
+  li t0,135
+  sb t0,7(s1)
+  lbu t1,7(s1)
+  bne t0,t1,fail
+  lb t1,7(s1)
+  li t2,-121
+  bne t1,t2,fail
+  li s0,9
+  li t0,0x8001
+  sh t0,8(s1)
+  lh t1,8(s1)
+  li t2,-32767
+  bne t1,t2,fail
+  lhu t1,8(s1)
+  bne t0,t1,fail
+  li s0,10
+  li t0,0x80000001
+  sw t0,12(s1)
+  lw t1,12(s1)
+  li t2,-2147483647
+  bne t1,t2,fail
+  lwu t1,12(s1)
+  bne t0,t1,fail
+  li s0,11
+  li t0,0x8123456789abcdef
+  sd t0,16(s1)
+  ld t1,16(s1)
+  li t2,9305357566071262703
+  bne t1,t2,fail
+  ld t1,16(s1)
+  bne t0,t1,fail
+  li a0,1
+  j finish
+fail:
+  slli a0,s0,1
+  ori a0,a0,1
+finish:
+  la t0,tohost
+  sd a0,0(t0)
+  fence rw,rw
+halt: j halt
+.section .data,"aw",@progbits
+.balign 8
+buffer: .zero 32
+.section .tohost,"aw",@progbits
+.align 6
+.globl tohost
+tohost: .dword 0
+.align 6
+.globl fromhost
+fromhost: .dword 0
